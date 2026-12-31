@@ -107,3 +107,16 @@
 
 - [GitHub](https://github.com/OsamaZaidi75)
 - [LinkedIn](https://www.linkedin.com/in/osama-shahid-391b84aa/)
+
+## File tools (browser-only, files never uploaded)
+- [File tools hub](https://osamazaidi.com/tools//)
+- [Resize photo to KB](https://osamazaidi.com/tools/resize-photo-to-kb/)
+- [Merge PDF](https://osamazaidi.com/tools/merge-pdf/)
+- [Split PDF](https://osamazaidi.com/tools/split-pdf/)
+- [Compress PDF](https://osamazaidi.com/tools/compress-pdf/)
+- [Word to PDF](https://osamazaidi.com/tools/word-to-pdf/)
+- [PDF to Word](https://osamazaidi.com/tools/pdf-to-word/)
+- [PPT to PDF](https://osamazaidi.com/tools/ppt-to-pdf/)
+- [PDF to PPT](https://osamazaidi.com/tools/pdf-to-ppt/)
+- [Images to PDF](https://osamazaidi.com/tools/images-to-pdf/)
+- [PDF to images](https://osamazaidi.com/tools/pdf-to-images/)

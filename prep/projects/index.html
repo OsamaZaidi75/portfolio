@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Guided Data Engineering Projects for Beginners | Osama Shahid</title>
+<meta name="description" content="Six guided data engineering portfolio projects — CSV loader, API ingestion, Spark ETL, CDC/SCD2, Kafka streaming, lakehouse — with datasets, steps, repo structure and CV bullets." />
+<link rel="canonical" href="https://osamazaidi.com/prep/projects/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Guided Data Engineering Projects for Beginners | Osama Shahid" />
+<meta property="og:description" content="Six guided data engineering portfolio projects — CSV loader, API ingestion, Spark ETL, CDC/SCD2, Kafka streaming, lakehouse — with datasets, steps, repo structure and CV bullets." />
+<meta property="og:url" content="https://osamazaidi.com/prep/projects/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Guided Data Engineering Projects for Beginners | Osama Shahid" />
+<meta name="twitter:description" content="Six guided data engineering portfolio projects — CSV loader, API ingestion, Spark ETL, CDC/SCD2, Kafka streaming, lakehouse — with datasets, steps, repo structure and CV bullets." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Guided Data Engineering Projects for Beginners | Osama Shahid",
+   "description": "Six guided data engineering portfolio projects \u2014 CSV loader, API ingestion, Spark ETL, CDC/SCD2, Kafka streaming, lakehouse \u2014 with datasets, steps, repo structure and CV bullets.",
+   "url": "https://osamazaidi.com/prep/projects/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Guided projects",
+     "item": "https://osamazaidi.com/prep/projects/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/projects/">Guided projects</a></p>
+<p class="kicker">Prep · Guided projects</p>
+<h1>Guided data engineering projects for your portfolio</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 6 projects</p>
+<article class="article">
+<p class="lede">Six projects that actually teach the interview topics — idempotency, retries, skew, CDC, streaming, medallion design. Each with dataset, steps, repo structure and an honest CV bullet (add your real numbers; never invent metrics).</p>
+<details class="scn-item"><summary><span class="q-text">CSV → warehouse loader (Python + SQL)</span>
+<span class="q-tags"><span class="tag">Beginner</span></span></summary>
+<div class="scn-body"><p><strong>Dataset:</strong> Any public CSV (Kaggle / data.gov.in)</p><ol><li>Profile the file: rows, nulls, duplicates, types</li><li>Design a staging + clean table with a primary key</li><li>Load idempotently (rerun = no duplicates) with row-count checks</li><li>Write 5 analytical SQL queries + a README with the schema diagram</li></ol>
+<p class="section-label">Repo structure</p><pre><code>README.md        (problem, architecture, how to run, trade-offs)
+src/             (pipeline code, small modules)
+sql/             (DDL + analytical queries)
+tests/           (quality checks as tests)
+docs/schema.md   (grain, keys, SCD choices)</code></pre>
+<p class="section-label">Honest CV bullet (adapt with your real numbers)</p><p>Built an idempotent CSV-to-warehouse loader in Python/SQL with schema validation and row-count reconciliation; safe to rerun with zero duplicates.</p></div></details><details class="scn-item"><summary><span class="q-text">API ingestion pipeline with retries</span>
+<span class="q-tags"><span class="tag">Beginner+</span></span></summary>
+<div class="scn-body"><p><strong>Dataset:</strong> A free public REST API (e.g. Open-Meteo weather)</p><ol><li>Fetch paginated data with timeout + exponential-backoff retries</li><li>Land raw JSON, then flatten to typed tables</li><li>Checkpoint progress so a crash resumes, not restarts</li><li>Schedule daily (cron/Airflow) and alert on failure</li></ol>
+<p class="section-label">Repo structure</p><pre><code>README.md        (problem, architecture, how to run, trade-offs)
+src/             (pipeline code, small modules)
+sql/             (DDL + analytical queries)
+tests/           (quality checks as tests)
+docs/schema.md   (grain, keys, SCD choices)</code></pre>
+<p class="section-label">Honest CV bullet (adapt with your real numbers)</p><p>Built a resilient API ingestion pipeline with retries, checkpointing and raw-to-curated layers; handles pagination and partial failures without data loss.</p></div></details><details class="scn-item"><summary><span class="q-text">Spark batch ETL with data-quality gates</span>
+<span class="q-tags"><span class="tag">Intermediate</span></span></summary>
+<div class="scn-body"><p><strong>Dataset:</strong> NYC taxi trips (public Parquet)</p><ol><li>Read Parquet with explicit schema; profile skew and file sizes</li><li>Clean: dedupe, null handling, outlier rules with counts logged</li><li>Aggregate daily metrics; partition output sensibly</li><li>Add quality checks that fail the job loudly on bad data</li></ol>
+<p class="section-label">Repo structure</p><pre><code>README.md        (problem, architecture, how to run, trade-offs)
+src/             (pipeline code, small modules)
+sql/             (DDL + analytical queries)
+tests/           (quality checks as tests)
+docs/schema.md   (grain, keys, SCD choices)</code></pre>
+<p class="section-label">Honest CV bullet (adapt with your real numbers)</p><p>Built a PySpark ETL over NYC taxi data with dedupe, quality gates and partitioned Parquet output; documented skew and small-file handling.</p></div></details><details class="scn-item"><summary><span class="q-text">CDC + SCD Type 2 dimension</span>
+<span class="q-tags"><span class="tag">Intermediate</span></span></summary>
+<div class="scn-body"><p><strong>Dataset:</strong> Generate change events yourself (script)</p><ol><li>Emit insert/update/delete events for a customer table</li><li>Apply MERGE logic keeping full history (valid_from/valid_to)</li><li>Point-in-time join: orders to the customer version at order time</li><li>Test late-arriving updates and deletes explicitly</li></ol>
+<p class="section-label">Repo structure</p><pre><code>README.md        (problem, architecture, how to run, trade-offs)
+src/             (pipeline code, small modules)
+sql/             (DDL + analytical queries)
+tests/           (quality checks as tests)
+docs/schema.md   (grain, keys, SCD choices)</code></pre>
+<p class="section-label">Honest CV bullet (adapt with your real numbers)</p><p>Implemented CDC processing with SCD Type 2 history and point-in-time joins; tested late and out-of-order events.</p></div></details><details class="scn-item"><summary><span class="q-text">Streaming clicks with Kafka (local)</span>
+<span class="q-tags"><span class="tag">Advanced</span></span></summary>
+<div class="scn-body"><p><strong>Dataset:</strong> Synthetic click events you generate</p><ol><li>Produce events to a local Kafka topic with a schema</li><li>Consume with exactly-once-ish semantics: dedupe by event id</li><li>Windowed aggregation (1-min counts) with watermark for late data</li><li>Write to a table and dashboard the lag</li></ol>
+<p class="section-label">Repo structure</p><pre><code>README.md        (problem, architecture, how to run, trade-offs)
+src/             (pipeline code, small modules)
+sql/             (DDL + analytical queries)
+tests/           (quality checks as tests)
+docs/schema.md   (grain, keys, SCD choices)</code></pre>
+<p class="section-label">Honest CV bullet (adapt with your real numbers)</p><p>Built a Kafka streaming pipeline with event-id dedupe, watermarks and windowed aggregation; measured consumer lag under load.</p></div></details><details class="scn-item"><summary><span class="q-text">Lakehouse mini-project: bronze/silver/gold</span>
+<span class="q-tags"><span class="tag">Advanced</span></span></summary>
+<div class="scn-body"><p><strong>Dataset:</strong> Any two public datasets you can join</p><ol><li>Bronze: raw append-only with ingestion metadata</li><li>Silver: cleaned, deduped, conformed keys</li><li>Gold: one business metric table with documented grain</li><li>README: architecture diagram, trade-offs, what breaks at 100x</li></ol>
+<p class="section-label">Repo structure</p><pre><code>README.md        (problem, architecture, how to run, trade-offs)
+src/             (pipeline code, small modules)
+sql/             (DDL + analytical queries)
+tests/           (quality checks as tests)
+docs/schema.md   (grain, keys, SCD choices)</code></pre>
+<p class="section-label">Honest CV bullet (adapt with your real numbers)</p><p>Designed a medallion lakehouse (bronze/silver/gold) with documented grain and data contracts; README covers scaling trade-offs.</p></div></details>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/tools/">All calculators and tools</a> · <a href="/prep/salary-calculator/">CTC to in-hand calculator</a></li>
+<li><a href="/prep/companies/">Company-wise reported questions</a> · <a href="/prep/scenarios/">Scenario questions</a></li>
+<li><a href="/prep/mentorship/">Mentorship — mock interviews + prep plan</a></li></ul></div>
+</article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

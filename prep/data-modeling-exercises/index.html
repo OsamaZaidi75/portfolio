@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Data Modeling Exercises With Model Answers | Osama Shahid</title>
+<meta name="description" content="Data warehouse design exercises — food delivery, ride-hailing, e-commerce, banking ledger, OTT — with requirements, attempt checklist and model answers (grain, facts, dims, SCD)." />
+<link rel="canonical" href="https://osamazaidi.com/prep/data-modeling-exercises/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Data Modeling Exercises With Model Answers | Osama Shahid" />
+<meta property="og:description" content="Data warehouse design exercises — food delivery, ride-hailing, e-commerce, banking ledger, OTT — with requirements, attempt checklist and model answers (grain, facts, dims, SCD)." />
+<meta property="og:url" content="https://osamazaidi.com/prep/data-modeling-exercises/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Data Modeling Exercises With Model Answers | Osama Shahid" />
+<meta name="twitter:description" content="Data warehouse design exercises — food delivery, ride-hailing, e-commerce, banking ledger, OTT — with requirements, attempt checklist and model answers (grain, facts, dims, SCD)." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Data Modeling Exercises With Model Answers | Osama Shahid",
+   "description": "Data warehouse design exercises \u2014 food delivery, ride-hailing, e-commerce, banking ledger, OTT \u2014 with requirements, attempt checklist and model answers (grain, facts, dims, SCD).",
+   "url": "https://osamazaidi.com/prep/data-modeling-exercises/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Modeling exercises",
+     "item": "https://osamazaidi.com/prep/data-modeling-exercises/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/data-modeling-exercises/">Modeling exercises</a></p>
+<p class="kicker">Prep · Data modeling exercises</p>
+<h1>Data modeling exercises: design the warehouse</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 5 exercises</p>
+<article class="article">
+<p class="lede">The whiteboard round: food delivery, ride-hailing, e-commerce, banking ledger, OTT. Read requirements, sketch your design, then compare with the model answer — grain, facts, dimensions, SCD and partitioning.</p>
+<details class="scn-item"><summary><span class="q-text">Food delivery analytics model</span></summary>
+<div class="scn-body"><p class="section-label">Requirements</p><ul><li>Track orders, items, payments, delivery times, and restaurant performance</li><li>Analyse late deliveries, cancellations, average order value, and rider utilisation</li><li>Support daily and hourly reporting by city and restaurant</li></ul>
+<p class="section-label">Your attempt — decide these first</p><ul><li>Define the grain of the order fact and the order-item fact</li><li>Decide how to handle cancelled and refunded orders</li><li>Choose SCD type for restaurant and customer attributes</li><li>Decide partitioning and clustering keys</li><li>Define late-delivery and on-time measures</li></ul>
+<p><textarea rows="6" style="width:100%" placeholder="Sketch your tables here (stays in your browser)…" aria-label="Your design attempt"></textarea></p>
+<details><summary>Reveal model answer</summary><div class="detail-body">
+<p><strong>Grain:</strong> fact_order: one row per order. fact_order_item: one row per order line item.</p>
+<p class="section-label">Facts</p><ul><li>fact_order (order amount, discount, delivery fee, tip, promised and actual delivery timestamps, status)</li><li>fact_order_item (quantity, item price, line total)</li><li>fact_delivery_event or delivery timestamps on fact_order (assigned, picked up, delivered)</li></ul>
+<p class="section-label">Dimensions</p><ul><li>dim_customer</li><li>dim_restaurant (cuisine, city, rating band)</li><li>dim_rider</li><li>dim_date</li><li>dim_time or hour</li><li>dim_status / cancellation reason</li><li>dim_menu_item for item fact</li></ul>
+<p class="section-label">SCD choices</p><ul><li>SCD Type 2 for restaurant city/cuisine/commission changes if history matters</li><li>SCD Type 1 for customer contact details</li><li>Keep order status history in a separate status-history fact if funnel analysis is needed</li></ul>
+<p class="section-label">Keys and partitioning</p><ul><li>Surrogate keys on dimensions; natural keys kept as attributes</li><li>Partition fact_order by order_date; cluster or sort by city and restaurant_key</li><li>Degenerate dimension: order_id on the fact</li></ul>
+<p>[&#x27;Store amounts in minor units or decimal, never float&#x27;, &#x27;Keep event timestamps in UTC and a local date key for reporting&#x27;, &#x27;Refunds as separate fact or negative measures with a clear rule, not by deleting rows&#x27;]</p></div></details></div></details><details class="scn-item"><summary><span class="q-text">Ride-hailing trips model</span></summary>
+<div class="scn-body"><p class="section-label">Requirements</p><ul><li>Analyse completed, cancelled, and no-show trips by city and hour</li><li>Measure fare, surge, driver earnings, wait time, and trip duration</li><li>Track driver and rider behaviour over time</li></ul>
+<p class="section-label">Your attempt — decide these first</p><ul><li>Define trip grain and how cancelled requests are stored</li><li>Decide how surge and fare components are modelled</li><li>Choose SCD for driver vehicle and city</li><li>Decide partitioning by date and city</li><li>Define measures for wait time and utilisation</li></ul>
+<p><textarea rows="6" style="width:100%" placeholder="Sketch your tables here (stays in your browser)…" aria-label="Your design attempt"></textarea></p>
+<details><summary>Reveal model answer</summary><div class="detail-body">
+<p><strong>Grain:</strong> fact_trip: one row per trip request, including cancelled and no-show requests with a status.</p>
+<p class="section-label">Facts</p><ul><li>fact_trip (fare components: base, distance, time, surge amount, tolls, driver payout, distance_km, duration_sec, wait_sec)</li><li>Optional fact_trip_event for request/accept/arrive/start/end timestamps</li></ul>
+<p class="section-label">Dimensions</p><ul><li>dim_rider</li><li>dim_driver</li><li>dim_vehicle</li><li>dim_city / dim_zone for pickup and drop (role-playing)</li><li>dim_date and dim_hour</li><li>dim_trip_status and cancellation reason</li><li>dim_payment_method</li></ul>
+<p class="section-label">SCD choices</p><ul><li>SCD Type 2 for driver home city and vehicle type</li><li>SCD Type 1 for rider profile fields</li><li>Zone boundaries versioned if city zones change</li></ul>
+<p class="section-label">Keys and partitioning</p><ul><li>Partition by trip_date; cluster by city_key</li><li>Surrogate keys for driver/rider; trip_id as degenerate dimension</li><li>Pickup and drop zone as two foreign keys to the same dim_zone</li></ul>
+<p>[&#x27;Keep requested, accepted, arrived, started, ended timestamps to compute funnel and wait times&#x27;, &#x27;Store surge multiplier and surge amount separately&#x27;, &#x27;Cancelled trips have zero fare measures but still count in demand analysis&#x27;]</p></div></details></div></details><details class="scn-item"><summary><span class="q-text">E-commerce sales model</span></summary>
+<div class="scn-body"><p class="section-label">Requirements</p><ul><li>Analyse sales, returns, discounts, and margin by product, category, and channel</li><li>Track customer repeat purchases and basket size</li><li>Support daily revenue reporting that reconciles to payments</li></ul>
+<p class="section-label">Your attempt — decide these first</p><ul><li>Define order and order-line grain</li><li>Decide how returns and refunds are represented</li><li>Choose SCD for product category and price</li><li>Decide partitioning and clustering</li><li>Define revenue and margin measures precisely</li></ul>
+<p><textarea rows="6" style="width:100%" placeholder="Sketch your tables here (stays in your browser)…" aria-label="Your design attempt"></textarea></p>
+<details><summary>Reveal model answer</summary><div class="detail-body">
+<p><strong>Grain:</strong> fact_order_line: one row per product line on an order. fact_order can be derived or kept for order-level fees.</p>
+<p class="section-label">Facts</p><ul><li>fact_order_line (quantity, unit price, discount, tax, line revenue, cost, margin)</li><li>fact_return_line (returned quantity, refund amount) or returns as negative lines with a flag</li><li>fact_payment for reconciliation if needed</li></ul>
+<p class="section-label">Dimensions</p><ul><li>dim_customer</li><li>dim_product (category, brand)</li><li>dim_date</li><li>dim_channel (web, app, marketplace)</li><li>dim_promotion</li><li>dim_warehouse / fulfilment centre</li><li>dim_order_status</li></ul>
+<p class="section-label">SCD choices</p><ul><li>SCD Type 2 for product category/brand if reclassification history matters</li><li>SCD Type 1 for customer email/name</li><li>Price history kept on the fact line itself, not only in dim_product</li></ul>
+<p class="section-label">Keys and partitioning</p><ul><li>Partition by order_date; cluster by product_key or category</li><li>order_id and line number as degenerate dimensions</li><li>Surrogate keys on all dimensions</li></ul>
+<p>[&#x27;Decide gross vs net revenue and document it; returns must not silently delete sales rows&#x27;, &#x27;Keep currency code and converted amount if multi-currency&#x27;, &#x27;Basket size is count of lines per order, computed from the line fact&#x27;]</p></div></details></div></details><details class="scn-item"><summary><span class="q-text">Banking ledger model</span></summary>
+<div class="scn-body"><p class="section-label">Requirements</p><ul><li>Record every debit and credit so balances can be rebuilt and audited</li><li>Analyse transactions by account, product, channel, and day</li><li>Support end-of-day balances and regulatory reporting</li></ul>
+<p class="section-label">Your attempt — decide these first</p><ul><li>Define ledger entry grain and double-entry rules</li><li>Decide how reversals and corrections are stored</li><li>Choose SCD for account and customer attributes</li><li>Decide partitioning by posting date</li><li>Define balance snapshot design</li></ul>
+<p><textarea rows="6" style="width:100%" placeholder="Sketch your tables here (stays in your browser)…" aria-label="Your design attempt"></textarea></p>
+<details><summary>Reveal model answer</summary><div class="detail-body">
+<p><strong>Grain:</strong> fact_ledger_entry: one row per debit or credit leg of a transaction. fact_account_balance_daily: one row per account per day.</p>
+<p class="section-label">Facts</p><ul><li>fact_ledger_entry (signed amount, debit/credit flag, posting timestamp, value date)</li><li>fact_account_balance_daily (opening balance, closing balance, total debits, total credits)</li></ul>
+<p class="section-label">Dimensions</p><ul><li>dim_account (product, branch, status)</li><li>dim_customer</li><li>dim_date (posting date and value date as role-playing)</li><li>dim_transaction_type</li><li>dim_channel</li><li>dim_currency</li></ul>
+<p class="section-label">SCD choices</p><ul><li>SCD Type 2 for account product/status and customer segment</li><li>Ledger entries are immutable: corrections are new reversing entries, never updates or deletes</li><li>Account closure handled by status and end date, not row deletion</li></ul>
+<p class="section-label">Keys and partitioning</p><ul><li>Partition ledger by posting_date; cluster by account_key</li><li>transaction_id plus leg number as degenerate dimension; every transaction&#x27;s legs must sum to zero</li><li>Surrogate keys for account/customer; account number kept as natural key attribute</li></ul>
+<p>[&#x27;Use decimal for money and store currency; never float&#x27;, &#x27;Idempotency key per source transaction to prevent duplicate postings&#x27;, &#x27;Daily balance snapshot must reconcile: opening + credits - debits = closing&#x27;]</p></div></details></div></details><details class="scn-item"><summary><span class="q-text">OTT streaming viewing model</span></summary>
+<div class="scn-body"><p class="section-label">Requirements</p><ul><li>Analyse watch time, completion rate, and popular titles by plan and device</li><li>Track subscriptions, churn, and trial conversion</li><li>Support daily content performance reporting</li></ul>
+<p class="section-label">Your attempt — decide these first</p><ul><li>Define viewing session grain vs play event grain</li><li>Decide how partial watches and resumes are counted</li><li>Choose SCD for plan and title metadata</li><li>Decide partitioning by date</li><li>Define completion rate and active viewer measures</li></ul>
+<p><textarea rows="6" style="width:100%" placeholder="Sketch your tables here (stays in your browser)…" aria-label="Your design attempt"></textarea></p>
+<details><summary>Reveal model answer</summary><div class="detail-body">
+<p><strong>Grain:</strong> fact_viewing_session: one row per playback session. Optional fact_play_event for heartbeat-level detail.</p>
+<p class="section-label">Facts</p><ul><li>fact_viewing_session (watch_seconds, content duration, completion_pct, buffering_seconds, started/ended timestamps)</li><li>fact_subscription_event or daily fact_subscription_snapshot (plan, status, trial flag)</li></ul>
+<p class="section-label">Dimensions</p><ul><li>dim_user / dim_account and dim_profile</li><li>dim_title (genre, language, release year, series/season/episode)</li><li>dim_device</li><li>dim_plan</li><li>dim_date and dim_hour</li><li>dim_country</li></ul>
+<p class="section-label">SCD choices</p><ul><li>SCD Type 2 for user plan changes to analyse churn by plan at the time</li><li>SCD Type 1 for title genre corrections</li><li>Keep title hierarchy (series, season, episode) in dim_title</li></ul>
+<p class="section-label">Keys and partitioning</p><ul><li>Partition by viewing_date; cluster by title_key</li><li>session_id as degenerate dimension</li><li>Surrogate keys for user/title/device</li></ul>
+<p>[&#x27;Define a view clearly, for example at least 30 seconds watched, and document it&#x27;, &#x27;Completion rate needs content duration on the fact or title dimension&#x27;, &#x27;Separate kids profiles and downloads from streaming sessions if rules differ&#x27;]</p></div></details></div></details>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/tools/">All calculators and tools</a> · <a href="/prep/salary-calculator/">CTC to in-hand calculator</a></li>
+<li><a href="/prep/companies/">Company-wise reported questions</a> · <a href="/prep/scenarios/">Scenario questions</a></li>
+<li><a href="/prep/mentorship/">Mentorship — mock interviews + prep plan</a></li></ul></div>
+</article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

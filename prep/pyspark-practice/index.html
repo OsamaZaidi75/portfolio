@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>PySpark Practice Questions With Checked Answers | Osama Shahid</title>
+<meta name="description" content="25 PySpark output-prediction and fix-the-code practice questions with instant checking and explanations — joins, skew, windows, caching, partitioning." />
+<link rel="canonical" href="https://osamazaidi.com/prep/pyspark-practice/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="PySpark Practice Questions With Checked Answers | Osama Shahid" />
+<meta property="og:description" content="25 PySpark output-prediction and fix-the-code practice questions with instant checking and explanations — joins, skew, windows, caching, partitioning." />
+<meta property="og:url" content="https://osamazaidi.com/prep/pyspark-practice/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="PySpark Practice Questions With Checked Answers | Osama Shahid" />
+<meta name="twitter:description" content="25 PySpark output-prediction and fix-the-code practice questions with instant checking and explanations — joins, skew, windows, caching, partitioning." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "PySpark Practice Questions With Checked Answers | Osama Shahid",
+   "description": "25 PySpark output-prediction and fix-the-code practice questions with instant checking and explanations \u2014 joins, skew, windows, caching, partitioning.",
+   "url": "https://osamazaidi.com/prep/pyspark-practice/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "PySpark practice",
+     "item": "https://osamazaidi.com/prep/pyspark-practice/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/pyspark-practice/">PySpark practice</a></p>
+<p class="kicker">Prep · PySpark practice</p>
+<h1>PySpark practice: what does this output? Fix this code</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 25 checked questions</p>
+<article class="article">
+<p class="lede">25 PySpark questions checked instantly in your browser — output prediction and fix-the-code, covering lazy evaluation, joins, skew, windows, caching and partitioning. No server, no signup.</p>
+<p class="queued-note">Why no live PySpark runner here? Running visitor code needs a fully isolated container; the Oracle box (2 CPU, ~10 GB free) hosts production demos, so checked questions come first. If a safe runner ships, it will be announced here.</p>
+<style>
+.sal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:22px 0}
+.sal-grid label{display:block;font-size:14px;color:var(--muted)}
+.sal-grid input,.sal-grid select,.sal-grid textarea{width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--code-bg);color:var(--text);font:15px var(--font-body)}
+.sal-grid input,.sal-grid select{height:42px;padding:0 12px}
+.sal-headline{font-size:28px;font-weight:700;color:var(--accent);margin:18px 0 6px}
+.quiz-right{outline:2px solid var(--accent)} .quiz-wrong{outline:2px solid #ff9d7d}
+.quiz-opts{display:grid;gap:8px;margin:14px 0}.quiz-opts button{text-align:left;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);cursor:pointer;font:15px var(--font-body)}
+@media(max-width:700px){.sal-grid{grid-template-columns:1fr}}
+</style>
+<p class="filter-count" id="quiz-score">Score: 0 / 0 answered</p><details class="scn-item" data-quiz="0" open>
+<summary><span class="q-text">1. Lazy evaluation</span></summary>
+<div class="scn-body"><pre><code>df = spark.range(10).filter(&#x27;id &gt; 100&#x27;)
+print(&#x27;built&#x27;)
+df.show()</code></pre><div class="quiz-opts"><button type="button" data-opt="0">It prints built, then an empty result; the filter runs only when show() is called</button><button type="button" data-opt="1">It fails at filter because no rows match</button><button type="button" data-opt="2">It prints the rows before built</button><button type="button" data-opt="3">filter runs immediately and show() does nothing</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> Transformations like filter are lazy. Nothing runs until an action such as show() or count() is called.</p></div></div></details><details class="scn-item" data-quiz="1">
+<summary><span class="q-text">2. Transformations vs actions</span></summary>
+<div class="scn-body"><pre><code>df2 = df.select(&#x27;id&#x27;).where(&#x27;id &gt; 5&#x27;)
+print(df2.count())</code></pre><div class="quiz-opts"><button type="button" data-opt="0">select and where are transformations; count is an action that triggers execution</button><button type="button" data-opt="1">All three are actions</button><button type="button" data-opt="2">All three are transformations and nothing executes</button><button type="button" data-opt="3">select and where are actions; count is a transformation</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> select/where build a plan lazily. count() is an action that executes the plan and returns a value.</p></div></div></details><details class="scn-item" data-quiz="2">
+<summary><span class="q-text">3. groupBy aggregation</span></summary>
+<div class="scn-body"><pre><code>data = [(&#x27;a&#x27;,10),(&#x27;a&#x27;,20),(&#x27;b&#x27;,5)]
+df = spark.createDataFrame(data,[&#x27;k&#x27;,&#x27;v&#x27;])
+df.groupBy(&#x27;k&#x27;).agg(F.sum(&#x27;v&#x27;).alias(&#x27;s&#x27;)).orderBy(&#x27;k&#x27;).show()</code></pre><div class="quiz-opts"><button type="button" data-opt="0">a=30, b=5</button><button type="button" data-opt="1">a=20, b=5</button><button type="button" data-opt="2">a=10, b=5</button><button type="button" data-opt="3">a=30, b=30</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> Group a sums 10+20=30. Group b sums 5.</p></div></div></details><details class="scn-item" data-quiz="3">
+<summary><span class="q-text">4. Fix the broadcast join</span></summary>
+<div class="scn-body"><pre><code># small lookup: 200 rows. big fact: 500M rows. Job shuffles both sides.
+result = fact.join(lookup, &#x27;id&#x27;)</code></pre><div class="quiz-opts"><button type="button" data-opt="0">result = lookup.join(fact, &#x27;id&#x27;, &#x27;cross&#x27;)</button><button type="button" data-opt="1">result = fact.join(F.broadcast(lookup), &#x27;id&#x27;)</button><button type="button" data-opt="2">result = fact.crossJoin(lookup)</button><button type="button" data-opt="3">result = fact.union(lookup)</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> Broadcasting the small lookup avoids shuffling the big fact table. Only broadcast tables that fit in memory.</p></div></div></details><details class="scn-item" data-quiz="4">
+<summary><span class="q-text">5. Dedup with row_number</span></summary>
+<div class="scn-body"><pre><code># keep latest row per user; current code keeps oldest
+w = Window.partitionBy(&#x27;user_id&#x27;).orderBy(F.col(&#x27;updated_at&#x27;).asc())
+df.withColumn(&#x27;rn&#x27;, F.row_number().over(w)).filter(&#x27;rn = 1&#x27;)</code></pre><div class="quiz-opts"><button type="button" data-opt="0">orderBy(F.col(&#x27;updated_at&#x27;).desc()) so rn=1 is the latest row</button><button type="button" data-opt="1">orderBy(&#x27;user_id&#x27;)</button><button type="button" data-opt="2">partitionBy(&#x27;updated_at&#x27;)</button><button type="button" data-opt="3">filter(&#x27;rn &gt; 1&#x27;)</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> Ordering descending puts the newest row first in each user partition, so rn=1 keeps the latest.</p></div></div></details><details class="scn-item" data-quiz="5">
+<summary><span class="q-text">6. cache and persist</span></summary>
+<div class="scn-body"><pre><code>df.cache()
+print(df.count())
+print(df.count())</code></pre><div class="quiz-opts"><button type="button" data-opt="0">First count materialises the cache; second count can reuse cached partitions</button><button type="button" data-opt="1">cache() runs the job immediately</button><button type="button" data-opt="2">Second count returns 0</button><button type="button" data-opt="3">Both counts recompute df from source</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> cache() is lazy; the first action materialises it. Later actions reuse cached data if it still fits in memory.</p></div></div></details><details class="scn-item" data-quiz="6">
+<summary><span class="q-text">7. repartition vs coalesce</span></summary>
+<div class="scn-body"><pre><code>df = spark.range(1000).repartition(10)
+print(df.rdd.getNumPartitions())
+df2 = df.coalesce(2)
+print(df2.rdd.getNumPartitions())</code></pre><div class="quiz-opts"><button type="button" data-opt="0">2 then 10</button><button type="button" data-opt="1">Both print 200</button><button type="button" data-opt="2">10 then 2; coalesce reduces partitions without a full shuffle</button><button type="button" data-opt="3">10 then 10; coalesce cannot reduce partitions</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> repartition does a full shuffle to reach exactly 10. coalesce merges partitions to 2, usually without a full shuffle, and cannot increase partitions.</p></div></div></details><details class="scn-item" data-quiz="7">
+<summary><span class="q-text">8. Counting nulls</span></summary>
+<div class="scn-body"><pre><code>data = [(1,),(None,),(3,)]
+df = spark.createDataFrame(data,[&#x27;v&#x27;])
+print(df.count(), df.select(F.count(&#x27;v&#x27;)).first()[0])</code></pre><div class="quiz-opts"><button type="button" data-opt="0">It throws an error on None</button><button type="button" data-opt="1">3 and 3</button><button type="button" data-opt="2">3 and 2, because count(column) skips nulls</button><button type="button" data-opt="3">2 and 2</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> df.count() counts rows. count(&#x27;v&#x27;) counts non-null values of v.</p></div></div></details><details class="scn-item" data-quiz="8">
+<summary><span class="q-text">9. Replace a UDF with a built-in</span></summary>
+<div class="scn-body"><pre><code># slow Python UDF for a simple rule
+@F.udf(&#x27;string&#x27;)
+def label(x): return &#x27;big&#x27; if x &gt; 100 else &#x27;small&#x27;
+df.withColumn(&#x27;label&#x27;, label(&#x27;amount&#x27;))</code></pre><div class="quiz-opts"><button type="button" data-opt="0">df.withColumn(&#x27;label&#x27;, F.when(F.col(&#x27;amount&#x27;) &gt; 100, &#x27;big&#x27;).otherwise(&#x27;small&#x27;))</button><button type="button" data-opt="1">Keep the UDF; built-ins are slower</button><button type="button" data-opt="2">df.withColumn(&#x27;label&#x27;, F.lit(&#x27;big&#x27;))</button><button type="button" data-opt="3">df.select(label(&#x27;amount&#x27;)) only</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> Built-in functions run in the JVM with Catalyst optimisation and avoid Python serialisation per row. Prefer them over Python UDFs.</p></div></div></details><details class="scn-item" data-quiz="9">
+<summary><span class="q-text">10. explode an array</span></summary>
+<div class="scn-body"><pre><code>data = [(1,[&#x27;a&#x27;,&#x27;b&#x27;]),(2,[&#x27;c&#x27;])]
+df = spark.createDataFrame(data,[&#x27;id&#x27;,&#x27;tags&#x27;])
+print(df.select(&#x27;id&#x27;, F.explode(&#x27;tags&#x27;).alias(&#x27;tag&#x27;)).count())</code></pre><div class="quiz-opts"><button type="button" data-opt="0">3</button><button type="button" data-opt="1">4</button><button type="button" data-opt="2">1</button><button type="button" data-opt="3">2</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> Explode makes one row per array element: 2 rows for id 1 and 1 row for id 2, total 3.</p></div></div></details><details class="scn-item" data-quiz="10">
+<summary><span class="q-text">11. Pivot values into columns</span></summary>
+<div class="scn-body"><pre><code>data = [(&#x27;a&#x27;,&#x27;x&#x27;,1),(&#x27;a&#x27;,&#x27;y&#x27;,2),(&#x27;b&#x27;,&#x27;x&#x27;,3)]
+df = spark.createDataFrame(data,[&#x27;k&#x27;,&#x27;c&#x27;,&#x27;v&#x27;])
+df.groupBy(&#x27;k&#x27;).pivot(&#x27;c&#x27;).sum(&#x27;v&#x27;).orderBy(&#x27;k&#x27;).show()</code></pre><div class="quiz-opts"><button type="button" data-opt="0">One row total</button><button type="button" data-opt="1">It fails because pivot needs a UDF</button><button type="button" data-opt="2">Columns k, x, y with a=(1,2) and b=(3,null)</button><button type="button" data-opt="3">Columns k, c, v unchanged</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> Pivot turns distinct values of c (x, y) into columns. Missing combination b/y is null.</p></div></div></details><details class="scn-item" data-quiz="11">
+<summary><span class="q-text">12. Union with different column order</span></summary>
+<div class="scn-body"><pre><code># df1 columns: id, name. df2 columns: name, id. Values land in wrong columns.
+result = df1.union(df2)</code></pre><div class="quiz-opts"><button type="button" data-opt="0">result = df2.union(df1)</button><button type="button" data-opt="1">result = df1.unionByName(df2)</button><button type="button" data-opt="2">result = df1.union(df2).distinct()</button><button type="button" data-opt="3">result = df1.join(df2, &#x27;id&#x27;)</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> union matches by position. unionByName matches by column name, so different order is handled correctly.</p></div></div></details><details class="scn-item" data-quiz="12">
+<summary><span class="q-text">13. dropDuplicates with subset</span></summary>
+<div class="scn-body"><pre><code>data = [(1,&#x27;a&#x27;),(1,&#x27;b&#x27;),(2,&#x27;a&#x27;)]
+df = spark.createDataFrame(data,[&#x27;id&#x27;,&#x27;v&#x27;])
+print(df.dropDuplicates([&#x27;id&#x27;]).count())</code></pre><div class="quiz-opts"><button type="button" data-opt="0">3</button><button type="button" data-opt="1">2</button><button type="button" data-opt="2">1</button><button type="button" data-opt="3">It errors because v differs</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> With subset [&#x27;id&#x27;], only one row per id is kept: ids 1 and 2, so 2 rows. Which v survives is not guaranteed.</p></div></div></details><details class="scn-item" data-quiz="13">
+<summary><span class="q-text">14. fillna behaviour</span></summary>
+<div class="scn-body"><pre><code>data = [(1,None),(None,2.0)]
+df = spark.createDataFrame(data,[&#x27;a&#x27;,&#x27;b&#x27;])
+df.fillna(0).show()</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Nothing changes</button><button type="button" data-opt="1">Only string columns are filled</button><button type="button" data-opt="2">It throws a type error</button><button type="button" data-opt="3">Both nulls become 0; a is int and b is double, fillna(0) applies to numeric columns</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> fillna(0) fills nulls in numeric columns with 0. Use a dict like {&#x27;a&#x27;:0} to target specific columns.</p></div></div></details><details class="scn-item" data-quiz="14">
+<summary><span class="q-text">15. when / otherwise</span></summary>
+<div class="scn-body"><pre><code>data = [(5,),(15,)]
+df = spark.createDataFrame(data,[&#x27;v&#x27;])
+df.select(F.when(F.col(&#x27;v&#x27;) &gt; 10, &#x27;high&#x27;).otherwise(&#x27;low&#x27;).alias(&#x27;band&#x27;)).show()</code></pre><div class="quiz-opts"><button type="button" data-opt="0">low, low</button><button type="button" data-opt="1">null, high</button><button type="button" data-opt="2">high, high</button><button type="button" data-opt="3">low, high</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> 5 is not greater than 10 so it gets low. 15 gets high.</p></div></div></details><details class="scn-item" data-quiz="15">
+<summary><span class="q-text">16. Top 10 without collecting everything</span></summary>
+<div class="scn-body"><pre><code># current code collects all rows to the driver
+rows = df.orderBy(F.desc(&#x27;amount&#x27;)).collect()[:10]</code></pre><div class="quiz-opts"><button type="button" data-opt="0">rows = df.orderBy(F.desc(&#x27;amount&#x27;)).show(10) returns a list</button><button type="button" data-opt="1">rows = df.orderBy(F.desc(&#x27;amount&#x27;)).limit(10).collect()</button><button type="button" data-opt="2">rows = df.collect() then sort in Python</button><button type="button" data-opt="3">rows = df.limit(10).orderBy(F.desc(&#x27;amount&#x27;)).collect() gives top 10 overall</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> limit(10) after orderBy lets Spark return only the top 10. Limiting before ordering would take any 10 rows first, which is wrong.</p></div></div></details><details class="scn-item" data-quiz="16">
+<summary><span class="q-text">17. Approximate count distinct</span></summary>
+<div class="scn-body"><pre><code>df.select(F.approx_count_distinct(&#x27;user_id&#x27;)).show()</code></pre><div class="quiz-opts"><button type="button" data-opt="0">It always returns the exact distinct count</button><button type="button" data-opt="1">It returns an approximate distinct count using HyperLogLog, faster on large data</button><button type="button" data-opt="2">It counts nulls only</button><button type="button" data-opt="3">It requires a window function</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> approx_count_distinct uses HyperLogLog for a fast estimate with small error. Use countDistinct when exactness matters.</p></div></div></details><details class="scn-item" data-quiz="17">
+<summary><span class="q-text">18. Break a long lineage</span></summary>
+<div class="scn-body"><pre><code># very long chain of transformations; planning is slow and lineage is huge
+df = step1(step2(step3(base)))  # many more steps follow</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Call df.cache() only; it truncates lineage</button><button type="button" data-opt="1">Add more transformations</button><button type="button" data-opt="2">Use collect() to break lineage</button><button type="button" data-opt="3">Set a checkpoint directory and call df.checkpoint() to materialise and truncate lineage</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> checkpoint writes data to reliable storage and cuts the lineage. cache alone keeps lineage for recomputation.</p></div></div></details><details class="scn-item" data-quiz="18">
+<summary><span class="q-text">19. Partition pruning</span></summary>
+<div class="scn-body"><pre><code># table partitioned by day. Query filters one day.
+df = spark.read.parquet(&#x27;s3://lake/orders&#x27;)
+df.filter(F.col(&#x27;day&#x27;) == &#x27;2026-01-05&#x27;).count()</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Filtering on a partition column is not allowed</button><button type="button" data-opt="1">It reads only the driver</button><button type="button" data-opt="2">Spark reads all partitions always</button><button type="button" data-opt="3">Spark can prune and read only the day=2026-01-05 partition</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> Filtering on the partition column lets Spark skip other partition directories, reading far less data.</p></div></div></details><details class="scn-item" data-quiz="19">
+<summary><span class="q-text">20. Adaptive Query Execution</span></summary>
+<div class="scn-body"><pre><code>spark.conf.set(&#x27;spark.sql.adaptive.enabled&#x27;,&#x27;true&#x27;)
+# job with skewed join keys and many small shuffle partitions</code></pre><div class="quiz-opts"><button type="button" data-opt="0">AQE makes broadcast joins mandatory</button><button type="button" data-opt="1">AQE can coalesce small shuffle partitions and split skewed partitions at runtime</button><button type="button" data-opt="2">AQE disables all shuffles</button><button type="button" data-opt="3">AQE only works for streaming</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> AQE uses runtime statistics to coalesce shuffle partitions, switch join strategies, and handle skew by splitting large partitions.</p></div></div></details><details class="scn-item" data-quiz="20">
+<summary><span class="q-text">21. Executor memory for a heavy shuffle</span></summary>
+<div class="scn-body"><pre><code># tasks spill heavily and GC is 90%. Each shuffle task handles ~8 GB.
+spark.conf.set(&#x27;spark.executor.memory&#x27;,&#x27;2g&#x27;)</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Increase shuffle partitions and/or executor memory so each task&#x27;s data fits better</button><button type="button" data-opt="1">Reduce executor memory to 512m</button><button type="button" data-opt="2">Set driver memory only; executors do not matter</button><button type="button" data-opt="3">Disable shuffle</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> Spill and GC pressure mean tasks are too big for memory. Smaller tasks via more shuffle partitions, plus adequate executor memory, fix it.</p></div></div></details><details class="scn-item" data-quiz="21">
+<summary><span class="q-text">22. Shuffle partitions default</span></summary>
+<div class="scn-body"><pre><code>print(spark.conf.get(&#x27;spark.sql.shuffle.partitions&#x27;))  # fresh Spark 3.5 session, nothing set</code></pre><div class="quiz-opts"><button type="button" data-opt="0">200</button><button type="button" data-opt="1">1000</button><button type="button" data-opt="2">Equal to number of input files</button><button type="button" data-opt="3">10</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> The default spark.sql.shuffle.partitions is 200 in Spark 3.5. Tune it, or rely on AQE coalescing.</p></div></div></details><details class="scn-item" data-quiz="22">
+<summary><span class="q-text">23. Salt a hot key</span></summary>
+<div class="scn-body"><pre><code># one customer_id has 40% of rows; groupBy is skewed
+df.groupBy(&#x27;customer_id&#x27;).agg(F.sum(&#x27;amount&#x27;))</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Use coalesce(1)</button><button type="button" data-opt="1">Remove the groupBy</button><button type="button" data-opt="2">Add a random salt, aggregate by customer_id and salt, then aggregate again by customer_id</button><button type="button" data-opt="3">Broadcast the whole fact table</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> Salting spreads the hot key across many tasks in the first aggregation, then a second aggregation combines the partial sums.</p></div></div></details><details class="scn-item" data-quiz="23">
+<summary><span class="q-text">24. Delta Lake MERGE</span></summary>
+<div class="scn-body"><pre><code># Delta table target, updates DataFrame source
+target.alias(&#x27;t&#x27;).merge(source.alias(&#x27;s&#x27;), &#x27;t.id = s.id&#x27;)\
+ .whenMatchedUpdateAll().whenNotMatchedInsertAll().execute()</code></pre><div class="quiz-opts"><button type="button" data-opt="0">MERGE is not supported in Delta</button><button type="button" data-opt="1">Matched rows are updated and unmatched source rows are inserted</button><button type="button" data-opt="2">All target rows are deleted</button><button type="button" data-opt="3">Only inserts happen</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> This is the standard Delta upsert: update on match, insert when there is no match, keyed by id.</p></div></div></details><details class="scn-item" data-quiz="24">
+<summary><span class="q-text">25. Streaming watermark drops data</span></summary>
+<div class="scn-body"><pre><code># events can be 30 minutes late, but counts miss them
+events.withWatermark(&#x27;event_ts&#x27;,&#x27;1 minute&#x27;).groupBy(F.window(&#x27;event_ts&#x27;,&#x27;10 minutes&#x27;)).count()</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Use a watermark that matches allowed lateness, e.g. withWatermark(&#x27;event_ts&#x27;,&#x27;30 minutes&#x27;)</button><button type="button" data-opt="1">Remove the window</button><button type="button" data-opt="2">Use batch mode only</button><button type="button" data-opt="3">Set watermark to 0 seconds</button></div>
+<div class="quiz-reveal" hidden><p><strong>Why:</strong> The watermark defines how late events may arrive. One minute drops events that are 30 minutes late; set it to the business lateness allowance.</p></div></div></details><script type="application/json" id="quiz-data">[{"correct_index": 0}, {"correct_index": 0}, {"correct_index": 0}, {"correct_index": 1}, {"correct_index": 0}, {"correct_index": 0}, {"correct_index": 2}, {"correct_index": 2}, {"correct_index": 0}, {"correct_index": 0}, {"correct_index": 2}, {"correct_index": 1}, {"correct_index": 1}, {"correct_index": 3}, {"correct_index": 3}, {"correct_index": 1}, {"correct_index": 1}, {"correct_index": 3}, {"correct_index": 3}, {"correct_index": 1}, {"correct_index": 0}, {"correct_index": 0}, {"correct_index": 2}, {"correct_index": 1}, {"correct_index": 0}]</script>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/tools/">All calculators and tools</a> · <a href="/prep/salary-calculator/">CTC to in-hand calculator</a></li>
+<li><a href="/prep/companies/">Company-wise reported questions</a> · <a href="/prep/scenarios/">Scenario questions</a></li>
+<li><a href="/prep/mentorship/">Mentorship — mock interviews + prep plan</a></li></ul></div>
+</article>
+<script src="/js/prep-tools.js" defer></script>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

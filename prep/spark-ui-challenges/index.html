@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Spark UI Challenges: Find Skew, Spill and Slow Stages | Osama Shahid</title>
+<meta name="description" content="Practise reading a Spark event log: download a sample skewed-job log, open it in SparkLens, find the slow stage, skewed task and spill, then reveal answers and fixes." />
+<link rel="canonical" href="https://osamazaidi.com/prep/spark-ui-challenges/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Spark UI Challenges: Find Skew, Spill and Slow Stages | Osama Shahid" />
+<meta property="og:description" content="Practise reading a Spark event log: download a sample skewed-job log, open it in SparkLens, find the slow stage, skewed task and spill, then reveal answers and fixes." />
+<meta property="og:url" content="https://osamazaidi.com/prep/spark-ui-challenges/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Spark UI Challenges: Find Skew, Spill and Slow Stages | Osama Shahid" />
+<meta name="twitter:description" content="Practise reading a Spark event log: download a sample skewed-job log, open it in SparkLens, find the slow stage, skewed task and spill, then reveal answers and fixes." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Spark UI Challenges: Find Skew, Spill and Slow Stages | Osama Shahid",
+   "description": "Practise reading a Spark event log: download a sample skewed-job log, open it in SparkLens, find the slow stage, skewed task and spill, then reveal answers and fixes.",
+   "url": "https://osamazaidi.com/prep/spark-ui-challenges/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Spark UI challenges",
+     "item": "https://osamazaidi.com/prep/spark-ui-challenges/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/spark-ui-challenges/">Spark UI challenges</a></p>
+<p class="kicker">Prep · Spark UI challenges</p>
+<h1>Spark UI challenges: find the skew, spill and slow stage</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · with a sample event log</p>
+<article class="article">
+<p class="lede">Download the sample Spark event log below and open it in <a href="https://sparklens.osamazaidi.com/" rel="noopener">SparkLens</a> (free, runs in your browser — the log never leaves your machine). Then answer the tasks before revealing.</p>
+<p><a class="btn btn-primary" href="/prep/spark-ui-challenges/sample-skew-event-log.json" download>Download sample event log</a>
+<a class="btn btn-ghost" href="https://sparklens.osamazaidi.com/" rel="noopener">Open SparkLens</a></p>
+<p class="queued-note">Honest note: this is a synthetic log generated for practice (orders ETL, 2 stages, 40 tasks each), and SparkLens has no deep-link to preload it — download, then drop the file in. Numbers below are from the log itself.</p>
+<p class="section-label">Tasks</p>
+<ol>
+<li>Which stage dominates the job runtime, and by how much?</li>
+<li>Find the skewed task: its index, duration vs the median task, and shuffle read size.</li>
+<li>How much memory/disk spill did that task do, and what does spill tell you?</li>
+<li>What are three fixes, in the order you would try them?</li>
+</ol>
+<details><summary>Reveal answers</summary><div class="detail-body">
+<p><strong>Stage 1 (join orders-customers, sort-merge)</strong> dominates: ~48 minutes vs ~28 seconds for the scan stage. One task (index 17) ran 48 minutes while sibling tasks finished in 40–90 seconds — classic data skew: one join key holds a huge share of rows (61M records, ~38 GB shuffle read vs ~250 MB for typical tasks).</p>
+<p>That task spilled ~12 GB memory / ~6 GB disk: its partition did not fit executor memory (4 GB), so Spark wrote intermediate data to disk — slow, and a warning sign before OOM.</p>
+<p><strong>Fixes in order:</strong> (1) check if the small side can broadcast (broadcast hash join removes the shuffle entirely); (2) enable AQE skew join handling / split skewed partitions; (3) salt the hot key (or handle it separately) and repartition; then re-check task duration distribution — max should approach median.</p>
+</div></details>
+<p class="section-label">Practise more</p>
+<p><a href="/prep/debug/">Broken-pipeline debug challenges</a> · <a href="/prep/pyspark/">PySpark interview prep</a> · <a href="/projects/spark-event-log-viewer/">SparkLens case study</a></p>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/tools/">All calculators and tools</a> · <a href="/prep/salary-calculator/">CTC to in-hand calculator</a></li>
+<li><a href="/prep/companies/">Company-wise reported questions</a> · <a href="/prep/scenarios/">Scenario questions</a></li>
+<li><a href="/prep/mentorship/">Mentorship — mock interviews + prep plan</a></li></ul></div>
+</article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

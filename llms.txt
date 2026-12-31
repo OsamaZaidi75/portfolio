@@ -43,7 +43,7 @@
 ## Data engineer prep
 
 - [Prep hub](https://osamazaidi.com/prep/): free data-engineer preparation — interview questions, runnable SQL practice, learn tracks and a 90-day beginner roadmap; new material daily
-- [Data engineer interview questions](https://osamazaidi.com/prep/interview-questions/): 218 most-asked questions across SQL, Python, PySpark, Databricks, AWS, data modelling and pipeline design; 100 with full worked answers, rest with hints
+- [Data engineer interview questions](https://osamazaidi.com/prep/interview-questions/): 218 most-asked questions across SQL, Python, PySpark, Databricks, AWS, data modelling and pipeline design; 218 with full worked answers, rest with hints
 - [SQL interview practice](https://osamazaidi.com/prep/sql/): 68 runnable SQL coding questions with in-browser editor, run/check validation, hints and solutions
 - [Python for data engineers](https://osamazaidi.com/prep/python/): learn path and interview questions
 - [PySpark interview prep](https://osamazaidi.com/prep/pyspark/): Spark performance, shuffles, skew, joins and interview questions
@@ -101,21 +101,22 @@
 
 - [Spark executor calculator](https://osamazaidi.com/prep/tools/spark-executor-calculator/): executors, cores and memory sizing with formulas
 
-## File tools (browser-only, files never uploaded)
-
-- [File tools](https://osamazaidi.com/tools/): free file tools resize photo merge pdf convert no upload
-- [Resize photo to KB](https://osamazaidi.com/tools/resize-photo-to-kb/): photo resize 20kb 50kb 100kb exam form signature
-- [Merge PDF](https://osamazaidi.com/tools/merge-pdf/): merge combine pdf join
-- [Split PDF](https://osamazaidi.com/tools/split-pdf/): split extract pages pdf
-- [Compress PDF](https://osamazaidi.com/tools/compress-pdf/): compress reduce pdf size smaller
-- [Word to PDF](https://osamazaidi.com/tools/word-to-pdf/): word docx to pdf convert
-- [PDF to Word](https://osamazaidi.com/tools/pdf-to-word/): pdf to word docx editable
-- [PPT to PDF](https://osamazaidi.com/tools/ppt-to-pdf/): ppt pptx powerpoint to pdf
-- [PDF to PPT](https://osamazaidi.com/tools/pdf-to-ppt/): pdf to ppt pptx powerpoint slides
-- [Images to PDF](https://osamazaidi.com/tools/images-to-pdf/): jpg png image photo to pdf
-- [PDF to images](https://osamazaidi.com/tools/pdf-to-images/): pdf to jpg png image pages
+- [About Osama Shahid (Osama Zaidi)](https://osamazaidi.com/about/): AI Data Engineer portfolio — experience, projects, resume and contact
 
 ## Profiles
 
 - [GitHub](https://github.com/OsamaZaidi75)
 - [LinkedIn](https://www.linkedin.com/in/osama-shahid-391b84aa/)
+
+## File tools (browser-only, files never uploaded)
+- [File tools hub](https://osamazaidi.com/tools//)
+- [Resize photo to KB](https://osamazaidi.com/tools/resize-photo-to-kb/)
+- [Merge PDF](https://osamazaidi.com/tools/merge-pdf/)
+- [Split PDF](https://osamazaidi.com/tools/split-pdf/)
+- [Compress PDF](https://osamazaidi.com/tools/compress-pdf/)
+- [Word to PDF](https://osamazaidi.com/tools/word-to-pdf/)
+- [PDF to Word](https://osamazaidi.com/tools/pdf-to-word/)
+- [PPT to PDF](https://osamazaidi.com/tools/ppt-to-pdf/)
+- [PDF to PPT](https://osamazaidi.com/tools/pdf-to-ppt/)
+- [Images to PDF](https://osamazaidi.com/tools/images-to-pdf/)
+- [PDF to images](https://osamazaidi.com/tools/pdf-to-images/)

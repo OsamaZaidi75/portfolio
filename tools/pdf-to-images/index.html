@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/css/article.css" />
 <link rel="stylesheet" href="/css/prep.css" />
 <link rel="stylesheet" href="/css/file-tools.css" />
+<link rel="stylesheet" href="/css/nav.css" />
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -102,41 +103,27 @@
 </script>
 </head>
 <body data-tool="pdf-to-images">
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="/" class="logo">OS<span>.</span></a>
-    <div class="nav-links">
-      <a href="/#about">About</a>
-      <a href="/#experience">Experience</a>
+<nav class="nav"><div class="nav-inner"><a href="/" class="logo">OS<span>.</span></a><div class="nav-links">
       <span class="nav-sub">
-        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <a href="/prep/">Practice</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Practice submenu">▾</button>
         <span class="nav-submenu" role="menu">
-          <a role="menuitem" href="/projects/spark-event-log-viewer/">SparkLens</a>
-          <a role="menuitem" href="/projects/ragdrop/">RAGDrop</a>
-          <a role="menuitem" href="/projects/text-to-sql-rag/">sql-rag</a>
-          <a role="menuitem" href="/projects/pharma-rag/">pharma-rag</a>
-          <a role="menuitem" class="nav-sub-all" href="/projects/">All projects</a>
-        </span>
-      </span>
-      <span class="nav-sub">
-        <a href="/prep/">Prep</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Prep submenu">▾</button>
-        <span class="nav-submenu" role="menu">
-          <a role="menuitem" href="/prep/">Prep hub</a>
-          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
-          <a role="menuitem" href="/prep/sql/">SQL practice</a>
-          <a role="menuitem" href="/prep/python/">Python practice</a>
-          <a role="menuitem" href="/prep/companies/">Companies</a>
+          <a role="menuitem" href="/prep/sql/">SQL</a>
+          <a role="menuitem" href="/prep/python/">Python</a>
+          <a role="menuitem" href="/prep/pyspark-practice/">PySpark</a>
+          <a role="menuitem" href="/prep/debug/">Broken pipelines</a>
+          <a role="menuitem" href="/prep/spark-ui-challenges/">Spark UI</a>
+          <a role="menuitem" href="/prep/interview-questions/">Theory questions</a>
           <a role="menuitem" href="/prep/scenarios/">Scenarios</a>
-          <a role="menuitem" href="/prep/tools/">Tools</a>
-          <a role="menuitem" href="/prep/salary-calculator/">Salary calculator</a>
-          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" href="/prep/daily-plan/">Daily plan</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
         </span>
       </span>
+      <a href="/prep/companies/">Companies</a>
+      <a href="/prep/tools/">Tools</a>
+      <a href="/prep/mentorship/">Mentorship</a>
       <a href="/blog/">Writing</a>
-      <a href="/#contact" class="nav-cta">Contact</a>
-    </div>
-  </div>
-</nav>
+      <a href="/about/">About</a>
+    </div></div></nav>
 <main class="wrap wrap-wide">
 <article class="article">
 <p class="crumbs"><a href="/">Home</a> / <a href="/tools/">File tools</a> / Convert PDF pages to images</p>
@@ -175,6 +162,7 @@
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous" defer></script>
 <script>window.addEventListener("DOMContentLoaded",function(){if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";});</script>
 <script src="/js/file-tools-pdf.js" defer></script>
+<script src="/js/nav.js" defer></script>
 <script src="/js/search.js" defer></script>
 </body>
 </html>

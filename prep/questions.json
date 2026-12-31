@@ -1,7 +1,7 @@
 {
  "meta": {
   "total": 218,
-  "answered": 100,
+  "answered": 218,
   "updated": "2026-12-31"
  },
  "questions": [
@@ -101,8 +101,8 @@
    "type": "theory",
    "question": "What is the difference between COUNT(*), COUNT(column) and COUNT(DISTINCT column)?",
    "hint": "COUNT(*) counts rows, COUNT(column) skips NULLs in that column, and COUNT(DISTINCT column) counts distinct non-NULL values. The gap between the first two often reveals missing data.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "COUNT(*) counts every row, COUNT(column) counts rows where that column is not NULL, and COUNT(DISTINCT column) counts different non-NULL values in that column. Think of a users table with 100 rows. If 12 users have no phone number, COUNT(*) returns 100 but COUNT(phone) returns 88. That gap is useful because it quickly shows missing data. COUNT(DISTINCT city) might return 9, meaning nine different cities appear, and repeated city names count only once. NULL cities are ignored, so they do not add an extra group. A common trap is using COUNT(1) or COUNT(id) expecting a difference in meaning; in most databases COUNT(1) behaves like COUNT(*), while COUNT(id) skips rows where id is NULL. For a simple row count, prefer COUNT(*) because it says exactly what you mean and lets the database choose the cheapest way to count.",
+   "status": "answered"
   },
   {
    "id": "sql-010",
@@ -112,8 +112,8 @@
    "type": "theory",
    "question": "When do you use UNION instead of UNION ALL?",
    "hint": "UNION removes duplicates and usually costs a sort or hash step. UNION ALL keeps every row and is faster, so prefer it when duplicates are impossible or wanted.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Use UNION when duplicate rows must be removed, and UNION ALL when every row should be kept. UNION compares the combined result and removes exact duplicate rows, which usually needs extra sorting or hashing work. UNION ALL simply stacks one result under the other, so it is normally faster. For example, combining current orders and archived orders for a total count should usually use UNION ALL, because the same order appearing twice would be a data problem you want to notice, not hide. Use UNION when you merge two lists of email addresses and want each address once. Both forms need the same number of columns, and the column types must be compatible. A common trap is adding UNION just to feel safe. That can silently hide duplicate loading bugs and make a large query slower for no benefit. If duplicates are impossible because the two sides cannot overlap, UNION ALL is the better default choice.",
+   "status": "answered"
   },
   {
    "id": "sql-011",
@@ -134,8 +134,8 @@
    "type": "theory",
    "question": "Why can selecting a column that is not in GROUP BY cause errors or wrong results?",
    "hint": "Every selected non-aggregated column must be grouped or functionally dependent on the group key. Otherwise the database either errors or picks an arbitrary row from the group.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Selecting a column that is not in GROUP BY can cause an error, or worse, a result that looks fine but is wrong. After grouping, each group becomes one output row, so the database must know which value to show for every selected column. If you group orders by customer_id and also select order_date, one customer may have many dates, so there is no single correct date. Strict databases reject the query. Some looser settings pick a value from an arbitrary row in the group, and that value can change after an index change or data reload. The fix is to add the column to GROUP BY if it defines the group, or wrap it in an aggregate such as MAX(order_date) if you want the latest date. Selecting a name while grouping by its unique id is often allowed because the id determines the name. When in doubt, make the group key explicit and test with data where one group has different values.",
+   "status": "answered"
   },
   {
    "id": "sql-013",
@@ -145,8 +145,8 @@
    "type": "theory",
    "question": "How do you use a self-join to find employees earning more than their manager?",
    "hint": "Join the employee table to itself with two aliases, matching employee.manager_id to manager.id. Then compare the two salary columns in WHERE.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Join the employees table to itself, using one alias for the employee and another alias for the manager, then compare their salaries. For example: SELECT e.name, e.salary, m.name AS manager_name, m.salary AS manager_salary FROM employees e JOIN employees m ON e.manager_id = m.id WHERE e.salary > m.salary. Here e is the employee row and m is the manager row from the same table. The join condition follows manager_id to the manager's own record. The WHERE clause keeps only cases where the employee earns more. A common trap is forgetting the aliases, because both sides have columns called name and salary, so the database cannot tell which one you mean. Another trap is the top manager, whose manager_id is NULL. An inner join naturally excludes that row, which is usually what you want because there is no manager to compare against. Use a left join only if you also need employees with no manager in the result.",
+   "status": "answered"
   },
   {
    "id": "sql-014",
@@ -156,8 +156,8 @@
    "type": "theory",
    "question": "How do you pivot rows into columns without a PIVOT operator?",
    "hint": "Use SUM or COUNT around a CASE expression per category, grouped by the row key. For example SUM(CASE WHEN status = 'paid' THEN amount ELSE 0 END) gives a paid total column.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "You can pivot rows into columns by using one conditional aggregate for each category, grouped by the row key. For example, to turn order statuses into columns per customer, write SELECT customer_id, SUM(CASE WHEN status = 'paid' THEN amount ELSE 0 END) AS paid_total, SUM(CASE WHEN status = 'refunded' THEN amount ELSE 0 END) AS refunded_total FROM orders GROUP BY customer_id. Each CASE keeps the amount only for its own status and turns other rows into zero, then SUM adds the kept amounts into one column. Use COUNT with CASE when you want counts instead of totals. This works in almost every SQL database and is easy to read when the categories are known in advance. The trap is a new status appearing later: it will not get a column automatically, so it can be silently missing from the report. Also choose ELSE 0 or ELSE NULL on purpose, because zero shows a real empty total while NULL can mean no data.",
+   "status": "answered"
   },
   {
    "id": "sql-015",
@@ -200,8 +200,8 @@
    "type": "theory",
    "question": "How do you compute a median or 95th percentile in SQL?",
    "hint": "Use an ordered-set aggregate such as PERCENTILE_CONT where available, or approximate functions for large data. State whether you need an exact value or an approximation, since exact percentiles need a sort.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Use an ordered-set aggregate such as PERCENTILE_CONT where your database supports it, and use an approximate percentile function when exact results are too expensive on very large data. A median is the middle value after sorting, and the 95th percentile is the value below which about 95 percent of values fall. In standard-style SQL, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary) gives a median salary, and 0.95 gives the 95th percentile. PERCENTILE_CONT can interpolate between two middle values, while PERCENTILE_DISC returns an actual value from the data. That difference matters in interviews and reports, so say which one you need. Exact percentiles usually require sorting the values, which can be slow and memory heavy at scale. Approximate functions trade a small error for speed and are often fine for dashboards. A common trap is averaging the middle two rows by hand without handling ties, groups, or even and odd row counts correctly.",
+   "status": "answered"
   },
   {
    "id": "sql-019",
@@ -222,8 +222,8 @@
    "type": "theory",
    "question": "Why does wrapping a column in a function in WHERE often stop an index being used?",
    "hint": "An index stores the raw column values, not LOWER(name) or DATE(created_at), so the predicate is not sargable. Rewrite as a range on the raw column, or add a matching functional index.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Wrapping a column in a function often stops a normal index being used because the index stores the raw column values, not the result of the function. For example, WHERE LOWER(email) = 'a@example.com' asks for a transformed value, while a plain index on email is sorted by the original mixed-case values. The database may then scan the whole table and run LOWER on every row. The same problem happens with WHERE DATE(created_at) = '2026-01-01'. Rewrite it as a range on the raw column: created_at >= '2026-01-01' AND created_at < '2026-01-02'. That form, called sargable, lets the index jump straight to the matching range. If the function form is truly needed often, some databases allow a functional index on LOWER(email), but that is an extra index to maintain. A related trap is adding 0 or casting a column in a join or filter without checking the execution plan first.",
+   "status": "answered"
   },
   {
    "id": "sql-021",
@@ -233,8 +233,8 @@
    "type": "theory",
    "question": "What do COALESCE and NULLIF do, and where are they useful in data pipelines?",
    "hint": "COALESCE returns the first non-NULL argument, useful for defaults. NULLIF returns NULL when two values match, which prevents divide-by-zero by turning a zero denominator into NULL.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "COALESCE returns the first non-NULL value from its list, and NULLIF returns NULL when its two values are equal, otherwise it returns the first value. COALESCE(nickname, first_name, 'Unknown') is useful for display names and for giving defaults in pipelines, such as COALESCE(discount, 0) before adding amounts. It stops at the first non-NULL argument, so put the preferred value first. NULLIF is most useful for safe division: total / NULLIF(count, 0) turns a zero denominator into NULL, so the result becomes NULL instead of raising a divide-by-zero error. It can also clean placeholder values, for example NULLIF(status, '') turns empty strings into NULL. A common trap is using COALESCE to hide bad data without checking why values are missing. Defaults are fine for reporting, but in a pipeline they can mask a broken upstream load. Also remember NULLIF(a, b) returns a when a and b differ, which surprises people who expect it to return b.",
+   "status": "answered"
   },
   {
    "id": "sql-022",
@@ -244,8 +244,8 @@
    "type": "theory",
    "question": "Why can a correlated subquery be slow, and how do you rewrite it?",
    "hint": "It may run once per outer row instead of once overall. Rewrite as a join to a pre-aggregated subquery, or a window function, so the work happens in one pass.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A correlated subquery can be slow because it references the outer row, so the database may run it again for every row instead of once overall. For example, finding orders above each customer's average with a subquery that mentions the current customer_id can repeat the same average calculation many times. On a small table this is fine, but on millions of rows it can become the whole cost of the query. A common rewrite is to aggregate once in a subquery or CTE, then join that result back to the main table on customer_id. Window functions are another option, such as AVG(amount) OVER (PARTITION BY customer_id), which computes the group average in one pass. Not every correlated subquery is slow, because a good optimizer may rewrite some of them, so check the execution plan before changing working code. The trap is rewriting blindly and changing the meaning, especially with NULLs, duplicates, or customers who have no matching rows.",
+   "status": "answered"
   },
   {
    "id": "sql-023",
@@ -277,8 +277,8 @@
    "type": "theory",
    "question": "When is DISTINCT the right tool and when is it hiding a bug?",
    "hint": "DISTINCT is right when duplicates are expected and the output grain is the distinct values. It hides a bug when it papers over a join that multiplied rows you did not expect.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "DISTINCT is the right tool when duplicate rows are expected and the output you want is simply the set of different values, such as the list of cities where customers live. It is hiding a bug when you add it only because a join suddenly returned too many rows. For example, joining orders to order_items repeats each order once per item. Adding SELECT DISTINCT order_id may make the count look right while hiding that your grain changed, and any SUM in the same query can still be inflated. The safer fix is to understand the grain first: decide whether one output row should mean one order, one item, or one customer, then aggregate or join at that grain. DISTINCT also has a cost, because the database must sort or hash rows to remove duplicates. A useful test is asking, if I remove DISTINCT, why are there duplicates? If you cannot answer clearly, do not add it yet.",
+   "status": "answered"
   },
   {
    "id": "sql-026",
@@ -288,8 +288,8 @@
    "type": "theory",
    "question": "How do you reconcile two tables with a FULL OUTER JOIN?",
    "hint": "Full outer join on the key, then classify rows as matched, only in source, or only in target using IS NULL checks. Compare amounts on matched rows to find value differences too.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Use a FULL OUTER JOIN on the shared key, then classify each row as matched, only in source, or only in target by checking which key is NULL. For example, join source payments to target payments on payment_id. If both keys are present, the payment exists in both. If the target key IS NULL, it is missing from the target. If the source key IS NULL, it is extra in the target. A CASE expression can label these three groups, and COUNT can summarise how many fall into each. For matched rows, also compare important columns such as amount and status, because a row can exist in both places and still have the wrong value. Use COALESCE(source.payment_id, target.payment_id) to show one clean id column. The trap is duplicate keys: if either side has the same payment_id twice, the join multiplies rows and the reconciliation counts become misleading, so check key uniqueness first.",
+   "status": "answered"
   },
   {
    "id": "sql-027",
@@ -299,8 +299,8 @@
    "type": "theory",
    "question": "What is a cross join and how does one happen by accident?",
    "hint": "A cross join pairs every row on one side with every row on the other, so row counts multiply. It happens accidentally when a join condition is missing or written as a comma join.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A cross join pairs every row from one table with every row from the other table, so the row counts multiply. If one side has 100 rows and the other has 100 rows, the result has 10,000 rows. It is useful on purpose for generating combinations, such as every size with every colour, or joining to a one-row table of parameters. It happens by accident when the join condition is missing, when a comma join has no matching WHERE condition, or when the condition joins a column to itself instead of to the other table. For example, FROM orders, customers without a condition pairs every order with every customer. The result may still run and even look plausible on small test data, then explode on real data. A quick safety check is comparing the output row count with the input counts. If the result is close to the product of both tables, suspect an accidental cross join.",
+   "status": "answered"
   },
   {
    "id": "sql-028",
@@ -321,8 +321,8 @@
    "type": "theory",
    "question": "What does QUALIFY do and what does it replace?",
    "hint": "QUALIFY filters on a window function result in the same query, replacing the usual wrap-in-a-subquery pattern. It is supported by some engines, so check portability before relying on it.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "QUALIFY filters rows using a window function result in the same query, replacing the common pattern of wrapping the query in a subquery just to filter on that result. For example, SELECT * FROM orders QUALIFY ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC) = 1 returns the latest order per customer in one step. Without QUALIFY, you would compute ROW_NUMBER in an inner query and then add WHERE rn = 1 outside, because WHERE cannot see window function results. QUALIFY is mainly a readability win; it does not change the meaning of the query. The trap is portability: only some engines support it, so code using QUALIFY may fail when moved to a database that does not. Also make the ORDER BY inside the window deterministic, for example by adding a unique id as a tie-breaker. Otherwise two rows with the same timestamp can swap places between runs, and the so-called latest row becomes unstable.",
+   "status": "answered"
   },
   {
    "id": "sql-030",
@@ -332,8 +332,8 @@
    "type": "theory",
    "question": "How do you walk an employee hierarchy with a recursive CTE?",
    "hint": "Start with an anchor query for the root rows, then UNION ALL a recursive step joining children to the previous level. Add a depth column and guard against cycles in bad data.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Walk a hierarchy with a recursive CTE by starting from the root rows in an anchor query, then repeatedly joining children to the level you just found. For example: WITH RECURSIVE tree AS (SELECT id, name, manager_id, 0 AS depth FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.id, e.name, e.manager_id, t.depth + 1 FROM employees e JOIN tree t ON e.manager_id = t.id) SELECT * FROM tree. The first part finds the top manager or managers. The second part finds everyone who reports to a row already in the tree, and it repeats until no new children appear. Adding depth makes the level clear and helps with sorting or indentation. The main trap is bad data with a cycle, such as A managing B and B managing A, which can loop forever. Guard with a maximum depth or a path check, and test on a small hierarchy before running it on the full table.",
+   "status": "answered"
   },
   {
    "id": "sql-031",
@@ -343,8 +343,8 @@
    "type": "theory",
    "question": "What do dirty reads, non-repeatable reads and phantom reads mean?",
    "hint": "They are isolation anomalies: reading uncommitted data, a row changing between two reads in one transaction, and new rows appearing for the same predicate. Higher isolation levels prevent more of them at a concurrency cost.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Dirty reads, non-repeatable reads and phantom reads are three ways one transaction can see another transaction's changes at the wrong time. A dirty read sees data that another transaction has written but not yet committed, so that data might be rolled back and never really exist. A non-repeatable read happens when you read the same row twice in one transaction and get different values because another transaction updated and committed it in between. A phantom read happens when you run the same search twice and new rows appear that match your condition, because another transaction inserted them. Higher isolation levels prevent more of these problems, but they usually reduce concurrency or cause more waiting and retries. The right level depends on the risk: a casual report may accept small changes, while a balance check before a payment needs stronger guarantees. The trap is assuming your database default prevents all three; check what it actually promises.",
+   "status": "answered"
   },
   {
    "id": "sql-032",
@@ -354,8 +354,8 @@
    "type": "theory",
    "question": "What is the difference between a primary key, a unique constraint and a surrogate key?",
    "hint": "A primary key uniquely identifies a row and cannot be NULL. A unique constraint also prevents duplicates but may allow NULLs. A surrogate key is a generated id with no business meaning.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A primary key uniquely identifies each row in a table and cannot be NULL, a unique constraint prevents duplicate values in a column or set of columns, and a surrogate key is a generated id with no business meaning. For example, orders.order_id can be a primary key. A unique constraint on users.email stops two accounts sharing one email, while the table still has its own primary key. Depending on the database, a unique column may allow one or more NULL values, because NULL means unknown rather than a real value. A surrogate key is often an auto-increment number or UUID created by the system, used instead of a natural value like an email that might change. The trap is treating a surrogate key as proof of no duplicates in the business data. It only makes each row distinct; the same customer can still be loaded twice with two different generated ids unless a unique constraint protects the real business key.",
+   "status": "answered"
   },
   {
    "id": "sql-033",
@@ -376,8 +376,8 @@
    "type": "theory",
    "question": "How does a hot key hurt a GROUP BY, and what can you do about it?",
    "hint": "One very frequent key forces most rows into a single group, so one worker does most of the work. Pre-aggregate, salt the key for a two-stage aggregation, or handle the hot key separately.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A hot key hurts a GROUP BY when one value appears far more often than the others, so most rows must go into a single group. In a distributed system, rows for the same key are sent to the same worker. If one customer, country, or default value such as unknown holds a huge share of the table, that worker does most of the work while others sit idle, and the whole query waits for it. Memory pressure and spilling to disk can follow. One fix is pre-aggregating earlier, so fewer rows reach the final grouping. Another is salting: add a small random bucket to the hot key, aggregate in two stages, then combine the partial results. That works for sums and counts, but needs care for averages and distinct counts. Sometimes the cleanest answer is handling the hot key separately from the rest. First check the value distribution, because the real cause is often a placeholder value rather than genuine traffic.",
+   "status": "answered"
   },
   {
    "id": "sql-035",
@@ -387,8 +387,8 @@
    "type": "theory",
    "question": "How do you get the top 3 products per category efficiently on a large table?",
    "hint": "Rank within category with ROW_NUMBER and filter, making sure the ordering is deterministic. On very large data, pre-aggregate to category-product grain first so the window runs over far fewer rows.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Get the top 3 products per category by aggregating to one row per category and product first, then ranking within each category with ROW_NUMBER and keeping ranks 1 to 3. For example, first compute total sales per category and product in a CTE. Then use ROW_NUMBER() OVER (PARTITION BY category ORDER BY total_sales DESC, product_id) and filter where the rank is at most 3. Pre-aggregating matters on a large table because the window function then runs over far fewer rows than the raw sales lines. Adding product_id as a tie-breaker makes the result deterministic when two products have equal sales. Decide the tie rule before writing the query: ROW_NUMBER always returns exactly three rows, while RANK can return more than three when there is a tie for third place. Also check whether an index on category and the ordering columns can help. The trap is ranking raw order lines and calling them top products, which answers a different question.",
+   "status": "answered"
   },
   {
    "id": "sql-036",
@@ -398,8 +398,8 @@
    "type": "theory",
    "question": "How do you prevent SQL injection in application code?",
    "hint": "Use parameterised queries or prepared statements so user input is sent as data, never concatenated into SQL text. Escaping by hand is fragile and should not be the defence.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Prevent SQL injection by using parameterised queries or prepared statements, so user input is sent to the database as data and never becomes part of the SQL text. For example, instead of building a string like SELECT * FROM users WHERE email = ' plus the typed email plus a quote, you write a placeholder and pass the email as a parameter. The database then treats even a value containing quotes or SQL words as a plain email string to compare. Hand-written escaping is fragile because one missed case can reopen the hole, and rules differ between databases. The same care applies to numbers, dates, and search terms, not only login forms. Some things cannot be parameters, such as table names or sort direction. For those, choose from a fixed allow-list in your code instead of accepting raw text. Also give the application database account only the permissions it needs, so even a successful attack can do less damage.",
+   "status": "answered"
   },
   {
    "id": "sql-037",
@@ -409,8 +409,8 @@
    "type": "theory",
    "question": "How do you compute each row's percentage share of its group total?",
    "hint": "Divide the row value by SUM(value) OVER (PARTITION BY group). Guard against a zero or NULL group total with NULLIF so the query returns NULL instead of erroring.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Compute each row's percentage share by dividing its value by the group total from a window sum: value * 100.0 / SUM(value) OVER (PARTITION BY group_column). For example, if each row is a product's sales within a category, PARTITION BY category gives the category total on every product row, without collapsing the rows the way GROUP BY would. Multiplying by 100.0 first forces decimal maths in databases that would otherwise do integer division and return zero for small shares. Wrap the denominator in NULLIF(..., 0) so a group total of zero returns NULL instead of raising a divide-by-zero error. Also think about NULL values: SUM ignores them, and a NULL row value gives a NULL share, which is usually honest. The trap is partitioning by the wrong column, such as product instead of category, which makes every share 100 percent. After writing it, check that shares within one group add up to about 100, allowing for rounding.",
+   "status": "answered"
   },
   {
    "id": "sql-038",
@@ -420,8 +420,8 @@
    "type": "theory",
    "question": "How do you delete exact duplicate rows while keeping one copy?",
    "hint": "Rank rows within groups of all columns, or within the business key, and delete rows with rank above 1. Test with a SELECT first and keep a backup or transaction so a wrong key is recoverable.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Delete exact duplicates by ranking rows within groups of identical values and deleting every row ranked above 1, keeping the first copy. In practice, use ROW_NUMBER() OVER (PARTITION BY all the columns that define a duplicate, or the business key, ORDER BY a stable column such as created_at or id) in a subquery or CTE, then delete the rows where the rank is greater than 1. The exact delete syntax differs between databases, so check yours before running it. Always run the same logic as a SELECT first and inspect what would be removed. Keep a backup, or run inside a transaction you can roll back, because choosing the wrong key can delete real records that only look similar. Decide which copy to keep on purpose, usually the earliest or the most complete row, rather than whichever the database happens to return. Afterwards, add a unique constraint or fix the loading step, or the duplicates will simply come back.",
+   "status": "answered"
   },
   {
    "id": "python-001",
@@ -519,8 +519,8 @@
    "type": "theory",
    "question": "What do *args and **kwargs do?",
    "hint": "*args collects extra positional arguments into a tuple and **kwargs collects extra keyword arguments into a dict. They are common in wrappers and decorators that pass arguments through.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "*args collects extra positional arguments into a tuple, and **kwargs collects extra keyword arguments into a dictionary. Positional arguments are passed by position, like f(1, 2), while keyword arguments are passed by name, like f(name='Asha'). The names args and kwargs are only a convention; the stars do the work. For example:\n\ndef show(*args, **kwargs):\n    print(args)    # (1, 2)\n    print(kwargs)  # {'city': 'Pune'}\n\nshow(1, 2, city='Pune')\n\nThis is useful when a function does not know in advance how many values it will receive, such as a logger that accepts any number of fields. It is also common in wrappers and decorators, where you accept *args and **kwargs and pass them on unchanged with func(*args, **kwargs). Use it when flexibility helps, but prefer named parameters when the inputs are fixed, because named parameters are clearer to read and easier to check.",
+   "status": "answered"
   },
   {
    "id": "python-010",
@@ -530,8 +530,8 @@
    "type": "theory",
    "question": "When is a list comprehension better than map, filter or a loop?",
    "hint": "Comprehensions read clearly for simple transform-and-filter steps. Use a plain loop when the logic needs several statements, error handling or side effects, and avoid deeply nested comprehensions.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A list comprehension is usually better when you are doing a simple transform, a simple filter, or both, and the result should be a list. It keeps the whole idea in one readable line, close to how you would say it in English. For example, names = [u.strip().lower() for u in raw if u] cleans each value and drops empty ones. Compare that with map and filter, which often need a lambda and read inside-out, so the order of steps is harder to follow. A plain loop is better when the logic needs several statements, try/except handling, logging, or side effects like writing rows. Avoid deeply nested comprehensions, because a short loop that a teammate can debug beats a clever one-liner. A good rule is simple: if you must pause to decode the comprehension, rewrite it as a loop.",
+   "status": "answered"
   },
   {
    "id": "python-011",
@@ -574,8 +574,8 @@
    "type": "theory",
    "question": "Why pin dependency versions and use a virtual environment?",
    "hint": "Pinning makes builds reproducible, so a job does not break because a library released a change overnight. A virtual environment isolates one project's packages from another's.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Pinning dependency versions and using a virtual environment make a project reproducible and isolated, so it runs the same way on your laptop, in tests, and in production. A virtual environment is a private folder of packages for one project, so upgrading pandas for one job cannot break another job that needs an older version. Pinning means recording exact versions, for example pandas==2.2.0 in requirements.txt, instead of just pandas. Without pinning, a library can release a breaking change overnight and a scheduled job fails even though your code did not change. Create the environment with python -m venv .venv, activate it, install from the pinned file, and update the file with pip freeze after adding a package. Pin direct and transitive versions for jobs you must reproduce exactly, and upgrade deliberately with tests, not by accident.",
+   "status": "answered"
   },
   {
    "id": "python-015",
@@ -585,8 +585,8 @@
    "type": "theory",
    "question": "What do type hints and dataclasses buy you in pipeline code?",
    "hint": "Hints document expected types and let tools catch mismatches before runtime, though Python does not enforce them. Dataclasses remove boilerplate for simple record-like classes and give readable repr and equality.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Type hints and dataclasses make pipeline code clearer and catch mistakes earlier, before bad data reaches production. A hint such as def clean(amount: float) -> float tells readers and tools like mypy or your editor what type is expected, so passing a string gets flagged while you write code. Python itself does not enforce hints at runtime, so they are documentation plus static checking, not validation of incoming data. A dataclass removes boilerplate for simple record-like classes: with @dataclass you list fields like order_id: int and amount: float, and Python generates __init__, a readable __repr__, and equality comparison for you. That beats passing loose dictionaries around, where a misspelled key fails late and silently. Together they make function contracts obvious, refactoring safer, and logs and test failures much easier to read.",
+   "status": "answered"
   },
   {
    "id": "python-016",
@@ -596,8 +596,8 @@
    "type": "theory",
    "question": "What is the difference between an iterable and an iterator?",
    "hint": "An iterable can produce an iterator, like a list or file. An iterator is the stateful object you pull values from with next until it raises StopIteration, and it cannot be restarted.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "An iterable is something you can loop over, while an iterator is the stateful object that actually hands out values one at a time. A list, a string, a dictionary, and an open file are iterables. Calling iter() on an iterable gives you an iterator, and each next() call on that iterator returns the next value until it raises StopIteration to say it is finished. For example, it = iter([10, 20]); next(it) gives 10, then 20, then StopIteration. A for loop does this for you behind the scenes. The key difference is reuse: you can loop over a list many times because each loop creates a fresh iterator, but an iterator is single-use and cannot be restarted once exhausted. That is why a generator that worked once appears empty the second time.",
+   "status": "answered"
   },
   {
    "id": "python-017",
@@ -607,8 +607,8 @@
    "type": "theory",
    "question": "What is the difference between is and ==?",
    "hint": "== compares values, is compares object identity. Use is only for singletons such as None, because equal values may be different objects.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "== compares values, while is compares identity, meaning whether two names point to the exact same object in memory. For example, a = [1, 2] and b = [1, 2] are equal with a == b, because their contents match, but a is b is False because they are two separate lists. Use == for almost all comparisons of numbers, strings, lists, and other data. Use is only for singletons, values Python guarantees exist once, most commonly None: write if result is None, not if result == None. The same applies to True and False checks in rare cases. Never rely on is for strings or numbers, even if it seems to work in a quick test, because Python may reuse some small objects and not others. That caching is an implementation detail, so is can give surprising answers.",
+   "status": "answered"
   },
   {
    "id": "python-018",
@@ -618,8 +618,8 @@
    "type": "theory",
    "question": "Why is joining strings in a loop with += potentially slow, and what is better?",
    "hint": "Strings are immutable, so each += can copy everything built so far, giving quadratic behaviour on large inputs. Collect parts in a list and use str.join once.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Joining strings with += in a loop can be slow because strings are immutable, so each addition may copy everything built so far into a new string. With a few short pieces you will never notice, but with thousands of rows the copying grows quadratically: doubling the input can roughly quadruple the work. The better pattern is to collect the pieces in a list and join them once at the end. For example:\n\nparts = []\nfor row in rows:\n    parts.append(row.name)\ntext = ','.join(parts)\n\nstr.join first works out the total size, allocates once, and copies each piece a single time, so it stays fast as data grows. The same idea applies to building file contents, SQL fragments, or log messages. Use += freely for one or two joins; switch to a list and join inside loops.",
+   "status": "answered"
   },
   {
    "id": "python-019",
@@ -629,8 +629,8 @@
    "type": "theory",
    "question": "When do defaultdict and Counter help in data cleaning code?",
    "hint": "defaultdict removes the check-before-append pattern when grouping values by key. Counter tallies occurrences in one pass and gives most_common for quick frequency checks.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "defaultdict and Counter help when cleaning code needs grouping or counting, because they remove repetitive checking code. A normal dictionary raises KeyError for a missing key, so grouping needs an if key not in groups check before every append. With defaultdict(list), a missing key is created as an empty list automatically, so groups[row.city].append(row) just works. Counter tallies occurrences in one pass: Counter(statuses) might give {'ok': 120, 'failed': 3}, and most_common(5) instantly shows the top values, which is handy for spotting unexpected categories, duplicate keys, or dirty values like 'OK' versus 'ok'. Both come from the collections module. One caution with defaultdict: merely reading a missing key creates it, so use .get() when you only want to look. For simple counts and groups, these beat hand-written loops.",
+   "status": "answered"
   },
   {
    "id": "python-020",
@@ -640,8 +640,8 @@
    "type": "theory",
    "question": "How does sorted with a key function work, and is Python's sort stable?",
    "hint": "The key function extracts a comparison value per item, such as a date or a tuple for multi-field sorting. Python's sort is stable, so equal items keep their original order.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "sorted with a key function sorts items by a value you extract from each item, instead of by the item itself. Python calls the key function once per item, then compares those extracted values. For example, sorted(rows, key=lambda r: r['amount']) sorts dictionaries by amount, and sorted(names, key=str.lower) ignores capital letters. For multi-field sorting, return a tuple, such as key=lambda r: (r['city'], -r['amount']), which sorts by city first and then by amount descending. Python's sort is stable, meaning items whose keys compare equal keep their original order. Stability lets you sort in stages: sort by date first, then by city, and rows within each city stay in date order. Remember sorted returns a new list, while list.sort() sorts in place and returns None.",
+   "status": "answered"
   },
   {
    "id": "python-021",
@@ -673,8 +673,8 @@
    "type": "theory",
    "question": "Why use the logging module instead of print in a scheduled job?",
    "hint": "Logging gives levels, timestamps and destinations you can configure per environment. Print statements cannot be filtered or routed, and they vanish into scheduler output.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "The logging module is better than print in a scheduled job because it gives you levels, timestamps, and control over where messages go. With print, every message looks the same, has no time attached, and disappears into scheduler output where it is hard to search later. With logging, you mark messages as DEBUG, INFO, WARNING, or ERROR, so in production you can show only warnings and errors, while locally you can turn on debug detail without editing code. You can also send logs to a file, the console, or a central system, and include useful context like the job name and run id in every line. A minimal setup is logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s'), then logging.info('rows loaded: %s', count). When a 2 a.m. job fails, good logs are how you find out why.",
+   "status": "answered"
   },
   {
    "id": "python-024",
@@ -684,8 +684,8 @@
    "type": "theory",
    "question": "How do you unit test a transformation function that reads from a database?",
    "hint": "Separate the pure transformation from the I/O, then test the transformation with small in-memory inputs. Mock or fake the database layer so tests stay fast and deterministic.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "The cleanest way is to separate the pure transformation from the database reading, then unit test the transformation with small in-memory inputs. A pure function takes data in and returns data out, with no database, file, or network access, so a test can pass three sample rows and assert the exact expected output. For example, test clean_orders([{'amount': '10'}]) == [{'amount': 10.0}] runs in milliseconds and never flakes. Keep the database code in a thin wrapper that only fetches rows and calls the transformation. If you must test code that calls the database, mock or fake that layer with unittest.mock so the test returns fixed rows instead of hitting a real database. Real database tests still have value as slower integration tests, but they should be few. Fast, deterministic unit tests are the ones you will actually run on every change.",
+   "status": "answered"
   },
   {
    "id": "python-025",
@@ -706,8 +706,8 @@
    "type": "theory",
    "question": "What is the late-binding closure trap in a loop?",
    "hint": "Closures capture the variable, not its value at creation time, so functions built in a loop all see the final value. Bind the current value as a default argument to freeze it.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "The late-binding closure trap happens because a closure captures the variable itself, not the value it had when the function was created. So functions built inside a loop all see the final value of the loop variable. For example:\n\nfuncs = [lambda: i for i in range(3)]\n[f() for f in funcs]  # [2, 2, 2], not [0, 1, 2]\n\nEach lambda looks up i only when called, and by then the loop has finished with i equal to 2. The standard fix is to bind the current value as a default argument, because defaults are evaluated when the function is defined: lambda i=i: i gives [0, 1, 2]. The same trap appears with callbacks, event handlers, and tasks created in loops over files, tables, or partitions. Whenever a loop creates functions, ask whether each one needs its own frozen copy of the loop value.",
+   "status": "answered"
   },
   {
    "id": "python-027",
@@ -717,8 +717,8 @@
    "type": "theory",
    "question": "What is the difference between instance, class and static methods?",
    "hint": "Instance methods receive self, class methods receive cls and suit alternative constructors, and static methods receive neither and are plain functions grouped in the class.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Instance methods receive self, class methods receive cls, and static methods receive neither. An instance method works on one object's data, like order.total(), and is the default kind you write most often. A class method is marked with @classmethod and receives the class itself, which makes it ideal for alternative constructors, such as Order.from_row(row) returning cls(...), because it still works correctly for subclasses. A static method is marked with @staticmethod and is really a plain function grouped inside the class for organisation, such as a helper that validates a postcode format without needing object or class data. You call class and static methods on the class itself, without creating an instance first. Choose by what the method needs: object data means instance, class-level creation or state means classmethod, and neither means staticmethod or just a module-level function.",
+   "status": "answered"
   },
   {
    "id": "python-028",
@@ -728,8 +728,8 @@
    "type": "theory",
    "question": "What do __init__ and __repr__ do, and why define __repr__?",
    "hint": "__init__ initialises a new instance's attributes. __repr__ gives an unambiguous representation for debugging, which saves time when objects appear in logs or test failures.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "__init__ initialises a new instance, and __repr__ returns a clear text representation of an object for debugging. When you write Order(7, 250.0), Python first creates the empty object, then calls __init__(self, order_id, amount) so you can store attributes like self.order_id = order_id. Note that __init__ does not create or return the object; it only sets it up. Without __repr__, printing an object shows something useless like <Order object at 0x7f...>, which tells you nothing in logs or a failing test. Defining __repr__ to return f'Order(order_id={self.order_id!r}, amount={self.amount!r})' makes every log line and test failure readable at a glance. Ideally the repr looks like the code that would recreate the object. Dataclasses generate a good __repr__ for you, which is one reason they are popular for record-like classes.",
+   "status": "answered"
   },
   {
    "id": "python-029",
@@ -739,8 +739,8 @@
    "type": "theory",
    "question": "How should a script read configuration and secrets?",
    "hint": "Read config from environment variables or a config file, and secrets from a secret manager or environment, never hard-coded in source. Fail fast with a clear message if a required value is missing.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A script should read configuration from environment variables or a config file, and secrets from a secret manager or the environment, never hard-coded in source code. Hard-coded passwords end up in Git history forever, get shared with everyone who clones the repo, and are painful to rotate. A simple pattern is os.environ['DATABASE_URL'] for required values, which raises immediately if missing, or os.getenv('BATCH_SIZE', '1000') for settings with a safe default. Fail fast at startup with a clear message naming the missing variable, rather than crashing halfway through a job or, worse, silently using a wrong default. Keep real secrets out of the repo entirely: use a local .env file that is git-ignored for development, and your platform's secret store in production. Also avoid logging secret values, even partly, when printing your configuration for debugging.",
+   "status": "answered"
   },
   {
    "id": "python-030",
@@ -750,8 +750,8 @@
    "type": "theory",
    "question": "When would you use subprocess, and what are the risks?",
    "hint": "Use it to call an external tool from Python, passing arguments as a list rather than a shell string. A shell string built from user input is an injection risk, and you must check the exit code.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Use subprocess when Python needs to run an external tool, such as calling a command-line utility, a shell script, or another program that has no Python library. The safe way is to pass arguments as a list, for example subprocess.run(['gzip', '-f', path], check=True), so each argument is handed to the program directly. The main risk is shell injection: if you build a command string with shell=True and include user input, an attacker can sneak in extra commands, like a filename containing '; rm -rf'. Avoid shell=True unless you truly need shell features, and never build shell strings from untrusted input. Always check the result: check=True raises an exception on a non-zero exit code, so failures do not pass silently. Also set a timeout for tools that might hang, and capture output with capture_output=True, text=True when you need to read or log it.",
+   "status": "answered"
   },
   {
    "id": "python-031",
@@ -761,8 +761,8 @@
    "type": "theory",
    "question": "When does async/await help a data job and when is it the wrong tool?",
    "hint": "It helps when the job waits on many network calls, because one thread can juggle them. It does not speed up CPU-bound transformation work and adds complexity to error handling.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "async/await helps when a job spends most of its time waiting on many network calls, and it is the wrong tool for CPU-heavy transformation work. With async, one thread can start many requests, such as fetching hundreds of API pages or files, and while one waits for a response, others make progress, so total waiting time shrinks a lot. It does not make calculations faster: parsing, aggregating, or compressing data still runs on one core, and blocking code inside an async function stalls everything else. For CPU-bound work, use multiple processes, or a data engine like Spark, instead. Async also adds real complexity: every library in the chain must support it, and error handling, retries, and debugging get harder. A simple rule: many slow waits means consider async; heavy computing or a simple sequential job means plain synchronous code is clearer and just as fast.",
+   "status": "answered"
   },
   {
    "id": "python-032",
@@ -772,8 +772,8 @@
    "type": "theory",
    "question": "What is the difference between a list comprehension and a generator expression?",
    "hint": "Square brackets build the full list immediately; parentheses create a lazy generator that produces values on demand. Use the generator when feeding sum, any or a file writer to save memory.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A list comprehension builds the full list immediately, while a generator expression produces values lazily, one at a time, only when asked. The syntax differs only in brackets: [x * x for x in numbers] is a list you can index, measure, and loop over repeatedly, while (x * x for x in numbers) is a generator that remembers where it stopped. Because a generator holds no full result in memory, it is ideal for feeding functions like sum(), any(), or max(), or for streaming rows into a file writer, especially with large data. For example, total = sum(r.amount for r in rows) never builds an intermediate list. The trade-off is that a generator is single-use: once consumed it is empty, and it has no length or indexing. Choose a list when you need the values more than once or need random access; choose a generator for one pass over big data.",
+   "status": "answered"
   },
   {
    "id": "python-033",
@@ -783,8 +783,8 @@
    "type": "theory",
    "question": "Why guard code with if __name__ == '__main__'?",
    "hint": "It stops the script body running when the file is imported as a module, so functions can be reused and tested. Without it, importing triggers the whole job.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Guarding code with if __name__ == '__main__' stops the script body from running when the file is imported as a module. When you run a file directly, Python sets its __name__ to '__main__', so the guarded block runs. When another file imports it, __name__ is the module's name instead, so only the function and class definitions load, and nothing executes. Without the guard, importing your job file to reuse one helper function would trigger the whole pipeline: reading files, hitting the database, and sending output. The usual pattern is to put logic in functions, add a main() function that wires them together, and end the file with the guard calling main(). This makes the code reusable, lets unit tests import functions safely, and keeps import side effects at zero, which is a basic mark of well-structured Python.",
+   "status": "answered"
   },
   {
    "id": "python-034",
@@ -948,8 +948,8 @@
    "type": "theory",
    "question": "Why is collect dangerous, and what should you do instead?",
    "hint": "Collect pulls all rows into driver memory, which can crash the job on large data. Aggregate first, take a small sample, or write results to storage instead.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "collect() is dangerous because it pulls every row of a DataFrame into the driver process as a local Python list, so a result that fits easily across a cluster can exhaust driver memory and crash the whole job. Executors may hold terabytes between them; the driver is one machine. The same warning applies to toPandas(), which also materialises everything locally. Instead, keep the work distributed: aggregate first with groupBy or agg, check size with count(), inspect a bounded sample with show() or take(20), or write the full result to storage with write. For example, collect a top-100 summary after ordering and limit(100), not the raw events behind it. Trap: adding a filter does not make collect safe unless you know the filtered row count is genuinely small, because one bad filter value can still return millions of rows.",
+   "status": "answered"
   },
   {
    "id": "pyspark-015",
@@ -959,8 +959,8 @@
    "type": "theory",
    "question": "Why is Parquet preferred over CSV for Spark workloads?",
    "hint": "Parquet is columnar, compressed and stores schema and statistics, so queries read only needed columns and skip row groups. CSV is row-based text with no types, so every query scans everything.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Parquet is preferred because it is a columnar, typed, compressed format designed for analytical scans, while CSV is untyped row-based text. With Parquet, Spark reads only the columns a query selects, uses stored schema instead of parsing and inferring types from text, and can skip whole row groups using min/max statistics when a filter rules them out. Compression also works far better because values in one column are similar. With CSV, every query scans every column of every row, numbers and dates must be parsed from strings, and type inference can guess wrong or vary between files. For example, summing one amount column from a 50-column table reads a fraction of the bytes from Parquet but the full file from CSV. Trap: Parquet is poor for tiny row-by-row updates or human inspection, so keep CSV for small exchanges, not as the main Spark storage format.",
+   "status": "answered"
   },
   {
    "id": "pyspark-016",
@@ -981,8 +981,8 @@
    "type": "theory",
    "question": "How do you choose a partitionBy column when writing data?",
    "hint": "Pick a low-to-moderate cardinality column that queries actually filter on, such as date. Partitioning by a high-cardinality column like user id creates a flood of tiny directories and files.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Choose a partitionBy column that queries frequently filter on and that has low-to-moderate cardinality, such as event_date or country, so partition pruning lets Spark skip whole directories. Each distinct value becomes a directory like event_date=2026-12-31, so the column should also produce reasonably sized files: aim for partitions holding tens to hundreds of megabytes rather than thousands of tiny files. Date is the classic choice because most reports ask for recent days. Trap: partitioning by a high-cardinality column such as user_id creates a flood of directories and small files, which slows listing, planning and reading, and can make queries slower than no partitioning at all. Also avoid partitioning by a column nobody filters on, since you pay the write and file-management cost for no pruning benefit. If a useful column has too many values, derive a coarser one, such as month instead of timestamp.",
+   "status": "answered"
   },
   {
    "id": "pyspark-018",
@@ -992,8 +992,8 @@
    "type": "theory",
    "question": "What is bucketing in Spark and when does it help joins?",
    "hint": "Bucketing pre-distributes rows into a fixed number of buckets by key hash, so joins on that key can avoid a shuffle. It helps repeated joins on the same key but adds write-time constraints.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Bucketing pre-distributes table rows into a fixed number of bucket files by hashing a key column, so a later join on that same key can avoid shuffling both sides across the network. You write it with bucketBy(numBuckets, key), usually plus sortBy(key), using saveAsTable, because bucketing metadata must live in the catalog; a plain path write does not support it. It helps most when the same large table is joined repeatedly on the same key, for example a big fact table joined to a dimension on customer_id every day: matching buckets already sit together, so Spark can run a sort-merge join without a shuffle. Trap: the benefit needs both tables bucketed on the join key with the same number of buckets, and bucketing locks in that layout at write time. Choosing too many buckets creates small files; too few creates oversized ones, and changing the key means rewriting the table.",
+   "status": "answered"
   },
   {
    "id": "pyspark-019",
@@ -1003,8 +1003,8 @@
    "type": "theory",
    "question": "What does the Catalyst optimiser do?",
    "hint": "It rewrites the logical plan with rules such as predicate pushdown and column pruning, then picks a physical plan using cost estimates. That is why DataFrame code usually beats hand-written RDD code.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "The Catalyst optimiser turns your DataFrame or SQL query into an efficient physical execution plan. It first analyses the unresolved plan against the catalog, then rewrites the logical plan with rules such as predicate pushdown (moving filters as close to the scan as possible), column pruning (dropping columns nobody uses), constant folding and simplifying expressions. It then generates candidate physical plans, choosing join strategies and exchanges using cost estimates and table statistics where available, and finally prepares the plan for whole-stage code generation in Tungsten. For example, a filter written after a join may be pushed below it, so far fewer rows enter the shuffle. This is why declarative DataFrame code usually beats hand-written RDD code, where Spark must run your functions as written. Trap: Catalyst is not magic; missing statistics or a user-defined function can block pushdown, so check explain() when a query is unexpectedly slow.",
+   "status": "answered"
   },
   {
    "id": "pyspark-020",
@@ -1014,8 +1014,8 @@
    "type": "theory",
    "question": "When would you still use RDDs instead of DataFrames?",
    "hint": "For unstructured data or fine-grained control that DataFrames cannot express. Otherwise DataFrames win through Catalyst optimisation, Tungsten execution and a simpler API.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Use RDDs only when you need low-level control that DataFrames cannot express, such as working with unstructured text or binary records before they have a schema, custom partitioning, or fine-grained control over how records are processed. RDDs are also what some older libraries and APIs are built on. For normal structured data, DataFrames win: Catalyst can optimise the plan, Tungsten executes with efficient binary rows and code generation, and Spark understands columns and types. With RDDs, especially Python RDDs, records are serialised Python objects passed through your lambda functions, which Spark cannot optimise or push down, so the same logic is usually slower and uses more memory. For example, parsing irregular log lines into fields might start as an RDD, but convert to a DataFrame as soon as the data has structure. Trap: reaching for RDDs out of habit, such as map over rows, often reintroduces row-at-a-time Python where a built-in column expression would be far faster.",
+   "status": "answered"
   },
   {
    "id": "pyspark-021",
@@ -1025,8 +1025,8 @@
    "type": "theory",
    "question": "What are broadcast variables and accumulators used for?",
    "hint": "Broadcast variables ship a read-only lookup to every executor efficiently. Accumulators let tasks add to a shared counter, mainly for metrics, and should not drive program logic.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Broadcast variables ship a small read-only value, such as a lookup dictionary, to every executor once, so tasks can use it locally instead of Spark sending a copy with every task or joining against a small table. You create one with sc.broadcast(value) and read it in tasks via .value; it should not be modified after broadcast. Accumulators are the opposite direction: tasks add to a shared counter with add(), and only the driver reads the final value, mainly for metrics such as counting malformed records. Trap: accumulator updates inside transformations can be applied more than once if a task is retried or a stage is recomputed, so never drive program logic or exact billing counts from them; compute exact numbers with an aggregation instead. Also note that in DataFrame code a broadcast join usually replaces a manual broadcast variable, and accumulators are rarely needed because agg can count things directly.",
+   "status": "answered"
   },
   {
    "id": "pyspark-022",
@@ -1036,8 +1036,8 @@
    "type": "theory",
    "question": "What is checkpointing and how is it different from caching?",
    "hint": "Checkpointing writes data to reliable storage and truncates the lineage, which matters for long iterative or streaming jobs. Caching keeps data for reuse but retains the lineage for recovery.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Checkpointing writes a DataFrame or RDD to reliable storage, such as HDFS or cloud object storage, and truncates its lineage, so recovery no longer needs to recompute all the earlier steps. Caching (cache or persist) keeps data in memory, or memory and disk, for fast reuse, but the lineage is retained: if a cached partition is lost through eviction or executor failure, Spark recomputes it from its parents. Checkpointing therefore matters for very long lineages, such as iterative machine-learning loops or streaming state, where recomputing from the start would be expensive or impossible. The cost is a full write to durable storage, so it is slower than caching and should not be used for ordinary reuse. For example, cache a cleaned table used by three queries; checkpoint the state of an iterative algorithm every few iterations. Trap: local checkpointing is faster but stores data on executor disks, so it does not survive executor loss.",
+   "status": "answered"
   },
   {
    "id": "pyspark-023",
@@ -1047,8 +1047,8 @@
    "type": "theory",
    "question": "How do watermarks work in Structured Streaming?",
    "hint": "A watermark bounds how late data can arrive before Spark finalises a window and drops later events. It trades completeness against state size and output delay.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A watermark tells Structured Streaming how late event-time data may arrive before Spark finalises results and discards state. You declare it with withWatermark(\"event_time\", \"10 minutes\"), and Spark tracks the maximum event time seen so far; the watermark is that maximum minus the allowed delay. Events arriving with an event time behind the watermark are treated as too late and dropped, and aggregation state for windows that end before the watermark can be cleaned up, which keeps state bounded. For example, with hourly windows and a 10-minute watermark, once events up to 11:10 have been seen, the 10:00-11:00 window can be emitted in append mode and its state dropped. Trap: the trade-off is completeness versus delay and state size. A generous watermark keeps more late data but holds state longer and delays output; a tight one is faster but silently loses late events, so choose it from real lateness in your source.",
+   "status": "answered"
   },
   {
    "id": "pyspark-024",
@@ -1058,8 +1058,8 @@
    "type": "theory",
    "question": "How do window functions behave differently in Spark versus a single-node database?",
    "hint": "The syntax is similar, but Spark must shuffle rows so each partition group lands together. A window partitioned by a skewed key creates one huge task, so check key distribution.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Window functions use the same syntax in Spark as in a single-node database, but Spark must first shuffle rows across the network so that every partitionBy group lands together on one executor, then sort within each group if the window has an orderBy. A database can often use an index to find groups already ordered; Spark has no such index, so the shuffle and sort are real costs that grow with data size. The dangerous case is skew: if one key, such as a default or null customer, holds half the rows, one task processes that entire group while others sit idle, and it may spill or run out of memory. For example, row_number() partitioned by a skewed status column can be far slower than the same query partitioned by customer_id. Trap: a window with no partitionBy puts all rows into a single partition, which Spark warns about, effectively running that step on one core.",
+   "status": "answered"
   },
   {
    "id": "pyspark-025",
@@ -1069,8 +1069,8 @@
    "type": "theory",
    "question": "How do you handle nested structs and arrays in Spark?",
    "hint": "Select struct fields with dot notation, explode arrays into rows when you need one row per element, and be careful that explode drops rows with empty or null arrays unless you use explode_outer.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Handle nested data by keeping the schema explicit and using column expressions rather than flattening everything by hand. Select a struct field with dot notation, such as col(\"address.city\"), or getField, and access array elements by index or with higher-order functions like transform and filter, which operate inside the array without changing the row count. Use explode when you genuinely need one row per array element, for example turning an order's items array into one row per item for aggregation, and posexplode when you also need each element's position. Trap: explode drops rows whose array is empty or null, which silently loses records; use explode_outer when those rows must survive with a null element. Also remember explode multiplies rows, so aggregating after exploding without thinking can double-count order-level amounts. Print the schema with printSchema() first, because most nested-data bugs are really schema misunderstandings.",
+   "status": "answered"
   },
   {
    "id": "pyspark-026",
@@ -1102,8 +1102,8 @@
    "type": "theory",
    "question": "What join hints does Spark support and when do you use them?",
    "hint": "Hints such as BROADCAST, MERGE, SHUFFLE_HASH and SKEW let you override the optimiser's join choice. Use them when you know the data better than the statistics do, and verify the plan changed.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Join hints let you override the optimiser's join strategy when you know the data better than its statistics do. The main ones are BROADCAST, which sends the smaller side to every executor and avoids shuffling the large side; MERGE, which forces a sort-merge join; SHUFFLE_HASH, which shuffles both sides and builds a hash table on one; SHUFFLE_REPLICATE_NL, a replicated nested-loop join for non-equi conditions; and SKEW, which tells Spark a key is skewed so it can split hot partitions. You apply them in SQL, such as SELECT /*+ BROADCAST(dim) */ ..., or with df.hint(\"broadcast\") in DataFrame code. For example, broadcast a dimension you know is a few megabytes even if statistics say otherwise. Trap: a wrong hint can be worse than the default, since broadcasting a table that is actually large can exhaust executor memory, and some hints are ignored when invalid for the join type. Always verify with explain() that the plan actually changed.",
+   "status": "answered"
   },
   {
    "id": "pyspark-029",
@@ -1113,8 +1113,8 @@
    "type": "theory",
    "question": "What timezone pitfalls appear in Spark timestamp handling?",
    "hint": "Spark stores timestamps as instants and displays them in the session timezone, so the same value can look different across environments. Set the session timezone explicitly and store UTC.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "The main pitfall is that Spark timestamps represent an instant in time, stored internally relative to UTC, but are parsed and displayed using the session timezone, spark.sql.session.timeZone. The same stored value can therefore show as different wall-clock times on your laptop, in production, and in a BI tool, and a date filter such as event_time >= '2026-12-31' means midnight in the session timezone, not UTC. Daylight-saving transitions add ambiguity, since a local time may occur twice or not at all. The safe pattern is to store and exchange timestamps in UTC, set the session timezone explicitly rather than inheriting the cluster default, and convert to a local timezone only for display. Trap: functions like from_utc_timestamp and to_utc_timestamp are easy to apply in the wrong direction, shifting data by hours. Also know the difference between timestamp, which is timezone-aware in this sense, and timestamp_ntz, which stores wall-clock time with no timezone conversion.",
+   "status": "answered"
   },
   {
    "id": "pyspark-030",
@@ -1124,8 +1124,8 @@
    "type": "theory",
    "question": "How do you test a Spark transformation?",
    "hint": "Run it on a small local Spark session with hand-built input DataFrames and assert on the collected output. Keep transformations as functions taking and returning DataFrames so they are testable.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Test a Spark transformation by running it on a small local Spark session with tiny hand-built input DataFrames and asserting on the output. Keep transformations as functions that take and return DataFrames, separate from reading and writing, so tests can call them directly without files or a cluster. Build inputs with createDataFrame using an explicit schema, include edge cases such as nulls, empty input, duplicates and boundary dates, then compare results after sorting, since row order is not guaranteed; pyspark.testing.assertDataFrameEqual handles this comparison. Set spark.sql.shuffle.partitions to a small number and fix the session timezone in the test session so tests are fast and deterministic. For example, a deduplication function should be tested with exact duplicates, same-key different-timestamp rows, and a null key. Trap: testing only the happy path with collect() and eyeballing output misses schema changes, so assert on both values and schema, and keep one shared local session per test module for speed.",
+   "status": "answered"
   },
   {
    "id": "pyspark-031",
@@ -1135,8 +1135,8 @@
    "type": "theory",
    "question": "What are jobs, stages and tasks in Spark?",
    "hint": "An action creates a job, shuffles split it into stages, and each stage runs one task per partition. The Spark UI shows this hierarchy, which is where you spot skew and stragglers.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "An action such as count, collect or write creates a job, which Spark splits into stages at shuffle boundaries, and each stage runs as many tasks as there are partitions to process. Within a stage, operations are narrow dependencies: each output partition depends on one input partition, so they can be pipelined together in a single task. A wide dependency, such as groupBy, join or orderBy, forces a shuffle, ending one stage and starting the next, because output partitions need data from many input partitions. Tasks are the unit that actually runs on executor cores, so a stage with 200 partitions can use at most 200 cores at once, and one slow task holds up its whole stage. For example, a filter followed by a groupBy and a count is typically two stages. Trap: reading the Spark UI by job, then stage, then task duration spread is how you spot skew and stragglers; total job time alone tells you almost nothing.",
+   "status": "answered"
   },
   {
    "id": "pyspark-032",
@@ -1146,8 +1146,8 @@
    "type": "theory",
    "question": "How do you reduce the cost of a Spark workload?",
    "hint": "Filter and prune columns early, avoid unnecessary shuffles, right-size partitions and clusters, use spot capacity where safe, and stop idle clusters. Measure with the UI before guessing.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Reduce cost by making Spark scan, shuffle and run less, then right-sizing what remains. Filter early and select only needed columns so predicate pushdown and column pruning cut the bytes read; store data in Parquet or a table format partitioned by the columns queries filter on; and avoid unnecessary shuffles by broadcasting genuinely small tables and not repartitioning without a reason. Fix small-file problems by compacting, since thousands of tiny files waste planning and task overhead, and cache only data that is actually reused. Then size the cluster to the workload: enable autoscaling and automatic termination so idle clusters stop, consider spot capacity for fault-tolerant batch jobs, and tune partition counts so tasks are neither tiny nor spilling. For example, a nightly job reading a full year to process one day should prune to that day's partition. Trap: guessing at configuration before measuring; use the Spark UI to find whether time goes to scanning, shuffling, skew or idle waiting, and fix that first.",
+   "status": "answered"
   },
   {
    "id": "pyspark-033",
@@ -1157,8 +1157,8 @@
    "type": "theory",
    "question": "How do you handle a source adding a new column to files Spark reads?",
    "hint": "With an explicit schema, decide whether to ignore, fail, or adopt the new column, and version the change. Silent schema drift is how downstream reports quietly lose or misread data.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "When a source adds a new column, first decide deliberately whether to ignore it, adopt it, or fail, rather than letting it drift in silently. If you read with an explicit schema, Spark uses that schema, so a new column in Parquet files is simply not selected until you update the schema and downstream code; that protects existing jobs but can hide useful or important data. Reading with mergeSchema true unions the columns across files and fills missing ones with null, which suits evolving datasets but can mask accidental changes and adds a schema-discovery cost. Table formats such as Delta Lake and Iceberg handle this more safely with schema evolution rules and versioning. For example, when a vendor adds a discount column, update the contract, schema, tests and downstream models together, and backfill or null-fill older partitions consciously. Trap: CSV is positional, so a new column inserted in the middle can silently shift values into the wrong fields if you do not read by header name and validate.",
+   "status": "answered"
   },
   {
    "id": "pyspark-034",
@@ -1168,8 +1168,8 @@
    "type": "theory",
    "question": "How do nulls behave in Spark joins and aggregations?",
    "hint": "Null keys do not match in a regular join, and aggregates such as sum and avg ignore nulls. Use null-safe equality when null should match null, and count nulls explicitly when checking quality.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Nulls never match each other in a regular join, because null means unknown, so rows with a null join key are dropped by an inner join and left unmatched by an outer join, even when both sides have nulls. When null should match null, use the null-safe equality operator <=>, or IS NOT DISTINCT FROM in SQL. In aggregations, sum, avg, min and max ignore null values; count(*) counts all rows while count(column) counts only non-null values, and sum over only nulls returns null, not zero. Grouping treats all nulls as one group, so a groupBy key can produce a null group that is easy to overlook. For example, an average order value silently excludes rows with null amounts, which can flatter the metric if nulls mean missing data. Trap: assuming null behaves like zero or an empty string; count nulls explicitly with count_if(col.isNull()) when checking data quality, and decide per column whether nulls should be filtered, filled or kept.",
+   "status": "answered"
   },
   {
    "id": "pyspark-035",
@@ -1179,8 +1179,8 @@
    "type": "theory",
    "question": "What do overwrite, append and dynamic partition overwrite modes do?",
    "hint": "Append adds files, overwrite replaces the whole table or path, and dynamic partition overwrite replaces only partitions present in the new data. Choosing wrong can delete history or duplicate rows.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Append adds new files without touching existing data, overwrite replaces the whole table or path, and dynamic partition overwrite replaces only the partitions that are present in the new data, leaving other partitions untouched. Dynamic mode is enabled with spark.sql.sources.partitionOverwriteMode set to dynamic and is the standard pattern for reprocessing one day of a date-partitioned table: writing 2026-12-31 replaces that partition only, whereas static overwrite would delete every partition first, including history you did not rewrite. Append is right for genuinely new data but duplicates rows if a job is retried after a partial success, so idempotent reruns usually need overwrite of the affected partitions instead. For example, a daily load that may be rerun should dynamically overwrite its date partition. Trap: dynamic overwrite only replaces partitions present in the incoming data, so if the rerun produces zero rows for a partition that previously had bad data, the stale partition survives unless you delete it explicitly.",
+   "status": "answered"
   },
   {
    "id": "pyspark-036",
@@ -1190,8 +1190,8 @@
    "type": "theory",
    "question": "A Spark job got slower after data grew. How do you investigate?",
    "hint": "Check the Spark UI for skew, spill, shuffle size and task time spread, then compare input volume and partition counts. Fix the dominant stage first instead of randomly changing configuration.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Start from evidence in the Spark UI, not from configuration guesses: compare the slow run with an earlier good run and find which stage dominates the extra time. In that stage, check the spread of task durations, shuffle read and write sizes, spill to disk, garbage-collection time, and input records per task. A median task of seconds with a maximum of many minutes points to data skew, often a hot join or groupBy key that grew with the data. Uniformly slow tasks with heavy spill suggest partitions are now too large or executor memory is undersized, while a huge number of tiny tasks suggests small files or over-partitioning. Also check whether a join stopped broadcasting because the small side crossed the broadcast threshold, and whether input volume or file count changed more than expected. For example, one customer key doubling can make a single task the bottleneck while total data grew only slightly. Trap: adding executors does not fix skew, because the hot partition still runs on one core; fix the dominant stage first, then re-measure.",
+   "status": "answered"
   },
   {
    "id": "databricks-001",
@@ -1344,8 +1344,8 @@
    "type": "theory",
    "question": "What is the difference between a shallow clone and a deep clone?",
    "hint": "A shallow clone copies only the log metadata and references the same data files, so it is fast and cheap for testing. A deep clone copies the data too, giving a fully independent table.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A shallow clone copies only Delta metadata and points at the same data files as the source, while a deep clone copies the data files as well and creates a fully independent table. Because a shallow clone does not duplicate Parquet files, it is created quickly and uses little extra storage, which makes it useful for testing, development copies, and experimenting with changes without touching production data. The trade-off is dependence: if the source files are vacuumed or deleted, the shallow clone can break, so retention settings matter. A deep clone is slower and costs more storage, but it survives changes to the source and suits backups, migrations, or handing a table to another team. Both preserve schema, partitioning, and table properties, and both can clone a specific version or timestamp. Choose shallow for short-lived work and deep when independence matters more than speed.",
+   "status": "answered"
   },
   {
    "id": "databricks-015",
@@ -1366,8 +1366,8 @@
    "type": "theory",
    "question": "How do Databricks Workflows orchestrate a pipeline?",
    "hint": "A workflow is a DAG of tasks with dependencies, schedules, retries and alerts. Each task can run a notebook, script, SQL or pipeline on its own compute.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Databricks Workflows orchestrate a pipeline as a directed acyclic graph of tasks, where each task runs only after its dependencies succeed. A task can run a notebook, a Python script or wheel, a SQL query, a dbt project, or a Lakeflow Declarative Pipeline, and different tasks can use different compute, such as job clusters, serverless compute, or a SQL warehouse. You define schedules or triggers, pass parameters between tasks, set retries and timeouts per task, and configure email or webhook alerts on failure or success. Conditional logic and for-each loops let a workflow branch or fan out over a list of inputs. Because the whole graph, its runs, and task logs are visible in one place, failures are easy to locate and rerun from the failed task. In short, Workflows replace fragile chains of scheduled notebooks with a managed, observable pipeline definition.",
+   "status": "answered"
   },
   {
    "id": "databricks-017",
@@ -1388,8 +1388,8 @@
    "type": "theory",
    "question": "What is Photon and when does it help?",
    "hint": "Photon is a vectorised execution engine that speeds up SQL and DataFrame workloads, especially scans, joins and aggregations. It costs more per unit, so measure whether the speedup pays for itself.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Photon is Databricks' vectorized execution engine for SQL and DataFrame workloads, written to process data in batches using modern CPU instructions instead of row by row. It helps most on scan-heavy queries, joins, aggregations, and string or decimal operations over Delta tables, and it is the default engine on SQL warehouses. It also accelerates some Delta operations such as MERGE, UPDATE, and DELETE. Photon is not magic for every job: workloads dominated by Python UDFs, external API calls, or tiny data volumes may see little gain, because the bottleneck sits outside the engine. Photon compute is billed at a higher rate than non-Photon compute, so the right test is total cost and runtime on your own workload, not the headline speed claim. Enable it, benchmark representative queries, and keep it where the time saved clearly outweighs the higher unit cost.",
+   "status": "answered"
   },
   {
    "id": "databricks-019",
@@ -1399,8 +1399,8 @@
    "type": "theory",
    "question": "When do you use a SQL warehouse instead of a cluster?",
    "hint": "SQL warehouses serve BI and ad-hoc SQL with concurrency handling and serverless scaling. Clusters suit notebooks, Spark code and machine learning workloads.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Use a SQL warehouse when the workload is SQL for dashboards, BI tools, and ad-hoc analysis, and use a cluster when you need Spark code, notebooks, or machine learning. SQL warehouses are optimized for concurrent SQL users: they queue and scale clusters automatically, support serverless startup, cache results, and enforce Unity Catalog permissions for BI access. Analysts connect through JDBC, ODBC, or the Databricks SQL editor without managing Spark configuration. All-purpose and job clusters, by contrast, run Python, Scala, R, and SQL, support libraries and custom Spark settings, and suit ETL development, data science, and streaming. Running BI queries on a shared all-purpose cluster usually gives worse concurrency and governance. A practical split is clusters or serverless jobs for building tables, and a SQL warehouse for serving them to people and dashboards.",
+   "status": "answered"
   },
   {
    "id": "databricks-020",
@@ -1421,8 +1421,8 @@
    "type": "theory",
    "question": "How do external locations and storage credentials work in Unity Catalog?",
    "hint": "A storage credential holds the cloud identity, and an external location pairs it with a storage path that can be granted to users. This avoids embedding access keys in notebooks or cluster configs.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "In Unity Catalog, a storage credential stores the cloud identity used to reach external storage, and an external location pairs that credential with a specific storage path that administrators can grant to users. On AWS, the credential typically wraps an IAM role that Databricks assumes; on Azure it may use a managed identity or service principal. An external location then points to a bucket or container prefix, such as an S3 path, and you grant privileges like READ FILES or CREATE EXTERNAL TABLE on that location rather than handing out cloud keys. This separation means notebooks and cluster configs never contain access keys, access can be revoked centrally, and every use is auditable through Unity Catalog lineage and audit logs. External tables and volumes created under the location inherit this governed path. The pattern gives data teams self-service access to approved storage while platform teams keep control of the underlying cloud identity.",
+   "status": "answered"
   },
   {
    "id": "databricks-022",
@@ -1432,8 +1432,8 @@
    "type": "theory",
    "question": "How do row filters and column masks protect sensitive data?",
    "hint": "Row filters restrict which rows a user sees and column masks transform sensitive values, both defined as functions attached to the table. Enforcement happens at query time for every reader.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Row filters and column masks protect sensitive data inside Unity Catalog by applying rules at query time, so every reader sees only what they are allowed to see. A row filter is a function attached to a table that returns true or false for each row based on the current user, for example limiting a regional manager to rows for their region. A column mask is a function applied to a specific column that transforms its value, such as showing only the last four digits of an account number or returning null for users outside a group. Because enforcement happens in the platform rather than in each dashboard or notebook, the same table can be shared safely across teams without maintaining separate copies. Owners must test the functions carefully, since a wrong condition can hide data from legitimate users or expose it. Used well, they replace fragile view-per-audience workarounds.",
+   "status": "answered"
   },
   {
    "id": "databricks-023",
@@ -1443,8 +1443,8 @@
    "type": "theory",
    "question": "What is Delta Sharing used for?",
    "hint": "It shares live Delta tables with recipients outside your workspace or cloud without copying data. Recipients query the shared tables with open clients while you keep control and can revoke access.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Delta Sharing is used to share live Delta tables with recipients outside your workspace, account, or cloud without copying the data. The provider creates a share containing tables, views, or volumes, adds recipients, and the recipient queries the shared data with their own compute using open connectors for tools such as Spark, pandas, or BI products. Because recipients read the current version of the table directly from the provider's storage, there are no stale file extracts to reconcile and no duplicate storage to pay for. The provider keeps control: access can be revoked, usage is auditable, and row or column restrictions can be applied through shared views. It fits partner data exchange, sharing reference data with customers, and cross-cloud collaboration where copying files would be slow and hard to govern. Recipients need only a sharing credential or a Databricks workspace, depending on the sharing model chosen.",
+   "status": "answered"
   },
   {
    "id": "databricks-024",
@@ -1454,8 +1454,8 @@
    "type": "theory",
    "question": "What are deletion vectors in Delta Lake?",
    "hint": "They mark rows as deleted in a side file instead of rewriting whole Parquet files, making updates and deletes much faster. A later OPTIMIZE physically removes the marked rows.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Deletion vectors are a Delta Lake feature that records which rows in a Parquet file are deleted, instead of rewriting the whole file when a few rows change. When you run an UPDATE, DELETE, or MERGE, Delta writes a small deletion vector file marking the affected row positions, and readers skip those rows when scanning. This makes row-level changes much faster, especially on large files where only a small fraction of rows is touched, and it reduces write amplification. The trade-off is that deleted data still physically exists in the original files until maintenance runs, so reads carry a small extra cost and storage is not reclaimed immediately. Running OPTIMIZE rewrites files and physically removes the marked rows. Deletion vectors require a compatible Delta protocol version and reader support, so check that downstream tools understand them before enabling the feature on shared tables.",
+   "status": "answered"
   },
   {
    "id": "databricks-025",
@@ -1465,8 +1465,8 @@
    "type": "theory",
    "question": "What is predictive optimisation?",
    "hint": "The platform automatically runs maintenance such as OPTIMIZE and VACUUM on Unity Catalog tables based on usage. It removes manual scheduling, though you still choose clustering keys and retention.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Predictive optimisation is Databricks' automatic table maintenance for Unity Catalog managed tables, where the platform decides when to run OPTIMIZE, VACUUM, and ANALYZE based on how the table is actually used. Instead of engineers scheduling maintenance jobs for every table and guessing frequencies, Databricks monitors write patterns and query activity and runs the operations on serverless compute when they will help. This keeps file sizes healthy, removes stale files, and refreshes statistics for the query optimizer without manual effort. It applies to managed Delta tables in Unity Catalog, not to external tables you manage yourself. You still own the decisions automation cannot make: clustering keys, data retention requirements, and whether a table's access pattern suits liquid clustering. Predictive optimisation removes routine toil, but it does not replace good table design or monitoring of query performance and storage growth.",
+   "status": "answered"
   },
   {
    "id": "databricks-026",
@@ -1476,8 +1476,8 @@
    "type": "theory",
    "question": "Which constraints does Delta support and which are only informational?",
    "hint": "Delta enforces NOT NULL and CHECK constraints. Primary and foreign keys in Unity Catalog are informational, helping optimisers and lineage but not rejecting bad writes, so validate keys yourself.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Delta Lake enforces NOT NULL and CHECK constraints on write, while primary key and foreign key constraints in Unity Catalog are informational only. A NOT NULL constraint rejects rows with nulls in that column, and a CHECK constraint rejects rows that fail a boolean expression, such as requiring an amount to be positive. These are real guardrails: a violating write fails rather than silently landing bad data. Primary and foreign keys, by contrast, document relationships between tables; the optimizer can use them for better query plans, and they help lineage and data modeling tools, but Delta does not verify uniqueness or referential integrity when data is written. That means duplicate keys or orphan foreign keys can still enter the table. If key integrity matters, validate it in your pipeline with deduplication, MERGE logic, and data quality checks, and treat the declared keys as documentation rather than enforcement.",
+   "status": "answered"
   },
   {
    "id": "databricks-027",
@@ -1498,8 +1498,8 @@
    "type": "theory",
    "question": "What are Auto Loader schema hints and the rescued data column?",
    "hint": "Schema hints pin types for columns inference might guess wrong. The rescued data column captures fields that do not match the schema instead of dropping them or failing the load.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Auto Loader schema hints let you pin the type of specific columns during schema inference, and the rescued data column captures fields that do not match the expected schema instead of dropping them or failing the load. Inference guesses types from sampled files, so a column that looks like an integer in early files might later contain decimals or strings; a hint such as declaring it as a string or timestamp prevents painful schema conflicts. When new columns appear or values cannot be parsed into the declared schema, Auto Loader places the unexpected data as JSON in the rescued data column, so the row still lands and nothing is silently lost. Engineers can later inspect rescued data, fix the schema, and backfill the affected fields. Together, hints and rescued data make streaming ingestion from files resilient to the messy schema drift that real source systems produce.",
+   "status": "answered"
   },
   {
    "id": "databricks-029",
@@ -1520,8 +1520,8 @@
    "type": "theory",
    "question": "How should code be managed for Databricks jobs?",
    "hint": "Keep notebooks and scripts in Git folders or a repo, deploy through CI, and parameterise jobs instead of editing production notebooks by hand. That gives review, history and rollback.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Databricks code should live in Git, be reviewed like any other software, and be deployed to jobs through automation rather than edited by hand in production. Use Git Folders to sync a repository into the workspace for development, or package code as Python wheels and scripts stored in version control. Jobs should reference the deployed code with parameters for environment-specific values such as catalog names, paths, and dates, instead of hard-coding them in notebooks. A CI pipeline can run tests, linting, and validation on every pull request, and deployment tooling such as Databricks Asset Bundles can promote job definitions between development and production workspaces consistently. This gives you history, rollback, and an audit trail of who changed what. Editing a production notebook directly breaks all of that: changes are untested, unreviewed, and impossible to reproduce when something goes wrong at 2 a.m.",
+   "status": "answered"
   },
   {
    "id": "databricks-031",
@@ -1531,8 +1531,8 @@
    "type": "theory",
    "question": "How do you handle secrets in Databricks?",
    "hint": "Store them in secret scopes backed by a cloud secret manager and reference them at runtime. Never hard-code keys in notebooks, and prefer Unity Catalog credentials for storage access.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Secrets in Databricks belong in secret scopes, never hard-coded in notebooks, job parameters, or cluster configuration. A secret scope can be backed by Databricks itself or by a cloud secret manager such as AWS Secrets Manager or Azure Key Vault, and code retrieves values at runtime through the secrets utility, with the value redacted from notebook output and logs. Access to a scope is controlled with permissions, so only the jobs and users that need a credential can read it. For storage access specifically, prefer Unity Catalog storage credentials and external locations over access keys entirely, because the platform then manages the cloud identity centrally. Rotate secrets regularly, use separate scopes per environment, and audit who reads them. If a key ever appears in Git history or a shared notebook, treat it as compromised and rotate it immediately rather than just deleting the line.",
+   "status": "answered"
   },
   {
    "id": "databricks-032",
@@ -1542,8 +1542,8 @@
    "type": "theory",
    "question": "A Delta query is slow despite clustering. What do you check?",
    "hint": "Check file sizes and counts, whether OPTIMIZE actually ran, data skipping statistics, join skew, and whether filters match the clustering keys. Also verify the query is not scanning bronze when silver exists.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "When a Delta query is slow despite clustering, first check whether clustering is actually helping: confirm OPTIMIZE has run recently, inspect file counts and sizes for many small files, and verify that query filters match the clustering keys, because clustering on columns nobody filters by does nothing. Next, check data skipping: statistics are collected on the leading columns, so filters on columns without statistics still scan everything. Look at the query plan and Spark UI for join skew, where a few keys dominate and one task runs far longer than the rest, and for expensive shuffles or spills to disk. Also confirm the query reads the right table; scanning a raw bronze table when a curated silver table exists is a common and expensive mistake. Finally, check compute sizing and concurrency, since an undersized warehouse makes even a well-clustered table look slow.",
+   "status": "answered"
   },
   {
    "id": "databricks-033",
@@ -1553,8 +1553,8 @@
    "type": "theory",
    "question": "What is involved in migrating from Hive metastore to Unity Catalog?",
    "hint": "Inventory tables, create catalogs and external locations, upgrade tables with the migration tooling, re-grant permissions, and update code references. Test access control carefully because grants do not carry over automatically.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Migrating from the Hive metastore to Unity Catalog involves inventorying existing tables and views, setting up catalogs, schemas, storage credentials, and external locations, then upgrading tables and re-granting permissions under the new model. Databricks provides upgrade tooling that can convert Hive tables in place or sync them, but grants do not carry over automatically, so access control must be redesigned around catalogs and groups rather than copied blindly. Code references change from two-part names to three-part catalog.schema.table names, and jobs, dashboards, and external tools must be updated and tested. Compute must use Unity Catalog compatible access modes, and features relying on the old metastore, such as certain table ACLs, need replacements. A safe approach is to migrate one domain at a time, validate row counts and permissions with real users, and keep the old tables available until downstream consumers confirm the switch.",
+   "status": "answered"
   },
   {
    "id": "databricks-034",
@@ -1564,8 +1564,8 @@
    "type": "theory",
    "question": "What are generated columns and identity columns in Delta?",
    "hint": "Generated columns compute their value from other columns, often for partitioning by date. Identity columns auto-generate unique ids, though values are not guaranteed gapless or ordered.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Generated columns compute their value automatically from other columns in the same row, while identity columns auto-generate a unique numeric id for each inserted row. A common generated column derives a date from a timestamp, which makes partitioning or clustering by day easy without asking writers to supply it, and Delta guarantees the value always matches the expression. Identity columns come in two forms: generated always, where the system assigns values and rejects user-supplied ones, and generated by default, where writers may provide their own value. Identity values are unique but not guaranteed to be gapless, sequential without holes, or ordered by insertion time, so they suit surrogate keys, not business numbering. Both features reduce boilerplate and inconsistency in pipelines, but generated column expressions must be deterministic, and changing them later requires care because existing data was written under the old definition.",
+   "status": "answered"
   },
   {
    "id": "databricks-035",
@@ -1575,8 +1575,8 @@
    "type": "theory",
    "question": "What is the difference between single-user and shared access mode clusters?",
    "hint": "Single-user clusters run as one identity with full language support, while shared clusters enforce Unity Catalog governance for multiple users with some feature limits. Choose based on governance needs.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Single-user access mode runs a cluster as one identity with full language and feature support, while shared access mode lets multiple users share a cluster with Unity Catalog governance enforced between them. Single-user clusters support Python, Scala, R, and SQL, allow features such as RDD APIs and custom libraries, and are the right choice for machine learning, complex Spark code, and workloads needing unrestricted APIs. Shared clusters isolate users from each other, enforce table permissions and row or column security, and prevent one user from seeing another's data or credentials, but they restrict some APIs, such as RDDs and certain UDF patterns, for security. Serverless compute follows the shared model. Choose shared mode for collaborative SQL and governed analytics where many users touch the same compute, and single-user where a workload needs full Spark power. Unity Catalog requires one of these modes; legacy no-isolation clusters bypass its governance.",
+   "status": "answered"
   },
   {
    "id": "databricks-036",
@@ -1586,8 +1586,8 @@
    "type": "theory",
    "question": "Why are production pipelines better as scripts or jobs than interactive notebooks?",
    "hint": "Scripts are testable, versioned and parameterised, and jobs give scheduling, retries and alerting. Interactive notebooks depend on cell order and a human pressing run.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Production pipelines work better as versioned scripts run by scheduled jobs than as interactive notebooks a person runs cell by cell. Scripts can be unit tested, linted, reviewed in pull requests, and parameterized for different environments and dates, while notebooks encourage hidden state: cells run out of order, variables left from earlier experiments, and outputs nobody can reproduce. Jobs add scheduling, retries, timeouts, alerting, and run history, so failures surface automatically instead of waiting for someone to notice stale data. Notebooks remain excellent for exploration, prototyping, and analysis, and a notebook can be a job task, but the production version should be treated like code: stored in Git, parameterized, and free of manual steps. The practical test is simple: if the author is on leave and the pipeline fails, can anyone rerun it safely from the job definition alone? Scripts and jobs make that answer yes.",
+   "status": "answered"
   },
   {
    "id": "aws-001",
@@ -1696,8 +1696,8 @@
    "type": "theory",
    "question": "What limits make Lambda unsuitable for large ETL?",
    "hint": "Execution time, memory and ephemeral storage caps, plus no shuffle between invocations. It fits lightweight per-file or per-event processing, not big joins or aggregations.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Lambda is unsuitable for large ETL because each invocation is capped in execution time, memory, and temporary storage, and invocations cannot shuffle data between themselves. A function runs for at most fifteen minutes, with memory up to about ten gigabytes and a limited ephemeral disk, so a big join, aggregation, or sort simply does not fit. There is also no coordinated distributed execution: Lambda scales by running many independent copies, which is perfect for processing one file or one event at a time but wrong for workloads needing data exchange across workers. Lambda fits lightweight tasks such as validating an incoming file, converting a small object, triggering a Glue job, or enriching individual records in a stream. For heavy transformation, use Glue, EMR, or Athena, and let Lambda act as the glue that reacts to events and starts the real processing engine.",
+   "status": "answered"
   },
   {
    "id": "aws-011",
@@ -1718,8 +1718,8 @@
    "type": "theory",
    "question": "How do EventBridge and S3 event notifications trigger pipelines?",
    "hint": "S3 can emit object-created events that start a Lambda, Step Function or Glue job, so processing reacts to file arrival. Design for duplicate events, because delivery is at-least-once.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "S3 event notifications and EventBridge trigger pipelines by reacting to object creation instead of polling on a schedule. When a file lands in a bucket, S3 can publish an event directly to Lambda, SQS, or SNS, or route it through EventBridge, where rules can filter by bucket, prefix, and suffix and target Step Functions, Glue workflows, ECS tasks, or other services. EventBridge is usually preferred because it supports richer filtering, multiple targets, archiving, and replay of events. The key design constraint is at-least-once delivery: the same event may arrive twice, events can arrive out of order, and a partially uploaded file must not be processed early, so handlers should be idempotent, check object metadata, and use a manifest or completion marker where files arrive in sets. Done well, event-driven ingestion cuts latency from hours to minutes and removes idle polling jobs.",
+   "status": "answered"
   },
   {
    "id": "aws-013",
@@ -1729,8 +1729,8 @@
    "type": "theory",
    "question": "What roles do SQS and SNS play in data pipelines?",
    "hint": "SQS queues work items with visibility timeouts and dead-letter queues for poison messages. SNS fans one event out to many subscribers. Together they decouple producers from consumers.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "SQS and SNS decouple pipeline components: SQS queues work items for consumers to process at their own pace, while SNS fans one event out to many subscribers at once. With SQS, a producer drops a message describing work, such as a file to process, and workers pull messages, process them, and delete them; the visibility timeout hides a message while it is being handled, and a dead-letter queue captures poison messages that repeatedly fail so they can be inspected instead of blocking the queue. SNS is publish-subscribe: one topic can notify Lambda functions, SQS queues, HTTP endpoints, and email simultaneously, which suits alerting several systems that new data has arrived. Combining them, SNS to SQS fan-out, gives each consumer its own durable queue. Together they absorb bursts, survive consumer downtime, and keep producers from needing to know who consumes their output.",
+   "status": "answered"
   },
   {
    "id": "aws-014",
@@ -1740,8 +1740,8 @@
    "type": "theory",
    "question": "Why use VPC endpoints for S3 and other AWS services?",
    "hint": "Gateway and interface endpoints keep traffic on the AWS network instead of the public internet, improving security and sometimes cost. They also let private subnets reach services without a NAT gateway.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "VPC endpoints keep traffic between your VPC and AWS services on the AWS network instead of sending it over the public internet. Gateway endpoints for S3 and DynamoDB are route-table entries that let private subnets reach those services without a NAT gateway or internet gateway, which improves security and can remove NAT data-processing costs for heavy S3 traffic. Interface endpoints, powered by PrivateLink, place private IP addresses inside your subnets for services such as Glue, Secrets Manager, STS, and CloudWatch Logs, so jobs in fully private subnets can still call AWS APIs. Endpoint policies can further restrict which buckets or actions are reachable through the endpoint, adding a network-level guardrail beyond IAM. For data pipelines, endpoints are often the difference between a private EMR or Glue job working at all and failing to reach S3 or a secrets store. They cost money per interface endpoint, so deploy them deliberately per service and availability zone.",
+   "status": "answered"
   },
   {
    "id": "aws-015",
@@ -1751,8 +1751,8 @@
    "type": "theory",
    "question": "How do you encrypt data at rest and in transit on AWS?",
    "hint": "Use KMS-managed encryption for S3, EBS and databases, enforce TLS for connections, and control key policies tightly. Bucket policies can deny unencrypted uploads.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Encrypt data at rest with KMS-managed keys and data in transit with TLS, and enforce both with policy so it cannot be skipped. For S3, enable default bucket encryption with SSE-KMS, use bucket policies that deny uploads without the expected encryption, and apply the same pattern to EBS volumes, RDS, Redshift, and Glue catalog and job storage. Customer-managed KMS keys give you control over key policies, rotation, and audit through CloudTrail, which matters when different teams must not decrypt each other's data. In transit, require TLS 1.2 or higher on API calls, database connections, and load balancers, and deny non-TLS requests in bucket and resource policies. Remember that encryption only helps if key access is tightly scoped: a broadly shared KMS key quietly undoes the protection. Test that jobs still work after enforcing policies, because a deny rule can break writers that were uploading unencrypted objects.",
+   "status": "answered"
   },
   {
    "id": "aws-016",
@@ -1762,8 +1762,8 @@
    "type": "theory",
    "question": "What does Lake Formation add over plain IAM and S3 policies?",
    "hint": "It provides table, column and row-level permissions over the Glue catalog, granted centrally instead of per-bucket policies. That makes fine-grained sharing across teams manageable.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Lake Formation adds fine-grained, centrally managed permissions over the Glue Data Catalog that plain IAM and S3 bucket policies cannot express. IAM and bucket policies control access to buckets and prefixes, which forces an awkward choice between giving a team a whole dataset or maintaining many prefix-level policies. Lake Formation lets administrators grant SELECT on specific tables, columns, or rows filtered by conditions, and it enforces those grants consistently across Athena, Redshift Spectrum, Glue, and EMR. It also supports tag-based access control, so permissions can follow classifications such as sensitivity level instead of being set table by table, and it provides cross-account sharing of catalog resources. Underneath, Lake Formation vends temporary credentials scoped to the granted data, so users never need direct S3 access. The result is database-style governance over lake data, which makes sharing curated datasets across teams practical without copying data or loosening bucket policies.",
+   "status": "answered"
   },
   {
    "id": "aws-017",
@@ -1784,8 +1784,8 @@
    "type": "theory",
    "question": "What is Redshift Spectrum used for?",
    "hint": "It queries data in S3 directly from Redshift, joining lake data with warehouse tables. It suits cold or rarely queried data you do not want to load into the warehouse.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Redshift Spectrum queries data stored in S3 directly from Amazon Redshift, so you can join lake data with warehouse tables in a single SQL statement without loading everything first. Spectrum uses the Glue Data Catalog to find external tables and pushes filtering and aggregation down to a fleet of Spectrum nodes that scan the S3 data, returning only the reduced result to the Redshift cluster. It suits cold, historical, or rarely queried data that would be wasteful to store in the warehouse, as well as joining fresh lake data against curated warehouse dimensions. Performance depends heavily on file format and partitioning: Parquet files partitioned by common filter columns scan far less data than raw CSV. Spectrum is not a replacement for loading hot data into Redshift, where distribution and sort keys give faster repeated queries. Used for the long tail of data, it extends the warehouse without extending its storage bill.",
+   "status": "answered"
   },
   {
    "id": "aws-019",
@@ -1817,8 +1817,8 @@
    "type": "theory",
    "question": "How do you move files from external partners into S3 reliably?",
    "hint": "Use Transfer Family for SFTP partners, DataSync for bulk moves, or presigned URLs for uploads, with checksums and a manifest. Land files in a raw prefix and process from there.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Move partner files into S3 through a managed transfer path with integrity checks, landing them in a raw prefix before any processing touches them. For partners who speak SFTP, FTPS, or FTP, AWS Transfer Family provides managed endpoints backed directly by S3, with per-partner users and home directories. For bulk migration from on-premises storage, DataSync handles scheduling, verification, and bandwidth control. For application uploads, presigned URLs let a partner upload to a specific key for a limited time without AWS credentials. Whichever path you choose, require checksums or a manifest listing expected files and sizes, write to a landing prefix partitioned by partner and date, and trigger validation before promotion, because a half-uploaded file looks identical to a complete one. Keep the raw copy immutable so any downstream bug can be fixed by reprocessing from the original delivery.",
+   "status": "answered"
   },
   {
    "id": "aws-022",
@@ -1828,8 +1828,8 @@
    "type": "theory",
    "question": "Why not run analytics directly on a production RDS database?",
    "hint": "Analytical scans compete with transactional traffic and can slow the application. Replicate to a warehouse or lake through CDC or snapshots and query there instead.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Analytics should not run directly on a production RDS database because heavy analytical scans compete with transactional traffic for CPU, memory, and I/O, and can slow down or lock the application the business depends on. A single poorly written reporting query joining large tables can saturate the instance, inflate replica lag, and turn a dashboard refresh into a customer-facing incident. Production schemas are also normalized for writes, not for analysis, so queries become complex and slow. The standard pattern is to replicate data out: use AWS DMS or native change data capture to stream changes into S3 or Redshift, or take snapshots and export them for batch analysis. A read replica can absorb light reporting, but it still shares the transactional schema and can lag under load. Separating analytical workloads protects the application and lets each system be sized and tuned for its own job.",
+   "status": "answered"
   },
   {
    "id": "aws-023",
@@ -1839,8 +1839,8 @@
    "type": "theory",
    "question": "When does OpenSearch fit a data architecture?",
    "hint": "For full-text search, log analytics and low-latency aggregations over semi-structured data. It complements a lake or warehouse rather than replacing it for large analytical joins.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "OpenSearch fits a data architecture when you need full-text search, log analytics, or low-latency aggregations over semi-structured data. It indexes documents so users can search text, filter by fields, and compute aggregations in near real time, which powers application search boxes, observability dashboards over logs and traces, and security analytics. Data typically flows in from Kinesis, Kafka, or Lambda, with the lake or warehouse remaining the system of record. OpenSearch is not a warehouse replacement: large joins across datasets are weak, storage is relatively expensive because of indexing and replication, and schema changes need index management. Retention is usually shorter than in S3, with older data rolled off to cheaper storage or deleted. The healthy pattern is complementary: keep complete history in the lake for analysis and compliance, and index the hot, searchable slice in OpenSearch for interactive queries.",
+   "status": "answered"
   },
   {
    "id": "aws-024",
@@ -1850,8 +1850,8 @@
    "type": "theory",
    "question": "Where does QuickSight fit, and what is SPICE?",
    "hint": "QuickSight is the BI layer for dashboards over Athena, Redshift or S3 data. SPICE is its in-memory engine that caches datasets for fast dashboard queries.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "QuickSight is AWS's business intelligence layer for building dashboards over data in Athena, Redshift, S3, RDS, and other sources, aimed at analysts and business users rather than engineers. SPICE, its in-memory calculation engine, imports and caches dataset extracts so dashboard queries return quickly without hitting the source database on every interaction. That makes dashboards responsive and reduces load on warehouses, at the cost of data freshness being bounded by the SPICE refresh schedule. For data that must be current, QuickSight can query sources directly instead, trading speed for freshness. Row-level security can restrict which rows each user or group sees in a dataset. In a typical architecture, pipelines land curated tables in the lake or warehouse, and QuickSight sits on top as the presentation layer, with SPICE used for stable, frequently viewed dashboards and direct query reserved for operational views.",
+   "status": "answered"
   },
   {
    "id": "aws-025",
@@ -1861,8 +1861,8 @@
    "type": "theory",
    "question": "How do you monitor a pipeline on AWS?",
    "hint": "Emit structured logs to CloudWatch, alarm on failures, duration and data freshness, and track business metrics like row counts. Alert on missing data, not only on job errors.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Monitor an AWS pipeline on three levels: whether jobs ran, whether they ran on time, and whether the data itself is correct. Send structured logs from Glue, Lambda, EMR, and Step Functions to CloudWatch Logs, and create alarms on job failures, error rates, duration anomalies, and throttles, routed to SNS or your incident tool. Track freshness explicitly with a heartbeat metric or a check that the latest partition timestamp is within its expected window, because the most damaging failure is a pipeline that succeeds while producing stale or empty data. Emit business metrics such as row counts, null rates, and rejected records as custom CloudWatch metrics and alarm on sudden changes. Use dashboards that show the whole chain, not just individual jobs, and test alerts by deliberately failing a run. Monitoring that only reports job errors will miss silent data problems every time.",
+   "status": "answered"
   },
   {
    "id": "aws-026",
@@ -1872,8 +1872,8 @@
    "type": "theory",
    "question": "What do S3 versioning and Object Lock protect against?",
    "hint": "Versioning keeps previous object versions so overwrites and deletes are recoverable. Object Lock makes objects immutable for a retention period, protecting against ransomware and accidental deletion.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "S3 versioning keeps a history of every object version so overwrites and deletes are recoverable, while Object Lock makes objects immutable for a defined retention period. With versioning enabled, deleting an object only adds a delete marker and the previous versions remain retrievable, which protects against accidental overwrites, buggy jobs writing bad data over good data, and some ransomware scenarios. Versioning also underpins replication and lifecycle rules that expire old versions to control cost. Object Lock, which requires versioning, prevents an object version from being deleted or overwritten until its retention date passes, in governance mode for most users or compliance mode where even the root user cannot remove it early. That satisfies regulatory write-once requirements and hardens backups against malicious deletion. Together they turn S3 from simple storage into a recoverable, auditable record, provided lifecycle policies manage the extra versions.",
+   "status": "answered"
   },
   {
    "id": "aws-027",
@@ -1883,8 +1883,8 @@
    "type": "theory",
    "question": "How do you convert CSV to Parquet with Athena CTAS?",
    "hint": "Create a table as select from the CSV table, specifying Parquet format and partitioning. It is a quick way to build a curated dataset without running a Spark job.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Athena CTAS converts CSV to Parquet by creating a new table from a SELECT over the CSV table, specifying Parquet as the output format and, ideally, partitioning by a common filter column. You first define an external table over the CSV files in the Glue catalog, then run CREATE TABLE AS SELECT with format and partition properties, casting columns to proper types and filtering out bad rows in the query. Athena writes partitioned Parquet files to the target S3 location and registers the new table, ready for fast, cheap queries that scan only needed columns and partitions. It is a quick way to build a curated dataset without provisioning Spark, and it suits one-off conversions and scheduled lightweight transforms. Watch the limitations: CTAS has partition count limits, the output layout is Athena-controlled, and repeated incremental loads need care to avoid duplicates. For complex or very large transforms, Glue or EMR remains the better tool.",
+   "status": "answered"
   },
   {
    "id": "aws-028",
@@ -1894,8 +1894,8 @@
    "type": "theory",
    "question": "What is partition projection in Athena?",
    "hint": "Athena computes partition locations from a defined pattern instead of listing them from the catalog, speeding queries over many date partitions. It needs predictable partition values.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Partition projection lets Athena compute where partitions live from a defined pattern instead of looking them up in the Glue Data Catalog. Normally Athena must fetch partition metadata from the catalog before querying, and with hundreds of thousands of date partitions that lookup becomes slow and can hit catalog limits. With projection, you declare the partition column type and range, such as dates from a start date to now in a given format, plus the S3 path template, and Athena generates the partition locations mathematically at query time. Queries over highly partitioned data start faster and new partitions need no crawler or ALTER TABLE registration. The requirement is predictability: partition values must follow the declared pattern exactly, or Athena will look in the wrong place and return nothing. Projection suits regular date or integer partitioning on large tables, while irregular layouts still belong in the catalog.",
+   "status": "answered"
   },
   {
    "id": "aws-029",
@@ -1916,8 +1916,8 @@
    "type": "theory",
    "question": "Why do many small files in S3 cost money beyond storage?",
    "hint": "Each file adds request charges, listing overhead and per-file processing in query engines. Compaction into larger files cuts both request cost and query time.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Many small files in S3 cost money well beyond their storage because every file adds request charges, listing overhead, and per-file work in query engines. Athena, Spark, and Glue must open, read metadata from, and schedule tasks for each file, so a dataset split into millions of tiny objects runs slowly and can overwhelm driver memory during listing. S3 request pricing means GET and LIST calls across all those files add up, and lifecycle transitions and replication also operate per object. Small files usually come from streaming ingestion, frequent micro-batches, or over-partitioning by high-cardinality columns. The fix is compaction: periodically rewrite data into larger Parquet files, commonly in the hundred-megabyte range, using Glue, EMR, Athena CTAS, or table formats such as Iceberg and Delta that manage file layout. Fewer, bigger files cut both the request bill and query time at once.",
+   "status": "answered"
   },
   {
    "id": "aws-031",
@@ -1927,8 +1927,8 @@
    "type": "theory",
    "question": "How do you design backup and recovery for a data lake on AWS?",
    "hint": "Versioning, cross-region replication for critical buckets, infrastructure as code to rebuild, and tested restore procedures. Define recovery time and point objectives before choosing the mechanism.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Design lake backup and recovery from explicit recovery objectives: how much data you can afford to lose and how quickly you must be back. Enable S3 versioning on critical buckets so accidental deletes and overwrites are recoverable, and use cross-region replication for datasets that must survive a regional failure, with Object Lock where immutability is required. Keep table metadata, Glue catalog definitions, and pipeline code in infrastructure as code and Git so the platform can be rebuilt rather than hand-recreated. Back up catalogs and configuration, not just data, because files without their table definitions are hard to query. Most importantly, test restores on a schedule: an untested backup is a hope, not a plan, and restore drills reveal permission, key, and dependency problems while they are still cheap to fix. Tier the protection by dataset importance, since replicating everything everywhere is expensive and rarely necessary.",
+   "status": "answered"
   },
   {
    "id": "aws-032",
@@ -1938,8 +1938,8 @@
    "type": "theory",
    "question": "How should pipelines store database passwords on AWS?",
    "hint": "In Secrets Manager with automatic rotation, fetched at runtime by the job role. Never in code, environment files in Git, or job parameters visible in the console.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Pipeline database passwords belong in AWS Secrets Manager, fetched at runtime by the job's IAM role, never in code, Git, or visible job parameters. Secrets Manager encrypts secrets with KMS, controls access through IAM and resource policies, audits every retrieval in CloudTrail, and can rotate database credentials automatically on a schedule using a Lambda function, so a leaked password has a limited lifetime. Glue connections, Lambda functions, and EMR jobs can all retrieve the secret when they start, keeping it out of configuration files and console screens where anyone with read access could copy it. Use separate secrets per environment and per database, grant each job role access only to the secrets it needs, and prefer IAM database authentication where supported to remove passwords entirely. If a credential has ever been committed to a repository, rotate it immediately; deleting the file does not unshare the history.",
+   "status": "answered"
   },
   {
    "id": "modelling-001",
@@ -1993,8 +1993,8 @@
    "type": "theory",
    "question": "How does a snowflake schema differ from a star schema?",
    "hint": "Snowflake normalises dimensions into multiple related tables, saving space but adding joins. Star keeps dimensions flat for simpler, faster queries. Storage is cheap, so star is usually preferred.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A snowflake schema splits dimension tables into smaller related tables, while a star schema keeps each dimension as one flat table. In a star, a sales fact joins directly to one product dimension containing category, brand, and department. In a snowflake, product joins to category, which joins to department, so one question needs several joins. Snowflaking saves some storage because repeated text like 'Electronics' is stored once, and updates touch one row. The cost is slower, more complex queries and harder BI models. For example, filtering sales by department is one join in a star, but three in a snowflake. Since warehouse storage is cheap and query simplicity matters more, most teams choose star schemas. Snowflake only when dimension data is huge, shared, or strict consistency outweighs query cost.",
+   "status": "answered"
   },
   {
    "id": "modelling-006",
@@ -2015,8 +2015,8 @@
    "type": "theory",
    "question": "What is a degenerate dimension?",
    "hint": "It is a dimension key stored on the fact table with no separate dimension table, such as an order number. It supports grouping and drill-through without extra joins.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A degenerate dimension is a dimension value stored directly on the fact table, with no separate dimension table behind it. The classic example is an order number or invoice number on a sales fact. It has no useful attributes of its own \u2014 no name, category, or description to look up \u2014 so building a dimension table would add a join that returns nothing extra. Keeping it on the fact still lets you group all line items belonging to one order, count distinct orders, or drill through to the source transaction when finance asks about a specific invoice. The trade-off is that if attributes later appear, such as order channel or sales rep, they belong in a proper dimension or junk dimension instead. Degenerate dimensions are for identifiers, not descriptions.",
+   "status": "answered"
   },
   {
    "id": "modelling-008",
@@ -2026,8 +2026,8 @@
    "type": "theory",
    "question": "What is a junk dimension?",
    "hint": "It combines many low-cardinality flags and indicators into one small dimension table, keeping the fact table narrow. It suits attributes like payment type flags that are rarely analysed alone.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A junk dimension groups many small flags and indicators into one small dimension table, instead of scattering them across the fact table. Imagine an order fact carrying flags like is_gift, is_express, payment_type, and promo_applied. As separate columns they widen every fact row and clutter the model. Combined, their distinct combinations are usually few \u2014 say a few hundred rows \u2014 so one junk dimension key on the fact replaces all of them. Analysts can still filter by any flag through the join. The trade-off is that combinations can explode if you add a high-cardinality attribute like a free-text code; then the junk table grows toward fact size and loses its point. Keep junk dimensions to low-cardinality flags that are rarely analysed alone, and leave meaningful attributes in their own dimensions.",
+   "status": "answered"
   },
   {
    "id": "modelling-009",
@@ -2037,8 +2037,8 @@
    "type": "theory",
    "question": "When do you need a bridge table in a dimensional model?",
    "hint": "When a fact relates to many dimension members, such as an account with multiple owners. The bridge resolves the many-to-many relationship, often with weighting factors to avoid double counting.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "You need a bridge table when one fact relates to many members of a dimension, and a single foreign key cannot express that. For example, a bank account can have several owners, or a hospital visit can involve multiple diagnoses. Putting one owner key on the account fact loses the others; repeating the fact row per owner double-counts the balance. A bridge table sits between fact and dimension, holding one row per pairing, often with a weighting factor. If an account has two equal owners, each bridge row carries weight 0.5, so summing balance times weight gives the correct total. The trade-off is complexity: queries must join through the bridge and apply weights carefully, and users need training. Use a bridge only for genuine many-to-many relationships, not as a shortcut for messy source data.",
+   "status": "answered"
   },
   {
    "id": "modelling-010",
@@ -2081,8 +2081,8 @@
    "type": "theory",
    "question": "What are SCD Type 3 and Type 6?",
    "hint": "Type 3 keeps the previous value in a separate column, giving limited history. Type 6 combines Type 1, 2 and 3 ideas, keeping history rows plus current values on every row for easy reporting.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Type 3 keeps limited history by storing the previous value in an extra column, while Type 6 combines Types 1, 2, and 3 to give full history plus easy current reporting. In Type 3, a customer row might hold current_segment and previous_segment. That answers 'what changed last time' but loses anything older, so it suits one known transition, like a territory realignment. Type 6 keeps a new row for each change like Type 2, with effective dates, but also stamps the current value onto every historical row, updated like Type 1. A report can then show sales by segment as it was then, or as it is now, without extra joins. The trade-off is load complexity: every change must update all prior rows' current columns, so Type 6 is used only when both views are genuinely needed.",
+   "status": "answered"
   },
   {
    "id": "modelling-014",
@@ -2092,8 +2092,8 @@
    "type": "theory",
    "question": "What is data vault modelling and when is it chosen?",
    "hint": "It separates hubs for business keys, links for relationships and satellites for descriptive history, optimising for auditability and parallel loading. It suits large, changing source landscapes but needs a presentation layer for BI.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Data vault is a modelling style that separates business keys, relationships, and descriptive history into hubs, links, and satellites. A hub holds one row per business key, such as customer id. A link records relationships between hubs, such as customer placed order. A satellite stores descriptive attributes with full history, such as customer address changes over time. Because each piece loads independently, teams can ingest many changing source systems in parallel, add new sources without redesigning existing tables, and keep a complete audit trail of what arrived when. The trade-off is that raw vault tables are painful to query directly \u2014 a simple customer report may join many tables. So data vault is usually the integration layer, with star schemas built on top for BI. Choose it for large, volatile source landscapes where auditability matters more than query simplicity.",
+   "status": "answered"
   },
   {
    "id": "modelling-015",
@@ -2103,8 +2103,8 @@
    "type": "theory",
    "question": "Why are OLTP systems normalised while warehouses often are not?",
    "hint": "Normalisation prevents update anomalies and saves space for transactional writes. Warehouses optimise for read speed and simple queries, accepting duplication in dimensions.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "OLTP systems are normalised to make writes safe and consistent, while warehouses are often denormalised to make reads fast and simple. In a transactional system, storing a customer's address in exactly one place means an update changes one row; copy it onto every order and one missed copy creates conflicting addresses \u2014 an update anomaly. Normalisation also saves space when data changes constantly. A warehouse has the opposite workload: data is loaded in bulk, rarely updated, and queried by analysts joining facts to dimensions. Repeating 'Electronics' across a product dimension costs little storage but saves joins on every query. For example, a sales report filtering by department and brand is one join in a star schema, versus several in a normalised model. The trade-off is accepted duplication, controlled by the load process rather than by users editing rows.",
+   "status": "answered"
   },
   {
    "id": "modelling-016",
@@ -2114,8 +2114,8 @@
    "type": "theory",
    "question": "Why build a date dimension instead of computing date parts in queries?",
    "hint": "It centralises fiscal calendars, holidays and period flags so every report defines quarters the same way. Role-playing views let one date table serve order date, ship date and due date.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A date dimension gives every report one shared, correct definition of time instead of each query computing date parts its own way. Extracting month or quarter in SQL is easy, but business calendars are not: fiscal years may start in April, quarters may be 4-4-5 weeks, and holidays, weekends, and period-end flags differ by country. If each analyst codes those rules separately, reports disagree. A date table precomputes all of it once \u2014 fiscal period, is_holiday, is_weekend, days from today \u2014 and everyone joins to the same rows. Role-playing views let the same table serve as order date, ship date, and due date in one query. The trade-off is a small extra join and maintaining the table years ahead, which is trivial compared with reconciling two dashboards that define 'Q1' differently.",
+   "status": "answered"
   },
   {
    "id": "modelling-017",
@@ -2125,8 +2125,8 @@
    "type": "theory",
    "question": "What is a factless fact table?",
    "hint": "It records that an event or coverage relationship occurred, with keys but no measures, such as student attendance or product promotion coverage. Counting rows gives the answer.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A factless fact table records that an event happened or a relationship existed, using only dimension keys and no numeric measures. Student attendance is a good example: each row says this student attended this class on this date. There is nothing to sum, but counting rows answers how many sessions each student attended, and joining against the class schedule shows who was absent. Another example is promotion coverage \u2014 which products were on promotion in which stores on which days \u2014 even if nothing sold. That coverage view is impossible from a sales fact alone, because zero-sale combinations leave no row. The trade-off is volume: coverage tables can grow large because they record every combination, not just events. They earn their keep when 'what did not happen' is the question being asked.",
+   "status": "answered"
   },
   {
    "id": "modelling-018",
@@ -2136,8 +2136,8 @@
    "type": "theory",
    "question": "How do you prevent overlapping effective-date ranges in a Type 2 dimension?",
    "hint": "Close the previous row's end date when inserting a new version, enforce it in the load logic, and test for overlaps and gaps. Overlaps make point-in-time joins return duplicate rows.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Prevent overlaps by closing the previous row's end date in the same load that inserts the new version, and by testing the result. In a Type 2 dimension, each version of a customer carries effective_start and effective_end. When an address changes on 1 March, the load sets the old row's end to 28 February and inserts the new row starting 1 March, ideally in one transaction so a failure cannot leave both open. Use a far-future end date like 9999-12-31 for the current row, and make start dates inclusive and end dates exclusive, or vice versa, consistently. Then run checks: no two rows for the same key may overlap, and there should be no unexplained gaps. This matters because an overlap makes a point-in-time join return two customer rows for one sale, silently doubling revenue in reports.",
+   "status": "answered"
   },
   {
    "id": "pipelines-001",
@@ -2257,8 +2257,8 @@
    "type": "theory",
    "question": "What is the difference between orchestration and processing in a data platform?",
    "hint": "The orchestrator schedules, sequences and monitors work; processing engines such as Spark or SQL do the transformation. Putting heavy transformation logic inside the orchestrator makes it slow and hard to scale.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Orchestration decides when work runs and in what order; processing does the actual data transformation. An orchestrator like Airflow schedules jobs, waits for dependencies, retries failures, and alerts on problems. Processing engines such as Spark, a warehouse running SQL, or dbt read data, join, aggregate, and write results. For example, Airflow might trigger a Spark job at 2 a.m. once yesterday's files land, then trigger a quality check, but Airflow itself never touches the rows. Keeping that boundary matters: transformation logic buried in orchestrator tasks runs on the scheduler's small workers, cannot scale, and is hard to test. The trade-off is more moving parts to operate \u2014 two systems to monitor instead of one \u2014 but each does the job it is built for, and either can be swapped without rewriting the other.",
+   "status": "answered"
   },
   {
    "id": "pipelines-012",
@@ -2279,8 +2279,8 @@
    "type": "theory",
    "question": "What is a watermark in stream processing and what trade-off does it set?",
    "hint": "It declares how late events may arrive before a window is finalised. A longer watermark improves completeness but delays results and grows state; a shorter one is faster but drops more late data.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A watermark is a declaration of how late events may arrive before a streaming window is treated as complete. If a job aggregates clicks per minute with a five-minute watermark, it waits until event time passes the window end plus five minutes before emitting the final result, accepting events that arrive up to five minutes late. Events later than that are dropped or sent to a side output. The trade-off is completeness against latency and state: a longer watermark catches more late data \u2014 useful when mobile apps buffer events offline \u2014 but delays results and forces the engine to keep window state in memory longer. A short watermark gives fresher dashboards but undercounts. Choose based on observed lateness in your data: measure how late events actually arrive, then set the watermark to cover most of them without waiting forever.",
+   "status": "answered"
   },
   {
    "id": "pipelines-014",
@@ -2290,8 +2290,8 @@
    "type": "theory",
    "question": "What are lambda and kappa architectures, and what is the modern default?",
    "hint": "Lambda runs batch and streaming paths in parallel and merges results, duplicating logic. Kappa uses one streaming path with reprocessing for history. Modern table formats often make a single incremental path practical.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Lambda architecture runs batch and streaming paths in parallel and merges their results; kappa uses one streaming path and reprocesses history through it when logic changes. Lambda was popular when streaming engines were unreliable: the batch layer recomputed correct answers from raw data, while the speed layer gave approximate recent results. The cost is maintaining the same logic twice, in two technologies, and debugging why they disagree. Kappa removes that duplication \u2014 everything is a stream, and fixing history means replaying the retained event log through updated code. Modern table formats and incremental processing have blurred the line further: one pipeline can process new data in small batches, minutes apart, giving near-real-time results with batch simplicity. The modern default is that single incremental path, reaching for true streaming only when seconds-level latency genuinely matters.",
+   "status": "answered"
   },
   {
    "id": "pipelines-015",
@@ -2312,8 +2312,8 @@
    "type": "theory",
    "question": "Why capture data lineage and how is it collected?",
    "hint": "Lineage shows where data came from and what depends on it, so impact analysis and debugging are fast. It is collected from orchestrator metadata, query logs or tools that parse transformations.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Lineage records where data came from and what depends on it, so impact analysis and debugging take minutes instead of days. When a dashboard number looks wrong, lineage shows which tables and jobs fed it, letting you trace back to the source that changed. When a source column is renamed, lineage lists every downstream report that would break before you ship the change. It is collected in a few ways: orchestrators know task dependencies, query logs and tools like dbt or OpenLineage capture table-level reads and writes automatically, and parsers extract column-level detail from SQL. Manual documentation, by contrast, goes stale immediately. The trade-off is setup effort and noise \u2014 automatic capture can flood you with temporary tables \u2014 but for any platform with more than a handful of pipelines, not having lineage means every incident starts with guesswork.",
+   "status": "answered"
   },
   {
    "id": "pipelines-017",
@@ -2323,8 +2323,8 @@
    "type": "theory",
    "question": "How do you test a pipeline change before production?",
    "hint": "Unit test transformations, run the pipeline against a sampled or copied dataset in a staging environment, and compare outputs with production for the same period. Contract tests catch source schema breaks.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Test a pipeline change at three levels: unit tests on the transformation logic, an end-to-end run on representative data, and a comparison against production output. Unit tests feed small, known inputs into functions or SQL models and assert exact outputs, catching logic errors fast. Then run the full pipeline in a staging environment against a copied or sampled dataset \u2014 ideally a tricky slice with nulls, duplicates, and late records \u2014 to check it completes and writes the right shape. Finally, run old and new versions over the same historical period and diff the results; every difference should be explainable by the intended change. Contract tests against source schemas catch upstream renames before they break you. The trade-off is time and staging cost, but it is far cheaper than backfilling production after a bad deploy.",
+   "status": "answered"
   },
   {
    "id": "pipelines-018",
@@ -2334,8 +2334,8 @@
    "type": "theory",
    "question": "How do you promote pipeline code from development to production?",
    "hint": "Version code in Git, parameterise environments, deploy through CI with automated tests, and keep secrets in a manager per environment. Manual edits in production make incidents unrepeatable.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Promote pipeline code through Git and CI, with environments differing only by configuration, never by hand-edited code. Developers work on branches, open pull requests, and automated tests run on every change. Merging deploys the same artefact to staging, then production, using a pipeline tool rather than someone copying files. Connection strings, bucket names, and credentials come from per-environment configuration and a secrets manager, so code contains no environment-specific values. Database or table schema changes ship as versioned migrations alongside the code. This makes every production state reproducible: if a deploy breaks, you roll back to the previous tagged version and know exactly what changed. The trade-off is upfront setup \u2014 CI, secrets management, migration discipline \u2014 but manual edits in production guarantee incidents nobody can reproduce or undo.",
+   "status": "answered"
   },
   {
    "id": "pipelines-019",
@@ -2345,8 +2345,8 @@
    "type": "theory",
    "question": "How do you deduplicate streaming events?",
    "hint": "Use a stable event id and a deduplication store or merge on that id within a retention window. Without a stable id, you are guessing, so push producers to emit one.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Deduplicate streaming events using a stable event id emitted by the producer, checked against a store of ids already seen. Retries, network timeouts, and at-least-once delivery mean the same event will arrive more than once; without an id, two identical-looking purchases might be a duplicate or a genuine second purchase, and you are guessing. With an id, the consumer keeps seen ids for a retention window \u2014 in state, a key-value store, or by merging into the target table on the id \u2014 and drops repeats. For example, a payment event retried three times is processed once because its id is already recorded. The trade-off is storage and window length: keep ids too briefly and very late duplicates slip through; keep them forever and the store grows without bound. Match retention to how late duplicates realistically arrive.",
+   "status": "answered"
   },
   {
    "id": "pipelines-020",
@@ -2356,8 +2356,8 @@
    "type": "theory",
    "question": "What is a dead-letter queue or quarantine table for?",
    "hint": "It isolates records that fail parsing or validation, with the error reason, so the pipeline continues and bad data can be inspected and replayed after a fix.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A dead-letter queue or quarantine table isolates records that fail parsing or validation so the rest of the pipeline can continue. Without one, a single malformed record \u2014 a date in the wrong format, a missing required field \u2014 can fail the whole batch or, worse, be silently dropped. With quarantine, good records flow through, and bad ones are stored with the original payload, the error reason, and when they arrived. Engineers can then inspect patterns, fix the parser or ask the source team to fix their data, and replay the quarantined records through the corrected pipeline. The trade-off is that quarantined data is missing from reports until replayed, so it needs monitoring and alerts, not just storage. A growing quarantine table is an early warning that an upstream system changed something.",
+   "status": "answered"
   },
   {
    "id": "pipelines-021",
@@ -2367,8 +2367,8 @@
    "type": "theory",
    "question": "What is the difference between poke and reschedule mode for Airflow sensors?",
    "hint": "Poke mode holds a worker slot while waiting, which can starve the scheduler. Reschedule mode releases the slot between checks and suits long waits.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Poke mode holds a worker slot while a sensor waits; reschedule mode releases the slot between checks. An Airflow sensor waits for something \u2014 a file landing, a table partition appearing \u2014 by checking repeatedly. In poke mode, the task occupies a worker for the entire wait, even though it is doing nothing between checks. With many sensors waiting hours, workers fill up and real tasks cannot run, effectively starving the pipeline. In reschedule mode, the sensor checks, and if the condition is not met, it gives up its slot and is rescheduled to check again after the poke interval. The trade-off is a small scheduling overhead and slightly less precise timing. Rule of thumb: poke mode only for waits of a few minutes; anything longer, or many sensors in parallel, should use reschedule mode.",
+   "status": "answered"
   },
   {
    "id": "pipelines-022",
@@ -2378,8 +2378,8 @@
    "type": "theory",
    "question": "How do you choose partition granularity for pipeline output?",
    "hint": "Match it to query filters and data volume, commonly daily partitions for batch data. Hourly partitions help freshness but multiply small files if volume is low.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Choose partition granularity to match how queries filter data and how much data each partition will hold. Daily partitions are the common default for batch data: most reports filter by date, and a day's data is usually large enough to form healthy file sizes. Hourly partitions help when freshness matters and volume is high, such as clickstream data queried for the last few hours. But if daily volume is small, hourly partitions create thousands of tiny files, which slow down listing, planning, and scanning. Partitioning by a high-cardinality column like user id is worse still. A practical test: each partition should ideally hold tens to hundreds of megabytes, and queries should prune most partitions away. The trade-off is freshness and pruning against file-count overhead, so let volume and query patterns decide, not habit.",
+   "status": "answered"
   },
   {
    "id": "pipelines-023",
@@ -2389,8 +2389,8 @@
    "type": "theory",
    "question": "What trade-offs appear when reprocessing history to fix data?",
    "hint": "Full reprocessing is simple and consistent but costs compute and time; targeted partition rewrites are cheaper but risk missing affected periods. Estimate blast radius before choosing.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Reprocessing history trades compute cost and time against the risk of leaving wrong data behind. A full reprocess \u2014 rerunning the pipeline over all history with fixed logic \u2014 is simple and guarantees consistency, but for years of data it can cost significant compute and take hours, during which downstream reports may be stale or paused. Targeted reprocessing rewrites only affected partitions, such as the three days a bug was live; it is cheap and fast, but only correct if you truly know the blast radius. Miss one affected period, or a late-arriving record that landed elsewhere, and the data stays quietly wrong. Before choosing, estimate the impact: which periods, tables, and downstream consumers are affected, and what each option costs. Idempotent pipelines make either option safe to rerun if the first attempt fails.",
+   "status": "answered"
   },
   {
    "id": "pipelines-024",
@@ -2400,8 +2400,8 @@
    "type": "theory",
    "question": "How do you reconcile pipeline output against the source?",
    "hint": "Compare row counts, key totals and checksums per period, and investigate differences beyond an agreed tolerance. Reconciliation catches silent drops that job success status never will.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Reconcile by comparing pipeline output against the source on counts, totals, and checksums for each period, and investigating differences beyond an agreed tolerance. Row counts per day catch dropped or duplicated records. Sums of key measures, like total order amount, catch value corruption that counts miss. Checksums or hash totals over key columns catch subtler changes. For example, if the source shows 100,000 orders totalling 4.2 million for Tuesday and the warehouse shows 99,850, reconciliation flags it the same morning instead of finance finding it at month-end. Some differences are legitimate \u2014 late records, timezone boundaries, filtered test data \u2014 so define tolerance and timing rules upfront. The point is that a green job status only proves the pipeline ran; reconciliation proves the numbers match, catching silent drops no scheduler will ever report.",
+   "status": "answered"
   }
  ]
 }

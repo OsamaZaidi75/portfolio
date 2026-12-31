@@ -43,7 +43,7 @@
 ## Data engineer prep
 
 - [Prep hub](https://osamazaidi.com/prep/): free data-engineer preparation — interview questions, runnable SQL practice, learn tracks and a 90-day beginner roadmap; new material daily
-- [Data engineer interview questions](https://osamazaidi.com/prep/interview-questions/): 218 most-asked questions across SQL, Python, PySpark, Databricks, AWS, data modelling and pipeline design; 100 with full worked answers, rest with hints
+- [Data engineer interview questions](https://osamazaidi.com/prep/interview-questions/): 218 most-asked questions across SQL, Python, PySpark, Databricks, AWS, data modelling and pipeline design; 218 with full worked answers, rest with hints
 - [SQL interview practice](https://osamazaidi.com/prep/sql/): 68 runnable SQL coding questions with in-browser editor, run/check validation, hints and solutions
 - [Python for data engineers](https://osamazaidi.com/prep/python/): learn path and interview questions
 - [PySpark interview prep](https://osamazaidi.com/prep/pyspark/): Spark performance, shuffles, skew, joins and interview questions
@@ -100,6 +100,8 @@
 - [CSV to SQL](https://osamazaidi.com/prep/tools/csv-to-sql/): CREATE TABLE and INSERT statements with type inference
 
 - [Spark executor calculator](https://osamazaidi.com/prep/tools/spark-executor-calculator/): executors, cores and memory sizing with formulas
+
+- [About Osama Shahid (Osama Zaidi)](https://osamazaidi.com/about/): AI Data Engineer portfolio — experience, projects, resume and contact
 
 ## Profiles
 

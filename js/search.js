@@ -77,7 +77,7 @@
   function close() { if (overlay) overlay.hidden = true; document.body.style.overflow = ''; }
   function build() {
     var style = el('style', { id: 'search-style', text:
-      '.search-btn{display:inline-flex;align-items:center;gap:8px;height:43px;padding:0 14px;border:1px solid var(--accent,#33ff66);border-radius:8px;background:rgba(51,255,102,.06);color:var(--accent,#33ff66);font:500 13.5px var(--font-mono,ui-monospace,monospace);letter-spacing:.02em;cursor:pointer;white-space:nowrap}' +
+      '.search-btn{display:inline-flex;align-items:center;gap:8px;height:43px;padding:0 14px;border:1px solid var(--accent,var(--a1,#33ff66));border-radius:8px;background:rgba(51,255,102,.06);color:var(--accent,var(--a1,#33ff66));font:500 13.5px var(--font-mono,ui-monospace,monospace);letter-spacing:.02em;cursor:pointer;white-space:nowrap}' +
       '.search-btn kbd{font:600 11px var(--font-mono,ui-monospace,monospace);border:1px solid var(--border,rgba(51,255,102,.35));border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--muted,#9aa79c)}' +
       '@media(max-width:700px){.search-btn{height:34px;padding:0 10px}.search-btn kbd{display:none}}' +
       '.search-btn:hover{background:rgba(51,255,102,.14);color:var(--text,#e8f2e9)}' +

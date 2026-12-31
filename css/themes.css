@@ -88,6 +88,7 @@ html[data-theme="blueprint"] .skill-group { border-style: dashed; }
 
 /* ---------- Light: clean, recruiter-friendly ---------- */
 html[data-theme="light"] {
+  color-scheme: light;
   --bg: #faf9fc;
   --bg2: #f1eefb;
   --text: #17142e;

@@ -83,14 +83,14 @@
      "name": "Is it safe to open company Parquet files here?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The file is read with the browser File API and parsed locally by hyparquet; no upload happens. Still, follow your employer's data policy for sensitive files on any website."
+      "text": "The file is read with the browser File API and parsed locally by hyparquet; nothing is sent to a server. Still, follow your employer's data policy for sensitive files on any website."
      }
     }
    ]
   },
   {
    "@type": "WebApplication",
-   "name": "Parquet viewer (no upload)",
+   "name": "Parquet viewer (private, in your browser)",
    "applicationCategory": "UtilitiesApplication",
    "isAccessibleForFree": true
   }
@@ -128,10 +128,10 @@
 <main class="wrap wrap-wide">
 <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/tools/">Tools</a> <span class="sep">/</span> <a href="/prep/tools/parquet-viewer/">Parquet viewer</a></p>
 <p class="kicker">Prep · Tools</p>
-<h1>Parquet viewer (no upload)</h1>
+<h1>Parquet viewer (private, in your browser)</h1>
 <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026</p>
 <article class="article">
-<p class="lede">Drop a .parquet file and inspect schema, rows and row groups instantly — the file is parsed in your browser and never uploaded.</p>
+<p class="lede">Drop a .parquet file and inspect schema, rows and row groups instantly — the file is parsed in your browser and never leaves your device.</p>
 <style>
 .sal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:22px 0}
 .sal-grid label{display:block;font-size:14px;color:var(--muted)}
@@ -143,8 +143,8 @@
 @media(max-width:700px){.sal-grid{grid-template-columns:1fr}}
 </style>
 <p><input id="pq-file" type="file" accept=".parquet" aria-label="Choose a Parquet file"></p>
-<div id="pq-out"><p>Choose a .parquet file to see its schema, row count, row groups and first 50 rows. Powered by hyparquet (MIT license, ~318 KB) loaded from CDN; the file itself is read locally and never uploaded.</p></div>
-<p class="queued-note">Privacy: everything on this page runs in your browser. Your numbers, resume and files are never uploaded or stored.</p>
+<div id="pq-out"><p>Choose a .parquet file to see its schema, row count, row groups and first 50 rows. Powered by hyparquet (MIT license, ~318 KB) loaded from CDN; the file itself is read locally and never leaves your device.</p></div>
+<p class="queued-note">Privacy: everything on this page runs in your browser. Your numbers, resume and files never leave your device and are not stored.</p>
 <section class="mentor-card" aria-label="Mentorship">
 <p class="m-label">Mentorship · Mock interviews</p>
 <h3>Want help cracking your data engineer interview?</h3>
@@ -153,7 +153,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-<p class="section-label">FAQ</p><div class="faq"><h3>Is it safe to open company Parquet files here?</h3><p>The file is read with the browser File API and parsed locally by hyparquet; no upload happens. Still, follow your employer&#x27;s data policy for sensitive files on any website.</p></div>
+<p class="section-label">FAQ</p><div class="faq"><h3>Is it safe to open company Parquet files here?</h3><p>The file is read with the browser File API and parsed locally by hyparquet; nothing is sent to a server. Still, follow your employer&#x27;s data policy for sensitive files on any website.</p></div>
 <div class="related"><p class="section-label">Keep prepping</p><ul>
 <li><a href="/prep/tools/">All calculators and tools</a> · <a href="/prep/salary-calculator/">CTC to in-hand calculator</a></li>
 <li><a href="/prep/companies/">Real questions by company</a> · <a href="/prep/scenarios/">Scenario questions</a></li>

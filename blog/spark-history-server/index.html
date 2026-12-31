@@ -94,7 +94,7 @@
      "name": "History server or an event log viewer?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "History server for fleet-wide retention and multi-user access. A viewer like SparkLens for one log and one question, with no server and no upload."
+      "text": "History server for fleet-wide retention and multi-user access. A viewer like SparkLens for one log and one question, with no server — the log stays in your tab."
      }
     }
    ]
@@ -157,12 +157,12 @@ spark.history.ui.port=18080</code></pre>
 <p>The workflow is the same as live debugging, which I wrote up in <a href="/blog/spark-ui-explained/">Spark UI explained</a>: find the slow stage, check the task duration distribution for <a href="/blog/data-skew-in-spark/">data skew</a>, check spill and GC for <a href="/blog/spark-memory-and-spill/">memory problems</a>, and read the SQL tab for the physical plan. The history server's value is that this works days later, for jobs nobody watched live — the overnight pipeline that finished slowly, the backfill that quietly took 4x longer than usual.</p>
 <h2>When you do not need one</h2>
 <p>Standing up a history server means a long-running service, storage retention policy, and access control over logs that contain table names, query plans and sometimes literal values from production. That is justified for a platform team serving many engineers. It is not justified for the single incident where someone sends you one event log file and asks why the job was slow.</p>
-<p>That gap is why I built <a href="/projects/spark-event-log-viewer/">SparkLens</a>, a browser-only event log visualizer: drop the log in, get the stage DAG and plain-language skew, spill and shuffle findings, with nothing uploaded anywhere. One application at a time, no server to run. The history server remains the answer for retention and fleet-wide access; the viewer is the answer for the log already in your hand.</p>
+<p>That gap is why I built <a href="/projects/spark-event-log-viewer/">SparkLens</a>, a browser-only event log visualizer: drop the log in, get the stage DAG and plain-language skew, spill and shuffle findings, with nothing sent to a server. One application at a time, no server to run. The history server remains the answer for retention and fleet-wide access; the viewer is the answer for the log already in your hand.</p>
 <div class="table-wrap"><table>
 <tr><th></th><th>History server</th><th>Event log viewer</th></tr>
 <tr><td>Scope</td><td>Every application in the log directory</td><td>One log file at a time</td></tr>
 <tr><td>Setup</td><td>Service, storage, retention, access control</td><td>Open a web page</td></tr>
-<tr><td>Privacy</td><td>Logs centralised; govern who can read them</td><td>Parsed locally, never uploaded</td></tr>
+<tr><td>Privacy</td><td>Logs centralised; govern who can read them</td><td>Parsed locally on your device</td></tr>
 <tr><td>Best for</td><td>Platform teams, audits, trend debugging</td><td>Single post-mortem, support tickets, interviews</td></tr>
 </table></div>
 <h2>Checklist before you rely on it</h2>
@@ -179,7 +179,7 @@ spark.history.ui.port=18080</code></pre>
 <h3>Why is my history server slow to list applications?</h3>
 <p>Usually too many log files in one directory, especially on object storage. Enable the cleaner with a maxAge, compress logs, and split prefixes by date or team.</p>
 <h3>History server or an event log viewer?</h3>
-<p>History server for fleet-wide retention and multi-user access. A viewer like SparkLens for one log and one question, with no server and no upload.</p>
+<p>History server for fleet-wide retention and multi-user access. A viewer like SparkLens for one log and one question, with no server — the log stays in your tab.</p>
 </div>
   <section class="mentor-card" aria-label="Mentorship">
 <p class="m-label">Mentorship · Mock interviews</p>

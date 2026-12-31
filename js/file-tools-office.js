@@ -4,7 +4,7 @@
  *   word-to-pdf, pdf-to-word, ppt-to-pdf
  * Libraries are loaded before this script via CDN globals:
  *   mammoth, pdfjsLib (pdf.js, workerSrc set by the page), JSZip, html2pdf.
- * Everything runs locally in the browser. Files are never uploaded.
+ * Everything runs locally in the browser. Files never leave your device.
  */
 (function () {
   'use strict';

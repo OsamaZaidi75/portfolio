@@ -29,6 +29,16 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .nav-links a[aria-current="page"]{color:var(--accent)}
 .nav-cta{border:1px solid var(--border);padding:8px 18px;border-radius:8px;color:var(--text)!important}
 .nav-cta:hover{border-color:var(--accent);background:var(--accent-dim)}
+.nav-sub{position:relative;display:inline-flex;align-items:center}
+.nav-sub-toggle{background:none;border:none;color:var(--muted);font-size:11px;line-height:1;padding:6px 2px 6px 5px;cursor:pointer;transition:color .25s,transform .25s;font-family:var(--font-body)}
+.nav-sub-toggle:hover,.nav-sub.open .nav-sub-toggle{color:var(--text)}
+.nav-sub.open .nav-sub-toggle{transform:rotate(180deg)}
+.nav-submenu{position:absolute;top:calc(100% + 14px);left:50%;transform:translate(-50%,4px);min-width:190px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:8px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:200;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.nav-submenu::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+.nav-sub:hover .nav-submenu,.nav-sub:focus-within .nav-submenu,.nav-sub.open .nav-submenu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-links .nav-submenu a{display:block;padding:9px 12px;border-radius:10px;font-size:14px;white-space:nowrap}
+.nav-links .nav-submenu a:hover{background:var(--accent-dim)}
+.nav-links .nav-submenu a.nav-sub-all{border-top:1px solid var(--border-soft);border-radius:0 0 10px 10px;margin-top:4px;padding-top:12px;color:var(--text)}
 
 /* layout */
 .wrap{max-width:760px;margin:0 auto;padding:56px 24px 80px}

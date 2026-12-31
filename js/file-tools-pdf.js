@@ -5,7 +5,7 @@
  * Libraries are loaded before this script via CDN globals:
  *   PDFLib (pdf-lib), pdfjsLib (pdf.js, workerSrc set by the page),
  *   JSZip, PptxGenJS.
- * Everything runs locally in the browser. Files are never uploaded.
+ * Everything runs locally in the browser. Files never leave your device.
  */
 (function () {
   'use strict';

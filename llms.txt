@@ -91,9 +91,9 @@
 
 - [Offer comparison](https://osamazaidi.com/prep/tools/offer-comparison/): two offers side by side — fixed, variable, joining bonus, in-hand; shareable link
 
-- [Parquet viewer](https://osamazaidi.com/prep/tools/parquet-viewer/): open a .parquet file in the browser — schema, rows, stats; never uploaded
+- [Parquet viewer](https://osamazaidi.com/prep/tools/parquet-viewer/): open a .parquet file in the browser — schema, rows, stats; never sent to a server
 
-- [ATS resume score checker](https://osamazaidi.com/prep/tools/resume-checker/): keyword match vs job description, sections, quantified impact, formatting risks — browser-only, resume never uploaded
+- [ATS resume score checker](https://osamazaidi.com/prep/tools/resume-checker/): keyword match vs job description, sections, quantified impact, formatting risks — browser-only, resume stays on your device
 
 - [SQL query explainer](https://osamazaidi.com/prep/tools/sql-explainer/): clause-by-clause explanation and execution order
 
@@ -108,7 +108,7 @@
 - [GitHub](https://github.com/OsamaZaidi75)
 - [LinkedIn](https://www.linkedin.com/in/osama-shahid-391b84aa/)
 
-## File tools (browser-only, files never uploaded)
+## File tools (private — files stay on your device)
 - [File tools hub](https://osamazaidi.com/tools//)
 - [Resize photo to KB](https://osamazaidi.com/tools/resize-photo-to-kb/)
 - [Merge PDF](https://osamazaidi.com/tools/merge-pdf/)

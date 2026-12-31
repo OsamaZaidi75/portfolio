@@ -1,4 +1,4 @@
-/* Parquet viewer: file is read locally via hyparquet (MIT). Nothing is uploaded. */
+/* Parquet viewer: file is read locally via hyparquet (MIT). Your file stays on your device — nothing is sent to a server. */
 import { parquetMetadataAsync, parquetReadObjects } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.35.4/src/hyparquet.js';
 const input = document.getElementById('pq-file');
 const out = document.getElementById('pq-out');

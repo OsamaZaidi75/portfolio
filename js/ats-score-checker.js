@@ -180,7 +180,7 @@
     var summary = 'ATS resume score: ' + r.total + '/100 (' + band + ')\n' +
       r.parts.map(function (p) { return '- ' + p.name + ': ' + p.score + '/' + p.max; }).join('\n') +
       (r.missing.length ? '\nMissing skills: ' + r.missing.slice(0, 20).join(', ') : '') +
-      '\nChecked free at osamazaidi.com/prep/tools/resume-checker/ (browser-only, no upload)';
+      '\nChecked free at osamazaidi.com/prep/tools/resume-checker/ (browser-only, private)';
     $('ats-copy').addEventListener('click', function () {
       if (navigator.clipboard) navigator.clipboard.writeText(summary);
       $('ats-copy').textContent = 'Copied';

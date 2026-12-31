@@ -286,3 +286,12 @@ body::after {
 .project-card h3 a { color: inherit; text-decoration: none; }
 .project-card h3 a:hover { color: var(--a1); }
 @media (max-width: 640px) { .writing-item { flex-direction: column; gap: 4px; } .writing-meta { white-space: normal; } }
+
+/* faq (homepage) */
+.faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; border-top: 1px solid var(--border); }
+.faq-item { padding: 28px 4px; border-bottom: 1px solid var(--border); }
+.faq-item h3 { font-size: clamp(18px, 2.2vw, 21px); font-weight: 600; margin-bottom: 10px; }
+.faq-item p { color: var(--muted); font-size: 15.5px; line-height: 1.65; }
+.faq-item a { color: var(--a1); text-decoration: none; }
+.faq-item a:hover { text-decoration: underline; }
+@media (max-width: 720px) { .faq-list { grid-template-columns: 1fr; } }

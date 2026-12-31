@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Analytics: GTM GTM-K42S3K3X loads via /js/analytics.js (GA4 G-NEBFHDNSVX inside GTM). Do NOT add a direct gtag.js snippet: pageviews would double. -->
 <title>Kafka Interview Questions for Data Engineers, With Simple Answers</title>
 <meta name="description" content="Kafka interview questions with plain answers: partitions, consumer groups, offsets, delivery guarantees, schema registry and common failure scenarios." />
 <link rel="canonical" href="https://osamazaidi.com/prep/kafka/" />
@@ -172,7 +173,7 @@
 </section>
 <p class="section-label">FAQ</p><div class="faq"><h3>Is Kafka a database?</h3><p>No. Kafka is a durable event log with limited querying, so teams usually stream data from Kafka into a database, warehouse or lakehouse for analysis. It can hold state for stream processing, but it does not replace indexed tables and SQL joins.</p><h3>How many partitions should a topic have?</h3><p>Start from the parallelism you need: partitions must be at least the number of consumers you want working at once, with headroom for growth. More partitions are not free, because each one costs broker memory, file handles and longer leader elections during failures.</p><h3>Does Kafka guarantee message ordering?</h3><p>Only inside a single partition. If events for one order must stay in sequence, send them with the order ID as the key so they land in the same partition, and keep one consumer processing that partition at a time.</p></div>
 <div class="related"><p class="section-label">Keep prepping</p><ul>
-<li><a href="/prep/interview-questions/">All 218 interview questions</a></li>
+<li><a href="/prep/interview-questions/">All 250 interview questions</a></li>
 <li><a href="/prep/scenarios/">Scenario-based questions</a></li>
 <li><a href="/prep/sql/">SQL practice</a> · <a href="/prep/python/">Python practice</a></li></ul></div>
 </article>

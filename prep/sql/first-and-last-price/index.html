@@ -83,6 +83,19 @@
    "educationalLevel": "hard",
    "teaches": "FIRST_VALUE / LAST_VALUE",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'First and last price per product' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "LAST_VALUE needs the frame extended to UNBOUNDED FOLLOWING. With the default frame ending at the current row, LAST_VALUE just returns each row's own price - a classic trap. Extending the frame to the whole partition gives the true last value; DISTINCT collapses to one row per product."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;First and last price per product&#x27; in SQL?</span></summary><div class="q-body"><p>LAST_VALUE needs the frame extended to UNBOUNDED FOLLOWING. With the default frame ending at the current row, LAST_VALUE just returns each row&#x27;s own price - a classic trap. Extending the frame to the whole partition gives the true last value; DISTINCT collapses to one row per product.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-059", "slug": "first-and-last-price", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE price_history (id INTEGER, product_id INTEGER, price INTEGER, changed_on TEXT);\nINSERT INTO price_history VALUES (1,10,499,'2026-01-01'),(2,10,449,'2026-02-01'),(3,10,429,'2026-03-01'),(4,20,999,'2026-01-15'),(5,20,899,'2026-02-15');", "extra": "", "solution": "SELECT DISTINCT product_id, FIRST_VALUE(price) OVER w AS first_price, LAST_VALUE(price) OVER (PARTITION BY product_id ORDER BY changed_on, id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS last_price FROM price_history WINDOW w AS (PARTITION BY product_id ORDER BY changed_on, id) ORDER BY product_id;"}</script>
 </main>
 <footer class="footer">

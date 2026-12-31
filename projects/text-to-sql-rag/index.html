@@ -72,6 +72,35 @@
      "item": "https://osamazaidi.com/projects/text-to-sql-rag/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is sql-rag?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A natural-language-to-SQL system with schema-aware retrieval, foreign-key expansion pruning and hardened query safety, so questions become safe, executable SQL."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does sql-rag avoid hallucinating schema?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It retrieves the relevant tables first, expands through foreign keys, prunes the schema to what the query needs, and validates the generated SQL before running it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I try sql-rag?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, the live demo is linked from this case study at sql-rag.osamazaidi.com."
+     }
+    }
+   ]
   }
  ]
 }
@@ -156,7 +185,7 @@
 <li><strong>Data discovery</strong> — even when users write final SQL themselves, retrieved schema context accelerates them.</li>
 </ul>
 <p>The prerequisites are unglamorous: table and column descriptions worth embedding, foreign keys declared, and a read-only role for execution. Teams that skip metadata get mediocre text-to-SQL no matter which model they rent. That is the same lesson as the <a href="/blog/databricks-data-quality-framework/">data quality framework</a>: governed metadata is the compounding asset.</p>
-  </article>
+  <!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">What is sql-rag?</span></summary><div class="q-body"><p>A natural-language-to-SQL system with schema-aware retrieval, foreign-key expansion pruning and hardened query safety, so questions become safe, executable SQL.</p></div></details><details class="q-item"><summary><span class="q-text">How does sql-rag avoid hallucinating schema?</span></summary><div class="q-body"><p>It retrieves the relevant tables first, expands through foreign keys, prunes the schema to what the query needs, and validates the generated SQL before running it.</p></div></details><details class="q-item"><summary><span class="q-text">Can I try sql-rag?</span></summary><div class="q-body"><p>Yes, the live demo is linked from this case study at sql-rag.osamazaidi.com.</p></div></details></div></article>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>

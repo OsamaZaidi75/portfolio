@@ -53,9 +53,9 @@
 
 - [SQL window functions interview questions](https://osamazaidi.com/blog/sql-window-functions-interview-questions/): ROW_NUMBER, RANK vs DENSE_RANK, LAG/LEAD, running totals and top-N per group with worked examples
 
-- [Company-wise interview questions](https://osamazaidi.com/prep/companies/): 142 candidate-reported data engineer questions across 13 companies (Accenture, TCS, Amazon, Microsoft…) with source references
+- [Company-wise interview questions](https://osamazaidi.com/prep/companies/): 527 candidate-reported data engineer questions across 26 companies (Accenture, TCS, Amazon, Microsoft…) with source references
 
-- [Scenario-based interview questions](https://osamazaidi.com/prep/scenarios/): 30 scenarios (15 reported with references) with answer frameworks
+- [Scenario-based interview questions](https://osamazaidi.com/prep/scenarios/): 144 scenarios with answer frameworks with answer frameworks
 
 - [Mentorship](https://osamazaidi.com/prep/mentorship/): mock interviews, resume/project review and personalised prep plan; contact osamazaidi75@gmail.com
 
@@ -70,6 +70,36 @@
 - [PySpark practice](https://osamazaidi.com/prep/pyspark-practice/): checked output/fix questions
 
 - [Tools](https://osamazaidi.com/prep/tools/): hike/notice/offer calculators, DE salary guide, parquet viewer, resume checker, SQL explainer, CSV-to-SQL, Spark sizing — all browser-only
+
+- [Data modeling exercises](https://osamazaidi.com/prep/data-modeling-exercises/): food delivery, ride-hailing, e-commerce, banking and OTT design exercises with model answers
+
+- [Spark UI challenges](https://osamazaidi.com/prep/spark-ui-challenges/): sample event log opened in SparkLens; find the slow stage, skewed task and spill
+
+- [Guided data engineering projects](https://osamazaidi.com/prep/projects/): 6 projects with datasets, steps, repo structure and honest CV bullets
+
+- [Daily practice plan](https://osamazaidi.com/prep/daily-plan/): enter your interview date, level and hours per day for a day-by-day prep plan
+
+- [Explain your project builder](https://osamazaidi.com/prep/explain-your-project/): turn your project into a 3-minute and 60-second interview script
+
+- [My progress](https://osamazaidi.com/prep/progress/): solved counts, streak and next step, stored in your browser
+
+- [Salary hike calculator](https://osamazaidi.com/prep/tools/hike-calculator/): hike percent and the real monthly in-hand difference
+
+- [Data engineer salary in India](https://osamazaidi.com/prep/tools/data-engineer-salary-guide/): pay by experience, city and skill from cited public sources
+
+- [Notice period calculator](https://osamazaidi.com/prep/tools/notice-period-calculator/): last working day, leave adjustment and buyout estimate
+
+- [Offer comparison](https://osamazaidi.com/prep/tools/offer-comparison/): two offers side by side — fixed, variable, joining bonus, in-hand; shareable link
+
+- [Parquet viewer](https://osamazaidi.com/prep/tools/parquet-viewer/): open a .parquet file in the browser — schema, rows, stats; never uploaded
+
+- [Data engineer resume checker](https://osamazaidi.com/prep/tools/resume-checker/): missing skills, quantified impact and weak lines; paste-only, never uploaded
+
+- [SQL query explainer](https://osamazaidi.com/prep/tools/sql-explainer/): clause-by-clause explanation and execution order
+
+- [CSV to SQL](https://osamazaidi.com/prep/tools/csv-to-sql/): CREATE TABLE and INSERT statements with type inference
+
+- [Spark executor calculator](https://osamazaidi.com/prep/tools/spark-executor-calculator/): executors, cores and memory sizing with formulas
 
 ## Profiles
 

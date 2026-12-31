@@ -83,6 +83,19 @@
    "educationalLevel": "medium",
    "teaches": "Window functions",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Rank vs dense rank of salaries' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Both rank ties equally; only one of them skips numbers. RANK skips positions after ties (1,1,3) while DENSE_RANK does not (1,1,2). Interviewers ask this to check whether 'nth highest' logic should count distinct values, which usually means DENSE_RANK."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Rank vs dense rank of salaries&#x27; in SQL?</span></summary><div class="q-body"><p>Both rank ties equally; only one of them skips numbers. RANK skips positions after ties (1,1,3) while DENSE_RANK does not (1,1,2). Interviewers ask this to check whether &#x27;nth highest&#x27; logic should count distinct values, which usually means DENSE_RANK.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-014", "slug": "salary-rank-vs-dense-rank", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao',120000),(2,'Rohan Mehta',110000),(3,'Priya Nair',120000),(4,'Karan Singh',90000),(5,'Meera Joshi',110000),(6,'Arjun Patel',80000);", "extra": "", "solution": "SELECT name, salary, RANK() OVER (ORDER BY salary DESC) AS salary_rank, DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_salary_rank FROM employees ORDER BY salary DESC, name ASC;"}</script>
 </main>
 <footer class="footer">

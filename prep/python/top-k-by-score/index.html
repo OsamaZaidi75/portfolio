@@ -83,6 +83,27 @@
    "educationalLevel": "easy",
    "teaches": "top-K",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Top K by score' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sort with a tuple key: negative score for descending order, then name for a deterministic tie-break. A single sort with key (-score, name) gives a stable, deterministic ranking; slicing takes the top k. For very large inputs heapq.nlargest avoids sorting everything."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Top K by score' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests top-K at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -163,7 +184,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Top K by score&#x27; in Python?</span></summary><div class="q-body"><p>Sort with a tuple key: negative score for descending order, then name for a deterministic tie-break. A single sort with key (-score, name) gives a stable, deterministic ranking; slicing takes the top k. For very large inputs heapq.nlargest avoids sorting everything.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Top K by score&#x27; Python question test?</span></summary><div class="q-body"><p>It tests top-K at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-007", "slug": "top-k-by-score", "section": "Grouping and counting", "function_name": "solve", "tests": [{"args": [{"asha": 90, "ravi": 75, "meera": 90, "kabir": 60}, 2], "expected": [["asha", 90], ["meera", 90]], "hidden": false}, {"args": [{"asha": 90}, 0], "expected": [], "hidden": false}, {"args": [{"a": 1}, 5], "expected": [["a", 1]], "hidden": false}, {"args": [{}, 3], "expected": [], "hidden": false}, {"args": [{"a": -5, "b": 0, "c": -1}, 2], "expected": [["b", 0], ["c", -1]], "hidden": true}]}</script>
 </main>
 <footer class="footer">

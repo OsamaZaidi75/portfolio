@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "pivot aggregation",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Pivot amounts by region and product' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "setdefault creates the inner dict the first time a region appears, so the accumulation line stays one level deep. A two-level GROUP BY. The outer dict keys are rows, the inner dict keys are columns, and the leaf is the summed measure."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Pivot amounts by region and product' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests pivot aggregation at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -165,7 +186,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Pivot amounts by region and product&#x27; in Python?</span></summary><div class="q-body"><p>setdefault creates the inner dict the first time a region appears, so the accumulation line stays one level deep. A two-level GROUP BY. The outer dict keys are rows, the inner dict keys are columns, and the leaf is the summed measure.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Pivot amounts by region and product&#x27; Python question test?</span></summary><div class="q-body"><p>It tests pivot aggregation at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-014", "slug": "pivot-amounts-by-region-and-product", "section": "Grouping and counting", "function_name": "solve", "tests": [{"args": [[{"region": "west", "product": "pen", "amount": 10}, {"region": "west", "product": "book", "amount": 5}, {"region": "east", "product": "pen", "amount": 7}, {"region": "west", "product": "pen", "amount": 3}]], "expected": {"west": {"pen": 13, "book": 5}, "east": {"pen": 7}}, "hidden": false}, {"args": [[]], "expected": {}, "hidden": false}, {"args": [[{"region": "north", "product": "pen", "amount": 4}]], "expected": {"north": {"pen": 4}}, "hidden": false}, {"args": [[{"region": "west", "product": "pen", "amount": 10}, {"region": "west", "product": "pen", "amount": -4}]], "expected": {"west": {"pen": 6}}, "hidden": false}, {"args": [[{"region": "a", "product": "x", "amount": 1}, {"region": "a", "product": "y", "amount": 2}, {"region": "b", "product": "x", "amount": 3}, {"region": "b", "product": "y", "amount": 4}]], "expected": {"a": {"x": 1, "y": 2}, "b": {"x": 3, "y": 4}}, "hidden": true}]}</script>
 </main>
 <footer class="footer">

@@ -83,6 +83,27 @@
    "educationalLevel": "easy",
    "teaches": "Anti-join",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Warehouses that shipped nothing' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "LEFT JOIN keeps every warehouse; unmatched ones get NULLs on the right. This LEFT JOIN ... IS NULL pattern is an anti-join. NOT EXISTS gives the same result and is safer than NOT IN when the subquery can contain NULLs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Warehouses that shipped nothing' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NOT EXISTS keeps a department only when no employee row matches. A LEFT JOIN with WHERE e.id IS NULL gives the same result. Common trap: NOT IN (SELECT department_id FROM employees) returns nothing here, because one employee has a NULL department and comparing with NULL is never true. Follow-up interviewers ask: Explain why NOT IN breaks with NULLs and NOT EXISTS doesn't."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +178,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Warehouses that shipped nothing&#x27; in SQL?</span></summary><div class="q-body"><p>LEFT JOIN keeps every warehouse; unmatched ones get NULLs on the right. This LEFT JOIN ... IS NULL pattern is an anti-join. NOT EXISTS gives the same result and is safer than NOT IN when the subquery can contain NULLs.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Warehouses that shipped nothing&#x27; SQL question test?</span></summary><div class="q-body"><p>NOT EXISTS keeps a department only when no employee row matches. A LEFT JOIN with WHERE e.id IS NULL gives the same result. Common trap: NOT IN (SELECT department_id FROM employees) returns nothing here, because one employee has a NULL department and comparing with NULL is never true. Follow-up interviewers ask: Explain why NOT IN breaks with NULLs and NOT EXISTS doesn&#x27;t.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-038", "slug": "warehouses-without-shipments", "engine": "oracle", "section": "Joins and NULLs", "ordered": true, "setup": "CREATE TABLE warehouses (id INTEGER, city TEXT);\nINSERT INTO warehouses VALUES (1,'Delhi'),(2,'Pune'),(3,'Jaipur'),(4,'Surat');\nCREATE TABLE shipments (id INTEGER, warehouse_id INTEGER);\nINSERT INTO shipments VALUES (101,1),(102,1),(103,3);", "extra": "", "solution": "SELECT w.id, w.city FROM warehouses w LEFT JOIN shipments s ON s.warehouse_id=w.id WHERE s.id IS NULL ORDER BY w.id;"}</script>
 </main>
 <footer class="footer">

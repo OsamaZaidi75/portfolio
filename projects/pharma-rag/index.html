@@ -72,6 +72,35 @@
      "item": "https://osamazaidi.com/projects/pharma-rag/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is pharma-rag?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A retrieval-augmented generation system over FDA DailyMed drug labels using hybrid dense and BM25 retrieval with reciprocal rank fusion, with chat and a ReAct agent mode."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why hybrid retrieval for drug labels?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dense vectors catch meaning while BM25 catches exact drug names and dosages; fusing both rankings gives grounded answers with citations instead of hallucinated label text."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I try pharma-rag?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, the live demo is linked from this case study at pharma-rag.osamazaidi.com."
+     }
+    }
+   ]
   }
  ]
 }
@@ -155,7 +184,7 @@
 <li>Section metadata filters and boosts, so a contraindications question prefers CONTRAINDICATIONS passages over marketing-adjacent text.</li>
 </ul>
 <p>None of this is exotic — it is the standard hybrid pattern from my <a href="/projects/text-to-sql-rag/">sql-rag</a> work, applied where the cost of a fluent wrong answer is highest. The engineering is in the discipline: section-aware chunking, citation enforcement, and refusal when evidence is thin.</p>
-  </article>
+  <!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">What is pharma-rag?</span></summary><div class="q-body"><p>A retrieval-augmented generation system over FDA DailyMed drug labels using hybrid dense and BM25 retrieval with reciprocal rank fusion, with chat and a ReAct agent mode.</p></div></details><details class="q-item"><summary><span class="q-text">Why hybrid retrieval for drug labels?</span></summary><div class="q-body"><p>Dense vectors catch meaning while BM25 catches exact drug names and dosages; fusing both rankings gives grounded answers with citations instead of hallucinated label text.</p></div></details><details class="q-item"><summary><span class="q-text">Can I try pharma-rag?</span></summary><div class="q-body"><p>Yes, the live demo is linked from this case study at pharma-rag.osamazaidi.com.</p></div></details></div></article>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>

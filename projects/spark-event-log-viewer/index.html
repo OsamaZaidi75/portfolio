@@ -72,6 +72,35 @@
      "item": "https://osamazaidi.com/projects/spark-event-log-viewer/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is SparkLens?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A browser-based Spark event log visualizer: drop in an event log and get the stage DAG plus skew, spill and shuffle findings, entirely in your browser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does SparkLens upload my event log?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The log is parsed locally in your browser and never leaves your machine, which matters for production logs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When is SparkLens useful?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "After the cluster is gone — post-mortems, interview prep on Spark UI reading, and checking why a stage was slow without Spark History Server access."
+     }
+    }
+   ]
   }
  ]
 }
@@ -158,7 +187,7 @@ spark.eventLog.dir=/path/to/event-logs   # local dir, S3, GCS or ADLS</code></pr
 <li>Comparison mode: diff two event logs to prove a tuning change actually helped.</li>
 </ul>
 <p>Until then, the current version covers the questions I get asked most: which stage hurt, was it skew or spill, and how much data moved. Feedback and issues are welcome on the <a href="https://github.com/OsamaZaidi75/spark-lens">GitHub repo</a>.</p>
-  </article>
+  <!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">What is SparkLens?</span></summary><div class="q-body"><p>A browser-based Spark event log visualizer: drop in an event log and get the stage DAG plus skew, spill and shuffle findings, entirely in your browser.</p></div></details><details class="q-item"><summary><span class="q-text">Does SparkLens upload my event log?</span></summary><div class="q-body"><p>No. The log is parsed locally in your browser and never leaves your machine, which matters for production logs.</p></div></details><details class="q-item"><summary><span class="q-text">When is SparkLens useful?</span></summary><div class="q-body"><p>After the cluster is gone — post-mortems, interview prep on Spark UI reading, and checking why a stage was slow without Spark History Server access.</p></div></details></div></article>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>

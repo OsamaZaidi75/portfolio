@@ -83,6 +83,27 @@
    "educationalLevel": "easy",
    "teaches": "null handling",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Fill missing values with defaults' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Check `is None` explicitly. A plain truthiness check would wrongly overwrite 0, False and empty strings. Copy each record, then fill only missing-or-None keys from defaults. This is the classic coalesce/default-fill step in a cleaning pipeline."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Fill missing values with defaults' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests null handling at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -167,7 +188,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Fill missing values with defaults&#x27; in Python?</span></summary><div class="q-body"><p>Check `is None` explicitly. A plain truthiness check would wrongly overwrite 0, False and empty strings. Copy each record, then fill only missing-or-None keys from defaults. This is the classic coalesce/default-fill step in a cleaning pipeline.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Fill missing values with defaults&#x27; Python question test?</span></summary><div class="q-body"><p>It tests null handling at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-004", "slug": "fill-missing-values-with-defaults", "section": "Cleaning and validation", "function_name": "solve", "tests": [{"args": [[{"name": "Asha", "city": null}, {"name": "Ravi"}], {"city": "Pune", "status": "active"}], "expected": [{"name": "Asha", "city": "Pune", "status": "active"}, {"name": "Ravi", "city": "Pune", "status": "active"}], "hidden": false}, {"args": [[], {"city": "Pune"}], "expected": [], "hidden": false}, {"args": [[{"count": 0, "flag": false, "note": ""}], {"count": 9, "flag": true, "note": "n/a"}], "expected": [{"count": 0, "flag": false, "note": ""}], "hidden": false}, {"args": [[{"a": null}], {}], "expected": [{"a": null}], "hidden": false}, {"args": [[{"id": 1, "city": "Goa", "extra": "x"}, {"id": 2, "city": null}], {"city": "Pune"}], "expected": [{"id": 1, "city": "Goa", "extra": "x"}, {"id": 2, "city": "Pune"}], "hidden": true}]}</script>
 </main>
 <footer class="footer">

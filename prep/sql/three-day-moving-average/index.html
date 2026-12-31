@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "Moving average",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Three-day moving average of signups' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ROWS BETWEEN 2 PRECEDING AND CURRENT ROW is a 3-row window. The explicit frame makes the average cover exactly three rows; the first two days average fewer rows, which is the usual convention. This assumes one row per day with no missing dates."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Three-day moving average of signups' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ROWS BETWEEN 2 PRECEDING AND CURRENT ROW covers three rows. The first two dates average fewer rows. Common trap: This averages three sales days, not three calendar days. For calendar days, fill the missing dates first or use a RANGE frame with an interval. Follow-up interviewers ask: Return NULL until three days of data are available."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +178,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Three-day moving average of signups&#x27; in SQL?</span></summary><div class="q-body"><p>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW is a 3-row window. The explicit frame makes the average cover exactly three rows; the first two days average fewer rows, which is the usual convention. This assumes one row per day with no missing dates.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Three-day moving average of signups&#x27; SQL question test?</span></summary><div class="q-body"><p>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW covers three rows. The first two dates average fewer rows. Common trap: This averages three sales days, not three calendar days. For calendar days, fill the missing dates first or use a RANGE frame with an interval. Follow-up interviewers ask: Return NULL until three days of data are available.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-050", "slug": "three-day-moving-average", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE daily_signups (day TEXT, signups INTEGER);\nINSERT INTO daily_signups VALUES ('2026-04-01',10),('2026-04-02',20),('2026-04-03',30),('2026-04-04',15),('2026-04-05',25),('2026-04-06',40);", "extra": "", "solution": "SELECT day, signups, ROUND(AVG(signups) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW),2) AS moving_avg_3d FROM daily_signups ORDER BY day;"}</script>
 </main>
 <footer class="footer">

@@ -83,6 +83,19 @@
    "educationalLevel": "medium",
    "teaches": "Gaps in sequence",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Find gaps in the invoice number sequence' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Generate the full expected sequence, then anti-join the real one. A recursive CTE enumerates every number in range; NOT IN is safe here because invoice_no has no NULLs. The same spine technique finds missing dates or missing daily partitions."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Find gaps in the invoice number sequence&#x27; in SQL?</span></summary><div class="q-body"><p>Generate the full expected sequence, then anti-join the real one. A recursive CTE enumerates every number in range; NOT IN is safe here because invoice_no has no NULLs. The same spine technique finds missing dates or missing daily partitions.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-048", "slug": "missing-invoice-numbers", "engine": "oracle", "section": "Gaps, sessions and retention", "ordered": true, "setup": "CREATE TABLE invoices (invoice_no INTEGER);\nINSERT INTO invoices VALUES (1001),(1002),(1004),(1005),(1008),(1009);", "extra": "", "solution": "WITH RECURSIVE seq(n) AS (SELECT MIN(invoice_no) FROM invoices UNION ALL SELECT n+1 FROM seq WHERE n<(SELECT MAX(invoice_no) FROM invoices)) SELECT n AS missing_invoice_no FROM seq WHERE n NOT IN (SELECT invoice_no FROM invoices) ORDER BY n;"}</script>
 </main>
 <footer class="footer">

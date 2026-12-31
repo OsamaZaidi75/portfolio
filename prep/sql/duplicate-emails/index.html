@@ -83,6 +83,19 @@
    "educationalLevel": "easy",
    "teaches": "Duplicates",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Find duplicate emails' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Group by the value that should be unique. GROUP BY email collapses duplicates and HAVING keeps only groups with more than one row. In production, also ask whether case or whitespace should be normalised before grouping."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Find duplicate emails&#x27; in SQL?</span></summary><div class="q-body"><p>Group by the value that should be unique. GROUP BY email collapses duplicates and HAVING keeps only groups with more than one row. In production, also ask whether case or whitespace should be normalised before grouping.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-005", "slug": "duplicate-emails", "engine": "oracle", "section": "Duplicates and latest row", "ordered": true, "setup": "CREATE TABLE users (id INTEGER, name TEXT, email TEXT);\nINSERT INTO users VALUES (1,'Asha Rao','asha@example.com'),(2,'Rohan Mehta','rohan@example.com'),(3,'Asha R','asha@example.com'),(4,'Priya Nair','priya@example.com'),(5,'Rohan M','rohan@example.com'),(6,'R Mehta','rohan@example.com'),(7,'Karan Singh','karan@example.com');", "extra": "", "solution": "SELECT email, COUNT(*) AS occurrences FROM users GROUP BY email HAVING COUNT(*) > 1 ORDER BY occurrences DESC, email ASC;"}</script>
 </main>
 <footer class="footer">

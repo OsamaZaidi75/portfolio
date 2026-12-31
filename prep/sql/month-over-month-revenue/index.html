@@ -83,6 +83,19 @@
    "educationalLevel": "medium",
    "teaches": "Window functions",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Month-over-month revenue change' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "LAG(revenue) reads the previous row in month order. LAG accesses the prior row without a self-join, and the first month naturally yields NULL because there is no previous row. Make sure the ORDER BY inside OVER matches the business ordering, not insertion order."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Month-over-month revenue change&#x27; in SQL?</span></summary><div class="q-body"><p>LAG(revenue) reads the previous row in month order. LAG accesses the prior row without a self-join, and the first month naturally yields NULL because there is no previous row. Make sure the ORDER BY inside OVER matches the business ordering, not insertion order.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-015", "slug": "month-over-month-revenue", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE monthly_revenue (month TEXT, revenue INTEGER);\nINSERT INTO monthly_revenue VALUES ('2025-01',100000),('2025-02',120000),('2025-03',90000),('2025-04',150000),('2025-05',150000),('2025-06',180000);", "extra": "", "solution": "SELECT month, revenue, revenue - LAG(revenue) OVER (ORDER BY month) AS revenue_change FROM monthly_revenue ORDER BY month ASC;"}</script>
 </main>
 <footer class="footer">

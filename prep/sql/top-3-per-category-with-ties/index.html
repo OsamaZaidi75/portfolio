@@ -83,6 +83,19 @@
    "educationalLevel": "hard",
    "teaches": "Top-N per group",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Top 3 products per category, ties included' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "RANK keeps ties; ROW_NUMBER would cut them off arbitrarily. RANK with rnk <= 3 returns both products tied at rank 3 in Electronics, giving four rows for that category. Clarifying 'exactly 3 rows or top 3 ranks?' is exactly what interviewers want to hear."
+     }
+    }
+   ]
   }
  ]
 }
@@ -158,7 +171,7 @@ SELECT category, product, revenue FROM ranked WHERE rnk &lt;= 3 ORDER BY categor
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Top 3 products per category, ties included&#x27; in SQL?</span></summary><div class="q-body"><p>RANK keeps ties; ROW_NUMBER would cut them off arbitrarily. RANK with rnk &lt;= 3 returns both products tied at rank 3 in Electronics, giving four rows for that category. Clarifying &#x27;exactly 3 rows or top 3 ranks?&#x27; is exactly what interviewers want to hear.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-030", "slug": "top-3-per-category-with-ties", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE product_revenue (category TEXT, product TEXT, revenue INTEGER);\nINSERT INTO product_revenue VALUES ('Electronics','Laptop',50000),('Electronics','Phone',45000),('Electronics','Tablet',30000),('Electronics','Earbuds',30000),('Electronics','Charger',10000),('Fashion','Shoes',20000),('Fashion','Jacket',18000),('Fashion','Watch',15000),('Fashion','Cap',5000);", "extra": "", "solution": "WITH ranked AS (SELECT category, product, revenue, RANK() OVER (PARTITION BY category ORDER BY revenue DESC) AS rnk FROM product_revenue)\nSELECT category, product, revenue FROM ranked WHERE rnk <= 3 ORDER BY category ASC, revenue DESC, product ASC;"}</script>
 </main>
 <footer class="footer">

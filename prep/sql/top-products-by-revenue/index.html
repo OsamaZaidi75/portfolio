@@ -83,6 +83,19 @@
    "educationalLevel": "easy",
    "teaches": "Aggregation",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Top 3 products by revenue' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Compute revenue per row, sum per product, then limit. Aggregate revenue per product before applying LIMIT, otherwise you only rank individual order lines. SQLite and Postgres use LIMIT; SQL Server uses TOP 3 with the same ORDER BY."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Top 3 products by revenue&#x27; in SQL?</span></summary><div class="q-body"><p>Compute revenue per row, sum per product, then limit. Aggregate revenue per product before applying LIMIT, otherwise you only rank individual order lines. SQLite and Postgres use LIMIT; SQL Server uses TOP 3 with the same ORDER BY.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-007", "slug": "top-products-by-revenue", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE order_items (id INTEGER, product TEXT, quantity INTEGER, price INTEGER);\nINSERT INTO order_items VALUES (1,'Keyboard',2,1500),(2,'Mouse',5,600),(3,'Monitor',1,12000),(4,'Keyboard',1,1500),(5,'Headphones',3,2000),(6,'Mouse',2,600),(7,'Laptop Stand',4,900),(8,'Monitor',1,12000);", "extra": "", "solution": "SELECT product, SUM(quantity * price) AS revenue FROM order_items GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 3;"}</script>
 </main>
 <footer class="footer">

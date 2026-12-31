@@ -83,6 +83,27 @@
    "educationalLevel": "hard",
    "teaches": "LAG growth % / month bucket",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Month-over-month growth per product with LAG' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Aggregate to product-month first, then LAG within each product. LAG over the aggregated months compares against the previous month present in the data; if a month is missing entirely you must fill the calendar first, or growth silently spans two months."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Month-over-month growth per product with LAG' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "LAG brings the previous month onto the current row. Multiplying by 100.0 keeps decimals, and NULLIF avoids division by zero. Common trap: If a month has no sales, LAG silently compares with an older month. Join to a calendar table when gaps are possible. Follow-up interviewers ask: Compare with the same month last year instead."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +178,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Month-over-month growth per product with LAG&#x27; in SQL?</span></summary><div class="q-body"><p>Aggregate to product-month first, then LAG within each product. LAG over the aggregated months compares against the previous month present in the data; if a month is missing entirely you must fill the calendar first, or growth silently spans two months.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Month-over-month growth per product with LAG&#x27; SQL question test?</span></summary><div class="q-body"><p>LAG brings the previous month onto the current row. Multiplying by 100.0 keeps decimals, and NULLIF avoids division by zero. Common trap: If a month has no sales, LAG silently compares with an older month. Join to a calendar table when gaps are possible. Follow-up interviewers ask: Compare with the same month last year instead.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-058", "slug": "product-monthly-growth-lag", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE sales (id INTEGER, product TEXT, sold_on TEXT, amount INTEGER);\nINSERT INTO sales VALUES (1,'alpha','2026-01-10',1000),(2,'alpha','2026-02-10',1500),(3,'alpha','2026-03-10',1200),(4,'beta','2026-01-15',2000),(5,'beta','2026-02-15',2000),(6,'beta','2026-03-15',2600);", "extra": "", "solution": "WITH monthly AS (SELECT product, strftime('%Y-%m',sold_on) AS month, SUM(amount) AS revenue FROM sales GROUP BY product, month) SELECT product, month, revenue, ROUND(100.0*(revenue-LAG(revenue) OVER (PARTITION BY product ORDER BY month))/LAG(revenue) OVER (PARTITION BY product ORDER BY month),2) AS growth_pct FROM monthly ORDER BY product, month;"}</script>
 </main>
 <footer class="footer">

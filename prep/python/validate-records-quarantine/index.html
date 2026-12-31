@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "Data quality",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Split valid and rejected records' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "0 and False are valid values, so don't use a plain truthiness check. This is the quarantine pattern from real pipelines: keep bad rows with a reason instead of dropping them or failing the whole load."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Split valid and rejected records' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests Data quality at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -166,7 +187,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Split valid and rejected records&#x27; in Python?</span></summary><div class="q-body"><p>0 and False are valid values, so don&#x27;t use a plain truthiness check. This is the quarantine pattern from real pipelines: keep bad rows with a reason instead of dropping them or failing the whole load.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Split valid and rejected records&#x27; Python question test?</span></summary><div class="q-body"><p>It tests Data quality at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-027", "slug": "validate-records-quarantine", "section": "Cleaning and validation", "function_name": "validate", "tests": [{"args": [[{"id": 1, "email": "a@example.com"}, {"id": 2, "email": ""}, {"email": null}], ["id", "email"]], "expected": [[{"id": 1, "email": "a@example.com"}], [{"id": 2, "email": "", "_missing": ["email"]}, {"email": null, "_missing": ["email", "id"]}]], "hidden": false}, {"args": [[{"id": 0}], ["id"]], "expected": [[{"id": 0}], []], "hidden": true}, {"args": [[], ["id"]], "expected": [[], []], "hidden": true}]}</script>
 </main>
 <footer class="footer">

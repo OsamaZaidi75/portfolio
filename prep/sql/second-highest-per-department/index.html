@@ -83,6 +83,19 @@
    "educationalLevel": "hard",
    "teaches": "Nth highest per group",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Second highest salary in each department' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "DENSE_RANK = 2 means second distinct salary, ties included. DENSE_RANK ranks distinct salary values, so rank 2 is the second highest salary and ties are all returned; HR correctly disappears because it has only one distinct salary. ROW_NUMBER would arbitrarily pick one tied employee, which is the trap."
+     }
+    }
+   ]
   }
  ]
 }
@@ -158,7 +171,7 @@ SELECT department, name, salary FROM ranked WHERE dr = 2 ORDER BY department ASC
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Second highest salary in each department&#x27; in SQL?</span></summary><div class="q-body"><p>DENSE_RANK = 2 means second distinct salary, ties included. DENSE_RANK ranks distinct salary values, so rank 2 is the second highest salary and ties are all returned; HR correctly disappears because it has only one distinct salary. ROW_NUMBER would arbitrarily pick one tied employee, which is the trap.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-029", "slug": "second-highest-per-department", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering',120000),(2,'Rohan Mehta','Engineering',110000),(3,'Priya Nair','Engineering',110000),(4,'Karan Singh','Sales',90000),(5,'Meera Joshi','Sales',95000),(6,'Arjun Patel','HR',80000),(7,'Sana Khan','HR',80000),(8,'Vikram Das','Sales',85000);", "extra": "", "solution": "WITH ranked AS (SELECT department, name, salary, DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dr FROM employees)\nSELECT department, name, salary FROM ranked WHERE dr = 2 ORDER BY department ASC, name ASC;"}</script>
 </main>
 <footer class="footer">

@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "Percentage of total",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Revenue share by category' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SUM(revenue) OVER () gives the grand total on every row. A window SUM over the aggregated CTE gives the total without a second scan or self-join. Multiply by 100.0 (not 100) to force float division; integer division truncating percentages is a classic bug."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Revenue share by category' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The inner SUM is the group total. The outer SUM(...) OVER () adds the group totals together. Common trap: SUM(amount) / total with integers truncates to 0. Multiply by 100.0 first. Follow-up interviewers ask: Return the share per region within each month."
+     }
+    }
+   ]
   }
  ]
 }
@@ -158,7 +179,7 @@ SELECT category, revenue, ROUND(100.0 * revenue / SUM(revenue) OVER (), 2) AS re
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Revenue share by category&#x27; in SQL?</span></summary><div class="q-body"><p>SUM(revenue) OVER () gives the grand total on every row. A window SUM over the aggregated CTE gives the total without a second scan or self-join. Multiply by 100.0 (not 100) to force float division; integer division truncating percentages is a classic bug.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Revenue share by category&#x27; SQL question test?</span></summary><div class="q-body"><p>The inner SUM is the group total. The outer SUM(...) OVER () adds the group totals together. Common trap: SUM(amount) / total with integers truncates to 0. Multiply by 100.0 first. Follow-up interviewers ask: Return the share per region within each month.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-020", "slug": "revenue-share-by-category", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE sales (id INTEGER, category TEXT, amount INTEGER);\nINSERT INTO sales VALUES (1,'Electronics',40000),(2,'Fashion',15000),(3,'Electronics',20000),(4,'Groceries',10000),(5,'Fashion',5000),(6,'Groceries',10000);", "extra": "", "solution": "WITH per_category AS (SELECT category, SUM(amount) AS revenue FROM sales GROUP BY category)\nSELECT category, revenue, ROUND(100.0 * revenue / SUM(revenue) OVER (), 2) AS revenue_pct FROM per_category ORDER BY revenue DESC, category ASC;"}</script>
 </main>
 <footer class="footer">

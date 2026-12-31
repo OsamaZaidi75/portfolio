@@ -83,6 +83,27 @@
    "educationalLevel": "easy",
    "teaches": "HAVING",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Categories with a high average price' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Conditions on aggregates belong in HAVING, not WHERE. WHERE filters rows before grouping and cannot see COUNT or AVG; HAVING filters the groups afterwards. Laptops average highest but have only 2 products, so the count condition removes them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Categories with a high average price' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "WHERE filters rows before grouping. HAVING filters groups after the average has been calculated. Common trap: Filtering salary > 130000 in WHERE removes the low earners first and inflates the average. Follow-up interviewers ask: What is the logical order of FROM, WHERE, GROUP BY, HAVING, SELECT and ORDER BY?"
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +178,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Categories with a high average price&#x27; in SQL?</span></summary><div class="q-body"><p>Conditions on aggregates belong in HAVING, not WHERE. WHERE filters rows before grouping and cannot see COUNT or AVG; HAVING filters the groups afterwards. Laptops average highest but have only 2 products, so the count condition removes them.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Categories with a high average price&#x27; SQL question test?</span></summary><div class="q-body"><p>WHERE filters rows before grouping. HAVING filters groups after the average has been calculated. Common trap: Filtering salary &gt; 130000 in WHERE removes the low earners first and inflates the average. Follow-up interviewers ask: What is the logical order of FROM, WHERE, GROUP BY, HAVING, SELECT and ORDER BY?</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-037", "slug": "categories-high-average-price", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE products (id INTEGER, category TEXT, price INTEGER);\nINSERT INTO products VALUES (1,'phones',12000),(2,'phones',15000),(3,'phones',9000),(4,'cables',300),(5,'cables',450),(6,'cables',600),(7,'laptops',55000),(8,'laptops',62000),(9,'audio',2500),(10,'audio',1800),(11,'audio',3200);", "extra": "", "solution": "SELECT category, COUNT(*) AS product_count, ROUND(AVG(price),2) AS avg_price FROM products GROUP BY category HAVING COUNT(*)>=3 AND AVG(price)>1000 ORDER BY avg_price DESC;"}</script>
 </main>
 <footer class="footer">

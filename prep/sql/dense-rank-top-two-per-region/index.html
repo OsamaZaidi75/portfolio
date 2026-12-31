@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "Dense rank / top-N with ties",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Top two salary ranks per region, ties included' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "DENSE_RANK gives tied salaries the same rank with no gaps. ROW_NUMBER would arbitrarily drop a tied employee and RANK would skip a rank after a tie; DENSE_RANK keeps everyone in the top 2 distinct salary values, which is what 'top 2 salaries, ties included' means."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Top two salary ranks per region, ties included' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "DENSE_RANK gives ties the same rank with no gap, so both people on the second salary are included. Common trap: ROW_NUMBER picks one of the tied employees arbitrarily. Follow-up interviewers ask: Explain ROW_NUMBER, RANK and DENSE_RANK using the values 100, 90, 90, 80."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +178,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Top two salary ranks per region, ties included&#x27; in SQL?</span></summary><div class="q-body"><p>DENSE_RANK gives tied salaries the same rank with no gaps. ROW_NUMBER would arbitrarily drop a tied employee and RANK would skip a rank after a tie; DENSE_RANK keeps everyone in the top 2 distinct salary values, which is what &#x27;top 2 salaries, ties included&#x27; means.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Top two salary ranks per region, ties included&#x27; SQL question test?</span></summary><div class="q-body"><p>DENSE_RANK gives ties the same rank with no gap, so both people on the second salary are included. Common trap: ROW_NUMBER picks one of the tied employees arbitrarily. Follow-up interviewers ask: Explain ROW_NUMBER, RANK and DENSE_RANK using the values 100, 90, 90, 80.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-045", "slug": "dense-rank-top-two-per-region", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, region TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','north',150000),(2,'Rohan Mehta','north',150000),(3,'Priya Nair','north',130000),(4,'Karan Singh','north',110000),(5,'Meera Joshi','south',140000),(6,'Arjun Patel','south',120000),(7,'Dev Shah','south',120000),(8,'Isha Kapoor','south',100000);", "extra": "", "solution": "WITH ranked AS (SELECT region, name, salary, DENSE_RANK() OVER (PARTITION BY region ORDER BY salary DESC) AS rnk FROM employees) SELECT region, name, salary FROM ranked WHERE rnk<=2 ORDER BY region, salary DESC, name;"}</script>
 </main>
 <footer class="footer">

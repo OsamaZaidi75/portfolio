@@ -83,6 +83,19 @@
    "educationalLevel": "easy",
    "teaches": "Aggregation",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Orders per status' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "One group per status. COUNT(*) counts rows in each status group. Add a deterministic secondary sort on status so ties always display in the same order."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Orders per status&#x27; in SQL?</span></summary><div class="q-body"><p>One group per status. COUNT(*) counts rows in each status group. Add a deterministic secondary sort on status so ties always display in the same order.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-008", "slug": "orders-per-status", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE orders (id INTEGER, customer_id INTEGER, status TEXT, amount INTEGER);\nINSERT INTO orders VALUES (1,1,'delivered',1200),(2,2,'pending',850),(3,3,'delivered',430),(4,1,'cancelled',2100),(5,4,'delivered',640),(6,5,'pending',300),(7,2,'delivered',980),(8,3,'shipped',1500);", "extra": "", "solution": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC, status ASC;"}</script>
 </main>
 <footer class="footer">

@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "deduplication with counts",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Deduplicate with counts' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Python dicts remember insertion order, so counting into a dict keeps first-occurrence order for free. One pass to count, then reshape the items into records. collections.Counter does the counting part, and it also preserves first-seen order."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Deduplicate with counts' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests deduplication with counts at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -164,7 +185,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Deduplicate with counts&#x27; in Python?</span></summary><div class="q-body"><p>Python dicts remember insertion order, so counting into a dict keeps first-occurrence order for free. One pass to count, then reshape the items into records. collections.Counter does the counting part, and it also preserves first-seen order.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Deduplicate with counts&#x27; Python question test?</span></summary><div class="q-body"><p>It tests deduplication with counts at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-017", "slug": "deduplicate-with-counts", "section": "Cleaning and validation", "function_name": "solve", "tests": [{"args": [["a", "b", "a", "c", "b", "a"]], "expected": [{"value": "a", "count": 3}, {"value": "b", "count": 2}, {"value": "c", "count": 1}], "hidden": false}, {"args": [[]], "expected": [], "hidden": false}, {"args": [["x", "y"]], "expected": [{"value": "x", "count": 1}, {"value": "y", "count": 1}], "hidden": false}, {"args": [["z", "z"]], "expected": [{"value": "z", "count": 2}], "hidden": false}, {"args": [["A", "a", "A"]], "expected": [{"value": "A", "count": 2}, {"value": "a", "count": 1}], "hidden": true}]}</script>
 </main>
 <footer class="footer">

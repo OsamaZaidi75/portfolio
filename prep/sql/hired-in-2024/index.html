@@ -83,6 +83,19 @@
    "educationalLevel": "easy",
    "teaches": "Date handling",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Employees hired in 2024' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In SQLite, strftime('%Y', hire_date) extracts the year as text. strftime extracts the year from an ISO date string in SQLite; other dialects use YEAR() or EXTRACT. A range filter (hire_date >= '2024-01-01' AND hire_date < '2025-01-01') is more index-friendly in production."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Employees hired in 2024&#x27; in SQL?</span></summary><div class="q-body"><p>In SQLite, strftime(&#x27;%Y&#x27;, hire_date) extracts the year as text. strftime extracts the year from an ISO date string in SQLite; other dialects use YEAR() or EXTRACT. A range filter (hire_date &gt;= &#x27;2024-01-01&#x27; AND hire_date &lt; &#x27;2025-01-01&#x27;) is more index-friendly in production.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-009", "slug": "hired-in-2024", "engine": "oracle", "section": "Dates and strings", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, hire_date TEXT);\nINSERT INTO employees VALUES (1,'Asha Rao','2023-06-15'),(2,'Rohan Mehta','2024-01-10'),(3,'Priya Nair','2024-11-02'),(4,'Karan Singh','2025-02-01'),(5,'Meera Joshi','2024-01-10'),(6,'Arjun Patel','2022-12-31');", "extra": "", "solution": "SELECT id, name, hire_date FROM employees WHERE strftime('%Y', hire_date) = '2024' ORDER BY hire_date ASC, id ASC;"}</script>
 </main>
 <footer class="footer">

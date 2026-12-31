@@ -83,6 +83,19 @@
    "educationalLevel": "medium",
    "teaches": "Window functions / running total",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Running balance per account' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PARTITION BY restarts the cumulative sum for each account. SUM(...) OVER with PARTITION BY gives a per-account running total without collapsing rows. Adding id as a tie-breaker makes same-day ordering deterministic; without it the frame may group peers."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Running balance per account&#x27; in SQL?</span></summary><div class="q-body"><p>PARTITION BY restarts the cumulative sum for each account. SUM(...) OVER with PARTITION BY gives a per-account running total without collapsing rows. Adding id as a tie-breaker makes same-day ordering deterministic; without it the frame may group peers.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-042", "slug": "running-balance-per-account", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE transactions (id INTEGER, account_id INTEGER, txn_date TEXT, amount INTEGER);\nINSERT INTO transactions VALUES (1,10,'2026-01-01',5000),(2,20,'2026-01-01',3000),(3,10,'2026-01-03',-1200),(4,10,'2026-01-05',2000),(5,20,'2026-01-04',-500),(6,20,'2026-01-06',1500);", "extra": "", "solution": "SELECT account_id, txn_date, amount, SUM(amount) OVER (PARTITION BY account_id ORDER BY txn_date, id) AS running_balance FROM transactions ORDER BY account_id, txn_date, id;"}</script>
 </main>
 <footer class="footer">

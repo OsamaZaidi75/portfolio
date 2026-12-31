@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "Dedup / latest per group",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Deduplicate users, keep latest record' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Partition by the natural key (email) and keep rn = 1. Deduping on a natural key with ROW_NUMBER is the standard pattern in ingestion pipelines. Always define a deterministic tie-breaker, otherwise reruns can keep different rows."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Deduplicate users, keep latest record' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ROW_NUMBER gives exactly one row the number 1 in each group. This is the standard step before a MERGE in an incremental load. Common trap: RANK can return two rows for a customer when two updates share a timestamp. Add a tie-breaker column in production. Follow-up interviewers ask: Which column would you use to break ties if two rows share the same timestamp?"
+     }
+    }
+   ]
   }
  ]
 }
@@ -158,7 +179,7 @@ SELECT id, email, updated_at FROM ranked WHERE rn = 1 ORDER BY email ASC;</code>
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Deduplicate users, keep latest record&#x27; in SQL?</span></summary><div class="q-body"><p>Partition by the natural key (email) and keep rn = 1. Deduping on a natural key with ROW_NUMBER is the standard pattern in ingestion pipelines. Always define a deterministic tie-breaker, otherwise reruns can keep different rows.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Deduplicate users, keep latest record&#x27; SQL question test?</span></summary><div class="q-body"><p>ROW_NUMBER gives exactly one row the number 1 in each group. This is the standard step before a MERGE in an incremental load. Common trap: RANK can return two rows for a customer when two updates share a timestamp. Add a tie-breaker column in production. Follow-up interviewers ask: Which column would you use to break ties if two rows share the same timestamp?</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-018", "slug": "dedupe-users-keep-latest", "engine": "oracle", "section": "Duplicates and latest row", "ordered": true, "setup": "CREATE TABLE users_raw (id INTEGER, email TEXT, updated_at TEXT);\nINSERT INTO users_raw VALUES (1,'asha@example.com','2025-01-01'),(2,'rohan@example.com','2025-01-05'),(3,'asha@example.com','2025-02-01'),(4,'priya@example.com','2025-01-10'),(5,'rohan@example.com','2025-01-05'),(6,'asha@example.com','2024-12-01');", "extra": "", "solution": "WITH ranked AS (SELECT id, email, updated_at, ROW_NUMBER() OVER (PARTITION BY email ORDER BY updated_at DESC, id DESC) AS rn FROM users_raw)\nSELECT id, email, updated_at FROM ranked WHERE rn = 1 ORDER BY email ASC;"}</script>
 </main>
 <footer class="footer">

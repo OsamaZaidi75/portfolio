@@ -83,6 +83,19 @@
    "educationalLevel": "hard",
    "teaches": "Cumulative distinct",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Cumulative distinct buyers by day' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A customer only becomes 'new' on their first purchase day. COUNT DISTINCT cannot run cumulatively in a plain window, so reduce each customer to their first day, count new buyers per day, then take a running sum. Repeat purchases never double count."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Cumulative distinct buyers by day&#x27; in SQL?</span></summary><div class="q-body"><p>A customer only becomes &#x27;new&#x27; on their first purchase day. COUNT DISTINCT cannot run cumulatively in a plain window, so reduce each customer to their first day, count new buyers per day, then take a running sum. Repeat purchases never double count.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-056", "slug": "cumulative-distinct-buyers", "engine": "oracle", "section": "Gaps, sessions and retention", "ordered": true, "setup": "CREATE TABLE purchases (id INTEGER, customer_id INTEGER, day TEXT);\nINSERT INTO purchases VALUES (1,1,'2026-01-01'),(2,2,'2026-01-01'),(3,1,'2026-01-02'),(4,3,'2026-01-02'),(5,4,'2026-01-03'),(6,2,'2026-01-03'),(7,5,'2026-01-04');", "extra": "", "solution": "WITH firsts AS (SELECT customer_id, MIN(day) AS first_day FROM purchases GROUP BY customer_id), daily_new AS (SELECT first_day AS day, COUNT(*) AS new_buyers FROM firsts GROUP BY first_day) SELECT day, SUM(new_buyers) OVER (ORDER BY day) AS cumulative_buyers FROM daily_new ORDER BY day;"}</script>
 </main>
 <footer class="footer">

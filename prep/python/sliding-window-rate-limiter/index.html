@@ -83,6 +83,27 @@
    "educationalLevel": "hard",
    "teaches": "rate limiting",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Sliding-window rate limiter' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Keep only the allowed timestamps still inside the window in a deque; expire from the left before deciding each request. The deque holds exactly the requests that count against the current window, so each timestamp enters and leaves once. Expiring with <= implements the half-open window boundary."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Sliding-window rate limiter' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests rate limiting at hard level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -172,7 +193,7 @@ def solve(timestamps, limit, window):
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Sliding-window rate limiter&#x27; in Python?</span></summary><div class="q-body"><p>Keep only the allowed timestamps still inside the window in a deque; expire from the left before deciding each request. The deque holds exactly the requests that count against the current window, so each timestamp enters and leaves once. Expiring with &lt;= implements the half-open window boundary.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Sliding-window rate limiter&#x27; Python question test?</span></summary><div class="q-body"><p>It tests rate limiting at hard level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-024", "slug": "sliding-window-rate-limiter", "section": "Pipeline patterns", "function_name": "solve", "tests": [{"args": [[0, 10, 20, 30, 70], 3, 60], "expected": [true, true, true, false, true], "hidden": false}, {"args": [[], 5, 60], "expected": [], "hidden": false}, {"args": [[0, 1, 2], 0, 60], "expected": [false, false, false], "hidden": false}, {"args": [[0, 60], 1, 60], "expected": [true, true], "hidden": false}, {"args": [[0, 10, 20, 61], 2, 60], "expected": [true, true, false, true], "hidden": true}]}</script>
 </main>
 <footer class="footer">

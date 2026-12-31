@@ -83,6 +83,19 @@
    "educationalLevel": "medium",
    "teaches": "Window functions",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Time to next event per user' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "LEAD is LAG in the other direction; partition by user. LEAD looks at the next row within each user's partition, the mirror image of LAG. Forgetting PARTITION BY leaks the next user's first event into the previous user's last row."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Time to next event per user&#x27; in SQL?</span></summary><div class="q-body"><p>LEAD is LAG in the other direction; partition by user. LEAD looks at the next row within each user&#x27;s partition, the mirror image of LAG. Forgetting PARTITION BY leaks the next user&#x27;s first event into the previous user&#x27;s last row.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-024", "slug": "next-event-per-user", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE events (id INTEGER, user_id INTEGER, event_date TEXT);\nINSERT INTO events VALUES (1,1,'2025-01-01'),(2,1,'2025-01-03'),(3,2,'2025-01-02'),(4,1,'2025-01-10'),(5,2,'2025-01-09'),(6,3,'2025-01-05');", "extra": "", "solution": "SELECT user_id, event_date, LEAD(event_date) OVER (PARTITION BY user_id ORDER BY event_date) AS next_event_date FROM events ORDER BY user_id ASC, event_date ASC;"}</script>
 </main>
 <footer class="footer">

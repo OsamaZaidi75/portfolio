@@ -83,6 +83,19 @@
    "educationalLevel": "hard",
    "teaches": "Incremental / merge logic",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Full merge diff: inserts, updates and deletes' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SQLite has no FULL OUTER JOIN in older versions: UNION two LEFT JOINs. Combining a source-side LEFT JOIN (inserts/updates) with a target-side anti-join (deletes) reproduces a full outer join diff. This is the classification step behind MERGE and CDC pipelines; deletes only apply when the source is a full extract, not an incremental delta."
+     }
+    }
+   ]
   }
  ]
 }
@@ -165,7 +178,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Full merge diff: inserts, updates and deletes&#x27; in SQL?</span></summary><div class="q-body"><p>SQLite has no FULL OUTER JOIN in older versions: UNION two LEFT JOINs. Combining a source-side LEFT JOIN (inserts/updates) with a target-side anti-join (deletes) reproduces a full outer join diff. This is the classification step behind MERGE and CDC pipelines; deletes only apply when the source is a full extract, not an incremental delta.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-032", "slug": "deleted-and-changed-rows", "engine": "oracle", "section": "Pipeline SQL", "ordered": true, "setup": "CREATE TABLE target_customers (customer_id INTEGER, name TEXT, city TEXT);\nINSERT INTO target_customers VALUES (1,'Asha Rao','Pune'),(2,'Rohan Mehta','Delhi'),(3,'Priya Nair','Kochi'),(4,'Karan Singh','Jaipur'),(7,'Neha Gupta','Nagpur');\nCREATE TABLE source_customers (customer_id INTEGER, name TEXT, city TEXT);\nINSERT INTO source_customers VALUES (1,'Asha Rao','Pune'),(2,'Rohan Mehta','Mumbai'),(3,'Priya Nair','Kochi'),(5,'Meera Joshi','Indore'),(6,'Arjun Patel','Surat');", "extra": "", "solution": "SELECT customer_id, action FROM (\n  SELECT s.customer_id AS customer_id, CASE WHEN t.customer_id IS NULL THEN 'insert' ELSE 'update' END AS action\n  FROM source_customers s LEFT JOIN target_customers t ON t.customer_id = s.customer_id\n  WHERE t.customer_id IS NULL OR t.city <> s.city\n  UNION ALL\n  SELECT t.customer_id, 'delete' AS action\n  FROM target_customers t LEFT JOIN source_customers s ON s.customer_id = t.customer_id\n  WHERE s.customer_id IS NULL\n) ORDER BY customer_id ASC;"}</script>
 </main>
 <footer class="footer">

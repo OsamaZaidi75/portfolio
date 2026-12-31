@@ -83,6 +83,27 @@
    "educationalLevel": "easy",
    "teaches": "CSV parsing",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Parse CSV text into records' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The csv module handles quoted fields for you; csv.reader accepts a list of lines, so text.splitlines() is enough. Splitting on commas by hand breaks on quoted names like \"Sharma, Asha\". csv.reader parses the quoting rules correctly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Parse CSV text into records' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests CSV parsing at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -170,7 +191,7 @@ def solve(text):
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Parse CSV text into records&#x27; in Python?</span></summary><div class="q-body"><p>The csv module handles quoted fields for you; csv.reader accepts a list of lines, so text.splitlines() is enough. Splitting on commas by hand breaks on quoted names like &quot;Sharma, Asha&quot;. csv.reader parses the quoting rules correctly.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Parse CSV text into records&#x27; Python question test?</span></summary><div class="q-body"><p>It tests CSV parsing at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-005", "slug": "parse-csv-text", "section": "JSON, files and logs", "function_name": "solve", "tests": [{"args": ["name,amount\nAsha,120\nRavi,300"], "expected": [{"name": "Asha", "amount": 120}, {"name": "Ravi", "amount": 300}], "hidden": false}, {"args": ["name,amount"], "expected": [], "hidden": false}, {"args": ["name,amount\n Asha , 120 \n\nRavi,-50\n"], "expected": [{"name": "Asha", "amount": 120}, {"name": "Ravi", "amount": -50}], "hidden": false}, {"args": ["name,amount\n\"Sharma, Asha\",200"], "expected": [{"name": "Sharma, Asha", "amount": 200}], "hidden": false}, {"args": [""], "expected": [], "hidden": true}]}</script>
 </main>
 <footer class="footer">

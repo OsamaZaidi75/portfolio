@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "Window functions",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Running total of payments' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SUM() OVER with an explicit ROWS frame. An explicit ROWS frame makes the running total advance row by row even when dates tie. The default RANGE frame would give tied dates the same total, which is a subtle and commonly tested difference."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Running total of payments' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The CTE fixes the grain at one row per day. The window then adds each day to everything before it. Common trap: Running the window on the raw table gives two rows for a date with two regions. Follow-up interviewers ask: Restart the running total every month."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +178,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Running total of payments&#x27; in SQL?</span></summary><div class="q-body"><p>SUM() OVER with an explicit ROWS frame. An explicit ROWS frame makes the running total advance row by row even when dates tie. The default RANGE frame would give tied dates the same total, which is a subtle and commonly tested difference.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Running total of payments&#x27; SQL question test?</span></summary><div class="q-body"><p>The CTE fixes the grain at one row per day. The window then adds each day to everything before it. Common trap: Running the window on the raw table gives two rows for a date with two regions. Follow-up interviewers ask: Restart the running total every month.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-016", "slug": "running-total-of-payments", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE payments (id INTEGER, payment_date TEXT, amount INTEGER);\nINSERT INTO payments VALUES (1,'2025-01-03',5000),(2,'2025-01-05',3000),(3,'2025-01-05',2000),(4,'2025-01-10',7000),(5,'2025-01-15',1000),(6,'2025-01-20',4000);", "extra": "", "solution": "SELECT id, payment_date, amount, SUM(amount) OVER (ORDER BY payment_date ASC, id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total FROM payments ORDER BY payment_date ASC, id ASC;"}</script>
 </main>
 <footer class="footer">

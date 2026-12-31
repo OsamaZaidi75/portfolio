@@ -83,6 +83,19 @@
    "educationalLevel": "easy",
    "teaches": "Aggregation and HAVING",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Departments with more than two employees' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "WHERE filters rows; HAVING filters groups. Aggregate first with GROUP BY, then filter groups with HAVING. Putting COUNT(*) in WHERE is invalid in standard SQL because WHERE runs before grouping."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Departments with more than two employees&#x27; in SQL?</span></summary><div class="q-body"><p>WHERE filters rows; HAVING filters groups. Aggregate first with GROUP BY, then filter groups with HAVING. Putting COUNT(*) in WHERE is invalid in standard SQL because WHERE runs before grouping.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-002", "slug": "departments-with-many-employees", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering'),(2,'Rohan Mehta','Engineering'),(3,'Priya Nair','Engineering'),(4,'Karan Singh','Sales'),(5,'Meera Joshi','Sales'),(6,'Arjun Patel','HR'),(7,'Sana Khan','Engineering'),(8,'Vikram Das','Sales'),(9,'Neha Gupta','HR');", "extra": "", "solution": "SELECT department, COUNT(*) AS headcount FROM employees GROUP BY department HAVING COUNT(*) > 2 ORDER BY headcount DESC, department ASC;"}</script>
 </main>
 <footer class="footer">

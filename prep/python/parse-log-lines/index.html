@@ -83,6 +83,27 @@
    "educationalLevel": "easy",
    "teaches": "log parsing",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Parse log lines' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "split(None, 2) splits on runs of whitespace but stops after two splits, leaving the message intact. Capping the split at 2 is the key move: timestamp and level are single tokens, everything after them is the message, spaces included."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Parse log lines' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests log parsing at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -170,7 +191,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Parse log lines&#x27; in Python?</span></summary><div class="q-body"><p>split(None, 2) splits on runs of whitespace but stops after two splits, leaving the message intact. Capping the split at 2 is the key move: timestamp and level are single tokens, everything after them is the message, spaces included.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Parse log lines&#x27; Python question test?</span></summary><div class="q-body"><p>It tests log parsing at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-009", "slug": "parse-log-lines", "section": "JSON, files and logs", "function_name": "solve", "tests": [{"args": [["2026-01-01T10:00:00 INFO job started", "2026-01-01T10:01:00 ERROR disk full on node 3"]], "expected": [{"timestamp": "2026-01-01T10:00:00", "level": "INFO", "message": "job started"}, {"timestamp": "2026-01-01T10:01:00", "level": "ERROR", "message": "disk full on node 3"}], "hidden": false}, {"args": [[]], "expected": [], "hidden": false}, {"args": [["", "   ", "onlyone", "2026-01-01T10:00:00 WARN", "2026-01-01T10:02:00 INFO ok"]], "expected": [{"timestamp": "2026-01-01T10:02:00", "level": "INFO", "message": "ok"}], "hidden": false}, {"args": [["2026-01-01T10:00:00   INFO   spaced   message"]], "expected": [{"timestamp": "2026-01-01T10:00:00", "level": "INFO", "message": "spaced   message"}], "hidden": false}, {"args": [["2026-02-01T09:30:00 ERROR ERROR in module X"]], "expected": [{"timestamp": "2026-02-01T09:30:00", "level": "ERROR", "message": "ERROR in module X"}], "hidden": true}]}</script>
 </main>
 <footer class="footer">

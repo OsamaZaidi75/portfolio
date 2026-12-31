@@ -83,6 +83,19 @@
    "educationalLevel": "medium",
    "teaches": "Latest per group / tie-break",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Latest price per product with a tie-break' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Order by date desc, then id desc so same-day ties resolve deterministically. MAX(changed_on) alone cannot tell you which same-day price won. ROW_NUMBER with an explicit tie-breaker picks exactly one current row per product, every run."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Latest price per product with a tie-break&#x27; in SQL?</span></summary><div class="q-body"><p>Order by date desc, then id desc so same-day ties resolve deterministically. MAX(changed_on) alone cannot tell you which same-day price won. ROW_NUMBER with an explicit tie-breaker picks exactly one current row per product, every run.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-049", "slug": "latest-price-with-tiebreak", "engine": "oracle", "section": "Duplicates and latest row", "ordered": true, "setup": "CREATE TABLE price_history (id INTEGER, product_id INTEGER, price INTEGER, changed_on TEXT);\nINSERT INTO price_history VALUES (1,10,499,'2026-01-01'),(2,10,449,'2026-02-01'),(3,10,429,'2026-02-01'),(4,20,999,'2026-01-15'),(5,20,899,'2026-03-01'),(6,30,250,'2026-02-10');", "extra": "", "solution": "WITH ranked AS (SELECT product_id, price, changed_on, ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY changed_on DESC, id DESC) AS rn FROM price_history) SELECT product_id, price, changed_on FROM ranked WHERE rn=1 ORDER BY product_id;"}</script>
 </main>
 <footer class="footer">

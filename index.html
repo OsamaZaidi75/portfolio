@@ -24,10 +24,13 @@
 <meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "url": "https://osamazaidi.com/",
-  "mainEntity": {
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@context": "https://schema.org",
+   "@type": "ProfilePage",
+   "url": "https://osamazaidi.com/",
+   "mainEntity": {
     "@type": "Person",
     "name": "Osama Shahid",
     "alternateName": "Osama Zaidi",
@@ -35,19 +38,47 @@
     "url": "https://osamazaidi.com/",
     "image": "https://prep-api.osamazaidi.com/og.png",
     "email": "mailto:osamazaidi75@gmail.com",
-    "address": { "@type": "PostalAddress", "addressLocality": "Noida", "addressCountry": "IN" },
-    "knowsAbout": ["Apache Spark", "PySpark", "Databricks", "Delta Lake", "AWS Glue", "AWS DMS", "Change data capture", "Apache Airflow", "Retrieval-augmented generation", "Text-to-SQL"],
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Noida",
+     "addressCountry": "IN"
+    },
+    "knowsAbout": [
+     "Apache Spark",
+     "PySpark",
+     "Databricks",
+     "Delta Lake",
+     "AWS Glue",
+     "AWS DMS",
+     "Change data capture",
+     "Apache Airflow",
+     "Retrieval-augmented generation",
+     "Text-to-SQL"
+    ],
     "hasCredential": {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "certification",
-      "name": "AWS Certified Data Engineer – Associate"
+     "@type": "EducationalOccupationalCredential",
+     "credentialCategory": "certification",
+     "name": "AWS Certified Data Engineer – Associate"
     },
     "sameAs": [
-      "https://www.linkedin.com/in/osama-shahid-391b84aa/",
-      "https://github.com/OsamaZaidi75",
-      "https://www.instagram.com/sahil_zd/"
+     "https://www.linkedin.com/in/osama-shahid-391b84aa/",
+     "https://github.com/OsamaZaidi75",
+     "https://www.instagram.com/sahil_zd/"
     ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    }
+   ]
   }
+ ]
 }
 </script>
 <script type="application/ld+json">

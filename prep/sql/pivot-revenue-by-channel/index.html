@@ -83,6 +83,19 @@
    "educationalLevel": "medium",
    "teaches": "Conditional aggregation / pivot",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Monthly revenue pivot by channel' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SUM(CASE WHEN ... THEN amount ELSE 0 END) turns rows into columns. Conditional aggregation is the portable pivot: one SUM per output column, with ELSE 0 so months missing a channel show 0 rather than NULL. strftime('%Y-%m', ...) buckets dates into months."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Monthly revenue pivot by channel&#x27; in SQL?</span></summary><div class="q-body"><p>SUM(CASE WHEN ... THEN amount ELSE 0 END) turns rows into columns. Conditional aggregation is the portable pivot: one SUM per output column, with ELSE 0 so months missing a channel show 0 rather than NULL. strftime(&#x27;%Y-%m&#x27;, ...) buckets dates into months.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-046", "slug": "pivot-revenue-by-channel", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE sales (id INTEGER, sold_on TEXT, channel TEXT, amount INTEGER);\nINSERT INTO sales VALUES (1,'2026-01-05','online',1200),(2,'2026-01-12','store',800),(3,'2026-01-20','online',600),(4,'2026-02-03','store',1500),(5,'2026-02-14','online',900),(6,'2026-02-21','online',300);", "extra": "", "solution": "SELECT strftime('%Y-%m',sold_on) AS month, SUM(CASE WHEN channel='online' THEN amount ELSE 0 END) AS online_revenue, SUM(CASE WHEN channel='store' THEN amount ELSE 0 END) AS store_revenue FROM sales GROUP BY month ORDER BY month;"}</script>
 </main>
 <footer class="footer">

@@ -83,6 +83,27 @@
    "educationalLevel": "hard",
    "teaches": "Gaps and islands",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Longest login streak per user' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Build the islands, count each one, then take the maximum. Each island becomes one row with its length, and the last step keeps the longest one per user."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Longest login streak per user' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each island becomes one row with its length, and the last step keeps the longest one per user. Common trap: Users with only single-day logins should still appear with a streak of 1. Follow-up interviewers ask: Return the start and end dates of the longest streak."
+     }
+    }
+   ]
   }
  ]
 }
@@ -170,7 +191,7 @@ GROUP BY user_id;</code></pre><p>Each island becomes one row with its length, an
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Longest login streak per user&#x27; in SQL?</span></summary><div class="q-body"><p>Build the islands, count each one, then take the maximum. Each island becomes one row with its length, and the last step keeps the longest one per user.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Longest login streak per user&#x27; SQL question test?</span></summary><div class="q-body"><p>Each island becomes one row with its length, and the last step keeps the longest one per user. Common trap: Users with only single-day logins should still appear with a streak of 1. Follow-up interviewers ask: Return the start and end dates of the longest streak.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-066", "slug": "longest-login-streak", "engine": "pglite", "section": "Gaps, sessions and retention", "ordered": false, "setup": "CREATE TABLE logins (user_id int, login_date date);\nINSERT INTO logins VALUES (1,'2026-05-01'),(1,'2026-05-02'),(1,'2026-05-02'),(1,'2026-05-03'),(1,'2026-05-06'),\n(2,'2026-05-01'),(2,'2026-05-03'),(2,'2026-05-04'),(3,'2026-05-10'),(3,'2026-05-11'),(3,'2026-05-12'),(3,'2026-05-13'),(3,'2026-05-20');\nCREATE TABLE page_views (user_id int, viewed_at timestamp, page text);\nINSERT INTO page_views VALUES (1,'2026-05-01 09:00','home'),(1,'2026-05-01 09:10','pricing'),(1,'2026-05-01 09:45','docs'),(1,'2026-05-01 10:00','home'),\n(2,'2026-05-01 12:00','home'),(2,'2026-05-01 12:31','docs'),(2,'2026-05-01 12:35','pricing'),(3,'2026-05-02 08:00','home');", "extra": "INSERT INTO logins VALUES (4,'2026-05-30'),(4,'2026-05-31'),(4,'2026-06-01'),(2,'2026-05-05');\nINSERT INTO page_views VALUES (3,'2026-05-02 08:30','docs'),(3,'2026-05-02 09:01','home');", "solution": "WITH days AS (\n  SELECT DISTINCT user_id, login_date FROM logins\n), islands AS (\n  SELECT user_id,\n         login_date - (ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date))::int AS grp\n  FROM days\n), streaks AS (\n  SELECT user_id, COUNT(*) AS streak\n  FROM islands\n  GROUP BY user_id, grp\n)\nSELECT user_id, MAX(streak) AS longest_streak\nFROM streaks\nGROUP BY user_id;"}</script>
 </main>
 <footer class="footer">

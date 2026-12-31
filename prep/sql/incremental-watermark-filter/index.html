@@ -83,6 +83,19 @@
    "educationalLevel": "medium",
    "teaches": "Incremental watermark",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Incremental load filter with a watermark tie-break' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A timestamp watermark alone would skip or re-read same-second rows. Pairing the timestamp with the id as a tie-breaker gives an exact resume point: rows at the watermark time with a higher id are new, lower ones are already loaded. This is how reliable incremental pipelines avoid gaps and duplicates."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Incremental load filter with a watermark tie-break&#x27; in SQL?</span></summary><div class="q-body"><p>A timestamp watermark alone would skip or re-read same-second rows. Pairing the timestamp with the id as a tie-breaker gives an exact resume point: rows at the watermark time with a higher id are new, lower ones are already loaded. This is how reliable incremental pipelines avoid gaps and duplicates.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-052", "slug": "incremental-watermark-filter", "engine": "oracle", "section": "Pipeline SQL", "ordered": true, "setup": "CREATE TABLE source_rows (id INTEGER, updated_at TEXT, payload TEXT);\nINSERT INTO source_rows VALUES (1,'2026-05-01 09:00:00','a'),(2,'2026-05-01 10:00:00','b'),(3,'2026-05-01 10:00:00','c'),(4,'2026-05-01 10:00:00','d'),(5,'2026-05-01 11:30:00','e'),(6,'2026-04-30 23:00:00','f');", "extra": "", "solution": "SELECT id, updated_at, payload FROM source_rows WHERE updated_at>'2026-05-01 10:00:00' OR (updated_at='2026-05-01 10:00:00' AND id>3) ORDER BY updated_at, id;"}</script>
 </main>
 <footer class="footer">

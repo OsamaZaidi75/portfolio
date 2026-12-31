@@ -83,6 +83,19 @@
    "educationalLevel": "easy",
    "teaches": "Inner join",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Orders with customer names' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Join on orders.customer_id = customers.id. An inner join drops the orphan order for customer 99, which is exactly the point interviewers test. Always qualify columns when both tables share names like id."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Orders with customer names&#x27; in SQL?</span></summary><div class="q-body"><p>Join on orders.customer_id = customers.id. An inner join drops the orphan order for customer 99, which is exactly the point interviewers test. Always qualify columns when both tables share names like id.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-004", "slug": "orders-with-customer-names", "engine": "oracle", "section": "Joins and NULLs", "ordered": true, "setup": "CREATE TABLE customers (id INTEGER, name TEXT);\nINSERT INTO customers VALUES (1,'Asha Rao'),(2,'Rohan Mehta'),(3,'Priya Nair'),(4,'Karan Singh'),(5,'Meera Joshi');\nCREATE TABLE orders (id INTEGER, customer_id INTEGER, amount INTEGER);\nINSERT INTO orders VALUES (101,2,1200),(102,1,850),(103,4,430),(104,2,2100),(105,3,640),(106,99,300);", "extra": "", "solution": "SELECT o.id AS order_id, c.name AS customer_name, o.amount FROM orders o INNER JOIN customers c ON c.id = o.customer_id ORDER BY o.id;"}</script>
 </main>
 <footer class="footer">

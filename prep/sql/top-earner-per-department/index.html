@@ -83,6 +83,19 @@
    "educationalLevel": "medium",
    "teaches": "Window functions",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Top earner in each department' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ROW_NUMBER() partitioned by department, then filter rn = 1. ROW_NUMBER picks exactly one winner per department, and adding id to the ORDER BY makes tie-breaking deterministic. If ties should all be returned, use RANK instead and accept multiple rows per department."
+     }
+    }
+   ]
   }
  ]
 }
@@ -158,7 +171,7 @@ SELECT department, name, salary FROM ranked WHERE rn = 1 ORDER BY department ASC
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Top earner in each department&#x27; in SQL?</span></summary><div class="q-body"><p>ROW_NUMBER() partitioned by department, then filter rn = 1. ROW_NUMBER picks exactly one winner per department, and adding id to the ORDER BY makes tie-breaking deterministic. If ties should all be returned, use RANK instead and accept multiple rows per department.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-013", "slug": "top-earner-per-department", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering',120000),(2,'Rohan Mehta','Engineering',110000),(3,'Priya Nair','Sales',90000),(4,'Karan Singh','Sales',95000),(5,'Meera Joshi','HR',80000),(6,'Arjun Patel','Engineering',120000),(7,'Sana Khan','HR',75000),(8,'Vikram Das','Sales',95000);", "extra": "", "solution": "WITH ranked AS (SELECT department, name, salary, ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC, id ASC) AS rn FROM employees)\nSELECT department, name, salary FROM ranked WHERE rn = 1 ORDER BY department ASC;"}</script>
 </main>
 <footer class="footer">

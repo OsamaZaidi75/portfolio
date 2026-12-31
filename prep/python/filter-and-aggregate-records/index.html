@@ -83,6 +83,27 @@
    "educationalLevel": "easy",
    "teaches": "filter and aggregate",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Filter and aggregate records' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "One pass with both conditions in a single if; no need to build an intermediate filtered list. Filter-then-aggregate in a single pass, the same shape as a WHERE clause feeding COUNT and SUM."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Filter and aggregate records' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests filter and aggregate at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -166,7 +187,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Filter and aggregate records&#x27; in Python?</span></summary><div class="q-body"><p>One pass with both conditions in a single if; no need to build an intermediate filtered list. Filter-then-aggregate in a single pass, the same shape as a WHERE clause feeding COUNT and SUM.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Filter and aggregate records&#x27; Python question test?</span></summary><div class="q-body"><p>It tests filter and aggregate at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-006", "slug": "filter-and-aggregate-records", "section": "Grouping and counting", "function_name": "solve", "tests": [{"args": [[{"status": "completed", "amount": 100}, {"status": "pending", "amount": 500}, {"status": "completed", "amount": 50}, {"status": "completed", "amount": 200}], 100], "expected": {"count": 2, "total": 300}, "hidden": false}, {"args": [[], 100], "expected": {"count": 0, "total": 0}, "hidden": false}, {"args": [[{"status": "failed", "amount": 999}], 10], "expected": {"count": 0, "total": 0}, "hidden": false}, {"args": [[{"status": "completed", "amount": 100}], 100], "expected": {"count": 1, "total": 100}, "hidden": false}, {"args": [[{"status": "completed", "amount": -20}, {"status": "completed", "amount": 30}], -50], "expected": {"count": 2, "total": 10}, "hidden": true}]}</script>
 </main>
 <footer class="footer">

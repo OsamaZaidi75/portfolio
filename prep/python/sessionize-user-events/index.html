@@ -83,6 +83,27 @@
    "educationalLevel": "hard",
    "teaches": "sessionization",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Sessionize user events' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Group timestamps per user, sort each list, then scan once comparing each event with the end of the current session. Sessionization is a gaps-and-islands problem: sort, then cut wherever the inactivity gap exceeds the threshold. The boundary rule (equal gap stays) is the detail to pin down before coding."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Sessionize user events' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests sessionization at hard level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -174,7 +195,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Sessionize user events&#x27; in Python?</span></summary><div class="q-body"><p>Group timestamps per user, sort each list, then scan once comparing each event with the end of the current session. Sessionization is a gaps-and-islands problem: sort, then cut wherever the inactivity gap exceeds the threshold. The boundary rule (equal gap stays) is the detail to pin down before coding.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Sessionize user events&#x27; Python question test?</span></summary><div class="q-body"><p>It tests sessionization at hard level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-023", "slug": "sessionize-user-events", "section": "Dates, sessions and intervals", "function_name": "solve", "tests": [{"args": [[{"user": "asha", "ts": 100}, {"user": "ravi", "ts": 105}, {"user": "asha", "ts": 160}, {"user": "asha", "ts": 1000}, {"user": "ravi", "ts": 110}], 300], "expected": {"asha": [{"start": 100, "end": 160, "count": 2}, {"start": 1000, "end": 1000, "count": 1}], "ravi": [{"start": 105, "end": 110, "count": 2}]}, "hidden": false}, {"args": [[], 60], "expected": {}, "hidden": false}, {"args": [[{"user": "a", "ts": 0}, {"user": "a", "ts": 60}], 60], "expected": {"a": [{"start": 0, "end": 60, "count": 2}]}, "hidden": false}, {"args": [[{"user": "a", "ts": 0}, {"user": "a", "ts": 61}], 60], "expected": {"a": [{"start": 0, "end": 0, "count": 1}, {"start": 61, "end": 61, "count": 1}]}, "hidden": false}, {"args": [[{"user": "a", "ts": 300}, {"user": "a", "ts": 0}, {"user": "a", "ts": 100}], 150], "expected": {"a": [{"start": 0, "end": 100, "count": 2}, {"start": 300, "end": 300, "count": 1}]}, "hidden": true}]}</script>
 </main>
 <footer class="footer">

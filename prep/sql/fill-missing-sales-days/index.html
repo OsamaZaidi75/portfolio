@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "Recursive CTE / date series",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Fill missing days in a daily sales series' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Generate the calendar first, then LEFT JOIN the facts onto it. A recursive CTE builds the date spine; LEFT JOIN plus COALESCE turns missing days into explicit zeros so charts and moving averages do not silently skip days. In production a shared calendar table usually replaces the recursion."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Fill missing days in a daily sales series' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can't find a missing row by looking only at existing rows, so you need a date spine. It is a common check for late or failed loads. Common trap: generate_series returns timestamps for an interval step, so cast to date before you compare. Follow-up interviewers ask: Find missing dates separately for each region."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +178,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Fill missing days in a daily sales series&#x27; in SQL?</span></summary><div class="q-body"><p>Generate the calendar first, then LEFT JOIN the facts onto it. A recursive CTE builds the date spine; LEFT JOIN plus COALESCE turns missing days into explicit zeros so charts and moving averages do not silently skip days. In production a shared calendar table usually replaces the recursion.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Fill missing days in a daily sales series&#x27; SQL question test?</span></summary><div class="q-body"><p>You can&#x27;t find a missing row by looking only at existing rows, so you need a date spine. It is a common check for late or failed loads. Common trap: generate_series returns timestamps for an interval step, so cast to date before you compare. Follow-up interviewers ask: Find missing dates separately for each region.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-041", "slug": "fill-missing-sales-days", "engine": "oracle", "section": "Gaps, sessions and retention", "ordered": true, "setup": "CREATE TABLE daily_sales (day TEXT, revenue INTEGER);\nINSERT INTO daily_sales VALUES ('2026-03-01',1200),('2026-03-03',800),('2026-03-04',1500),('2026-03-07',2000);", "extra": "", "solution": "WITH RECURSIVE days(day) AS (SELECT '2026-03-01' UNION ALL SELECT date(day,'+1 day') FROM days WHERE day<'2026-03-07') SELECT d.day AS day, COALESCE(s.revenue,0) AS revenue FROM days d LEFT JOIN daily_sales s ON s.day=d.day ORDER BY d.day;"}</script>
 </main>
 <footer class="footer">

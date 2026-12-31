@@ -83,6 +83,19 @@
    "educationalLevel": "easy",
    "teaches": "Date functions",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Support ticket resolution time in days' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "julianday() turns a date into a number you can subtract. julianday difference gives elapsed days; CAST drops any fractional part. Postgres uses closed_on-opened_on, MySQL uses DATEDIFF. Filtering closed_on IS NOT NULL excludes still-open tickets instead of returning NULL rows."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Support ticket resolution time in days&#x27; in SQL?</span></summary><div class="q-body"><p>julianday() turns a date into a number you can subtract. julianday difference gives elapsed days; CAST drops any fractional part. Postgres uses closed_on-opened_on, MySQL uses DATEDIFF. Filtering closed_on IS NOT NULL excludes still-open tickets instead of returning NULL rows.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-034", "slug": "ticket-resolution-days", "engine": "oracle", "section": "Dates and strings", "ordered": true, "setup": "CREATE TABLE tickets (id INTEGER, subject TEXT, opened_on TEXT, closed_on TEXT);\nINSERT INTO tickets VALUES (1,'Login fails','2026-01-01','2026-01-04'),(2,'Invoice copy','2026-01-05','2026-01-05'),(3,'Slow dashboard','2026-01-10','2026-01-17'),(4,'Password reset','2026-01-12',NULL),(5,'Export error','2026-01-20','2026-02-02');", "extra": "", "solution": "SELECT id, subject, CAST(julianday(closed_on)-julianday(opened_on) AS INTEGER) AS resolution_days FROM tickets WHERE closed_on IS NOT NULL ORDER BY id;"}</script>
 </main>
 <footer class="footer">

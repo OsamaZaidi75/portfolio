@@ -83,6 +83,27 @@
    "educationalLevel": "easy",
    "teaches": "word counting",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Count words in text' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "str.split() with no argument already handles runs of whitespace and leading/trailing spaces. Normalize each token (strip punctuation, lowercase) before counting so \"Hello,\" and \"HELLO\" land in the same bucket."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Count words in text' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests word counting at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -165,7 +186,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Count words in text&#x27; in Python?</span></summary><div class="q-body"><p>str.split() with no argument already handles runs of whitespace and leading/trailing spaces. Normalize each token (strip punctuation, lowercase) before counting so &quot;Hello,&quot; and &quot;HELLO&quot; land in the same bucket.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Count words in text&#x27; Python question test?</span></summary><div class="q-body"><p>It tests word counting at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-003", "slug": "count-words-in-text", "section": "Grouping and counting", "function_name": "solve", "tests": [{"args": ["Data data DATA pipeline"], "expected": {"data": 3, "pipeline": 1}, "hidden": false}, {"args": [""], "expected": {}, "hidden": false}, {"args": ["Hello, hello! HELLO?"], "expected": {"hello": 3}, "hidden": false}, {"args": ["one... two; two:"], "expected": {"one": 1, "two": 2}, "hidden": false}, {"args": ["  spaced   out  spaced "], "expected": {"spaced": 2, "out": 1}, "hidden": true}]}</script>
 </main>
 <footer class="footer">

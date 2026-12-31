@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "schema validation",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Validate records against a schema' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "isinstance(True, int) is True in Python, so use type(value) is int to keep booleans out of integer fields. Exact type checks avoid the bool-is-an-int trap, while int still satisfies a float field the way numeric widening works in most schemas. Errors are collected, not raised, so one bad record does not hide the rest."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Validate records against a schema' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests schema validation at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -177,7 +198,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Validate records against a schema&#x27; in Python?</span></summary><div class="q-body"><p>isinstance(True, int) is True in Python, so use type(value) is int to keep booleans out of integer fields. Exact type checks avoid the bool-is-an-int trap, while int still satisfies a float field the way numeric widening works in most schemas. Errors are collected, not raised, so one bad record does not hide the rest.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Validate records against a schema&#x27; Python question test?</span></summary><div class="q-body"><p>It tests schema validation at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-015", "slug": "validate-records-against-schema", "section": "Cleaning and validation", "function_name": "solve", "tests": [{"args": [[{"name": "Asha", "age": 30}, {"name": "Ravi"}, {"name": 42, "age": "old"}], {"name": "str", "age": "int"}], "expected": ["record 1: missing age", "record 2: name expected str", "record 2: age expected int"], "hidden": false}, {"args": [[{"name": "Asha", "age": 30, "extra": true}], {"name": "str", "age": "int"}], "expected": [], "hidden": false}, {"args": [[{"age": true}], {"age": "int"}], "expected": ["record 0: age expected int"], "hidden": false}, {"args": [[{"score": 5}, {"score": 2.5}], {"score": "float"}], "expected": [], "hidden": false}, {"args": [[{}], {"a": "str", "b": "bool"}], "expected": ["record 0: missing a", "record 0: missing b"], "hidden": true}, {"args": [[{"age": 2.5}], {"age": "int"}], "expected": ["record 0: age expected int"], "hidden": true}]}</script>
 </main>
 <footer class="footer">

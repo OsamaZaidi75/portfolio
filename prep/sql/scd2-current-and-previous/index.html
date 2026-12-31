@@ -83,6 +83,19 @@
    "educationalLevel": "hard",
    "teaches": "SCD2 current + history",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'SCD Type 2: current value with the previous one' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "LAG over each customer's versions gives the prior row's city. Filtering is_current=1 after computing LAG keeps the history context: you see both where the customer is now and where they were before. Filtering first would destroy the previous version."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;SCD Type 2: current value with the previous one&#x27; in SQL?</span></summary><div class="q-body"><p>LAG over each customer&#x27;s versions gives the prior row&#x27;s city. Filtering is_current=1 after computing LAG keeps the history context: you see both where the customer is now and where they were before. Filtering first would destroy the previous version.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-060", "slug": "scd2-current-and-previous", "engine": "oracle", "section": "Pipeline SQL", "ordered": true, "setup": "CREATE TABLE customer_dim (customer_id INTEGER, city TEXT, valid_from TEXT, valid_to TEXT, is_current INTEGER);\nINSERT INTO customer_dim VALUES (1,'Delhi','2024-01-01','2025-06-01',0),(1,'Pune','2025-06-01',NULL,1),(2,'Jaipur','2024-03-01',NULL,1),(3,'Surat','2023-01-01','2024-01-01',0),(3,'Vadodara','2024-01-01','2025-01-01',0),(3,'Ahmedabad','2025-01-01',NULL,1);", "extra": "", "solution": "WITH ordered AS (SELECT customer_id, city, is_current, LAG(city) OVER (PARTITION BY customer_id ORDER BY valid_from) AS previous_city FROM customer_dim) SELECT customer_id, city AS current_city, previous_city FROM ordered WHERE is_current=1 ORDER BY customer_id;"}</script>
 </main>
 <footer class="footer">

@@ -83,6 +83,27 @@
    "educationalLevel": "easy",
    "teaches": "dict grouping",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Group totals by category' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Keep a running dict and use .get(category, 0) so the first sighting of a category starts from zero. One pass over the records, accumulating into a dict keyed by category. This is the in-memory version of a GROUP BY with SUM."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Group totals by category' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests dict grouping at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -164,7 +185,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Group totals by category&#x27; in Python?</span></summary><div class="q-body"><p>Keep a running dict and use .get(category, 0) so the first sighting of a category starts from zero. One pass over the records, accumulating into a dict keyed by category. This is the in-memory version of a GROUP BY with SUM.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Group totals by category&#x27; Python question test?</span></summary><div class="q-body"><p>It tests dict grouping at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-001", "slug": "group-totals-by-category", "section": "Grouping and counting", "function_name": "solve", "tests": [{"args": [[{"category": "food", "amount": 120}, {"category": "travel", "amount": 300}, {"category": "food", "amount": 80}]], "expected": {"food": 200, "travel": 300}, "hidden": false}, {"args": [[]], "expected": {}, "hidden": false}, {"args": [[{"category": "rent", "amount": 15000}]], "expected": {"rent": 15000}, "hidden": false}, {"args": [[{"category": "food", "amount": 100}, {"category": "food", "amount": -30}, {"category": "fees", "amount": -5}]], "expected": {"food": 70, "fees": -5}, "hidden": false}, {"args": [[{"category": "a", "amount": 1}, {"category": "b", "amount": 2}, {"category": "c", "amount": 3}, {"category": "a", "amount": 4}, {"category": "b", "amount": 5}]], "expected": {"a": 5, "b": 7, "c": 3}, "hidden": true}]}</script>
 </main>
 <footer class="footer">

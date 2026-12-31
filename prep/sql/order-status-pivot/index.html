@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "Conditional aggregation",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Pivot order counts by status' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SUM(CASE WHEN ... THEN 1 ELSE 0 END) per status. Conditional aggregation pivots rows into columns without a PIVOT operator, which SQLite does not have. The ELSE 0 matters: without it, customers with no matching status would get NULL instead of 0."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Pivot order counts by status' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each aggregate counts a different subset in a single pass over the table. In engines without FILTER, use SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END). Common trap: COUNT(CASE WHEN ... THEN 1 ELSE 0 END) counts every row, because 0 is not NULL. Follow-up interviewers ask: Add the cancellation rate as a percentage without integer division."
+     }
+    }
+   ]
   }
  ]
 }
@@ -161,7 +182,7 @@ FROM orders GROUP BY customer_id ORDER BY customer_id ASC;</code></pre><p>Condit
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Pivot order counts by status&#x27; in SQL?</span></summary><div class="q-body"><p>SUM(CASE WHEN ... THEN 1 ELSE 0 END) per status. Conditional aggregation pivots rows into columns without a PIVOT operator, which SQLite does not have. The ELSE 0 matters: without it, customers with no matching status would get NULL instead of 0.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Pivot order counts by status&#x27; SQL question test?</span></summary><div class="q-body"><p>Each aggregate counts a different subset in a single pass over the table. In engines without FILTER, use SUM(CASE WHEN status = &#x27;delivered&#x27; THEN 1 ELSE 0 END). Common trap: COUNT(CASE WHEN ... THEN 1 ELSE 0 END) counts every row, because 0 is not NULL. Follow-up interviewers ask: Add the cancellation rate as a percentage without integer division.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-019", "slug": "order-status-pivot", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE orders (id INTEGER, customer_id INTEGER, status TEXT);\nINSERT INTO orders VALUES (1,1,'delivered'),(2,1,'pending'),(3,1,'delivered'),(4,2,'cancelled'),(5,2,'delivered'),(6,3,'pending'),(7,3,'pending'),(8,3,'delivered'),(9,2,'cancelled');", "extra": "", "solution": "SELECT customer_id,\nSUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END) AS delivered_count,\nSUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending_count,\nSUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled_count\nFROM orders GROUP BY customer_id ORDER BY customer_id ASC;"}</script>
 </main>
 <footer class="footer">

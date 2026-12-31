@@ -83,6 +83,27 @@
    "educationalLevel": "hard",
    "teaches": "Median",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Median salary per department' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rank salaries in each department and average the middle one or two rows. SQLite has no MEDIAN aggregate, so rank rows and average the middle positions; integer division makes (cnt+1)/2 and (cnt+2)/2 collapse to one row for odd counts. Postgres offers percentile_cont, which is worth naming in an interview."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Median salary per department' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PERCENTILE_CONT(0.5) averages the two middle values when the group has an even number of rows. Common trap: PERCENTILE_DISC returns an actual value from the data, so it differs from the true median for even-sized groups. Follow-up interviewers ask: Write it with ROW_NUMBER and COUNT for a database that has no percentile function."
+     }
+    }
+   ]
   }
  ]
 }
@@ -164,7 +185,7 @@ GROUP BY department ORDER BY department ASC;</code></pre><p>SQLite has no MEDIAN
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Median salary per department&#x27; in SQL?</span></summary><div class="q-body"><p>Rank salaries in each department and average the middle one or two rows. SQLite has no MEDIAN aggregate, so rank rows and average the middle positions; integer division makes (cnt+1)/2 and (cnt+2)/2 collapse to one row for odd counts. Postgres offers percentile_cont, which is worth naming in an interview.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Median salary per department&#x27; SQL question test?</span></summary><div class="q-body"><p>PERCENTILE_CONT(0.5) averages the two middle values when the group has an even number of rows. Common trap: PERCENTILE_DISC returns an actual value from the data, so it differs from the true median for even-sized groups. Follow-up interviewers ask: Write it with ROW_NUMBER and COUNT for a database that has no percentile function.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-027", "slug": "median-salary-per-department", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering',80000),(2,'Rohan Mehta','Engineering',100000),(3,'Priya Nair','Engineering',120000),(4,'Karan Singh','Sales',70000),(5,'Meera Joshi','Sales',90000),(6,'Arjun Patel','Sales',110000),(7,'Sana Khan','Sales',130000),(8,'Vikram Das','HR',60000),(9,'Neha Gupta','HR',75000);", "extra": "", "solution": "WITH ranked AS (\n  SELECT department, salary,\n         ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary) AS rn,\n         COUNT(*) OVER (PARTITION BY department) AS cnt\n  FROM employees)\nSELECT department, AVG(salary) AS median_salary FROM ranked\nWHERE rn IN ((cnt + 1) / 2, (cnt + 2) / 2)\nGROUP BY department ORDER BY department ASC;"}</script>
 </main>
 <footer class="footer">

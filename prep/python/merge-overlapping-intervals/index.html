@@ -83,6 +83,27 @@
    "educationalLevel": "hard",
    "teaches": "interval merging",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Merge overlapping intervals' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sort by start first; after that, each interval either extends the last merged interval or begins a new one. Sorting turns a global overlap problem into a single linear scan. Using <= for the touch test is what merges adjacent intervals, the usual convention for busy-time and coverage calculations."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Merge overlapping intervals' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests interval merging at hard level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -167,7 +188,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Merge overlapping intervals&#x27; in Python?</span></summary><div class="q-body"><p>Sort by start first; after that, each interval either extends the last merged interval or begins a new one. Sorting turns a global overlap problem into a single linear scan. Using &lt;= for the touch test is what merges adjacent intervals, the usual convention for busy-time and coverage calculations.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Merge overlapping intervals&#x27; Python question test?</span></summary><div class="q-body"><p>It tests interval merging at hard level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-021", "slug": "merge-overlapping-intervals", "section": "Dates, sessions and intervals", "function_name": "solve", "tests": [{"args": [[[1, 3], [2, 6], [8, 10], [15, 18]]], "expected": [[1, 6], [8, 10], [15, 18]], "hidden": false}, {"args": [[]], "expected": [], "hidden": false}, {"args": [[[1, 2], [2, 3]]], "expected": [[1, 3]], "hidden": false}, {"args": [[[5, 7], [1, 10], [2, 3], [12, 13]]], "expected": [[1, 10], [12, 13]], "hidden": false}, {"args": [[[4, 4], [1, 1]]], "expected": [[1, 1], [4, 4]], "hidden": true}]}</script>
 </main>
 <footer class="footer">

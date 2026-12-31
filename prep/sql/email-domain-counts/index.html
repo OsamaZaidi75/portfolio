@@ -83,6 +83,19 @@
    "educationalLevel": "easy",
    "teaches": "String functions",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Count signups by email domain' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "INSTR finds the '@'; everything after it is the domain. SQLite has no SPLIT_PART, so combine INSTR and SUBSTR; LOWER and TRIM stop 'Gmail.com' and ' gmail.com ' forming separate groups. In Postgres you would use split_part(lower(trim(email)),'@',2)."
+     }
+    }
+   ]
   }
  ]
 }
@@ -157,7 +170,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Count signups by email domain&#x27; in SQL?</span></summary><div class="q-body"><p>INSTR finds the &#x27;@&#x27;; everything after it is the domain. SQLite has no SPLIT_PART, so combine INSTR and SUBSTR; LOWER and TRIM stop &#x27;Gmail.com&#x27; and &#x27; gmail.com &#x27; forming separate groups. In Postgres you would use split_part(lower(trim(email)),&#x27;@&#x27;,2).</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-033", "slug": "email-domain-counts", "engine": "oracle", "section": "Dates and strings", "ordered": true, "setup": "CREATE TABLE signups (id INTEGER, email TEXT);\nINSERT INTO signups VALUES (1,' Asha@Gmail.com '),(2,'rohan@gmail.com'),(3,'priya@Yahoo.in'),(4,'karan@outlook.com'),(5,'meera@GMAIL.COM'),(6,'arjun@yahoo.in'),(7,'dev@outlook.com');", "extra": "", "solution": "SELECT LOWER(TRIM(SUBSTR(email, INSTR(email,'@')+1))) AS domain, COUNT(*) AS signup_count FROM signups GROUP BY domain ORDER BY signup_count DESC, domain;"}</script>
 </main>
 <footer class="footer">

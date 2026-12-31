@@ -83,6 +83,27 @@
    "educationalLevel": "easy",
    "teaches": "Counting",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Top K frequent items' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sort by two things: count descending, then name ascending. Counter.most_common does not break ties alphabetically, so the sort key has to do it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Top K frequent items' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests Counting at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -163,7 +184,7 @@ def top_k(items, k):
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Top K frequent items&#x27; in Python?</span></summary><div class="q-body"><p>Sort by two things: count descending, then name ascending. Counter.most_common does not break ties alphabetically, so the sort key has to do it.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Top K frequent items&#x27; Python question test?</span></summary><div class="q-body"><p>It tests Counting at easy level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-026", "slug": "top-k-frequent-items", "section": "Grouping and counting", "function_name": "top_k", "tests": [{"args": [["b", "a", "b", "c", "a", "b"], 2], "expected": ["b", "a"], "hidden": false}, {"args": [["z", "y", "x"], 2], "expected": ["x", "y"], "hidden": true}, {"args": [[], 3], "expected": [], "hidden": true}, {"args": [["a"], 5], "expected": ["a"], "hidden": true}]}</script>
 </main>
 <footer class="footer">

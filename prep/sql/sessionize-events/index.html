@@ -83,6 +83,27 @@
    "educationalLevel": "hard",
    "teaches": "Sessionization",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Sessionize user events (30-minute gap)' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Flag session starts with LAG, then cumulative-sum the flags. Sessionization is flag-and-cumulative-sum: mark rows that start a session, then a running SUM of the flag numbers the sessions. julianday differences are in days, so multiply by 24*60 to compare in minutes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Sessionize user events (30-minute gap)' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The first view has no previous row, so the comparison is NULL and falls to ELSE 1. Every later gap above 30 minutes adds another session. Common trap: Writing the condition as > 30 minutes THEN 1 ELSE 0 misses each user's first session, because NULL falls to 0. Follow-up interviewers ask: Assign a session number to each row with a running SUM."
+     }
+    }
+   ]
   }
  ]
 }
@@ -165,7 +186,7 @@ FROM flagged ORDER BY user_id ASC, event_time ASC;</code></pre><p>Sessionization
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Sessionize user events (30-minute gap)&#x27; in SQL?</span></summary><div class="q-body"><p>Flag session starts with LAG, then cumulative-sum the flags. Sessionization is flag-and-cumulative-sum: mark rows that start a session, then a running SUM of the flag numbers the sessions. julianday differences are in days, so multiply by 24*60 to compare in minutes.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Sessionize user events (30-minute gap)&#x27; SQL question test?</span></summary><div class="q-body"><p>The first view has no previous row, so the comparison is NULL and falls to ELSE 1. Every later gap above 30 minutes adds another session. Common trap: Writing the condition as &gt; 30 minutes THEN 1 ELSE 0 misses each user&#x27;s first session, because NULL falls to 0. Follow-up interviewers ask: Assign a session number to each row with a running SUM.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-028", "slug": "sessionize-events", "engine": "oracle", "section": "Gaps, sessions and retention", "ordered": true, "setup": "CREATE TABLE events (id INTEGER, user_id INTEGER, event_time TEXT);\nINSERT INTO events VALUES (1,1,'2025-01-01 10:00'),(2,1,'2025-01-01 10:10'),(3,1,'2025-01-01 10:50'),(4,1,'2025-01-01 11:00'),(5,2,'2025-01-01 09:00'),(6,2,'2025-01-01 09:20'),(7,2,'2025-01-01 10:30');", "extra": "", "solution": "WITH flagged AS (\n  SELECT user_id, event_time,\n    CASE WHEN LAG(event_time) OVER (PARTITION BY user_id ORDER BY event_time) IS NULL\n           OR (julianday(event_time) - julianday(LAG(event_time) OVER (PARTITION BY user_id ORDER BY event_time))) * 24 * 60 > 30\n         THEN 1 ELSE 0 END AS is_new_session\n  FROM events)\nSELECT user_id, event_time,\n       SUM(is_new_session) OVER (PARTITION BY user_id ORDER BY event_time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS session_number\nFROM flagged ORDER BY user_id ASC, event_time ASC;"}</script>
 </main>
 <footer class="footer">

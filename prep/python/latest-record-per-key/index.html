@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "latest record per key",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Latest record per key' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Keep the best-so-far record per id and replace it when a record is newer-or-equal; the >= is what makes later ties win. This is the dedupe-to-latest step before merging a change feed. ISO timestamps in a consistent format compare correctly as strings."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Latest record per key' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests latest record per key at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -166,7 +187,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Latest record per key&#x27; in Python?</span></summary><div class="q-body"><p>Keep the best-so-far record per id and replace it when a record is newer-or-equal; the &gt;= is what makes later ties win. This is the dedupe-to-latest step before merging a change feed. ISO timestamps in a consistent format compare correctly as strings.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Latest record per key&#x27; Python question test?</span></summary><div class="q-body"><p>It tests latest record per key at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-013", "slug": "latest-record-per-key", "section": "Pipeline patterns", "function_name": "solve", "tests": [{"args": [[{"id": "u1", "updated_at": "2026-01-01T10:00:00", "value": "old"}, {"id": "u2", "updated_at": "2026-01-01T09:00:00", "value": "x"}, {"id": "u1", "updated_at": "2026-01-02T10:00:00", "value": "new"}]], "expected": {"u1": {"id": "u1", "updated_at": "2026-01-02T10:00:00", "value": "new"}, "u2": {"id": "u2", "updated_at": "2026-01-01T09:00:00", "value": "x"}}, "hidden": false}, {"args": [[]], "expected": {}, "hidden": false}, {"args": [[{"id": "a", "updated_at": "2026-01-01T10:00:00", "value": 1}, {"id": "a", "updated_at": "2026-01-01T10:00:00", "value": 2}]], "expected": {"a": {"id": "a", "updated_at": "2026-01-01T10:00:00", "value": 2}}, "hidden": false}, {"args": [[{"id": "a", "updated_at": "2026-01-03T00:00:00", "value": "new"}, {"id": "a", "updated_at": "2026-01-01T00:00:00", "value": "old"}]], "expected": {"a": {"id": "a", "updated_at": "2026-01-03T00:00:00", "value": "new"}}, "hidden": false}, {"args": [[{"id": "a", "updated_at": "2026-01-01T00:00:00", "value": 1}, {"id": "b", "updated_at": "2026-01-01T00:00:00", "value": 2}, {"id": "c", "updated_at": "2026-01-01T00:00:00", "value": 3}, {"id": "b", "updated_at": "2026-01-05T00:00:00", "value": 20}]], "expected": {"a": {"id": "a", "updated_at": "2026-01-01T00:00:00", "value": 1}, "b": {"id": "b", "updated_at": "2026-01-05T00:00:00", "value": 20}, "c": {"id": "c", "updated_at": "2026-01-01T00:00:00", "value": 3}}, "hidden": true}]}</script>
 </main>
 <footer class="footer">

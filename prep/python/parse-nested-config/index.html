@@ -83,6 +83,27 @@
    "educationalLevel": "medium",
    "teaches": "config parsing",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Parse a nested config file' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Keep a `current` pointer to the dict being filled; a section header just repoints it. Split on the first = so values may contain =. A small state machine over lines: comment, section, or pair. The regex check before int() avoids Python quirks like int(\"1_000\") succeeding."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Parse a nested config file' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests config parsing at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -187,7 +208,7 @@ def solve(text):
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Parse a nested config file&#x27; in Python?</span></summary><div class="q-body"><p>Keep a `current` pointer to the dict being filled; a section header just repoints it. Split on the first = so values may contain =. A small state machine over lines: comment, section, or pair. The regex check before int() avoids Python quirks like int(&quot;1_000&quot;) succeeding.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Parse a nested config file&#x27; Python question test?</span></summary><div class="q-body"><p>It tests config parsing at medium level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-018", "slug": "parse-nested-config", "section": "JSON, files and logs", "function_name": "solve", "tests": [{"args": ["host = localhost\nport = 5432\n[cache]\nenabled = true\nttl = 300\n[logging]\nlevel = debug"], "expected": {"host": "localhost", "port": 5432, "cache": {"enabled": true, "ttl": 300}, "logging": {"level": "debug"}}, "hidden": false}, {"args": [""], "expected": {}, "hidden": false}, {"args": ["# comment\n; another\n\n[app]\nname = prep\n# trailing"], "expected": {"app": {"name": "prep"}}, "hidden": false}, {"args": ["[db]\nretries = 3\nretries = 5\nssl = false\ntimeout = -1"], "expected": {"db": {"retries": 5, "ssl": false, "timeout": -1}}, "hidden": false}, {"args": ["not a config line\n[app]\nurl = a=b\nempty ="], "expected": {"app": {"url": "a=b", "empty": ""}}, "hidden": true}]}</script>
 </main>
 <footer class="footer">

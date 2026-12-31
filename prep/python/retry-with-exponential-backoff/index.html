@@ -83,6 +83,27 @@
    "educationalLevel": "hard",
    "teaches": "retry and backoff",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Retry with exponential backoff' in Python?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You only wait after a failure that still has a retry left, so the number of delays is min(failures, max_retries). Exponential backoff with a cap: delays double each retry but never exceed max_delay. Real clients add random jitter on top so many callers do not retry in lockstep; the pure schedule is what you unit test."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Retry with exponential backoff' Python question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It tests retry and backoff at hard level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included."
+     }
+    }
+   ]
   }
  ]
 }
@@ -168,7 +189,7 @@
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Retry with exponential backoff&#x27; in Python?</span></summary><div class="q-body"><p>You only wait after a failure that still has a retry left, so the number of delays is min(failures, max_retries). Exponential backoff with a cap: delays double each retry but never exceed max_delay. Real clients add random jitter on top so many callers do not retry in lockstep; the pure schedule is what you unit test.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Retry with exponential backoff&#x27; Python question test?</span></summary><div class="q-body"><p>It tests retry and backoff at hard level — the kind of data-cleaning and pipeline logic data engineer interviews check with runnable code, hidden tests included.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-020", "slug": "retry-with-exponential-backoff", "section": "Pipeline patterns", "function_name": "solve", "tests": [{"args": [3, 1, 10, 2], "expected": {"attempts": 3, "delays": [1, 2], "succeeded": true}, "hidden": false}, {"args": [3, 1, 10, 0], "expected": {"attempts": 1, "delays": [], "succeeded": true}, "hidden": false}, {"args": [2, 5, 100, 5], "expected": {"attempts": 3, "delays": [5, 10], "succeeded": false}, "hidden": false}, {"args": [4, 10, 25, 4], "expected": {"attempts": 5, "delays": [10, 20, 25, 25], "succeeded": true}, "hidden": false}, {"args": [0, 1, 10, 1], "expected": {"attempts": 1, "delays": [], "succeeded": false}, "hidden": true}]}</script>
 </main>
 <footer class="footer">

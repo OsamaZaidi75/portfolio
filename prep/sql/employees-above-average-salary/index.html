@@ -83,6 +83,27 @@
    "educationalLevel": "easy",
    "teaches": "Subqueries",
    "isAccessibleForFree": true
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I solve 'Employees above the average salary' in SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can't use an aggregate directly in WHERE. Compute the average in a subquery. The scalar subquery runs once and gives a single number to compare every row against."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the 'Employees above the average salary' SQL question test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The scalar subquery runs once and gives a single number to compare every row against. Common trap: WHERE salary > AVG(salary) fails because WHERE is evaluated before aggregation. Follow-up interviewers ask: Change it to compare each person with their own department's average."
+     }
+    }
+   ]
   }
  ]
 }
@@ -159,7 +180,7 @@ WHERE salary &gt; (SELECT AVG(salary) FROM employees);</code></pre><p>The scalar
 <a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
-</article>
+<!-- seo-aeo --><p class="section-label">FAQ</p><div class="faq"><details class="q-item"><summary><span class="q-text">How do I solve &#x27;Employees above the average salary&#x27; in SQL?</span></summary><div class="q-body"><p>You can&#x27;t use an aggregate directly in WHERE. Compute the average in a subquery. The scalar subquery runs once and gives a single number to compare every row against.</p></div></details><details class="q-item"><summary><span class="q-text">What does the &#x27;Employees above the average salary&#x27; SQL question test?</span></summary><div class="q-body"><p>The scalar subquery runs once and gives a single number to compare every row against. Common trap: WHERE salary &gt; AVG(salary) fails because WHERE is evaluated before aggregation. Follow-up interviewers ask: Change it to compare each person with their own department&#x27;s average.</p></div></details></div></article>
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-061", "slug": "employees-above-average-salary", "engine": "pglite", "section": "CTEs, subqueries and sets", "ordered": false, "setup": "CREATE TABLE departments (id int PRIMARY KEY, name text);\nINSERT INTO departments VALUES (1,'Engineering'),(2,'Sales'),(3,'Finance'),(4,'Legal');\nCREATE TABLE employees (id int PRIMARY KEY, name text, department_id int, manager_id int, salary int, hire_date date);\nINSERT INTO employees VALUES\n(1,'Asha',1,NULL,220000,'2018-03-12'),(2,'Rohan',1,1,180000,'2019-07-01'),\n(3,'Meera',1,1,180000,'2020-01-15'),(4,'Kabir',1,2,140000,'2021-09-20'),\n(5,'Divya',2,1,160000,'2019-02-11'),(6,'Sameer',2,5,95000,'2022-05-30'),\n(7,'Nisha',2,5,110000,'2021-11-08'),(8,'Farah',3,1,150000,'2020-06-17'),\n(9,'Arjun',3,8,155000,'2022-08-01'),(10,'Leela',NULL,1,90000,'2023-04-03');", "extra": "INSERT INTO departments VALUES (5,'Support');\nINSERT INTO employees VALUES (11,'Vikram',3,8,230000,'2023-10-10'),(12,'Tara',4,1,230000,'2024-01-08');", "solution": "SELECT name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);"}</script>
 </main>
 <footer class="footer">

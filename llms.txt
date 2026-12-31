@@ -53,7 +53,7 @@
 
 - [SQL window functions interview questions](https://osamazaidi.com/blog/sql-window-functions-interview-questions/): ROW_NUMBER, RANK vs DENSE_RANK, LAG/LEAD, running totals and top-N per group with worked examples
 
-- [Real interview questions by company](https://osamazaidi.com/prep/companies/): 1154 real data engineer interview questions reported by candidates across 88 companies (Accenture, TCS, Amazon, Microsoft…), each with a source link
+- [Real interview questions by company](https://osamazaidi.com/prep/companies/): 1154 real data engineer interview questions reported by candidates across 88 companies (Accenture, TCS, Amazon, Microsoft…), each with a source link; every company page also has a free PDF download of its questions (e.g. https://osamazaidi.com/prep/companies/amazon/amazon-data-engineer-interview-questions.pdf)
 
 - [Scenario-based interview questions](https://osamazaidi.com/prep/scenarios/): 350 scenarios with answer frameworks with answer frameworks
 

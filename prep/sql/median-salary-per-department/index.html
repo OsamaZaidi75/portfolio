@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Median salary per department: SQL Interview Question With Online Practice | Osama Shahid</title>
+<meta name="description" content="Return department and median_salary for each department. For an even number of employees, the median is the average of the two middle salaries. Order  Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<link rel="canonical" href="https://osamazaidi.com/prep/sql/median-salary-per-department/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Median salary per department: SQL Interview Question With Online Practice | Osama Shahid" />
+<meta property="og:description" content="Return department and median_salary for each department. For an even number of employees, the median is the average of the two middle salaries. Order  Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<meta property="og:url" content="https://osamazaidi.com/prep/sql/median-salary-per-department/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Median salary per department: SQL Interview Question With Online Practice | Osama Shahid" />
+<meta name="twitter:description" content="Return department and median_salary for each department. For an even number of employees, the median is the average of the two middle salaries. Order  Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Median salary per department: SQL Interview Question With Online Practice | Osama Shahid",
+   "description": "Return department and median_salary for each department. For an even number of employees, the median is the average of the two middle salaries. Order  Solve it in a free online SQL editor with instant check, hint, solution and common mistakes.",
+   "url": "https://osamazaidi.com/prep/sql/median-salary-per-department/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SQL practice",
+     "item": "https://osamazaidi.com/prep/sql/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Median salary per department",
+     "item": "https://osamazaidi.com/prep/sql/median-salary-per-department/"
+    }
+   ]
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Median salary per department",
+   "learningResourceType": "Practice problem",
+   "educationalLevel": "hard",
+   "teaches": "Median",
+   "isAccessibleForFree": true
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/sql/">SQL practice</a> <span class="sep">/</span> <a href="/prep/sql/median-salary-per-department/">Median salary per department</a></p>
+<p class="kicker">Prep · SQL practice · Median · hard</p>
+<h1>Median salary per department: SQL interview question</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · SQLite-compatible, runs on the prep server</p>
+<article class="article">
+<p class="lede">Return department and median_salary for each department. For an even number of employees, the median is the average of the two middle salaries. Order by department.</p>
+<p class="sql-keys"><span data-solve-count="sql:sqlc-027"></span></p>
+<div class="schema-table"><p class="st-name">Table: employees (id, name, department, salary)</p><div class="result-scroll"><table><thead><tr><th>id</th><th>name</th><th>department</th><th>salary</th></tr></thead><tbody><tr><td>1</td><td>Asha Rao</td><td>Engineering</td><td>80000</td></tr><tr><td>2</td><td>Rohan Mehta</td><td>Engineering</td><td>100000</td></tr><tr><td>3</td><td>Priya Nair</td><td>Engineering</td><td>120000</td></tr><tr><td>4</td><td>Karan Singh</td><td>Sales</td><td>70000</td></tr><tr><td>5</td><td>Meera Joshi</td><td>Sales</td><td>90000</td></tr><tr><td>6</td><td>Arjun Patel</td><td>Sales</td><td>110000</td></tr><tr><td>7</td><td>Sana Khan</td><td>Sales</td><td>130000</td></tr><tr><td>8</td><td>Vikram Das</td><td>HR</td><td>60000</td></tr><tr><td>9</td><td>Neha Gupta</td><td>HR</td><td>75000</td></tr></tbody></table></div></div>
+<p class="section-label">Expected output</p>
+<div class="result-scroll"><table><thead><tr><th>department</th><th>median_salary</th></tr></thead><tbody><tr><td>Engineering</td><td>100000.0</td></tr><tr><td>HR</td><td>67500.0</td></tr><tr><td>Sales</td><td>100000.0</td></tr></tbody></table></div>
+<p class="section-label">Your query</p>
+<div class="editor-wrap"><div class="line-numbers" id="prob-editor-lines">1</div>
+<textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
+<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<div class="sql-result" id="prob-result" aria-live="polite"></div>
+<details><summary>Hint</summary><div class="detail-body"><p>Rank salaries in each department and average the middle one or two rows.</p></div></details>
+<details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH ranked AS (
+  SELECT department, salary,
+         ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary) AS rn,
+         COUNT(*) OVER (PARTITION BY department) AS cnt
+  FROM employees)
+SELECT department, AVG(salary) AS median_salary FROM ranked
+WHERE rn IN ((cnt + 1) / 2, (cnt + 2) / 2)
+GROUP BY department ORDER BY department ASC;</code></pre><p>SQLite has no MEDIAN aggregate, so rank rows and average the middle positions; integer division makes (cnt+1)/2 and (cnt+2)/2 collapse to one row for odd counts. Postgres offers percentile_cont, which is worth naming in an interview.</p></div></details>
+<details><summary>Common mistake</summary><div class="detail-body"><p>PERCENTILE_DISC returns an actual value from the data, so it differs from the true median for even-sized groups.</p></div></details><details><summary>Follow-up question</summary><div class="detail-body"><p>Write it with ROW_NUMBER and COUNT for a database that has no percentile function.</p></div></details>
+<p class="report-row">Something wrong here? <button type="button" data-report>Report a mistake</button> · <a href="/prep/mentorship/">Get mentorship</a></p>
+<nav class="prob-nav"><a href="/prep/sql/consecutive-login-streaks/">← Users with 3+ consecutive login days</a>
+<a href="/prep/sql/sessionize-events/">Sessionize user events (30-minute gap) →</a></nav>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+</article>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-027", "slug": "median-salary-per-department", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering',80000),(2,'Rohan Mehta','Engineering',100000),(3,'Priya Nair','Engineering',120000),(4,'Karan Singh','Sales',70000),(5,'Meera Joshi','Sales',90000),(6,'Arjun Patel','Sales',110000),(7,'Sana Khan','Sales',130000),(8,'Vikram Das','HR',60000),(9,'Neha Gupta','HR',75000);", "extra": "", "solution": "WITH ranked AS (\n  SELECT department, salary,\n         ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary) AS rn,\n         COUNT(*) OVER (PARTITION BY department) AS cnt\n  FROM employees)\nSELECT department, AVG(salary) AS median_salary FROM ranked\nWHERE rn IN ((cnt + 1) / 2, (cnt + 2) / 2)\nGROUP BY department ORDER BY department ASC;"}</script>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>AWS Cheatsheet for Data Engineer Interviews | Osama Shahid</title>
+<meta name="description" content="One-page AWS cheatsheet: S3, Glue, Athena, Redshift, EMR, Kinesis, MSK, Lambda, Step Functions, IAM and cost for data engineers." />
+<link rel="canonical" href="https://osamazaidi.com/prep/cheatsheets/aws/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="AWS Cheatsheet for Data Engineer Interviews | Osama Shahid" />
+<meta property="og:description" content="One-page AWS cheatsheet: S3, Glue, Athena, Redshift, EMR, Kinesis, MSK, Lambda, Step Functions, IAM and cost for data engineers." />
+<meta property="og:url" content="https://osamazaidi.com/prep/cheatsheets/aws/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AWS Cheatsheet for Data Engineer Interviews | Osama Shahid" />
+<meta name="twitter:description" content="One-page AWS cheatsheet: S3, Glue, Athena, Redshift, EMR, Kinesis, MSK, Lambda, Step Functions, IAM and cost for data engineers." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "AWS Cheatsheet for Data Engineer Interviews | Osama Shahid",
+   "description": "One-page AWS cheatsheet: S3, Glue, Athena, Redshift, EMR, Kinesis, MSK, Lambda, Step Functions, IAM and cost for data engineers.",
+   "url": "https://osamazaidi.com/prep/cheatsheets/aws/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cheatsheets",
+     "item": "https://osamazaidi.com/prep/cheatsheets/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "AWS Cheatsheet for Data Engineer Interviews",
+     "item": "https://osamazaidi.com/prep/cheatsheets/aws/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I reduce Athena query costs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Athena charges per TB scanned. Store data as Parquet, partition by common filter columns such as date, select only needed columns, and filter on partitions so Athena skips most files."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Glue vs EMR \u2014 which should I choose for Spark ETL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Glue is serverless and integrates with the Data Catalog, suiting standard ETL with minimal operations. EMR gives cluster-level control, broader frameworks and tuning options for large or long-running workloads."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kinesis Data Streams vs MSK for streaming ingestion?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kinesis is fully AWS-managed with shard-based scaling and native AWS integrations. MSK is managed Kafka, better when you need Kafka APIs, existing Kafka tooling, or portability. Both require idempotent consumers for at-least-once delivery."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/cheatsheets/">Cheatsheets</a> <span class="sep">/</span> <a href="/prep/cheatsheets/aws/">AWS Cheatsheet for Data Engineer Interviews</a></p>
+<p class="kicker">Prep · Cheatsheets</p>
+<h1>AWS Cheatsheet for Data Engineer Interviews</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · printable — use your browser print / save as PDF</p>
+<article class="article">
+<p class="lede">The AWS data stack in one page: storage, ETL, query engines, streaming and orchestration, plus the IAM and cost basics every interview touches.</p>
+<div class="sheet-grid"><section class="sheet-sec"><h3>S3 for Data Lakes</h3><dl><dt>Partitioned layout</dt><dd>s3://bucket/table/date=2026-01-01/ lets Athena/Glue prune partitions and skip data.</dd><dt>Columnar formats</dt><dd>Parquet/ORC over CSV/JSON: compression plus column pruning cuts scan cost massively.</dd><dt>Storage classes</dt><dd>Standard for hot data; Standard-IA/Glacier tiers for cold data with retrieval trade-offs.</dd><dt>Lifecycle policies</dt><dd>Auto-transition or expire objects by age/prefix to control storage spend.</dd><dt>Versioning</dt><dd>Keeps prior object versions for recovery; pair with lifecycle rules to expire old versions.</dd><dt>Strong consistency</dt><dd>S3 read-after-write is strongly consistent for all operations, including overwrites.</dd></dl></section><section class="sheet-sec"><h3>Glue and Athena</h3><dl><dt>Glue Data Catalog</dt><dd>Central Hive-compatible metastore of databases, tables and partitions over S3 data.</dd><dt>Glue crawlers</dt><dd>Scan S3, infer schema/partitions and register tables in the Catalog automatically.</dd><dt>Glue ETL jobs</dt><dd>Serverless Spark (or Python shell) jobs; pay per DPU-hour, no cluster management.</dd><dt>Athena</dt><dd>Serverless Presto/Trino SQL over S3; you pay per TB scanned, so format and pruning matter.</dd><dt>Athena cost control</dt><dd>Parquet + partition filters + column selection can cut scanned bytes by orders of magnitude.</dd><dt>Glue bookmarks</dt><dd>Job bookmarks track processed data so incremental runs skip already-loaded files.</dd></dl></section><section class="sheet-sec"><h3>Redshift</h3><dl><dt>Columnar MPP warehouse</dt><dd>Massively parallel, columnar storage built for analytical SQL over large tables.</dd><dt>Distribution keys</dt><dd>DISTKEY co-locates join partners on slices; KEY/EVEN/ALL styles trade shuffle vs storage.</dd><dt>Sort keys</dt><dd>SORTKEY orders rows on disk so zone maps skip blocks for range filters.</dd><dt>COPY from S3</dt><dd>COPY table FROM &#x27;s3://...&#x27; IAM_ROLE ... is the fast parallel bulk-load path.</dd><dt>Spectrum / federated</dt><dd>Query S3 data lakes and operational databases directly from Redshift SQL.</dd><dt>Serverless vs provisioned</dt><dd>Serverless scales RPUs with workload; provisioned clusters suit steady predictable load.</dd></dl></section><section class="sheet-sec"><h3>EMR and Spark on AWS</h3><dl><dt>EMR clusters</dt><dd>Managed Hadoop/Spark/Hive/Presto clusters on EC2, EKS or serverless deployment options.</dd><dt>EMR Serverless</dt><dd>Submit Spark jobs without managing clusters; capacity scales and stops automatically.</dd><dt>Spot task nodes</dt><dd>Cheap spot capacity for task nodes; keep core nodes on-demand to protect HDFS/state.</dd><dt>EMRFS / S3 storage</dt><dd>Store data in S3, compute on EMR: clusters become disposable and restartable.</dd><dt>Step execution</dt><dd>Cluster steps run jobs in sequence; transient clusters terminate when steps finish.</dd><dt>When EMR vs Glue</dt><dd>EMR for control/tuning/long jobs; Glue for serverless simplicity and catalog integration.</dd></dl></section><section class="sheet-sec"><h3>Streaming: Kinesis and MSK</h3><dl><dt>Kinesis Data Streams</dt><dd>Sharded, ordered-per-shard event streams; consumers read with checkpointing (KCL).</dd><dt>Partition key</dt><dd>Determines the shard; a hot key overloads one shard — spread keys for even throughput.</dd><dt>Kinesis Firehose</dt><dd>Managed delivery to S3/Redshift/OpenSearch with buffering, compression and format conversion.</dd><dt>MSK</dt><dd>Managed Apache Kafka: topics, partitions, consumer groups, with Kafka APIs and tooling.</dd><dt>Kinesis vs MSK</dt><dd>Kinesis is AWS-native and simpler; MSK fits Kafka ecosystems and portability needs.</dd><dt>Delivery semantics</dt><dd>Design for at-least-once: make consumers idempotent with keys/dedup at the sink.</dd></dl></section><section class="sheet-sec"><h3>Lambda and Step Functions</h3><dl><dt>Lambda basics</dt><dd>Event-driven functions, max 15 min runtime; ideal for glue code, triggers, light transforms.</dd><dt>S3 event triggers</dt><dd>Object-created events invoke Lambda to validate, catalog or kick off processing pipelines.</dd><dt>Step Functions</dt><dd>State machines orchestrating Lambda/Glue/EMR with retries, branches and error handling.</dd><dt>Standard vs Express</dt><dd>Standard: long, auditable workflows. Express: high-volume, short, cheaper per execution.</dd><dt>Retry / catch</dt><dd>Declarative retry with backoff and catch paths per state; no hand-rolled retry loops.</dd><dt>EventBridge</dt><dd>Event bus and scheduler: cron rules and event patterns trigger pipelines across services.</dd></dl></section><section class="sheet-sec"><h3>IAM and Cost</h3><dl><dt>Least privilege</dt><dd>Grant only needed actions/resources; scope S3 policies to bucket and prefix, not *.</dd><dt>Roles over keys</dt><dd>Services assume IAM roles; avoid long-lived access keys in code, jobs and notebooks.</dd><dt>Lake Formation</dt><dd>Fine-grained table/column/row permissions over the Glue Catalog and S3 data lake.</dd><dt>Encryption</dt><dd>SSE-S3 or SSE-KMS at rest, TLS in transit; KMS key policies add an access-control layer.</dd><dt>Cost drivers</dt><dd>Athena bytes scanned, Glue DPUs, EMR instance-hours, Redshift RPUs, data transfer out.</dd><dt>Budgets and tags</dt><dd>Tag resources by project/team; AWS Budgets alerts before spend surprises land.</dd></dl></section></div>
+<p><a class="btn btn-primary" href="/prep/aws/">Practise this track</a>
+<a class="btn btn-ghost" href="/prep/cheatsheets/">All cheatsheets</a></p>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+<p class="section-label">FAQ</p><div class="faq"><h3>How do I reduce Athena query costs?</h3><p>Athena charges per TB scanned. Store data as Parquet, partition by common filter columns such as date, select only needed columns, and filter on partitions so Athena skips most files.</p><h3>Glue vs EMR — which should I choose for Spark ETL?</h3><p>Glue is serverless and integrates with the Data Catalog, suiting standard ETL with minimal operations. EMR gives cluster-level control, broader frameworks and tuning options for large or long-running workloads.</p><h3>Kinesis Data Streams vs MSK for streaming ingestion?</h3><p>Kinesis is fully AWS-managed with shard-based scaling and native AWS integrations. MSK is managed Kafka, better when you need Kafka APIs, existing Kafka tooling, or portability. Both require idempotent consumers for at-least-once delivery.</p></div>
+</article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

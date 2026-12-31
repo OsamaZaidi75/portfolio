@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>AWS Glue Interview Questions for Data Engineers, With Simple Answers</title>
+<meta name="description" content="AWS Glue interview questions in plain English: crawlers, Data Catalog, DynamicFrames, job bookmarks, partitioning, pushdown predicates and cost control." />
+<link rel="canonical" href="https://osamazaidi.com/prep/aws-glue/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="AWS Glue Interview Questions for Data Engineers, With Simple Answers" />
+<meta property="og:description" content="AWS Glue interview questions in plain English: crawlers, Data Catalog, DynamicFrames, job bookmarks, partitioning, pushdown predicates and cost control." />
+<meta property="og:url" content="https://osamazaidi.com/prep/aws-glue/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AWS Glue Interview Questions for Data Engineers, With Simple Answers" />
+<meta name="twitter:description" content="AWS Glue interview questions in plain English: crawlers, Data Catalog, DynamicFrames, job bookmarks, partitioning, pushdown predicates and cost control." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "AWS Glue Interview Questions for Data Engineers, With Simple Answers",
+   "description": "AWS Glue interview questions in plain English: crawlers, Data Catalog, DynamicFrames, job bookmarks, partitioning, pushdown predicates and cost control.",
+   "url": "https://osamazaidi.com/prep/aws-glue/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AWS Glue Interview Questions",
+     "item": "https://osamazaidi.com/prep/aws-glue/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is AWS Glue just managed Spark?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mostly, with extras: Glue jobs run Apache Spark serverlessly, and Glue adds the Data Catalog, crawlers, DynamicFrames and job bookmarks around it. Spark skills transfer directly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Athena query Glue catalog tables?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Athena uses the Glue Data Catalog for table and partition metadata, which is why partitioning output well in Glue also makes Athena queries faster and cheaper."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do job bookmarks guarantee no duplicates?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Bookmarks track which input was processed, but a failure after writing and before `job.commit()` replays data. The sink still needs idempotent writes such as partition overwrite or merge."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/aws-glue/">AWS Glue Interview Questions</a></p>
+<p class="kicker">Prep · Aws Glue Interview Questions</p>
+<h1>AWS Glue Interview Questions</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 12 questions with answers</p>
+<article class="article">
+<p class="lede">AWS Glue is a serverless ETL service that runs Apache Spark jobs, catalogs data in the Glue Data Catalog, and lets services like Athena query it. Interviewers test crawlers, DynamicFrames, job bookmarks and partitioning, because those decide whether a Glue pipeline is correct, incremental and affordable.</p>
+<h2>Glue has three parts worth naming</h2><p>The Data Catalog stores table definitions and partitions, crawlers scan sources to infer and update those definitions, and Glue jobs run Spark or Python shell code to transform data. Naming all three separates a real answer from just calling Glue a Spark service. Athena, Redshift Spectrum and EMR can all read the same catalog.</p><h2>DynamicFrame versus DataFrame</h2><p>A DynamicFrame is Glue&#x27;s extension of the Spark DataFrame that tolerates messy, semi-structured data, including fields with inconsistent types across records. You convert to a DataFrame with `toDF()` when you need the full Spark API. Interviewers ask this to see whether you know Glue is Spark underneath, not a separate engine.</p><h2>Job bookmarks make loads incremental</h2><p>Job bookmarks persist state between runs so a job processes only new data, for supported S3 formats and JDBC sources. They need bookmarks enabled for the run, a stable `transformation_ctx` per source, and `job.commit()` after the sink succeeds. Source: https://docs.amazonaws.cn/en_us/glue/latest/dg/monitor-continuations.html . Bookmarks track input, so the sink must still be idempotent.</p><h2>Partitioning and pushdown predicates control cost</h2><p>Writing output partitioned by date lets Athena and Spark skip irrelevant folders instead of scanning everything. Pushdown predicates filter partitions at read time in Glue, so a daily job reads one day, not the whole table. Too many tiny partitions and small files hurt just as much, so partition by low-cardinality columns like date.</p><h2>Crawlers are helpful, not magic</h2><p>A crawler infers schema and partitions from S3 or JDBC sources and updates the catalog, which is great for discovery. In production, schema changes from a crawler can surprise downstream jobs, so many teams define tables explicitly in code or infrastructure templates. A strong answer says when you would not use a crawler.</p><h2>Cost and performance levers</h2><p>Glue charges by DPU-hours, so worker type, worker count, job duration and idle time all matter. Right-size workers, use job timeouts, enable Spark UI logs to find skew, and avoid reading whole tables for small daily deltas. Autoscaling workers help when input size varies a lot between runs.</p>
+<p class="section-label">Interview questions</p>
+<details class="q-item"><summary><span class="q-num">001</span><span class="q-text">What is AWS Glue, and what are its main components?</span>
+<span class="q-tags"><span class="tag">basics</span><span class="tag diff-beginner">beginner</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>AWS Glue is a serverless data integration service for preparing and loading data for analytics. Its main parts are the Data Catalog, a central store of table and partition metadata; crawlers, which scan sources and populate the catalog; and jobs, which run Apache Spark or Python code to transform data. Because it is serverless, you do not manage clusters, and you pay for the compute your jobs use. Athena and other AWS analytics services can query the same catalog tables.</p></div></details><details class="q-item"><summary><span class="q-num">002</span><span class="q-text">What does a Glue crawler do, and when would you avoid one?</span>
+<span class="q-tags"><span class="tag">crawlers</span><span class="tag diff-beginner">beginner</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>A crawler connects to a source such as S3 or a JDBC database, samples the data, infers schema and partitions, and creates or updates tables in the Data Catalog. It is ideal for discovering new datasets quickly. Avoid relying on crawlers alone in production when schema must be controlled, because an inferred type change can break downstream jobs without a code review. Many teams define catalog tables explicitly and use crawlers only for exploration or partition discovery.</p></div></details><details class="q-item"><summary><span class="q-num">003</span><span class="q-text">What is a DynamicFrame, and how is it different from a Spark DataFrame?</span>
+<span class="q-tags"><span class="tag">DynamicFrame</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>A DynamicFrame is Glue&#x27;s data structure built on Spark, designed for semi-structured and messy data where the same field may have different types in different records. It offers Glue transforms such as `ResolveChoice` to fix those inconsistencies. A Spark DataFrame has a strict schema and the full Spark SQL API, so you often convert with `toDF()` after cleaning. Knowing both shows you understand Glue jobs are Spark jobs with extra tooling, not a separate processing engine.</p></div></details><details class="q-item"><summary><span class="q-num">004</span><span class="q-text">How do Glue job bookmarks work?</span>
+<span class="q-tags"><span class="tag">job bookmarks</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Job bookmarks store state between runs of the same job so it processes only data added since the last successful run. For S3 sources they track processed objects, and for JDBC sources they track bookmark key values. They work only when enabled for the run, when each source has a stable `transformation_ctx`, and when the script calls `job.commit()` after writing succeeds. If a run fails before commit, the same data is processed again, so the sink must handle repeats idempotently.</p></div></details><details class="q-item"><summary><span class="q-num">005</span><span class="q-text">Why partition Glue job output, and how do pushdown predicates help?</span>
+<span class="q-tags"><span class="tag">partitioning</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Partitioning output by a column such as date writes data into separate folders, so queries can skip folders they do not need instead of scanning the whole table. Pushdown predicates let a Glue job filter partitions at read time, for example reading only yesterday&#x27;s partition from a large catalog table. Together they cut both runtime and cost. Partition by low-cardinality columns like date, because partitioning by user ID creates millions of tiny folders and small files that slow everything down.</p></div></details><details class="q-item"><summary><span class="q-num">006</span><span class="q-text">AWS Glue or EMR: how do you choose for ETL?</span>
+<span class="q-tags"><span class="tag">Glue vs EMR</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Choose Glue when you want serverless Spark with minimal operations, catalog integration and jobs that run on a schedule without cluster management. Choose EMR when you need full control over cluster configuration, custom libraries, long-running clusters, or engines beyond Spark such as Presto or HBase. Glue is usually simpler and predictable for standard ETL, while EMR suits specialised or very large workloads. Cost comparison should use realistic job duration and idle time, not just headline prices.</p></div></details><details class="q-item"><summary><span class="q-num">007</span><span class="q-text">A source adds a new column and changes a field type. How does Glue handle it?</span>
+<span class="q-tags"><span class="tag">schema evolution</span><span class="tag diff-advanced">advanced</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>First decide whether the change is compatible: adding a nullable column is usually safe, while changing a type can break readers. Crawlers can update the catalog, but in production you should review schema changes like code changes and update job logic deliberately. DynamicFrames and `ResolveChoice` can normalise inconsistent types during the transition. Keep raw data landed unchanged so you can reprocess after fixing the schema, and add a validation step that fails loudly on unexpected structure.</p></div></details><details class="q-item"><summary><span class="q-num">008</span><span class="q-text">Your Glue job is slow and expensive. What do you check first?</span>
+<span class="q-tags"><span class="tag">performance</span><span class="tag diff-advanced">advanced</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Check whether the job reads far more data than it should, for example a full table instead of one partition, and add pushdown predicates or bookmarks for incremental runs. Then open the Spark UI logs to look for skew, where one task runs far longer than others, and for shuffle-heavy joins. Right-size worker type and count, because oversized workers waste money and undersized ones spill to disk. Also check for small files on input and output, which add overhead to every stage.</p></div></details><details class="q-item"><summary><span class="q-num">009</span><span class="q-text">How does Glue connect securely to a database in a VPC?</span>
+<span class="q-tags"><span class="tag">connections and security</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>A Glue connection stores the JDBC URL and credentials reference, and Glue creates elastic network interfaces in your VPC subnets so jobs can reach private databases. Credentials should come from Secrets Manager rather than plain text in scripts, and IAM roles grant the job only the S3 and catalog access it needs. Security groups must allow traffic between Glue and the database port. Interviewers listen for least-privilege IAM and no hard-coded passwords.</p></div></details><details class="q-item"><summary><span class="q-num">010</span><span class="q-text">How do you schedule and chain Glue jobs?</span>
+<span class="q-tags"><span class="tag">workflows and triggers</span><span class="tag diff-beginner">beginner</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Glue triggers can start jobs on a schedule, on demand, or when another job or crawler succeeds, and Glue workflows chain crawlers and jobs into one directed graph. For complex pipelines with dependencies across many systems, teams often orchestrate Glue from Airflow or Step Functions instead. Either way, each job should be idempotent and parameterised by date so a failed step can be rerun safely. Chaining without idempotency just automates duplicate data faster.</p></div></details><details class="q-item"><summary><span class="q-num">011</span><span class="q-text">How do you add data quality checks to a Glue pipeline?</span>
+<span class="q-tags"><span class="tag">data quality</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Validate at the boundaries: check row counts, key uniqueness, null rates and schema before publishing output. Glue Data Quality can evaluate rules against catalog tables, and you can also assert checks inside the job and fail the run before writing bad data. Quarantine rejected records to a separate location with reasons, instead of dropping them silently. The important design choice is which failures block publishing, because a check nobody acts on does not protect dashboards.</p></div></details><details class="q-item"><summary><span class="q-num">012</span><span class="q-text">A daily Glue job reprocessed the whole month and doubled the output rows. What went wrong?</span>
+<span class="q-tags"><span class="tag">scenario</span><span class="tag diff-advanced">advanced</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Likely causes are job bookmarks disabled or reset, a changed `transformation_ctx` that orphaned bookmark state, or a sink that appends without partition overwrite or merge logic. Bookmarks only prevent re-reading input; they do not make an append-only sink safe. Fix the sink to overwrite the target date partition or merge on a key, restore bookmark settings, and backfill the affected dates cleanly. Then add a row-count reconciliation check so duplicate loads alert before consumers see them.</p></div></details>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+<p class="section-label">FAQ</p><div class="faq"><h3>Is AWS Glue just managed Spark?</h3><p>Mostly, with extras: Glue jobs run Apache Spark serverlessly, and Glue adds the Data Catalog, crawlers, DynamicFrames and job bookmarks around it. Spark skills transfer directly.</p><h3>Can Athena query Glue catalog tables?</h3><p>Yes. Athena uses the Glue Data Catalog for table and partition metadata, which is why partitioning output well in Glue also makes Athena queries faster and cheaper.</p><h3>Do job bookmarks guarantee no duplicates?</h3><p>No. Bookmarks track which input was processed, but a failure after writing and before `job.commit()` replays data. The sink still needs idempotent writes such as partition overwrite or merge.</p></div>
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/interview-questions/">All 218 interview questions</a></li>
+<li><a href="/prep/scenarios/">Scenario-based questions</a></li>
+<li><a href="/prep/sql/">SQL practice</a> · <a href="/prep/python/">Python practice</a></li></ul></div>
+</article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Value of each customer&#x27;s first order: SQL Interview Question With Online Practice | Osama Shahid</title>
+<meta name="description" content="For each customer with at least one order of any status, return the customer name, first order date and total value of that order. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<link rel="canonical" href="https://osamazaidi.com/prep/sql/first-order-value-per-customer/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Value of each customer&#x27;s first order: SQL Interview Question With Online Practice | Osama Shahid" />
+<meta property="og:description" content="For each customer with at least one order of any status, return the customer name, first order date and total value of that order. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<meta property="og:url" content="https://osamazaidi.com/prep/sql/first-order-value-per-customer/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Value of each customer&#x27;s first order: SQL Interview Question With Online Practice | Osama Shahid" />
+<meta name="twitter:description" content="For each customer with at least one order of any status, return the customer name, first order date and total value of that order. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Value of each customer's first order: SQL Interview Question With Online Practice | Osama Shahid",
+   "description": "For each customer with at least one order of any status, return the customer name, first order date and total value of that order. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes.",
+   "url": "https://osamazaidi.com/prep/sql/first-order-value-per-customer/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SQL practice",
+     "item": "https://osamazaidi.com/prep/sql/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Value of each customer's first order",
+     "item": "https://osamazaidi.com/prep/sql/first-order-value-per-customer/"
+    }
+   ]
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Value of each customer's first order",
+   "learningResourceType": "Practice problem",
+   "educationalLevel": "medium",
+   "teaches": "Window functions",
+   "isAccessibleForFree": true
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/sql/">SQL practice</a> <span class="sep">/</span> <a href="/prep/sql/first-order-value-per-customer/">Value of each customer&#x27;s first order</a></p>
+<p class="kicker">Prep · SQL practice · Window functions · medium</p>
+<h1>Value of each customer&#x27;s first order: SQL interview question</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · PostgreSQL in your browser (PGlite)</p>
+<article class="article">
+<p class="lede">For each customer with at least one order of any status, return the customer name, first order date and total value of that order.</p>
+<p class="sql-keys"><span data-solve-count="sql:sqlc-065"></span></p>
+<div class="schema-table"><p class="st-name">Table: customers (id, name, city, signup_date)</p><div class="result-scroll"><table><thead><tr><th>id</th><th>name</th><th>city</th><th>signup_date</th></tr></thead><tbody><tr><td>1</td><td>Ishaan</td><td>Delhi</td><td>2026-01-04</td></tr><tr><td>2</td><td>Zoya</td><td>Mumbai</td><td>2026-01-19</td></tr><tr><td>3</td><td>Dev</td><td>Pune</td><td>2026-02-02</td></tr><tr><td>4</td><td>Anika</td><td>Delhi</td><td>2026-02-20</td></tr><tr><td>5</td><td>Yusuf</td><td>Chennai</td><td>2026-03-01</td></tr></tbody></table></div></div><div class="schema-table"><p class="st-name">Table: products (id, name, category)</p><div class="result-scroll"><table><thead><tr><th>id</th><th>name</th><th>category</th></tr></thead><tbody><tr><td>1</td><td>Keyboard</td><td>Electronics</td></tr><tr><td>2</td><td>Mouse</td><td>Electronics</td></tr><tr><td>3</td><td>Desk lamp</td><td>Home</td></tr><tr><td>4</td><td>Notebook</td><td>Stationery</td></tr><tr><td>5</td><td>Pen set</td><td>Stationery</td></tr></tbody></table></div></div><div class="schema-table"><p class="st-name">Table: orders (id, customer_id, order_date, status)</p><div class="result-scroll"><table><thead><tr><th>id</th><th>customer_id</th><th>order_date</th><th>status</th></tr></thead><tbody><tr><td>101</td><td>1</td><td>2026-01-10</td><td>delivered</td></tr><tr><td>102</td><td>2</td><td>2026-01-22</td><td>delivered</td></tr><tr><td>103</td><td>1</td><td>2026-02-05</td><td>cancelled</td></tr><tr><td>104</td><td>3</td><td>2026-02-11</td><td>delivered</td></tr><tr><td>105</td><td>1</td><td>2026-02-18</td><td>delivered</td></tr><tr><td>106</td><td>2</td><td>2026-03-03</td><td>returned</td></tr><tr><td>107</td><td>3</td><td>2026-03-15</td><td>delivered</td></tr><tr><td>108</td><td>4</td><td>2026-03-21</td><td>delivered</td></tr></tbody></table></div></div><div class="schema-table"><p class="st-name">Table: order_items (order_id, product_id, quantity, unit_price)</p><div class="result-scroll"><table><thead><tr><th>order_id</th><th>product_id</th><th>quantity</th><th>unit_price</th></tr></thead><tbody><tr><td>101</td><td>1</td><td>1</td><td>2500</td></tr><tr><td>101</td><td>2</td><td>2</td><td>800</td></tr><tr><td>102</td><td>3</td><td>1</td><td>1200</td></tr><tr><td>102</td><td>4</td><td>5</td><td>100</td></tr><tr><td>103</td><td>1</td><td>1</td><td>2500</td></tr><tr><td>104</td><td>2</td><td>1</td><td>800</td></tr><tr><td>104</td><td>1</td><td>1</td><td>2500</td></tr><tr><td>105</td><td>4</td><td>10</td><td>100</td></tr><tr><td>105</td><td>5</td><td>2</td><td>250</td></tr><tr><td>106</td><td>3</td><td>2</td><td>1200</td></tr><tr><td>107</td><td>5</td><td>4</td><td>250</td></tr><tr><td>107</td><td>4</td><td>3</td><td>100</td></tr><tr><td>108</td><td>2</td><td>3</td><td>800</td></tr><tr><td>108</td><td>3</td><td>1</td><td>1200</td></tr></tbody></table></div></div>
+<p class="section-label">Expected output</p>
+<div class="result-scroll"><table><thead><tr><th>name</th><th>order_date</th><th>order_value</th></tr></thead><tbody><tr><td>Ishaan</td><td>2026-01-10</td><td>4100</td></tr><tr><td>Zoya</td><td>2026-01-22</td><td>1700</td></tr><tr><td>Dev</td><td>2026-02-11</td><td>3300</td></tr><tr><td>Anika</td><td>2026-03-21</td><td>3600</td></tr></tbody></table></div>
+<p class="section-label">Your query</p>
+<div class="editor-wrap"><div class="line-numbers" id="prob-editor-lines">1</div>
+<textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Check also runs your query on hidden rows (ties, NULLs, new values) — a query that only fits the sample will fail.</span></div>
+<div class="sql-result" id="prob-result" aria-live="polite"></div>
+<details><summary>Hint</summary><div class="detail-body"><p>Pick the first order per customer, then add up its items.</p></div></details>
+<details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH first_orders AS (
+  SELECT id, customer_id, order_date,
+         ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date, id) AS rn
+  FROM orders
+)
+SELECT c.name, f.order_date, SUM(oi.quantity * oi.unit_price) AS order_value
+FROM first_orders f
+JOIN customers c ON c.id = f.customer_id
+JOIN order_items oi ON oi.order_id = f.id
+WHERE f.rn = 1
+GROUP BY c.id, c.name, f.order_date;</code></pre><p>The CTE selects one order per customer before the join to items multiplies rows.</p></div></details>
+<details><summary>Common mistake</summary><div class="detail-body"><p>Joining items first and then numbering rows picks one item, not one order.</p></div></details><details><summary>Follow-up question</summary><div class="detail-body"><p>Return the number of days between signup and the first order.</p></div></details>
+<p class="report-row">Something wrong here? <button type="button" data-report>Report a mistake</button> · <a href="/prep/mentorship/">Get mentorship</a></p>
+<nav class="prob-nav"><a href="/prep/sql/best-selling-product-per-category/">← Best-selling product in each category</a>
+<a href="/prep/sql/longest-login-streak/">Longest login streak per user →</a></nav>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+</article>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-065", "slug": "first-order-value-per-customer", "engine": "pglite", "ordered": false, "setup": "CREATE TABLE customers (id int PRIMARY KEY, name text, city text, signup_date date);\nINSERT INTO customers VALUES (1,'Ishaan','Delhi','2026-01-04'),(2,'Zoya','Mumbai','2026-01-19'),\n(3,'Dev','Pune','2026-02-02'),(4,'Anika','Delhi','2026-02-20'),(5,'Yusuf','Chennai','2026-03-01');\nCREATE TABLE products (id int PRIMARY KEY, name text, category text);\nINSERT INTO products VALUES (1,'Keyboard','Electronics'),(2,'Mouse','Electronics'),(3,'Desk lamp','Home'),(4,'Notebook','Stationery'),(5,'Pen set','Stationery');\nCREATE TABLE orders (id int PRIMARY KEY, customer_id int, order_date date, status text);\nINSERT INTO orders VALUES (101,1,'2026-01-10','delivered'),(102,2,'2026-01-22','delivered'),(103,1,'2026-02-05','cancelled'),\n(104,3,'2026-02-11','delivered'),(105,1,'2026-02-18','delivered'),(106,2,'2026-03-03','returned'),(107,3,'2026-03-15','delivered'),(108,4,'2026-03-21','delivered');\nCREATE TABLE order_items (order_id int, product_id int, quantity int, unit_price int);\nINSERT INTO order_items VALUES (101,1,1,2500),(101,2,2,800),(102,3,1,1200),(102,4,5,100),(103,1,1,2500),(104,2,1,800),(104,1,1,2500),\n(105,4,10,100),(105,5,2,250),(106,3,2,1200),(107,5,4,250),(107,4,3,100),(108,2,3,800),(108,3,1,1200);", "extra": "INSERT INTO customers VALUES (6,'Naina','Pune','2026-03-09');\nINSERT INTO orders VALUES (109,4,'2026-04-02','delivered'),(110,3,'2026-04-09','cancelled'),(111,5,'2026-04-20','delivered');\nINSERT INTO order_items VALUES (109,1,2,2500),(109,2,2,800),(110,5,20,250),(111,4,2,100);", "solution": "WITH first_orders AS (\n  SELECT id, customer_id, order_date,\n         ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date, id) AS rn\n  FROM orders\n)\nSELECT c.name, f.order_date, SUM(oi.quantity * oi.unit_price) AS order_value\nFROM first_orders f\nJOIN customers c ON c.id = f.customer_id\nJOIN order_items oi ON oi.order_id = f.id\nWHERE f.rn = 1\nGROUP BY c.id, c.name, f.order_date;"}</script>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

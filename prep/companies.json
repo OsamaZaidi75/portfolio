@@ -1,0 +1,1663 @@
+{
+ "meta": {
+  "generated": "2026-12-31",
+  "companies": 13,
+  "questions": 142,
+  "note": "Candidate-reported questions from public sources, paraphrased with references. Not verified by the companies."
+ },
+ "companies": [
+  {
+   "slug": "accenture",
+   "name": "Accenture",
+   "summary": "Candidate reports describe two very different loops: campus hiring with aptitude, coding and SQL/Python fundamentals (GeeksforGeeks, 2026), and experienced/specialist rounds centred on PySpark, Databricks/Azure scenarios and production troubleshooting (LinkedIn public post, 2026). These are candidate-reported, not company-confirmed.",
+   "questions": [
+    {
+     "question": "A Databricks job that usually finishes in about half an hour suddenly takes four times as long \u2014 how do you debug and speed it up?",
+     "topic": "Spark performance",
+     "track": "databricks",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/jagadeesh-kumar-4255881b1_my-technical-round-2-accenture-data-engineer-activity-7500453028320350209-3jYt",
+     "reported_year": "2026",
+     "answer": "Start with evidence, not guesses: compare the Spark UI for the slow and normal runs \u2014 stage times, shuffle read/write, spill, skewed tasks and input size. Check whether data volume, file count or a join changed, and whether the cluster size or autoscaling differed. Then fix the dominant cause: broadcast a small side, salt or split a skewed key, compact small files, cache only reused data, and re-run with the same input to prove the improvement.",
+     "related_url": "/prep/databricks/"
+    },
+    {
+     "question": "Incoming files keep changing schema \u2014 how do you stop that breaking your pipeline?",
+     "topic": "Schema evolution",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/jagadeesh-kumar-4255881b1_my-technical-round-2-accenture-data-engineer-activity-7500453028320350209-3jYt",
+     "reported_year": "2026",
+     "answer": "Separate detection from acceptance. Land raw files unchanged, validate against an expected schema, and route unexpected columns or type changes to a quarantine area with an alert instead of silently loading them. For safe additive changes, use schema-evolution features deliberately with mergeSchema or Auto Loader options, version the contract, and backfill affected partitions. Add tests for renamed, dropped and retyped columns, because those are breaking changes even when new columns are harmless.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Design daily incremental ingestion for files landing in cloud object storage.",
+     "topic": "Incremental ingestion",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/jagadeesh-kumar-4255881b1_my-technical-round-2-accenture-data-engineer-activity-7500453028320350209-3jYt",
+     "reported_year": "2026",
+     "answer": "Track what has already been processed with a manifest or checkpoint keyed by file name, size and hash, not just arrival time. Load new files into a raw layer partitioned by business date, validate counts and schema, then merge into the curated table on a business key so re-runs are idempotent. Handle late and corrected files by reprocessing their date partition, and keep lineage so any output row can be traced to its source file.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "The same source file arrives more than once \u2014 how do you prevent duplicate rows downstream?",
+     "topic": "Deduplication",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/jagadeesh-kumar-4255881b1_my-technical-round-2-accenture-data-engineer-activity-7500453028320350209-3jYt",
+     "reported_year": "2026",
+     "answer": "Use two defences. First, make ingestion idempotent: record each file's identity and hash and skip exact re-deliveries. Second, merge into the target on a stable business key with a survivorship rule, such as keeping the latest updated timestamp, so even a renamed duplicate cannot create a second row. Add a duplicate check on the key after each load and alert if it fails, rather than relying on dropDuplicates alone.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "How do you handle data that arrives late for a daily pipeline?",
+     "topic": "Late-arriving data",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/jagadeesh-kumar-4255881b1_my-technical-round-2-accenture-data-engineer-activity-7500453028320350209-3jYt",
+     "reported_year": "2026",
+     "answer": "Decide a watermark and a lateness window with the business: data inside the window triggers reprocessing of its business-date partition, while very late data follows an agreed correction path. Partition by event or business date rather than load date so backfills touch only affected slices. Use merge/upsert logic so reprocessing replaces rather than appends, and publish data-freshness and completeness checks so consumers know which dates are final.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "What quality checks would you run before loading into a Delta table?",
+     "topic": "Data quality",
+     "track": "databricks",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/jagadeesh-kumar-4255881b1_my-technical-round-2-accenture-data-engineer-activity-7500453028320350209-3jYt",
+     "reported_year": "2026",
+     "answer": "Check at three levels. Structural: schema, types and required columns. Row level: nulls in key fields, valid ranges, allowed values and referential integrity against dimensions. Batch level: row-count and sum reconciliation against the source, duplicate keys, and freshness of the business date. Fail or quarantine bad records with reasons instead of dropping them silently, and store check results so trends are visible before bad data reaches reports.",
+     "related_url": "/prep/databricks/"
+    },
+    {
+     "question": "How do you optimise a PySpark join between a very large table and a small one, and how do you spot skew?",
+     "topic": "Joins and skew",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/jagadeesh-kumar-4255881b1_my-technical-round-2-accenture-data-engineer-activity-7500453028320350209-3jYt",
+     "reported_year": "2026",
+     "answer": "If the small side fits comfortably in executor memory, broadcast it so Spark avoids shuffling the large table. Confirm the plan actually shows a broadcast hash join. For skew, compare task durations and shuffle sizes in the Spark UI and check key frequency; one hot key creates one huge task. Remedies include filtering null keys, salting the hot key, splitting it into a separate join path, or enabling adaptive query execution skew handling.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Write PySpark to find customers who transacted on consecutive days.",
+     "topic": "Window functions",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/jagadeesh-kumar-4255881b1_my-technical-round-2-accenture-data-engineer-activity-7500453028320350209-3jYt",
+     "reported_year": "2026",
+     "answer": "First reduce to one row per customer per day, because multiple transactions on one day should not count twice. Then use a window partitioned by customer and ordered by date, and compare each date with lag(date). Rows where the difference is exactly one day mark a consecutive pair; collect distinct customers from those rows. Mention deduplication and date-type handling explicitly \u2014 most wrong answers come from timestamps with times or duplicate same-day rows.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "How do you flatten nested order items from a JSON file in PySpark?",
+     "topic": "JSON flattening",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/jagadeesh-kumar-4255881b1_my-technical-round-2-accenture-data-engineer-activity-7500453028320350209-3jYt",
+     "reported_year": "2026",
+     "answer": "Read with an explicit schema where possible, then explode the items array so each item becomes its own row while repeating the order-level fields. Select the nested fields with dot notation and alias them clearly. Decide deliberately between explode and explode_outer: the outer variant keeps orders with empty or null item arrays, which matters for reconciliation. Validate row counts before and after, since exploding should increase rows in a predictable way.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "In SQL, what is the difference between an inner join and a left join?",
+     "topic": "Joins",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "GeeksforGeeks interview experience",
+     "source_url": "https://www.geeksforgeeks.org/interview-experiences/data-engineer-hiring-experience-at-accenture-2025-26-batch-on-campus/",
+     "reported_year": "2026",
+     "answer": "An inner join keeps only rows that match in both tables. A left join keeps every row from the left table and fills the right-side columns with nulls where there is no match. The classic trap is putting a condition on the right table in the WHERE clause, which quietly turns a left join back into an inner join; move that condition into the ON clause when unmatched left rows must survive.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "What is an index in a database and when does it hurt?",
+     "topic": "Indexing",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "GeeksforGeeks interview experience",
+     "source_url": "https://www.geeksforgeeks.org/interview-experiences/data-engineer-hiring-experience-at-accenture-2025-26-batch-on-campus/",
+     "reported_year": "2026",
+     "answer": "An index is a sorted lookup structure, usually a B-tree, that lets the database find matching rows without scanning the whole table, at the cost of extra storage. It speeds reads that filter or join on the indexed columns, especially selective ones. It hurts write-heavy tables because every insert and update must maintain each index, and low-selectivity columns often gain nothing because the optimiser still prefers a scan.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "What do partitioning and clustering mean for a large warehouse table?",
+     "topic": "Partitioning",
+     "track": "modelling",
+     "difficulty": "intermediate",
+     "source_name": "AmbitionBox",
+     "source_url": "https://www.ambitionbox.com/interviews/accenture-interview-questions/gcp-data-engineer",
+     "reported_year": null,
+     "answer": "Partitioning physically splits a table by a column such as date, so queries filtering on that column scan only relevant partitions \u2014 this is partition pruning. Clustering sorts or groups rows within partitions by other frequently filtered columns, improving data skipping. Choose a low-to-moderate cardinality partition column aligned with common filters; over-partitioning creates many tiny files and metadata overhead that can make queries slower, not faster.",
+     "related_url": "/prep/interview-questions/"
+    }
+   ]
+  },
+  {
+   "slug": "amazon",
+   "name": "Amazon",
+   "summary": "Candidate reports collected by D8Loop (sources checked November 2026, 8 of 9 experience sources first-hand) describe SQL, modelling, pipeline design and Spark/cloud rounds. Questions below are paraphrased from that candidate-reported collection, not confirmed by Amazon.",
+   "questions": [
+    {
+     "question": "How do inner, outer and cross joins differ, with an example of each?",
+     "topic": "joins",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/amazon",
+     "reported_year": null,
+     "answer": "Inner join keeps only rows matching on both sides, for example orders joined to customers where the customer exists. Left outer join keeps every left row and fills missing right columns with NULL, useful for finding customers with no orders. Cross join pairs every left row with every right row, so row count multiplies; it suits generating combinations like dates by stores, but is dangerous accidentally on large tables.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Find the employees earning one of the top three distinct salaries in each department.",
+     "topic": "window functions",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/amazon",
+     "reported_year": null,
+     "answer": "First deduplicate or rank distinct salaries, because ties matter. Use DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) in a CTE, then filter rank <= 3. Dense rank gives tied salaries the same rank and does not skip the next rank, so all employees on the top three salary levels return. State this tie behaviour explicitly; ROW_NUMBER would arbitrarily drop tied employees and answer a different question.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Find users who were active on consecutive days.",
+     "topic": "gaps and islands",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/amazon",
+     "reported_year": null,
+     "answer": "Deduplicate user-days first, then use LAG(activity_date) OVER (PARTITION BY user_id ORDER BY activity_date) to compare each date with the previous one. Keep rows where the difference is one day, or group islands by subtracting ROW_NUMBER from the date. The island key is stronger when you need streak length or start and end dates, not just whether any consecutive pair exists for a user.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Remove duplicates from a list while preserving the original order.",
+     "topic": "python basics",
+     "track": "python",
+     "difficulty": "beginner",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/amazon",
+     "reported_year": null,
+     "answer": "Iterate once, keeping a set of values already seen and appending only first occurrences to the result. This is O(n) average time and O(n) extra space, and preserves order unlike converting to a set. If items are unhashable, such as dictionaries, track a key function instead, for example the id field, or fall back to checking membership in the result list at O(n squared) cost.",
+     "related_url": "/prep/python/"
+    },
+    {
+     "question": "Flatten nested JSON or nested lists containing dictionaries, tuples and None values.",
+     "topic": "nested data",
+     "track": "python",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/amazon",
+     "reported_year": null,
+     "answer": "Write a recursive generator: if the value is a list or tuple, recurse into each element; otherwise yield it, deciding explicitly whether None is kept or skipped. Recursion handles arbitrary depth cleanly, but very deep structures can hit Python's recursion limit, so mention an explicit stack version for production log data. Also clarify whether dictionaries should be flattened by values, keys, or kept whole, because that changes the contract.",
+     "related_url": "/prep/python/"
+    },
+    {
+     "question": "Compare star and snowflake schemas and their cost in a columnar warehouse such as Redshift.",
+     "topic": "dimensional modelling",
+     "track": "modelling",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/amazon",
+     "reported_year": null,
+     "answer": "A star schema denormalises dimensions around a fact table, so queries join fewer tables and scan predictably, at the cost of repeated dimension attributes. Snowflaking normalises dimensions into sub-tables, saving some storage and easing updates but adding joins that hurt large analytical scans. In Redshift, distribution and sort keys matter more than small storage savings, so stars are usually preferred unless dimension maintenance dominates.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Design a fact and dimension schema for e-commerce transactions, handling a membership status that changes over time.",
+     "topic": "SCD modelling",
+     "track": "modelling",
+     "difficulty": "advanced",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/amazon",
+     "reported_year": null,
+     "answer": "State the fact grain first, for example one row per order item, with measures like quantity and amount and foreign keys to date, product and customer dimensions. Model membership status as a Type 2 slowly changing dimension with effective and expiry dates and a surrogate key, so historical orders join to the status held at order time. Add a current-row flag for simple current-state queries.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "How do you handle late-arriving data in a batch pipeline?",
+     "topic": "late data",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/amazon",
+     "reported_year": null,
+     "answer": "Define an allowed lateness window and partition by event date, not arrival date, so late rows land in the correct partition. Make loads idempotent with merge or delete-and-reload of affected partitions, then restate downstream aggregates for those dates. Track watermark and late-row counts, quarantine data beyond the window for manual replay, and tell dashboard consumers which dates were restated so numbers changing is expected, not alarming.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "A warehouse query scanning billions of rows has become slow; how do you speed it up?",
+     "topic": "query optimisation",
+     "track": "aws",
+     "difficulty": "advanced",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/amazon",
+     "reported_year": null,
+     "answer": "Start from the execution plan: check rows scanned versus returned, partition or sort-key pruning, join distribution and skew. Push filters earlier, select only needed columns, pre-aggregate where the grain allows, and align distribution keys with the dominant join. In Redshift, review sort keys, table statistics and vacuum state. Measure each change separately, because adding keys blindly can speed one query while slowing loads and others.",
+     "related_url": "/prep/aws/"
+    },
+    {
+     "question": "Explain Spark architecture: driver, executors, tasks and stages.",
+     "topic": "spark internals",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/amazon",
+     "reported_year": null,
+     "answer": "The driver builds the logical plan, splits it into stages at shuffle boundaries, and schedules tasks onto executors. Each task processes one partition on an executor core; executors also cache data and report metrics back. Narrow transformations stay within a stage, while wide ones like groupBy shuffle data and start a new stage. This model explains why partition count, skew and executor memory dominate job performance.",
+     "related_url": "/prep/pyspark/"
+    }
+   ]
+  },
+  {
+   "slug": "capgemini",
+   "name": "Capgemini",
+   "summary": "Candidate reports describe L1 technical rounds on SQL, PySpark and cloud services, an L2/client round on project architecture and scenarios, and a communication assessment in at least one report (LinkedIn public posts, 2026). Candidate-reported, not company-confirmed.",
+   "questions": [
+    {
+     "question": "How do you find the latest record for each customer in SQL?",
+     "topic": "Window functions",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/manoj-tr_data-engineer-interview-experience-series-activity-7492783706386952193-od3t",
+     "reported_year": "2026",
+     "answer": "Use row_number partitioned by customer and ordered by updated timestamp descending, then keep row one. Add a deterministic tiebreaker such as an identity column, because equal timestamps otherwise return an arbitrary record. Alternatives like joining on max(timestamp) break with ties and duplicate rows. Mention indexing on customer plus timestamp if this runs against a large table regularly. State your assumptions, tie handling and edge cases out loud while answering.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Explain ROW_NUMBER, RANK and DENSE_RANK with an example.",
+     "topic": "Ranking functions",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/manoj-tr_data-engineer-interview-experience-series-activity-7492783706386952193-od3t",
+     "reported_year": "2026",
+     "answer": "All three number rows within a partition by an ordering. Row_number always increments, breaking ties arbitrarily. Rank gives tied rows the same number and then skips, so 1,1,3. Dense_rank gives ties the same number without skipping: 1,1,2. Choosing correctly matters for 'second highest' questions, where dense_rank matches distinct value levels and row_number matches physical rows. State your assumptions, tie handling and edge cases out loud while answering.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "How do you optimise a slow-running SQL query?",
+     "topic": "Query optimisation",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/manoj-tr_data-engineer-interview-experience-series-activity-7492783706386952193-od3t",
+     "reported_year": "2026",
+     "answer": "Read the execution plan first: look for full scans on large tables, bad join order, spills and row-estimate mismatches. Common fixes are indexing filter and join columns, removing functions on indexed columns, selecting only needed columns, and pre-aggregating before joins. Check statistics freshness too. Change one thing at a time and measure, because intuition about which step dominates is often wrong.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "How would you design a reusable pipeline that loads many tables?",
+     "topic": "Metadata-driven pipelines",
+     "track": "pipelines",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/manoj-tr_data-engineer-interview-experience-series-activity-7492783706386952193-od3t",
+     "reported_year": "2026",
+     "answer": "Drive it from a control table: source, target, key columns, watermark column, load type and schedule per table. One generic pipeline reads that config, loops or parallelises safely, and logs per-table status, counts and errors. Keep table-specific transforms as separate versioned code rather than config spaghetti. This is the metadata-driven pattern interviewers probe for: adding a table becomes a config row, not a new pipeline.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "How do you handle pipeline failures and retries?",
+     "topic": "Reliability",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/manoj-tr_data-engineer-interview-experience-series-activity-7492783706386952193-od3t",
+     "reported_year": "2026",
+     "answer": "Make each step idempotent first, because retries without idempotency create duplicates. Retry only transient failures with backoff and a cap, alert on final failure with the failing step and error, and support restarting from the failed step rather than the beginning. Quarantine bad input files instead of failing the whole batch. Record run history so partial loads are visible and reconcilable.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "What advantages does Delta Lake give over plain Parquet files?",
+     "topic": "Delta Lake",
+     "track": "databricks",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/manoj-tr_data-engineer-interview-experience-series-activity-7492783706386952193-od3t",
+     "reported_year": "2026",
+     "answer": "Delta adds a transaction log over Parquet, giving ACID commits, consistent snapshots for concurrent readers and writers, schema enforcement and evolution, time travel, and efficient merge/upsert and delete operations that plain files cannot do. It also enables compaction and data-skipping statistics. The cost is log management and vacuum discipline; without maintenance, small files and old versions accumulate. State your assumptions, tie handling and edge cases out loud while answering.",
+     "related_url": "/prep/databricks/"
+    },
+    {
+     "question": "How do you handle schema evolution in a data pipeline?",
+     "topic": "Schema evolution",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/manoj-tr_data-engineer-interview-experience-series-activity-7492783706386952193-od3t",
+     "reported_year": "2026",
+     "answer": "Classify changes: new nullable columns are usually safe to merge automatically, while renames, drops and type changes are breaking and need a versioned contract change. Validate incoming schema against expectations, alert on drift, and quarantine non-conforming batches. With Delta, use mergeSchema deliberately rather than by default, and backfill or default-fill historical partitions so queries over old and new data behave consistently.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Find the second-to-last order for every customer.",
+     "topic": "Window functions",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/gangarajun_capgemini-capgeminiinterview-interviewexperience-activity-7502085915205611520-X1MW",
+     "reported_year": "2026",
+     "answer": "Rank orders per customer by order date descending with row_number, then keep rank two. Customers with a single order correctly disappear; if they must appear with nulls, left join the ranked result back to the customer list. Add an order-id tiebreaker for same-timestamp orders. This tests whether you handle edge cases, not just the happy-path window function. State your assumptions, tie handling and edge cases out loud while answering.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "What is a materialised view and when would you use one?",
+     "topic": "Materialised views",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/gangarajun_capgemini-capgeminiinterview-interviewexperience-activity-7502085915205611520-X1MW",
+     "reported_year": "2026",
+     "answer": "A materialised view stores the result of a query physically, unlike a regular view which re-runs its query each time. Use it when an expensive join or aggregation is read often and slightly stale data is acceptable, with a defined refresh schedule. The costs are storage, refresh compute and staleness risk, so it suits dashboards and repeated reporting queries more than operational lookups.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "What causes a shuffle in Spark and how do you reduce its cost?",
+     "topic": "Shuffle",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/gangarajun_capgemini-capgeminiinterview-interviewexperience-activity-7502085915205611520-X1MW",
+     "reported_year": "2026",
+     "answer": "Wide operations \u2014 joins, groupBy, distinct, repartition \u2014 redistribute data by key across executors, writing shuffle files and causing network and disk I/O. Reduce cost by filtering and aggregating before the shuffle, broadcasting small tables, choosing join keys with good distribution, and tuning partition counts so tasks are neither tiny nor huge. Check shuffle read/write in the Spark UI to confirm where time actually goes.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "What is data skew, how do you identify it, and how do you fix it?",
+     "topic": "Data skew",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/gangarajun_capgemini-capgeminiinterview-interviewexperience-activity-7502085915205611520-X1MW",
+     "reported_year": "2026",
+     "answer": "Skew means a few keys hold far more rows than the rest, so a few tasks run far longer than others. Identify it from task duration and shuffle-size spread in the Spark UI, and by profiling key frequencies. Fixes include salting the hot key, broadcasting the smaller side, splitting hot keys into a separate path, filtering null keys, and adaptive query execution. Re-measure task spread after the change.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "How do you handle delayed or incomplete source data?",
+     "topic": "Data completeness",
+     "track": "pipelines",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/gangarajun_capgemini-capgeminiinterview-interviewexperience-activity-7502085915205611520-X1MW",
+     "reported_year": "2026",
+     "answer": "Define completeness checks per source and business date \u2014 expected file counts, row counts or control totals \u2014 and hold downstream publishing until they pass or a timeout policy triggers. Design loads to be re-runnable for a date so late data simply reprocesses that partition with merge logic. Communicate freshness explicitly to consumers; silently publishing partial data is worse than publishing late with a clear status.",
+     "related_url": "/prep/interview-questions/"
+    }
+   ]
+  },
+  {
+   "slug": "cognizant",
+   "name": "Cognizant",
+   "summary": "Candidate reports describe SQL-first technical rounds with Python and PySpark, scenario questions, and format varying by hiring channel, from assessments to two face-to-face rounds (Interview Query candidate reports, synthesised from 15 reports). AmbitionBox adds SCD, CDC and Delta topics; candidate-reported, not company-confirmed.",
+   "questions": [
+    {
+     "question": "Return the second-largest salary from an employee table.",
+     "topic": "SQL ranking",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "Interview Query candidate reports",
+     "source_url": "https://www.interviewquery.com/guides/cognizant-technology-solutions-data-engineer",
+     "reported_year": null,
+     "answer": "The robust version ranks distinct salaries with dense_rank and filters to rank two, which handles ties for first place correctly. The classic subquery version takes max(salary) where salary is below the overall maximum. Avoid order-by with limit and offset unless duplicates are removed first, because two employees on the top salary would make the 'second' row still the top value.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "How do you find duplicate records and pull out unique records in SQL?",
+     "topic": "Duplicates",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "Interview Query candidate reports",
+     "source_url": "https://www.interviewquery.com/guides/cognizant-technology-solutions-data-engineer",
+     "reported_year": null,
+     "answer": "Group by the columns defining a duplicate and filter groups with count greater than one to list duplicates. For unique records, either select distinct, or use row_number partitioned by the key and keep row one when you need a specific survivor such as the latest. Clarify whether duplicate means identical rows or repeated business keys \u2014 the queries and the business meaning differ.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "What are SQL triggers and when would you use them?",
+     "topic": "Triggers",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "Interview Query candidate reports",
+     "source_url": "https://www.interviewquery.com/guides/cognizant-technology-solutions-data-engineer",
+     "reported_year": null,
+     "answer": "A trigger is database code that fires automatically on insert, update or delete, often used for audit columns, validation or maintaining summary tables. They are powerful but hidden logic: they complicate debugging, can hurt bulk-load performance and may not fire for every load path. Modern pipelines usually prefer explicit transformation logic and CDC over triggers, reserving triggers for narrow, well-documented cases.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Explain window functions and how they differ from aggregate functions.",
+     "topic": "Window functions",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "Interview Query candidate reports",
+     "source_url": "https://www.interviewquery.com/guides/cognizant-technology-solutions-data-engineer",
+     "reported_year": null,
+     "answer": "Aggregates collapse a group into one row. Window functions compute over a related set of rows \u2014 the window defined by partition and order \u2014 while keeping every row, so you can show each employee beside their department average or rank. Ranking, lag/lead and running totals are typical uses. The frame clause controls exactly which rows are included, which matters for cumulative calculations.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "How would you convert a SQL query into PySpark?",
+     "topic": "SQL to PySpark",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "Interview Query candidate reports",
+     "source_url": "https://www.interviewquery.com/guides/cognizant-technology-solutions-data-engineer",
+     "reported_year": null,
+     "answer": "Map each clause: from and joins become DataFrame joins with explicit conditions, where becomes filter, group by plus aggregates becomes groupBy with agg, and window functions use Window specifications with the same partition and order. Watch null semantics and type differences between dialects. A pragmatic answer also notes spark.sql exists, but the DataFrame API gives compile-time checks and easier unit testing of individual steps.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Explain ETL versus ELT and how data moves from source to warehouse.",
+     "topic": "ETL vs ELT",
+     "track": "pipelines",
+     "difficulty": "beginner",
+     "source_name": "Interview Query candidate reports",
+     "source_url": "https://www.interviewquery.com/guides/cognizant-technology-solutions-data-engineer",
+     "reported_year": null,
+     "answer": "ETL transforms before loading, ELT loads raw first and transforms in the target platform. Either way the flow is extract from sources, land raw with lineage, clean and conform, model into facts and dimensions, then serve reports with quality checks at each boundary. Cloud warehouses favour ELT because storage is cheap and raw history enables reprocessing when business logic changes.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Row-based versus column-based storage \u2014 what is the difference and why does it matter?",
+     "topic": "Storage formats",
+     "track": "modelling",
+     "difficulty": "intermediate",
+     "source_name": "Interview Query candidate reports",
+     "source_url": "https://www.interviewquery.com/guides/cognizant-technology-solutions-data-engineer",
+     "reported_year": null,
+     "answer": "Row storage keeps all columns of a record together, suiting transactional point lookups and frequent updates. Columnar storage keeps each column together, so analytical queries scanning few columns over many rows read far less data and compress better, since similar values sit adjacent. Parquet and warehouse formats are columnar for this reason; the trade-off is slower single-row updates and lookups.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "What does a Delta table add over plain files?",
+     "topic": "Delta Lake",
+     "track": "databricks",
+     "difficulty": "intermediate",
+     "source_name": "Interview Query candidate reports",
+     "source_url": "https://www.interviewquery.com/guides/cognizant-technology-solutions-data-engineer",
+     "reported_year": null,
+     "answer": "A transaction log that makes writes atomic and gives readers consistent snapshots, plus schema enforcement, time travel, merge-based upserts and deletes, and compaction of small files. Plain Parquet folders offer none of that: partial writes are visible and updates mean rewriting files manually. The operational cost is maintaining the log and vacuuming old versions on a schedule. State your assumptions, tie handling and edge cases out loud while answering.",
+     "related_url": "/prep/databricks/"
+    },
+    {
+     "question": "Which SCD types do you use and how do you implement them?",
+     "topic": "Slowly changing dimensions",
+     "track": "modelling",
+     "difficulty": "intermediate",
+     "source_name": "AmbitionBox",
+     "source_url": "https://www.ambitionbox.com/interviews/cognizant-interview-questions/data-engineer/experienced-candidates",
+     "reported_year": null,
+     "answer": "Type 1 overwrites, for corrections where history does not matter. Type 2 adds a new row with effective dates and a current flag, preserving history for as-was reporting. Type 3 keeps a previous-value column for limited history. Implementation centres on detecting change in tracked attributes \u2014 often via hashing \u2014 then merging: expire the current row and insert the new version atomically.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "What is CDC and how does it work?",
+     "topic": "CDC",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "AmbitionBox",
+     "source_url": "https://www.ambitionbox.com/interviews/cognizant-interview-questions/data-engineer/experienced-candidates",
+     "reported_year": null,
+     "answer": "Change data capture records inserts, updates and deletes from a source, typically by reading the database transaction log, so downstream systems apply only changes instead of full extracts. It enables low-latency replication and incremental warehouse loads. Key design points are ordering guarantees, handling deletes and schema changes, and idempotent merges keyed by primary key so replays do not corrupt the target.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Describe the architecture and key features of Delta Lake.",
+     "topic": "Delta Lake",
+     "track": "databricks",
+     "difficulty": "advanced",
+     "source_name": "AmbitionBox",
+     "source_url": "https://www.ambitionbox.com/interviews/cognizant-interview-questions/data-engineer/experienced-candidates",
+     "reported_year": null,
+     "answer": "Delta Lake is Parquet data files plus a JSON/Parquet transaction log that is the single source of truth for table state. Commits are atomic log appends with optimistic concurrency, giving ACID semantics and snapshot isolation. Features built on the log include time travel, schema enforcement and evolution, merge/upsert, data skipping via file statistics, and compaction. Checkpointing the log keeps metadata reads fast as versions accumulate.",
+     "related_url": "/prep/databricks/"
+    },
+    {
+     "question": "How do you connect Databricks to Amazon S3 securely?",
+     "topic": "Cloud storage access",
+     "track": "aws",
+     "difficulty": "intermediate",
+     "source_name": "AmbitionBox",
+     "source_url": "https://www.ambitionbox.com/interviews/cognizant-interview-questions/data-engineer/experienced-candidates",
+     "reported_year": null,
+     "answer": "Prefer identity-based access over embedded keys: an IAM role assumed by the cluster or, with Unity Catalog, an external location backed by a storage credential using an IAM role. Grant least-privilege permissions scoped to the bucket and prefix, separate read and write roles where needed, and never paste access keys into notebooks. Test with a small read and confirm audit logs show the expected principal.",
+     "related_url": "/prep/aws/"
+    }
+   ]
+  },
+  {
+   "slug": "deloitte",
+   "name": "Deloitte",
+   "summary": "A public LinkedIn candidate account of a Deloitte data-engineer process (published 2026, two technical rounds plus a director round) reports Snowflake, AWS, SQL and PySpark scenario questions. Public third-party report only; not confirmed by Deloitte.",
+   "questions": [
+    {
+     "question": "How would you delete 500 million records from a table efficiently with minimal performance impact?",
+     "topic": "large deletes",
+     "track": "sql",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r",
+     "reported_year": "2026",
+     "answer": "Avoid one giant DELETE that locks and bloats the table. Prefer creating a new table with only surviving rows and swapping, or delete in small batches by partition or key range with pauses, monitoring replication lag and lock contention. In columnar warehouses, partition pruning or clustering keys make targeted deletes cheaper. Always snapshot or back up first, verify counts, and schedule during low-traffic windows.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Design ingestion of JSON files from S3 into a cloud warehouse.",
+     "topic": "ingestion design",
+     "track": "aws",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r",
+     "reported_year": "2026",
+     "answer": "Land files in S3 with event notifications triggering a loader, or use external stages and COPY-style bulk loads on a schedule. Validate file schema and completeness, load into a raw table with file metadata, then parse and flatten JSON into curated tables with deduplication on business keys. Add quarantine for malformed files, idempotent reloads by file name, and monitoring on load lag and row counts.",
+     "related_url": "/prep/aws/"
+    },
+    {
+     "question": "Warehouse compute cost suddenly spikes; how do you find the cause and optimise it?",
+     "topic": "cost optimisation",
+     "track": "pipelines",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r",
+     "reported_year": "2026",
+     "answer": "Break cost down by warehouse, user, query pattern and time to find whether volume, a new workload, or inefficient queries changed. Check for warehouses left running, oversized clusters, full scans from missing pruning, and repeated dashboard refreshes. Then right-size, enable auto-suspend, add resource monitors and alerts, cache or pre-aggregate hot queries, and show before-and-after cost per query to prove the fix. Mention monitoring and rollback so the design sounds production-ready, not just correct.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Design role-based access control and a role hierarchy for a cloud warehouse.",
+     "topic": "rbac",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r",
+     "reported_year": "2026",
+     "answer": "Grant privileges to roles, never directly to users, and build a hierarchy where functional roles inherit from object-owner roles and users receive only the functional roles they need. Separate read, write and admin paths per environment, apply least privilege, and mask sensitive columns with policies. Review grants regularly and automate provisioning so access changes are auditable rather than manual and forgotten. Mention monitoring and rollback so the design sounds production-ready, not just correct.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "What is micro-partitioning, and how does query pruning use it?",
+     "topic": "micro-partitioning",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r",
+     "reported_year": "2026",
+     "answer": "The warehouse stores table data in small immutable chunks, recording min and max values per column for each chunk. When a query filters on a column, pruning skips chunks whose ranges cannot match, so only relevant data is scanned. Clustering keys improve pruning when natural load order does not match common filters, at the cost of background reclustering compute, so they suit large, frequently filtered tables.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Find the second-highest salary in each department without LIMIT or TOP.",
+     "topic": "window functions",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r",
+     "reported_year": "2026",
+     "answer": "Rank distinct salaries per department with DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) in a CTE and filter rank equals two. Dense rank handles tied top salaries correctly, unlike ROW_NUMBER. Without windows, a correlated subquery counting distinct higher salaries also works but is slower. Clarify whether departments with only one salary level should return NULL or be excluded. State your assumptions about nulls and ties before finalising the query.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Identify consecutive active date ranges for employees using gaps and islands.",
+     "topic": "gaps and islands",
+     "track": "sql",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r",
+     "reported_year": "2026",
+     "answer": "Deduplicate employee-days, then compute an island key by subtracting ROW_NUMBER() OVER (PARTITION BY employee ORDER BY date) from the date; consecutive dates share the same key. Group by employee and island key to get start date, end date and streak length. This is the standard pattern because the row number increments in step with consecutive dates and breaks when a gap appears.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "How do you handle data skew during a large Spark join, and repartition versus coalesce?",
+     "topic": "skew and partitioning",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r",
+     "reported_year": "2026",
+     "answer": "Skew means one key holds far more rows, so one task runs long while others idle; confirm it in the Spark UI. Fixes include salting the hot key, broadcasting the smaller side, splitting hot keys for separate handling, and adaptive query execution skew joins. Repartition shuffles to change partition count up or down; coalesce merges partitions without a full shuffle, suiting reductions before writing output.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Design a reliable ingestion pipeline with S3, Glue and Lambda, including failure monitoring and retries.",
+     "topic": "aws pipeline",
+     "track": "aws",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r",
+     "reported_year": "2026",
+     "answer": "Use S3 as the landing zone, Lambda for lightweight event handling and validation, and Glue for scalable transformation, orchestrated with retries and dead-letter queues. Make each step idempotent using file-level tracking so retries never duplicate data. Monitor with CloudWatch alarms on failures, lag and row-count anomalies, and design backfill by date partition so recovery replays only affected data. Call out cost and failure handling, not only the happy-path services.",
+     "related_url": "/prep/aws/"
+    },
+    {
+     "question": "Implement incremental loading with streams and tasks, and optimise a slow multi-table query.",
+     "topic": "incremental loading",
+     "track": "pipelines",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r",
+     "reported_year": "2026",
+     "answer": "Change streams capture inserts, updates and deletes since the last offset; scheduled tasks merge those changes into the target, advancing the offset only on success for exactly-once effect. For the slow query, check pruning and clustering, join order and fan-out, pre-aggregate before joining large tables, and inspect the query profile for the most expensive operator before changing anything. Mention monitoring and rollback so the design sounds production-ready, not just correct.",
+     "related_url": "/prep/interview-questions/"
+    }
+   ]
+  },
+  {
+   "slug": "ey",
+   "name": "EY",
+   "summary": "A public LinkedIn candidate account of an EY data-engineering process (published 2026, three technical rounds plus HR) reports Python, PySpark, SQL, JSON handling and data modelling questions. Public third-party report only; not confirmed by EY.",
+   "questions": [
+    {
+     "question": "Count the frequency of each character across a list of strings in Python.",
+     "topic": "python counting",
+     "track": "python",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_ey-interviewexperience-dataengineering-activity-7531410162193092608-iHGs",
+     "reported_year": "2026",
+     "answer": "Use collections.Counter, updating it with each string, or iterate characters into a dictionary with get and increment. Counter is clearer and O(total characters). Clarify case sensitivity and whether spaces and punctuation count, since those choices change the result. For very large inputs, stream rather than loading everything, and return a plain dict if the caller does not need Counter methods. Test the empty and single-item cases explicitly before finishing.",
+     "related_url": "/prep/python/"
+    },
+    {
+     "question": "Remove duplicate records from a PySpark DataFrame, keeping the latest by timestamp.",
+     "topic": "deduplication",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_ey-interviewexperience-dataengineering-activity-7531410162193092608-iHGs",
+     "reported_year": "2026",
+     "answer": "Use a window: ROW_NUMBER() OVER (PARTITION BY business_key ORDER BY event_ts DESC) and filter to row one, adding a deterministic tiebreaker for equal timestamps. dropDuplicates alone keeps an arbitrary row, so it fails the latest requirement. For huge data, consider aggregating max timestamp per key and joining back, and check skew on hot keys before choosing the approach. Verify the result on a small sample before running it at full scale.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "How do you handle data skew in a Spark job?",
+     "topic": "skew",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_ey-interviewexperience-dataengineering-activity-7531410162193092608-iHGs",
+     "reported_year": "2026",
+     "answer": "First prove skew from the Spark UI: a few tasks running far longer with much larger shuffle read. Then salt hot keys, broadcast small join sides, pre-aggregate before joins, or enable adaptive query execution skew handling. Filtering null or default keys that dominate joins is a common quick win. Re-measure task duration spread, not just total runtime, to confirm the fix. Verify the result on a small sample before running it at full scale.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "What is the difference between repartition and coalesce in PySpark?",
+     "topic": "partitioning",
+     "track": "pyspark",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_ey-interviewexperience-dataengineering-activity-7531410162193092608-iHGs",
+     "reported_year": "2026",
+     "answer": "Repartition performs a full shuffle and can increase or decrease partitions, optionally by key so related rows colocate. Coalesce merges existing partitions without a shuffle, so it only decreases count and can leave imbalance. Use repartition before expensive joins or to fix skew, and coalesce before writing to reduce small files when data is already evenly distributed. Verify the result on a small sample before running it at full scale.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Identify duplicate records in a SQL table.",
+     "topic": "duplicates",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_ey-interviewexperience-dataengineering-activity-7531410162193092608-iHGs",
+     "reported_year": "2026",
+     "answer": "Group by the columns that define a duplicate and filter HAVING COUNT(*) > 1 to list duplicated keys with their counts. To see full rows, join back or use COUNT(*) OVER (PARTITION BY key) and filter greater than one. Define the business key first: duplicates on all columns differ from duplicates on an id with differing attributes, and the cleanup differs too.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Parse nested JSON in a warehouse and extract values from an array of objects; flatten multiple nested arrays.",
+     "topic": "json flattening",
+     "track": "sql",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_ey-interviewexperience-dataengineering-activity-7531410162193092608-iHGs",
+     "reported_year": "2026",
+     "answer": "Use lateral flatten style functions to explode arrays into rows, then extract fields with path notation and cast types explicitly. Flatten one array at a time and watch row multiplication when several arrays explode together; if arrays are independent, flatten separately and join on keys instead of cross-exploding. Keep the raw JSON alongside so parsing mistakes can be replayed without re-ingesting. State your assumptions about nulls and ties before finalising the query.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Design a complete data model for a restaurant: orders, customers, menus, payments and order items.",
+     "topic": "dimensional modelling",
+     "track": "modelling",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_ey-interviewexperience-dataengineering-activity-7531410162193092608-iHGs",
+     "reported_year": "2026",
+     "answer": "State grains: one fact row per order item for sales analysis, with dimensions for date, customer, menu item and location, and measures like quantity, price and discount. Payments may need their own fact at payment grain because one order can split across payment methods. Menu price history belongs in a slowly changing dimension so old orders keep the price charged at the time.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "How do you model a many-to-many relationship, and where does a bridge table fit?",
+     "topic": "bridge tables",
+     "track": "modelling",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_ey-interviewexperience-dataengineering-activity-7531410162193092608-iHGs",
+     "reported_year": "2026",
+     "answer": "A bridge table holds one row per pairing, for example order to promotion or customer to segment, with foreign keys to both sides and optionally a weighting factor to avoid double-counting measures. Use it when a fact genuinely relates to multiple dimension members; avoid it when a simple foreign key suffices, because bridges add join complexity and fan-out risk in every query.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "What are the different types of fact tables, with examples?",
+     "topic": "fact tables",
+     "track": "modelling",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_ey-interviewexperience-dataengineering-activity-7531410162193092608-iHGs",
+     "reported_year": "2026",
+     "answer": "Transaction facts record one row per event, like order items. Periodic snapshot facts record state at regular intervals, like daily inventory. Accumulating snapshot facts track a process through milestones, updating one row as an order moves from placed to shipped to delivered. Choosing depends on the questions asked: events, balances over time, or pipeline ageing and conversion between stages. Name the grain first, since every later modelling choice follows from it.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "From login and logout dates, identify consecutive date ranges with gaps and islands.",
+     "topic": "gaps and islands",
+     "track": "sql",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/souravkumardasishired_ey-interviewexperience-dataengineering-activity-7531410162193092608-iHGs",
+     "reported_year": "2026",
+     "answer": "Build distinct active dates per employee first, then subtract ROW_NUMBER() over employee and date from the date to form an island key. Grouping by employee and key yields each consecutive range with start, end and length. Handle same-day multiple logins by deduplicating, and clarify whether weekends break a streak or should be bridged by a business-day calendar. State your assumptions about nulls and ties before finalising the query.",
+     "related_url": "/prep/sql/"
+    }
+   ]
+  },
+  {
+   "slug": "fractal",
+   "name": "Fractal",
+   "summary": "AmbitionBox candidate reports for Fractal Analytics (2023-2026) describe SQL, Spark, Snowflake/dbt and Azure/Databricks rounds; a public LinkedIn question list adds senior-level PySpark and SQL topics. Candidate-reported only, not confirmed by Fractal.",
+   "questions": [
+    {
+     "question": "Find the second-highest salary without using window functions.",
+     "topic": "sql subqueries",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "AmbitionBox candidate reports",
+     "source_url": "https://www.ambitionbox.com/interviews/fractal-analytics-interview-questions/data-engineer?page=3",
+     "reported_year": "2025",
+     "answer": "Use a subquery: SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees). This returns the second distinct salary and handles ties for the top salary correctly. If no second salary exists it returns NULL, which should be stated. Alternatives like DISTINCT with LIMIT and OFFSET depend on dialect support, so the MAX-below-MAX form is the portable answer interviewers usually want.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Explain Spark architecture.",
+     "topic": "spark internals",
+     "track": "pyspark",
+     "difficulty": "beginner",
+     "source_name": "AmbitionBox candidate reports",
+     "source_url": "https://www.ambitionbox.com/interviews/fractal-analytics-interview-questions/data-engineer?page=3",
+     "reported_year": "2025",
+     "answer": "The driver program coordinates the job, building a DAG of stages split at shuffle boundaries. Executors on worker nodes run tasks, one per partition, and hold cached data in memory or disk. The cluster manager allocates resources. Lazy evaluation means transformations only build the plan until an action triggers execution, which lets Spark optimise the whole pipeline before running it. Verify the result on a small sample before running it at full scale.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "What are the key features of Snowflake as a data warehouse?",
+     "topic": "snowflake",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "AmbitionBox candidate reports",
+     "source_url": "https://www.ambitionbox.com/interviews/fractal-analytics-interview-questions/data-engineer?page=3",
+     "reported_year": "2024",
+     "answer": "Snowflake separates storage from compute, so multiple virtual warehouses can query the same data independently and scale or suspend without moving data. It offers automatic micro-partitioning, clustering, time travel, zero-copy cloning and semi-structured data support. The interview point is the trade-off: elasticity and low administration versus credit-based cost that needs warehouse sizing, auto-suspend and query monitoring to control. Mention monitoring and rollback so the design sounds production-ready, not just correct.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Write syntax-level Jinja templating code for dbt models.",
+     "topic": "dbt",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "AmbitionBox candidate reports",
+     "source_url": "https://www.ambitionbox.com/interviews/fractal-analytics-interview-questions/data-engineer?page=3",
+     "reported_year": "2024",
+     "answer": "In dbt, double curly braces output expressions, such as ref('my_model') to reference another model and build the dependency graph, while percent-brace blocks hold logic like for loops and conditionals. Macros reuse SQL fragments, and config blocks set materialisation. Explain that Jinja compiles to plain SQL before execution, so debugging means checking the compiled SQL, and refs are what make lineage and build order work.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Solve complex SQL questions using analytical (window) functions.",
+     "topic": "window functions",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "AmbitionBox candidate reports",
+     "source_url": "https://www.ambitionbox.com/interviews/fractal-analytics-interview-questions/data-engineer?page=3",
+     "reported_year": "2024",
+     "answer": "Analytical functions compute across related rows without collapsing them, unlike GROUP BY. Use ROW_NUMBER, RANK and DENSE_RANK for per-group ordering, LAG and LEAD for comparisons with neighbouring rows, and framed aggregates for running totals. The core skill is choosing PARTITION BY and ORDER BY to match the business grain, then filtering on the computed rank in an outer query or CTE. State your assumptions about nulls and ties before finalising the query.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Cover SQL basics: indexes, clustering, keys, warehousing concepts, normalisation and denormalisation.",
+     "topic": "sql fundamentals",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "AmbitionBox candidate reports",
+     "source_url": "https://www.ambitionbox.com/interviews/fractal-analytics-interview-questions/data-engineer?page=3",
+     "reported_year": "2023",
+     "answer": "Indexes speed lookups at write and storage cost; clustering orders stored data so range filters skip blocks. Primary keys identify rows, foreign keys enforce relationships. Normalisation removes redundancy for transactional integrity, while denormalisation repeats attributes to make analytical queries faster with fewer joins. Warehousing applies denormalised star schemas, surrogate keys and slowly changing dimensions so history and reporting stay consistent. State your assumptions about nulls and ties before finalising the query.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Explain the Catalyst optimiser workflow, including rule-based versus cost-based optimisation.",
+     "topic": "catalyst",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public question list",
+     "source_url": "https://www.linkedin.com/posts/dhanasekaran4563_fractal-dataengineering-azure-activity-7415597119492771840-Hm_r",
+     "reported_year": "2026",
+     "answer": "Catalyst parses SQL or DataFrame code into a logical plan, applies rule-based optimisations like predicate pushdown, column pruning and constant folding, then generates physical plans. Cost-based optimisation uses table statistics to choose join order and strategy among those plans. Finally code generation compiles the chosen plan to efficient bytecode. The practical point: stale statistics or missing hints can make Catalyst pick a poor join strategy.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Troubleshoot Spark executor memory issues and calculate memory overhead.",
+     "topic": "executor memory",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public question list",
+     "source_url": "https://www.linkedin.com/posts/dhanasekaran4563_fractal-dataengineering-azure-activity-7415597119492771840-Hm_r",
+     "reported_year": "2026",
+     "answer": "Executor memory splits into execution and storage fractions of the heap after reserved memory, plus off-heap overhead for Python workers, shuffle buffers and native libraries. Overhead defaults to a fraction of executor memory with a minimum, and container kills usually mean overhead was too small. Diagnose from GC logs, spill and skew first; then size executors to cores, raise overhead for PySpark, and fix partition skew.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Write SQL for a seven-day rolling average of sales.",
+     "topic": "rolling average",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public question list",
+     "source_url": "https://www.linkedin.com/posts/dhanasekaran4563_fractal-dataengineering-azure-activity-7415597119492771840-Hm_r",
+     "reported_year": "2026",
+     "answer": "Aggregate sales by day first, then AVG(daily_sales) OVER (ORDER BY sale_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW). Decide whether missing days count as zero, which requires a date spine, or are skipped, which changes the meaning. Also state whether the first six days show partial averages or NULL until a full week exists; both are defensible if declared. State your assumptions about nulls and ties before finalising the query.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "How do you handle schema drift in a pipeline consuming data from many sources?",
+     "topic": "schema drift",
+     "track": "pipelines",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public question list",
+     "source_url": "https://www.linkedin.com/posts/dhanasekaran4563_fractal-dataengineering-azure-activity-7415597119492771840-Hm_r",
+     "reported_year": "2026",
+     "answer": "Contract-test sources, land raw data untouched, and validate schema on ingest so new, renamed or retyped columns are detected before they break curated tables. Use schema registries or Delta schema evolution with explicit rules: additive changes auto-merge, breaking changes quarantine for review. Version transformations per source, alert owners, and backfill from raw once mappings are fixed, so drift becomes a managed event.",
+     "related_url": "/prep/interview-questions/"
+    }
+   ]
+  },
+  {
+   "slug": "infosys",
+   "name": "Infosys",
+   "summary": "Candidate reports describe project-heavy technical rounds mixing SQL/Python coding, PySpark and cloud (AWS or Azure) questions, then managerial discussion (LinkedIn public posts and Grow Data Skills, 2026). Reports stress explaining your own project with volumes and failures; candidate-reported, not company-confirmed.",
+   "questions": [
+    {
+     "question": "How do you find duplicate records using PySpark?",
+     "topic": "Duplicates",
+     "track": "pyspark",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/rajshrivastava16_infosysinterview-python-activity-7486699700520378368-J7aD",
+     "reported_year": "2026",
+     "answer": "Group by the columns that define a duplicate and count, keeping groups with count greater than one \u2014 that shows which keys repeat and how often. To keep one survivor, use row_number over a window partitioned by the key and ordered by the latest timestamp, then filter to row one. Be explicit about the key: exact-row duplicates and same business key with different attributes need different handling.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "What is the difference between ETL and ELT?",
+     "topic": "ETL vs ELT",
+     "track": "pipelines",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/rajshrivastava16_infosysinterview-python-activity-7486699700520378368-J7aD",
+     "reported_year": "2026",
+     "answer": "In ETL, data is transformed before loading, typically in a separate engine, so the warehouse receives cleaned, modelled data. In ELT, raw data is loaded first and transformed inside the warehouse or lakehouse using its compute, which suits cheap cloud storage and lets you re-derive models from raw history. The trade-off is governance: ELT needs discipline so raw layers do not become an unmodelled dumping ground.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "How do you handle missing data in PySpark?",
+     "topic": "Missing data",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/rajshrivastava16_infosysinterview-python-activity-7486699700520378368-J7aD",
+     "reported_year": "2026",
+     "answer": "Start by measuring null rates per column and understanding why values are missing. Then choose per column: drop rows only when the field is essential and loss is acceptable, fill with a business-approved default or a computed statistic, or keep nulls where unknown is the honest value. Use fillna with a dictionary for targeted fills, and add checks so a sudden null spike fails the run instead of being papered over.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "What is change data capture and why use it?",
+     "topic": "CDC",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/rajshrivastava16_infosysinterview-python-activity-7486699700520378368-J7aD",
+     "reported_year": "2026",
+     "answer": "CDC captures inserts, updates and deletes from a source database, usually from its transaction log, and streams or batches just those changes downstream. It avoids full table extracts, reduces source load and enables near-real-time replicas. The hard parts are ordering, deletes, schema changes and exactly-once application, so downstream merges must be idempotent on the primary key with a sequence or timestamp to resolve out-of-order events.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Explain the types of SQL joins, including left versus full outer.",
+     "topic": "Joins",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/rajshrivastava16_infosysinterview-python-activity-7486699700520378368-J7aD",
+     "reported_year": "2026",
+     "answer": "Inner keeps matches only; left keeps all left rows with nulls for unmatched right columns; right is the mirror; full outer keeps unmatched rows from both sides. A concrete two-table example with one unmatched row on each side makes the differences obvious. Note that some dialects lack full outer join natively and emulate it with a left join unioned with an anti-join of the right side.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "What is a DAG in Spark and how do narrow and wide transformations differ?",
+     "topic": "Spark internals",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/rajshrivastava16_infosysinterview-python-activity-7486699700520378368-J7aD",
+     "reported_year": "2026",
+     "answer": "Spark builds a directed acyclic graph of transformations and only executes when an action is called, splitting the graph into stages at shuffle boundaries. Narrow transformations like filter and map need no data movement between partitions. Wide ones like groupBy and join shuffle data across the cluster, which is usually the expensive part. Explaining where shuffles occur is the core of most Spark performance discussions.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "CTE versus subquery in SQL \u2014 which do you prefer and why?",
+     "topic": "SQL style",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "Grow Data Skills interview experience",
+     "source_url": "https://www.growdataskills.com/interview-experience/infosys-data-engineer",
+     "reported_year": "2026",
+     "answer": "For readability and reuse, a CTE wins: it names each step, can be referenced more than once, and reads top to bottom like a pipeline. A subquery is fine for a single small inline filter. Performance is usually equivalent in modern optimisers, though materialisation behaviour varies by engine. In interviews, show you would structure a multi-step query as named CTEs and then verify the execution plan rather than assuming.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Find the second-highest salary in each department along with the employee name.",
+     "topic": "Window functions",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "Grow Data Skills interview experience",
+     "source_url": "https://www.growdataskills.com/interview-experience/infosys-data-engineer",
+     "reported_year": "2026",
+     "answer": "Rank employees within department using dense_rank over salary descending, then filter to rank two \u2014 dense rank handles ties at the top correctly, unlike row_number. If several employees share the second-highest salary, all of them should appear, so state that assumption. A common alternative is a correlated subquery counting distinct higher salaries; mention why the window version is clearer and usually faster.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "DataFrame or RDD in PySpark \u2014 which do you prefer and why?",
+     "topic": "DataFrames",
+     "track": "pyspark",
+     "difficulty": "beginner",
+     "source_name": "Grow Data Skills interview experience",
+     "source_url": "https://www.growdataskills.com/interview-experience/infosys-data-engineer",
+     "reported_year": "2026",
+     "answer": "DataFrames, almost always: they carry a schema, and Catalyst optimises the query plan, pushes down filters and uses efficient columnar execution, while RDDs are opaque to the optimiser and rely on Python object serialisation. RDDs still suit truly unstructured data or custom partitioning logic. A strong answer names a case for each instead of treating RDDs as simply obsolete in every situation.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Find accounts with more than five failed transactions within any ten-minute window.",
+     "topic": "SQL scenarios",
+     "track": "sql",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/preeti-surywanshi-b3a190383_infosys-data-engineer-interview-experience-activity-7520055587062325248-2vUe",
+     "reported_year": "2026",
+     "answer": "This is a sliding-window problem. One approach self-joins failed transactions on account where the second timestamp falls within ten minutes after the first, then groups and counts. A cleaner method uses window functions to look ahead several rows per account and compare timestamps. Clarify whether windows are fixed buckets or rolling \u2014 rolling is the harder, usually intended version \u2014 and discuss index or partitioning support for the timestamp filter.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Find products with no sales in the last ninety days.",
+     "topic": "Anti-joins",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/preeti-surywanshi-b3a190383_infosys-data-engineer-interview-experience-activity-7520055587062325248-2vUe",
+     "reported_year": "2026",
+     "answer": "Use an anti-join pattern: left join products to recent sales and keep rows where the sale key is null, or use NOT EXISTS with a correlated subquery. NOT EXISTS is generally preferred over NOT IN because NOT IN breaks silently if the subquery returns any null. Define the ninety-day boundary precisely and consider products created recently, which may legitimately have no sales yet.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "A PySpark job fails with out-of-memory on one executor \u2014 where do you look first?",
+     "topic": "Spark troubleshooting",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/preeti-surywanshi-b3a190383_infosys-data-engineer-interview-experience-activity-7520055587062325248-2vUe",
+     "reported_year": "2026",
+     "answer": "Check whether it is one executor or all: a single failure points to skew, so inspect task sizes and key distribution in the Spark UI. Common causes are a hot join key, collect or a huge broadcast, too few partitions, or caching too much. Fixes follow the cause \u2014 salt the key, increase partitions, broadcast correctly, spill-friendly settings \u2014 rather than blindly raising executor memory, which only delays the next failure.",
+     "related_url": "/prep/pyspark/"
+    }
+   ]
+  },
+  {
+   "slug": "microsoft",
+   "name": "Microsoft",
+   "summary": "A candidate's six-round account on Grow Data Skills (published 2026) covers SQL, Delta Lake, incremental loads, real-time design and Azure; D8Loop's collection adds further candidate-reported questions. These are candidate reports, not Microsoft-confirmed questions.",
+   "questions": [
+    {
+     "question": "Find the top three customers by revenue each month, including only customers who bought in at least three product categories.",
+     "topic": "window functions",
+     "track": "sql",
+     "difficulty": "advanced",
+     "source_name": "Grow Data Skills candidate account",
+     "source_url": "https://www.growdataskills.com/interview-experience/microsoft-data-engineer",
+     "reported_year": "2026",
+     "answer": "Aggregate first to customer-month level with SUM(revenue) and COUNT(DISTINCT category), filtering HAVING COUNT(DISTINCT category) >= 3. Then apply DENSE_RANK() or ROW_NUMBER() OVER (PARTITION BY month ORDER BY revenue DESC) and keep ranks up to three. Clarify tie handling before coding: dense rank can return more than three customers, row number returns exactly three but breaks ties arbitrarily unless a secondary sort is added.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "What happens internally when you delete data from a Delta Lake table, and what is the transaction log?",
+     "topic": "delta lake",
+     "track": "databricks",
+     "difficulty": "intermediate",
+     "source_name": "Grow Data Skills candidate account",
+     "source_url": "https://www.growdataskills.com/interview-experience/microsoft-data-engineer",
+     "reported_year": "2026",
+     "answer": "Delta writes new Parquet files and appends a commit to the transaction log in _delta_log recording which files were added and removed, rather than rewriting files in place immediately. Readers use the log to see a consistent snapshot, enabling ACID transactions and time travel to older versions. Removed files stay until VACUUM deletes those older than the retention period, which is why deletes do not instantly reclaim storage.",
+     "related_url": "/prep/databricks/"
+    },
+    {
+     "question": "How would you implement incremental loading for a billion-row table?",
+     "topic": "incremental loads",
+     "track": "pipelines",
+     "difficulty": "advanced",
+     "source_name": "Grow Data Skills candidate account",
+     "source_url": "https://www.growdataskills.com/interview-experience/microsoft-data-engineer",
+     "reported_year": "2026",
+     "answer": "Prefer change data capture or a reliable updated-at watermark with a small overlap window to catch late commits. Land changes in staging, deduplicate by primary key keeping the latest version, then MERGE into the target partitioned by date so only touched partitions rewrite. Make the job idempotent so reruns are safe, reconcile row counts and checksums per batch, and keep a full-reload fallback for schema breaks.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Calculate a seven-day rolling average revenue per product, excluding weekends and handling gaps.",
+     "topic": "rolling windows",
+     "track": "sql",
+     "difficulty": "advanced",
+     "source_name": "Grow Data Skills candidate account",
+     "source_url": "https://www.growdataskills.com/interview-experience/microsoft-data-engineer",
+     "reported_year": "2026",
+     "answer": "Filter to weekdays first, then decide whether the window means seven calendar days or seven valid business days; interviewers usually probe this. For seven business days, use AVG(revenue) OVER (PARTITION BY product ORDER BY date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) after filling missing product-days with zero or excluding them deliberately. State how partial windows at the start are handled, since averaging fewer days can mislead.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Convert a Roman numeral string to an integer in Python.",
+     "topic": "python coding",
+     "track": "python",
+     "difficulty": "beginner",
+     "source_name": "Grow Data Skills candidate account",
+     "source_url": "https://www.growdataskills.com/interview-experience/microsoft-data-engineer",
+     "reported_year": "2026",
+     "answer": "Map each symbol to its value and scan left to right, keeping the previous value. If the current value is greater than the previous, subtract twice the previous from the total, because it was already added; otherwise add the current value. This handles subtractive pairs like IV and IX in one pass. Validate input characters and empty strings, and mention that strict Roman numeral validation needs extra rules.",
+     "related_url": "/prep/python/"
+    },
+    {
+     "question": "Remove duplicate customer records, keeping only the most recent record per customer.",
+     "topic": "deduplication",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "Grow Data Skills candidate account",
+     "source_url": "https://www.growdataskills.com/interview-experience/microsoft-data-engineer",
+     "reported_year": "2026",
+     "answer": "Rank rows with ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY updated_at DESC, tiebreaker DESC) and keep rank one. In production, write the survivors to a new table and swap, or delete using the ranked keys, rather than deleting in place without a backup. Define the tiebreaker for equal timestamps, such as a source sequence id, otherwise which record survives is arbitrary and unreproducible.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Design a system processing ten million IoT events per minute for real-time analytics and historical analysis.",
+     "topic": "streaming design",
+     "track": "pipelines",
+     "difficulty": "advanced",
+     "source_name": "Grow Data Skills candidate account",
+     "source_url": "https://www.growdataskills.com/interview-experience/microsoft-data-engineer",
+     "reported_year": "2026",
+     "answer": "Ingest through a partitioned streaming platform, process with a stream engine for aggregations, and serve hot results from a low-latency store or cache while landing raw events in lake storage for replay and history. Discuss partitioning by device, backpressure, exactly-once versus at-least-once with idempotent sinks, late data, and retention tiers. Separate the hot path for dashboards from the cold path so historical queries never compete with live traffic.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Compare dedicated and serverless SQL pools in Synapse, and when you would use each.",
+     "topic": "azure architecture",
+     "track": "aws",
+     "difficulty": "intermediate",
+     "source_name": "Grow Data Skills candidate account",
+     "source_url": "https://www.growdataskills.com/interview-experience/microsoft-data-engineer",
+     "reported_year": "2026",
+     "answer": "Dedicated pools provision fixed compute with data stored in distributed tables, suiting predictable, heavy, repeated warehouse workloads where you tune distributions and indexes. Serverless pools query files in the lake on demand and bill per data processed, suiting ad-hoc exploration and infrequent queries without provisioning. The trade-off is control and steady performance versus elasticity and zero idle cost; many teams use serverless for exploration and dedicated for production reporting.",
+     "related_url": "/prep/aws/"
+    },
+    {
+     "question": "Optimise a Spark job processing one terabyte that runs out of memory.",
+     "topic": "spark tuning",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "Grow Data Skills candidate account",
+     "source_url": "https://www.growdataskills.com/interview-experience/microsoft-data-engineer",
+     "reported_year": "2026",
+     "answer": "Check the Spark UI first: skewed partitions, shuffle size, spill and GC time tell you whether it is skew, partition count or executor sizing. Increase shuffle partitions, broadcast small join sides, avoid collecting to the driver, and filter or pre-aggregate early. Tune executor memory and overhead together, cache only reused data, and fix skew with salting or adaptive query execution rather than simply adding memory.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Rewrite a SQL query in PySpark, drop null rows, then find top users by daily activity.",
+     "topic": "pyspark translation",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/microsoft",
+     "reported_year": null,
+     "answer": "Mirror the SQL logic with DataFrame operations: filter or dropna on the specified columns, derive the activity date, groupBy user and date with a count, then rank within each day using a window function. Be explicit about which columns nulls are dropped on, since dropna() on all columns can silently remove valid rows. Compare row counts against the SQL version on a sample to prove the translation matches.",
+     "related_url": "/prep/pyspark/"
+    }
+   ]
+  },
+  {
+   "slug": "tcs",
+   "name": "TCS",
+   "summary": "Candidate reports describe technical rounds on SQL and PySpark fundamentals, then data modelling, Delta Lake and pipeline design, followed by managerial/HR rounds (LinkedIn public posts, 2026). AmbitionBox reports similarly emphasise SCD, CDC, Airflow and Spark topics; all candidate-reported, not company-confirmed.",
+   "questions": [
+    {
+     "question": "Find the second-highest salary in each department without using RANK or DENSE_RANK.",
+     "topic": "SQL ranking",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_tata-consultancy-services-data-engineer-interview-activity-7514236162115371008-g0FG",
+     "reported_year": "2026",
+     "answer": "One approach is a correlated subquery: for each employee, count distinct salaries in the same department that are higher; the second-highest has exactly one distinct salary above it. Another is joining the table to itself and grouping. State your tie handling clearly \u2014 distinct salary levels versus second row \u2014 because that choice changes the answer. Mention that in real work a window function is clearer, but the constraint tests whether you understand ranking logic underneath.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "When do you use repartition versus coalesce in PySpark?",
+     "topic": "Partitioning",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_tata-consultancy-services-data-engineer-interview-activity-7514236162115371008-g0FG",
+     "reported_year": "2026",
+     "answer": "Repartition does a full shuffle and can increase or decrease partition count, giving balanced partitions \u2014 use it before a heavy join or to fix skew. Coalesce only reduces partitions by merging neighbouring ones without a full shuffle, so it is cheaper before writing output, but can leave uneven partitions. The trap is coalescing too early and starving parallelism, or repartitioning needlessly and paying shuffle cost for no benefit.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "A daily ETL job over millions of rows suddenly takes three times longer \u2014 how do you investigate?",
+     "topic": "Pipeline troubleshooting",
+     "track": "pipelines",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_tata-consultancy-services-data-engineer-interview-activity-7514236162115371008-g0FG",
+     "reported_year": "2026",
+     "answer": "Compare today with a healthy run before changing anything: input row counts and file sizes, stage durations, shuffle volume, spill and the longest tasks in the Spark UI. Check upstream changes, new skew in a join key, small-file growth, cluster capacity and concurrent jobs. Fix the measured bottleneck, then add monitoring on volume and duration so the next regression is caught by an alert rather than by downstream users.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Explain SCD Type 2 with an example and how you would implement it in PySpark.",
+     "topic": "Slowly changing dimensions",
+     "track": "modelling",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_tata-consultancy-services-data-engineer-interview-activity-7514236162115371008-g0FG",
+     "reported_year": "2026",
+     "answer": "Type 2 keeps history: when a customer's city changes, close the old row with an end date and insert a new row with a start date and current flag, so old orders still point at the old city. In PySpark with Delta, merge on the business key: expire matched rows whose tracked attributes changed, then insert the new versions. Hash tracked columns to detect changes cheaply, and test same-day multiple changes explicitly.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "How do you handle null values in a large dataset?",
+     "topic": "Data quality",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_tata-consultancy-services-data-engineer-interview-activity-7514236162115371008-g0FG",
+     "reported_year": "2026",
+     "answer": "It depends on meaning, so never blanket-fill. Distinguish truly missing, not-applicable and failed-parse nulls. For keys, reject or quarantine; for measures, decide with the business whether null means zero or unknown, because averaging differs. Use fillna selectively by column, coalesce with a documented default, and count null rates per column each run so a sudden spike signals an upstream break rather than being silently cleaned away.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "A source sends duplicate records after network retries \u2014 how do you protect downstream quality?",
+     "topic": "Deduplication",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_tata-consultancy-services-data-engineer-interview-activity-7514236162115371008-g0FG",
+     "reported_year": "2026",
+     "answer": "Assume at-least-once delivery and design for it: every record carries a stable business key and ideally an event or update timestamp. Ingest raw as received, then merge into the curated layer keeping one survivor per key by a stated rule. Add duplicate-rate checks and reconciliation counts, and make reprocessing a batch safe. Deduping only in one transformation is fragile; idempotency at the load boundary is the durable fix.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "What is the difference between a data lake, a data warehouse and a data mart?",
+     "topic": "Architecture",
+     "track": "modelling",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_tata-consultancy-services-data-engineer-interview-activity-7514236162115371008-g0FG",
+     "reported_year": "2026",
+     "answer": "A data lake stores raw data in open formats at low cost, suited to varied and semi-structured data but needing governance to avoid a swamp. A warehouse stores modelled, conformed data optimised for analytical queries and reporting. A data mart is a subject-specific slice of the warehouse for one team or domain. Modern lakehouse designs blur the first two by adding table formats, transactions and modelling on lake storage.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "How would you process a single 500 GB CSV file efficiently?",
+     "topic": "Large files",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_tata-consultancy-services-data-engineer-interview-activity-7514236162115371008-g0FG",
+     "reported_year": "2026",
+     "answer": "First, CSV is the problem: it is not splittable when compressed as one gzip and carries no schema or statistics, so convert it once into partitioned Parquet or Delta. In Spark, ensure enough input partitions, avoid inferSchema's extra pass by supplying a schema, and push filters early. Longer term, fix the producer: chunked files, a columnar format and a manifest will beat any amount of cluster tuning.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "How does Delta Lake provide ACID transactions and schema evolution?",
+     "topic": "Delta Lake",
+     "track": "databricks",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/kasi-de_azure-databricks-tcs-activity-7490383732005253120-uWL4",
+     "reported_year": "2026",
+     "answer": "Delta stores Parquet data files plus a transaction log recording every commit. Writers create new files and atomically append a log entry, so readers see either the old or new snapshot, never a half-written table; optimistic concurrency resolves conflicting writes. Schema evolution is controlled through the log's stored schema, with options to merge new columns deliberately while rejecting incompatible changes unless explicitly allowed. Time travel reads older log versions.",
+     "related_url": "/prep/databricks/"
+    },
+    {
+     "question": "How do you design an incremental load pipeline between databases?",
+     "topic": "Incremental loads",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/kasi-de_azure-databricks-tcs-activity-7490383732005253120-uWL4",
+     "reported_year": "2026",
+     "answer": "Pick a reliable watermark \u2014 an updated-at timestamp or identity column the source actually maintains \u2014 and store the last successful value only after the load commits. Extract with a small overlap window to catch late commits, then merge on the primary key so overlaps do not duplicate. Handle deletes separately, since watermarks miss them; that needs CDC or periodic reconciliation. Log row counts per run and make reruns idempotent.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "What are the different Spark join strategies and when does each apply?",
+     "topic": "Join strategies",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "AmbitionBox",
+     "source_url": "https://www.ambitionbox.com/interviews/tcs-interview-questions/data-engineer?page=2",
+     "reported_year": "2026",
+     "answer": "Broadcast hash join suits a small table that fits in executor memory and avoids shuffling the big side. Sort-merge join is the default for two large tables: both sides shuffle and sort by key. Shuffle hash join builds a hash table from the smaller shuffled side and can win when sizes are uneven. The optimiser chooses using statistics, so stale stats and wrong size estimates are a common cause of bad plans.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "How do you handle corrupt records in Spark?",
+     "topic": "Corrupt records",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "AmbitionBox",
+     "source_url": "https://www.ambitionbox.com/interviews/tcs-interview-questions/data-engineer?page=2",
+     "reported_year": "2026",
+     "answer": "Decide the failure mode explicitly: fail fast for critical feeds, drop with counting, or permissive mode capturing bad rows into a corrupt-record column or bad-records path for inspection. Quarantining is usually best \u2014 good data flows, bad data is preserved with its source file for replay after a fix. Track corrupt rates per run; a rising rate is an upstream contract break, not noise to hide.",
+     "related_url": "/prep/pyspark/"
+    }
+   ]
+  },
+  {
+   "slug": "tiger-analytics",
+   "name": "Tiger Analytics",
+   "summary": "A GeeksforGeeks candidate account (published December 2024) and a public LinkedIn account (2026) report Tiger Analytics rounds covering SQL, coding, Spark optimisation and pipeline scenarios. Candidate-reported only, not confirmed by Tiger Analytics.",
+   "questions": [
+    {
+     "question": "Given a sequence like a,a,b,b,c,e,e,f,e,e,e, produce run-length pairs preserving each run.",
+     "topic": "run-length encoding",
+     "track": "python",
+     "difficulty": "beginner",
+     "source_name": "GeeksforGeeks candidate account",
+     "source_url": "https://www.geeksforgeeks.org/interview-experiences/tiger-analytics-interview-experience-data-engineer-role/",
+     "reported_year": "2024",
+     "answer": "Iterate once tracking the current value and its run count; when the value changes, emit the pair and reset. This preserves separate runs of the same value, unlike a frequency counter that would merge the two e runs. itertools.groupby does the same in fewer lines. Edge cases are empty input and a single element, and the algorithm is linear time with output-sized extra space.",
+     "related_url": "/prep/python/"
+    },
+    {
+     "question": "From students, class and marks, find the maximum marks in each class.",
+     "topic": "group by",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "GeeksforGeeks candidate account",
+     "source_url": "https://www.geeksforgeeks.org/interview-experiences/tiger-analytics-interview-experience-data-engineer-role/",
+     "reported_year": "2024",
+     "answer": "SELECT class, MAX(marks) FROM students GROUP BY class answers the maximum value per class. If the question asks which students scored it, join back on class and marks or use RANK() OVER (PARTITION BY class ORDER BY marks DESC), keeping ties. That distinction between the max value and the top students is the usual follow-up, so clarify before writing the query. State your assumptions about nulls and ties before finalising the query.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Clean a column of special characters using regex, keeping only letters.",
+     "topic": "regex cleaning",
+     "track": "python",
+     "difficulty": "intermediate",
+     "source_name": "GeeksforGeeks candidate account",
+     "source_url": "https://www.geeksforgeeks.org/interview-experiences/tiger-analytics-interview-experience-data-engineer-role/",
+     "reported_year": "2024",
+     "answer": "In Python, re.sub(r'[^A-Za-z]', '', value) removes anything that is not a letter; in Spark, regexp_replace does the same at scale. Decide whether digits, spaces and accented letters should survive, because the character class defines the contract. Handle nulls explicitly, and for large data prefer the distributed function over a Python UDF for performance and Catalyst optimisation. Test the empty and single-item cases explicitly before finishing.",
+     "related_url": "/prep/python/"
+    },
+    {
+     "question": "Find the frequency of each character in an array.",
+     "topic": "python counting",
+     "track": "python",
+     "difficulty": "beginner",
+     "source_name": "GeeksforGeeks candidate account",
+     "source_url": "https://www.geeksforgeeks.org/interview-experiences/tiger-analytics-interview-experience-data-engineer-role/",
+     "reported_year": "2024",
+     "answer": "Use collections.Counter over the flattened characters, or a dictionary incremented in a loop, both linear time. Clarify whether the input is a list of characters or strings whose characters should be counted, and whether case matters. Returning counts sorted by frequency is a common follow-up; Counter.most_common handles it, with ties in encounter order. Test the empty and single-item cases explicitly before finishing.",
+     "related_url": "/prep/python/"
+    },
+    {
+     "question": "Write SQL to find duplicate records in a table.",
+     "topic": "duplicates",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/ajay026_dataengineer-collab-interviewexperience-activity-7416329275533869056-vjMA",
+     "reported_year": "2026",
+     "answer": "Group by the duplicate-defining columns and keep groups with COUNT(*) > 1, or window COUNT(*) OVER (PARTITION BY key) to flag every duplicate row. State the business key and whether exact-row duplicates or key duplicates are meant. For cleanup, keep the latest by timestamp with ROW_NUMBER rather than deleting arbitrary copies, and verify counts before and after. State your assumptions about nulls and ties before finalising the query.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "How would you join very large datasets, and which joins do you avoid for performance?",
+     "topic": "large joins",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/ajay026_dataengineer-collab-interviewexperience-activity-7416329275533869056-vjMA",
+     "reported_year": "2026",
+     "answer": "Broadcast the smaller side when it fits, otherwise ensure both sides are partitioned by the join key to minimise shuffle, and pre-aggregate or filter before joining. Avoid cross joins and non-equi joins on large data, and beware many-to-many keys causing fan-out and skew. Check the physical plan to confirm the join strategy Spark actually chose, not the one you intended. Verify the result on a small sample before running it at full scale.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Process a large CSV file without running into memory issues.",
+     "topic": "streaming files",
+     "track": "python",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/ajay026_dataengineer-collab-interviewexperience-activity-7416329275533869056-vjMA",
+     "reported_year": "2026",
+     "answer": "Stream in chunks with the csv module, pandas read_csv chunksize, or Spark for distributed scale, processing and aggregating incrementally rather than loading everything. Keep only running aggregates or write transformed chunks out as you go. Watch quoted newlines and encoding, specify dtypes to avoid inference surprises, and convert to Parquet early if the file will be read repeatedly. Test the empty and single-item cases explicitly before finishing.",
+     "related_url": "/prep/python/"
+    },
+    {
+     "question": "How do you optimise Spark jobs?",
+     "topic": "spark optimisation",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/ajay026_dataengineer-collab-interviewexperience-activity-7416329275533869056-vjMA",
+     "reported_year": "2026",
+     "answer": "Use the Spark UI to find the longest stage, shuffle volume, skew and spill before tuning anything. Then filter early, select needed columns, choose join strategies, size partitions to the data, cache only reused results, and replace UDFs with built-in functions. File layout matters: compact small files and partition by common filters. Measure each change against a baseline run. Verify the result on a small sample before running it at full scale.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Explain partitioning and bucketing in Hive and their use cases.",
+     "topic": "hive partitioning",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/ajay026_dataengineer-collab-interviewexperience-activity-7416329275533869056-vjMA",
+     "reported_year": "2026",
+     "answer": "Partitioning splits data into directories by column values like date, so queries filtering on that column skip whole directories; it suits low-cardinality columns. Bucketing hashes rows into a fixed number of files by key, helping joins and sampling on high-cardinality keys. Too many partitions create small-file overhead, so partition granularity should match data volume and query patterns. Verify the result on a small sample before running it at full scale.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Calculate total sales per customer and per product category in PySpark.",
+     "topic": "pyspark aggregation",
+     "track": "pyspark",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn candidate account",
+     "source_url": "https://www.linkedin.com/posts/ajay026_dataengineer-collab-interviewexperience-activity-7416329275533869056-vjMA",
+     "reported_year": "2026",
+     "answer": "Group by customer and category with SUM of amount, or run two aggregations if separate totals are needed, using grouping sets or cube to get both in one pass. Clean null amounts and decide whether refunds count negative before aggregating. Show the result ordered for readability, and mention that the shuffle is by the grouping keys, so cardinality drives cost. Verify the result on a small sample before running it at full scale.",
+     "related_url": "/prep/pyspark/"
+    }
+   ]
+  },
+  {
+   "slug": "walmart-global-tech",
+   "name": "Walmart Global Tech",
+   "summary": "D8Loop's Walmart collection (sources checked November 2026; 11 of 24 questions have a named source, practice items excluded here) reports SQL, Spark internals, Kafka and clickstream design. Candidate-reported only, not confirmed by Walmart.",
+   "questions": [
+    {
+     "question": "Find the top five selling products in each category for the last month.",
+     "topic": "top N per group",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/walmart",
+     "reported_year": null,
+     "answer": "Aggregate sales to product level within the month window first, then rank with ROW_NUMBER() or DENSE_RANK() OVER (PARTITION BY category ORDER BY sales DESC) and keep ranks up to five. Define selling by units or revenue and state the exact date boundary for last month. Mention ties: dense rank may return more than five products, which is often the fairer business answer.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Write a query combining a window function with inner, outer or cross joins.",
+     "topic": "joins and windows",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/walmart",
+     "reported_year": null,
+     "answer": "Join first at the correct grain, then apply the window over the joined result, because windowing before joining can duplicate rows. For example, left join products to sales so unsold products survive, aggregate per product, then rank within category. Watch join fan-out: joining two one-to-many tables multiplies measures, so pre-aggregate each side before joining when both have multiple rows per key. State your assumptions about nulls and ties before finalising the query.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "A SQL query is slow; how do you tune it?",
+     "topic": "query tuning",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/walmart",
+     "reported_year": null,
+     "answer": "Read the execution plan to find full scans, expensive joins, sorts and row estimates that disagree with reality. Check filters are sargable, indexes or partition pruning actually apply, and statistics are current. Reduce data early, avoid functions on filtered columns, pre-aggregate before joins, and select only needed columns. Change one thing at a time and re-measure, since a fix for one data distribution can hurt another.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Design a pipeline ingesting real-time clickstream data from a large e-commerce site.",
+     "topic": "streaming design",
+     "track": "pipelines",
+     "difficulty": "advanced",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/walmart",
+     "reported_year": null,
+     "answer": "Clarify volume, latency and consumers first. Stream events through Kafka partitioned by user or session, validate and deduplicate by event id in stream processing, land raw events in lake storage partitioned by date, and build curated session and funnel tables downstream. Cover schema registry, late and out-of-order events, replay from raw, data quality checks, and privacy handling for user identifiers before naming specific tools.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Design an event-driven system for data processing.",
+     "topic": "event-driven design",
+     "track": "pipelines",
+     "difficulty": "advanced",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/walmart",
+     "reported_year": null,
+     "answer": "Model state changes as events on a durable log, with producers publishing once and consumers processing independently at their own pace. Make consumers idempotent because delivery is typically at-least-once, include event ids and timestamps for deduplication and ordering checks, and use dead-letter queues for poison messages. Discuss schema evolution, replay for backfills, and how you observe lag and failures per consumer group.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "A Spark job fails with out-of-memory errors; how do you fix it?",
+     "topic": "spark OOM",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/walmart",
+     "reported_year": null,
+     "answer": "Determine whether the driver or executors are dying: driver OOM usually means collect() or a huge broadcast, executor OOM means skewed partitions, too few partitions, or oversized joins. Inspect the Spark UI for skew and spill, increase shuffle partitions, broadcast only genuinely small tables, and avoid caching everything. Raising memory without fixing skew just delays the failure as data grows, so name the root cause.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "What is the difference between partitionBy and bucketBy in Spark?",
+     "topic": "partitioning",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/walmart",
+     "reported_year": null,
+     "answer": "partitionBy writes directory partitions by column values, enabling partition pruning on reads, but high-cardinality columns create many small files. bucketBy hashes rows into a fixed number of bucket files by key, helping joins and aggregations on that key avoid shuffles when both tables share bucketing. Partitioning suits low-cardinality filters like date; bucketing suits high-cardinality join keys, and they can be combined carefully.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Explain Kafka topics, partitions and consumer groups.",
+     "topic": "kafka",
+     "track": "pipelines",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/walmart",
+     "reported_year": null,
+     "answer": "A topic is a named event stream split into partitions, each an ordered, append-only log; ordering is guaranteed only within a partition. Producers choose partitions by key, so related events stay ordered together. A consumer group splits partitions among its members for parallel processing, and offsets track progress per partition, enabling replay. Rebalancing when members join or leave is the main operational behaviour to explain.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "How do you optimise a PySpark job?",
+     "topic": "spark optimisation",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/walmart",
+     "reported_year": null,
+     "answer": "Start with the Spark UI: stage durations, shuffle read and write, skew and spill identify the bottleneck before any tuning. Then filter and select columns early, choose join strategies deliberately, set partition counts to data size, cache only reused DataFrames, and prefer built-in functions over UDFs. File format and layout matter too; small files and unpartitioned scans quietly dominate many slow jobs.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "Solve a data problem in PySpark during a technical round (reported format).",
+     "topic": "pyspark coding",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "D8Loop candidate-report collection",
+     "source_url": "https://www.d8loop.com/modules/knowledge-corner/interview-experiences/walmart",
+     "reported_year": null,
+     "answer": "Clarify input schema, grain and expected output before coding, then build the transformation in small steps: clean, join, aggregate, rank. Use window functions for per-group top-N and deduplication instead of self-joins. Talk through shuffle cost of each step, handle nulls explicitly, and test on a tiny hand-made DataFrame with edge cases like duplicates and empty groups before calling the solution done. Verify the result on a small sample before running it at full scale.",
+     "related_url": "/prep/pyspark/"
+    }
+   ]
+  },
+  {
+   "slug": "wipro",
+   "name": "Wipro",
+   "summary": "Candidate reports describe resume- and project-led technical rounds heavy on SQL and PySpark, with Azure/Databricks topics for cloud roles and assessment plus voice/business stages for some hiring channels (Interview Query candidate reports; LinkedIn public posts, 2025-2026). Candidate-reported, not company-confirmed.",
+   "questions": [
+    {
+     "question": "Explain lazy evaluation in Spark and why it matters.",
+     "topic": "Lazy evaluation",
+     "track": "pyspark",
+     "difficulty": "beginner",
+     "source_name": "Interview Query candidate reports",
+     "source_url": "https://www.interviewquery.com/guides/wipro-data-engineer",
+     "reported_year": null,
+     "answer": "Transformations only build a plan; nothing runs until an action such as count, collect or write is called. Laziness lets Spark optimise the whole DAG \u2014 pushing filters down, pruning columns and choosing join strategies \u2014 instead of executing step by step. It also means errors and performance problems surface at the action, so reading the physical plan with explain before running expensive jobs is a valuable habit.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "What is the difference between TRUNCATE and DELETE?",
+     "topic": "SQL basics",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "Interview Query candidate report",
+     "source_url": "https://www.interviewquery.com/guides/wipro-data-engineer/experiences/8679",
+     "reported_year": "2025",
+     "answer": "DELETE removes rows one by one, can take a WHERE clause, fires triggers and can be rolled back in most databases. TRUNCATE empties the whole table quickly by deallocating pages, usually cannot filter, and resets identity counters in some engines. TRUNCATE is DDL-like and its transactional behaviour varies by database, so in production it deserves the same caution as a schema change.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "How do repartition and coalesce differ, and what about reduceByKey versus groupByKey?",
+     "topic": "Spark optimisation",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "Interview Query candidate report",
+     "source_url": "https://www.interviewquery.com/guides/wipro-data-engineer/experiences/8679",
+     "reported_year": "2025",
+     "answer": "Repartition shuffles fully and can raise or lower partition count with balanced output; coalesce only merges partitions without a full shuffle, cheaper before writes but possibly uneven. Similarly, reduceByKey combines values locally before shuffling, while groupByKey shuffles every value and risks memory blow-ups on hot keys. The shared theme: reduce data movement before the shuffle, and only pay for a full shuffle when balance requires it.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "What is salting and when do you use it?",
+     "topic": "Data skew",
+     "track": "pyspark",
+     "difficulty": "advanced",
+     "source_name": "Interview Query candidate report",
+     "source_url": "https://www.interviewquery.com/guides/wipro-data-engineer/experiences/8679",
+     "reported_year": "2025",
+     "answer": "Salting appends a random or bucketed suffix to a skewed join key on the large side, and replicates the small side across those buckets, spreading one hot key over many tasks. Use it when a few keys dominate and broadcast is not possible. It adds complexity and extra rows, so first check simpler fixes: filtering null keys, broadcasting, or adaptive skew handling. Always verify with task-time distribution afterwards.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "How do narrow and wide transformations differ in Spark?",
+     "topic": "Transformations",
+     "track": "pyspark",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/rajasekhar-gadhi-raju-0b2342216_dataengineering-databricks-azuredatafactory-activity-7403456761392906240-MGut",
+     "reported_year": "2025",
+     "answer": "Narrow transformations compute each output partition from a single input partition \u2014 filter, map, withColumn \u2014 so no shuffle occurs. Wide transformations such as groupBy, join and distinct need data from many partitions, forcing a shuffle and a new stage. Performance work is largely about reducing wide operations, shrinking data before them, and choosing join strategies that avoid shuffling the largest table.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "What is Unity Catalog used for in Databricks?",
+     "topic": "Unity Catalog",
+     "track": "databricks",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/rajasekhar-gadhi-raju-0b2342216_dataengineering-databricks-azuredatafactory-activity-7403456761392906240-MGut",
+     "reported_year": "2025",
+     "answer": "Unity Catalog is Databricks' governance layer: a central metastore for tables, views, volumes and models with fine-grained access control, lineage and auditing across workspaces. It separates storage credentials from users through external locations and storage credentials, so access is granted on objects rather than cloud keys. Mention the three-level namespace \u2014 catalog, schema, table \u2014 and row/column-level security as practical benefits.",
+     "related_url": "/prep/databricks/"
+    },
+    {
+     "question": "What does Auto Loader do and how does checkpointing help streaming jobs?",
+     "topic": "Auto Loader",
+     "track": "databricks",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/rajasekhar-gadhi-raju-0b2342216_dataengineering-databricks-azuredatafactory-activity-7403456761392906240-MGut",
+     "reported_year": "2025",
+     "answer": "Auto Loader incrementally ingests new files from cloud storage using file notifications or directory listing, tracking processed files so each is loaded once, with schema inference and evolution options. Checkpointing in Structured Streaming records offsets and state so a restarted query resumes where it stopped instead of reprocessing or losing data. Together they make file ingestion incremental, resumable and safe to restart after failures.",
+     "related_url": "/prep/databricks/"
+    },
+    {
+     "question": "Explain the medallion architecture.",
+     "topic": "Medallion architecture",
+     "track": "modelling",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/rajasekhar-gadhi-raju-0b2342216_dataengineering-databricks-azuredatafactory-activity-7403456761392906240-MGut",
+     "reported_year": "2025",
+     "answer": "Bronze stores raw data as landed, preserving history for replay. Silver cleans, deduplicates, conforms types and applies quality rules into trusted entity tables. Gold builds business-ready aggregates and dimensional models for reporting. The value is separation of concerns: bugs in gold logic can be fixed and rebuilt from silver or bronze without re-extracting from source systems, and each layer has clear quality expectations.",
+     "related_url": "/prep/interview-questions/"
+    },
+    {
+     "question": "Find products that were never ordered.",
+     "topic": "Anti-joins",
+     "track": "sql",
+     "difficulty": "beginner",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_wipro-data-engineer-interview-ctc-3-years-activity-7475497939411562496-erKP",
+     "reported_year": "2026",
+     "answer": "Left join products to orders and keep rows where the order key is null, or use NOT EXISTS. Prefer NOT EXISTS over NOT IN, since a single null in the subquery makes NOT IN return no rows at all \u2014 a classic silent bug. If order history is partitioned or archived, confirm the lookback covers all orders, otherwise 'never ordered' really means 'not ordered recently'.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "Write SQL for a running total of monthly sales.",
+     "topic": "Window functions",
+     "track": "sql",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_wipro-data-engineer-interview-ctc-3-years-activity-7475497939411562496-erKP",
+     "reported_year": "2026",
+     "answer": "Aggregate sales by month first, then apply sum(amount) over (order by month) as the running total. Being explicit about the frame \u2014 rows between unbounded preceding and current row \u2014 avoids surprises when duplicate months exist after aggregation. If months can be missing entirely, generate a calendar spine and left join, otherwise the running total silently skips empty months and charts mislead.",
+     "related_url": "/prep/sql/"
+    },
+    {
+     "question": "What is a broadcast variable in Spark and when do you use one?",
+     "topic": "Broadcast variables",
+     "track": "pyspark",
+     "difficulty": "intermediate",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_wipro-data-engineer-interview-ctc-3-years-activity-7475497939411562496-erKP",
+     "reported_year": "2026",
+     "answer": "A broadcast variable ships a read-only value to every executor once, instead of serialising it with every task. Use it for small lookup data \u2014 a mapping dictionary, a list of valid codes \u2014 inside transformations. It is not a substitute for a broadcast join, and oversized broadcasts cause memory pressure on driver and executors. Values are immutable from the executors' perspective; accumulators are the write-side counterpart.",
+     "related_url": "/prep/pyspark/"
+    },
+    {
+     "question": "A source table has no timestamp column \u2014 how do you load it incrementally?",
+     "topic": "Incremental loads",
+     "track": "pipelines",
+     "difficulty": "advanced",
+     "source_name": "LinkedIn public post",
+     "source_url": "https://www.linkedin.com/posts/shubhamdangii_wipro-data-engineer-interview-ctc-3-years-activity-7475497939411562496-erKP",
+     "reported_year": "2026",
+     "answer": "Options in order of reliability: enable CDC or change tracking on the source; use a monotonic identity or sequence column as the watermark; snapshot-diff by hashing rows and comparing with the previous extract; or full-load and merge, acceptable only for small tables. Hash-diffing detects updates but not deletes without a key comparison. State the trade-off honestly and push for a proper change mechanism at the source.",
+     "related_url": "/prep/interview-questions/"
+    }
+   ]
+  }
+ ]
+}

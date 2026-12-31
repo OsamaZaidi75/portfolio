@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>ETL and Data Warehouse Interview Questions, With Simple Answers</title>
+<meta name="description" content="ETL interview questions in plain English: ETL vs ELT, incremental loads, CDC, idempotency, data quality checks, late data and warehouse loading patterns." />
+<link rel="canonical" href="https://osamazaidi.com/prep/etl/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="ETL and Data Warehouse Interview Questions, With Simple Answers" />
+<meta property="og:description" content="ETL interview questions in plain English: ETL vs ELT, incremental loads, CDC, idempotency, data quality checks, late data and warehouse loading patterns." />
+<meta property="og:url" content="https://osamazaidi.com/prep/etl/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ETL and Data Warehouse Interview Questions, With Simple Answers" />
+<meta name="twitter:description" content="ETL interview questions in plain English: ETL vs ELT, incremental loads, CDC, idempotency, data quality checks, late data and warehouse loading patterns." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "ETL and Data Warehouse Interview Questions, With Simple Answers",
+   "description": "ETL interview questions in plain English: ETL vs ELT, incremental loads, CDC, idempotency, data quality checks, late data and warehouse loading patterns.",
+   "url": "https://osamazaidi.com/prep/etl/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ETL and Data Warehouse Interview Questions",
+     "item": "https://osamazaidi.com/prep/etl/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is ETL dead now that ELT exists?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. ELT is common with cloud warehouses, but ETL still fits regulated data, strict target schemas and sources that need heavy cleaning before landing. The interview answer is choosing based on constraints, not declaring a winner."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a staging table for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It lands raw or lightly cleaned data before transformation, so loads can be validated, restarted and audited without touching published tables. Readers never query staging directly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you test an ETL pipeline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Test transformations on small known inputs with expected outputs, run quality checks on every load, and reconcile counts and totals against the source. A pipeline with no reconciliation step cannot prove its numbers are right."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/etl/">ETL and Data Warehouse Interview Questions</a></p>
+<p class="kicker">Prep · Etl Interview Questions</p>
+<h1>ETL and Data Warehouse Interview Questions</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 12 questions with answers</p>
+<article class="article">
+<p class="lede">ETL means extracting data from sources, transforming it into a clean shape, and loading it into a warehouse or lakehouse for analysis. Interviewers focus on incremental loading, idempotency, late data and quality checks, because those decide whether numbers stay correct after the first successful run.</p>
+<h2>ETL versus ELT is about where compute happens</h2><p>Classic ETL transforms data on a separate engine before loading, which suits strict warehouse schemas and sensitive data that must be cleaned first. ELT loads raw data into the warehouse or lakehouse and transforms it there with SQL, using the platform&#x27;s compute. Modern cloud warehouses made ELT common, but the right choice depends on cost, governance and where the data already lives.</p><h2>Full loads are simple, incremental loads are normal</h2><p>A full load reloads everything and is fine for small reference tables, but wasteful and slow for large facts. Incremental loads process only new or changed rows, using a watermark column, change data capture, or partition replacement. Every incremental design must answer how updates and deletes in the source are detected.</p><h2>Idempotency and restartability</h2><p>A pipeline step is idempotent when rerunning it for the same input gives the same output, with no duplicates. Partition overwrite, merge on a key, and staging-then-swap patterns all achieve this. Without idempotency, every retry after a partial failure becomes a manual cleanup, which is exactly what interviewers probe.</p><h2>Late, duplicate and bad data are normal</h2><p>Real sources send late records, duplicates, nulls in required fields and values outside expected ranges. Good pipelines quarantine bad rows with a reason, deduplicate on a business key, and define a late-data window after which history is restated or accepted as final. Pretending source data is clean is the weakest possible answer.</p><h2>Data quality checks belong in the pipeline</h2><p>Checks such as row-count reconciliation, uniqueness of keys, null rates and freshness belong inside the pipeline, failing or alerting before bad data reaches dashboards. A check that only logs a warning nobody reads is decoration. Decide per check whether it blocks publishing or just alerts, based on the damage wrong data would cause.</p><h2>Warehouse loading patterns</h2><p>Staging tables land raw data first, then transformations build dimension and fact tables in a controlled order, dimensions before facts so keys resolve. Unknown or late-arriving dimension members get placeholder rows so facts are never dropped. Publishing through views or atomic table swaps means readers never see a half-loaded table.</p>
+<p class="section-label">Interview questions</p>
+<details class="q-item"><summary><span class="q-num">001</span><span class="q-text">What is ETL, and what does each stage do?</span>
+<span class="q-tags"><span class="tag">basics</span><span class="tag diff-beginner">beginner</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>ETL stands for extract, transform and load. Extract reads data from source systems such as databases, APIs and files, ideally without disturbing them. Transform cleans and reshapes it: fixing types, deduplicating, joining reference data and applying business rules. Load writes the result into a warehouse or lakehouse in tables designed for analysis. Interviewers then usually ask how each stage fails, because extraction breaks on schema changes, transforms break on bad values, and loads break on duplicates.</p></div></details><details class="q-item"><summary><span class="q-num">002</span><span class="q-text">What is the difference between ETL and ELT?</span>
+<span class="q-tags"><span class="tag">ETL vs ELT</span><span class="tag diff-beginner">beginner</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>In ETL, data is transformed on a separate engine before it reaches the warehouse, so only clean, modelled data is loaded. In ELT, raw data is loaded first into the warehouse or lakehouse, and transformations run there using SQL and the platform&#x27;s compute. ELT became popular with cheap cloud storage and powerful warehouses, and it keeps raw history for reprocessing. ETL still fits when sensitive data must be masked before landing, or when the target cannot handle raw volumes.</p></div></details><details class="q-item"><summary><span class="q-num">003</span><span class="q-text">How do incremental loads work, and what can go wrong?</span>
+<span class="q-tags"><span class="tag">incremental loads</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>An incremental load processes only rows that are new or changed since the last run, usually by filtering on an updated-at watermark or reading a change feed. The watermark must advance only after a successful load, and the merge into the target must handle updates, not just inserts. Problems include clocks that make updated-at unreliable, hard deletes that leave no trace, and late rows arriving below the watermark. A safe design uses a small lookback window and idempotent merges to absorb those cases.</p></div></details><details class="q-item"><summary><span class="q-num">004</span><span class="q-text">What is change data capture, and when is it better than polling?</span>
+<span class="q-tags"><span class="tag">CDC</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Change data capture, or CDC, streams row-level inserts, updates and deletes from a source database&#x27;s transaction log instead of repeatedly querying tables. It captures deletes that polling on updated-at can never see, and it puts far less load on the source. CDC suits near-real-time pipelines and sources where every change matters. The costs are operational: log retention, schema changes in the stream, and ordering guarantees must all be handled carefully, or the target quietly drifts from the source.</p></div></details><details class="q-item"><summary><span class="q-num">005</span><span class="q-text">Why must ETL jobs be idempotent, and how do you achieve it?</span>
+<span class="q-tags"><span class="tag">idempotency</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Jobs get retried after failures, rerun after bug fixes, and backfilled for past dates, so a second run must not duplicate or corrupt data. Achieve it by overwriting the target partition for the processed date, merging on a stable business key, or loading into staging and swapping atomically. Avoid blind appends and avoid depending on the current timestamp inside transformations. If you can explain exactly what happens when your job runs twice, you have answered the question interviewers care about most.</p></div></details><details class="q-item"><summary><span class="q-num">006</span><span class="q-text">How do you handle late-arriving data in a daily pipeline?</span>
+<span class="q-tags"><span class="tag">late data</span><span class="tag diff-advanced">advanced</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Define a lateness window based on source behaviour, for example accepting corrections for seven days, and reprocess affected partitions idempotently when late rows arrive. Keep raw landed data so history can be rebuilt, and use event time rather than arrival time for partitioning business dates. After the window closes, decide with stakeholders whether late data restates published numbers or is dropped with an alert. The key is a written policy, because silently ignoring late data makes finance and product numbers disagree.</p></div></details><details class="q-item"><summary><span class="q-num">007</span><span class="q-text">Which data quality checks do you put in a pipeline?</span>
+<span class="q-tags"><span class="tag">data quality</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Start with structural checks: expected columns, types and no nulls in key fields. Add uniqueness checks on primary keys, referential checks that fact keys exist in dimensions, and range checks on amounts and dates. Reconcile row counts and key totals against the source for each load, and monitor freshness so stale data alerts quickly. Decide which failures block publishing and which only warn, and quarantine rejected rows with reasons instead of dropping them silently.</p></div></details><details class="q-item"><summary><span class="q-num">008</span><span class="q-text">Data warehouse, data lake and lakehouse: what is the difference?</span>
+<span class="q-tags"><span class="tag">warehouse vs lake</span><span class="tag diff-beginner">beginner</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>A data warehouse stores modelled, structured tables optimised for SQL analytics, with governance and predictable performance. A data lake stores raw files of many formats cheaply in object storage, flexible but easy to turn into an ungoverned swamp. A lakehouse combines both: open table formats such as Delta Lake or Iceberg add transactions, schema enforcement and time travel on lake files. In interviews, connect each choice to query patterns, governance needs and cost, not fashion.</p></div></details><details class="q-item"><summary><span class="q-num">009</span><span class="q-text">How do you load a Type 2 slowly changing dimension?</span>
+<span class="q-tags"><span class="tag">SCD loading</span><span class="tag diff-advanced">advanced</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Compare incoming dimension rows with the current rows in the target using the natural key. For changed attributes, close the existing row by setting its end date and current flag to false, then insert a new row with a fresh surrogate key and an open end date. New customers are inserted, and unchanged rows are left alone. Facts loaded afterwards join to the version valid at event time, so the load order, dimensions before facts, matters.</p></div></details><details class="q-item"><summary><span class="q-num">010</span><span class="q-text">A nightly ETL job keeps getting slower. How do you investigate?</span>
+<span class="q-tags"><span class="tag">performance</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>First find which stage grew: extraction volume, a transform join, or the final load, using run history and row counts per step. Common causes are full scans replacing incremental filters, data skew in a join, small files multiplying in object storage, and source tables growing without indexes. Fix the biggest stage first, for example restoring the watermark filter or partitioning by date. Measure after each change, because guessing at performance without stage-level numbers usually optimises the wrong thing.</p></div></details><details class="q-item"><summary><span class="q-num">011</span><span class="q-text">The source team renamed a column and your pipeline broke at 2am. What should have prevented it?</span>
+<span class="q-tags"><span class="tag">scenario</span><span class="tag diff-advanced">advanced</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>A schema contract and checks at ingestion should have caught it: validate expected columns and types when data lands, and fail with a clear alert naming the missing column. Landing raw data first means nothing is lost while the contract is fixed, and the pipeline can reprocess from raw after the mapping is updated. Longer term, agree change notification with the source team and version the schema. Blaming the source team is not a design; defensive ingestion is.</p></div></details><details class="q-item"><summary><span class="q-num">012</span><span class="q-text">Where do tools like Airflow fit into ETL?</span>
+<span class="q-tags"><span class="tag">orchestration</span><span class="tag diff-beginner">beginner</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>An orchestrator such as Airflow schedules ETL steps, enforces dependencies, retries transient failures and records run history, while engines like Spark or warehouse SQL do the data work. It also coordinates quality checks, backfills and alerts in one place. Keeping orchestration separate from transformation logic means the same SQL or Spark job can be tested and rerun independently. Interviewers check that you do not describe Airflow as the thing that transforms the data itself.</p></div></details>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+<p class="section-label">FAQ</p><div class="faq"><h3>Is ETL dead now that ELT exists?</h3><p>No. ELT is common with cloud warehouses, but ETL still fits regulated data, strict target schemas and sources that need heavy cleaning before landing. The interview answer is choosing based on constraints, not declaring a winner.</p><h3>What is a staging table for?</h3><p>It lands raw or lightly cleaned data before transformation, so loads can be validated, restarted and audited without touching published tables. Readers never query staging directly.</p><h3>How do you test an ETL pipeline?</h3><p>Test transformations on small known inputs with expected outputs, run quality checks on every load, and reconcile counts and totals against the source. A pipeline with no reconciliation step cannot prove its numbers are right.</p></div>
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/interview-questions/">All 218 interview questions</a></li>
+<li><a href="/prep/scenarios/">Scenario-based questions</a></li>
+<li><a href="/prep/sql/">SQL practice</a> · <a href="/prep/python/">Python practice</a></li></ul></div>
+</article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

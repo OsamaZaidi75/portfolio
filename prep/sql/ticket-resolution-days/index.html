@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Support ticket resolution time in days: SQL Interview Question With Online Practice | Osama Shahid</title>
+<meta name="description" content="For closed tickets, return id, subject and resolution_days: whole days from opened_on to closed_on. Order by id. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<link rel="canonical" href="https://osamazaidi.com/prep/sql/ticket-resolution-days/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Support ticket resolution time in days: SQL Interview Question With Online Practice | Osama Shahid" />
+<meta property="og:description" content="For closed tickets, return id, subject and resolution_days: whole days from opened_on to closed_on. Order by id. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<meta property="og:url" content="https://osamazaidi.com/prep/sql/ticket-resolution-days/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Support ticket resolution time in days: SQL Interview Question With Online Practice | Osama Shahid" />
+<meta name="twitter:description" content="For closed tickets, return id, subject and resolution_days: whole days from opened_on to closed_on. Order by id. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Support ticket resolution time in days: SQL Interview Question With Online Practice | Osama Shahid",
+   "description": "For closed tickets, return id, subject and resolution_days: whole days from opened_on to closed_on. Order by id. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes.",
+   "url": "https://osamazaidi.com/prep/sql/ticket-resolution-days/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SQL practice",
+     "item": "https://osamazaidi.com/prep/sql/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Support ticket resolution time in days",
+     "item": "https://osamazaidi.com/prep/sql/ticket-resolution-days/"
+    }
+   ]
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Support ticket resolution time in days",
+   "learningResourceType": "Practice problem",
+   "educationalLevel": "easy",
+   "teaches": "Date functions",
+   "isAccessibleForFree": true
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/sql/">SQL practice</a> <span class="sep">/</span> <a href="/prep/sql/ticket-resolution-days/">Support ticket resolution time in days</a></p>
+<p class="kicker">Prep · SQL practice · Date functions · easy</p>
+<h1>Support ticket resolution time in days: SQL interview question</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · SQLite-compatible, runs on the prep server</p>
+<article class="article">
+<p class="lede">For closed tickets, return id, subject and resolution_days: whole days from opened_on to closed_on. Order by id.</p>
+<p class="sql-keys"><span data-solve-count="sql:sqlc-034"></span></p>
+<div class="schema-table"><p class="st-name">Table: tickets (id, subject, opened_on, closed_on)</p><div class="result-scroll"><table><thead><tr><th>id</th><th>subject</th><th>opened_on</th><th>closed_on</th></tr></thead><tbody><tr><td>1</td><td>Login fails</td><td>2026-01-01</td><td>2026-01-04</td></tr><tr><td>2</td><td>Invoice copy</td><td>2026-01-05</td><td>2026-01-05</td></tr><tr><td>3</td><td>Slow dashboard</td><td>2026-01-10</td><td>2026-01-17</td></tr><tr><td>4</td><td>Password reset</td><td>2026-01-12</td><td><em>NULL</em></td></tr><tr><td>5</td><td>Export error</td><td>2026-01-20</td><td>2026-02-02</td></tr></tbody></table></div></div>
+<p class="section-label">Expected output</p>
+<div class="result-scroll"><table><thead><tr><th>id</th><th>subject</th><th>resolution_days</th></tr></thead><tbody><tr><td>1</td><td>Login fails</td><td>3</td></tr><tr><td>2</td><td>Invoice copy</td><td>0</td></tr><tr><td>3</td><td>Slow dashboard</td><td>7</td></tr><tr><td>5</td><td>Export error</td><td>13</td></tr></tbody></table></div>
+<p class="section-label">Your query</p>
+<div class="editor-wrap"><div class="line-numbers" id="prob-editor-lines">1</div>
+<textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
+<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<div class="sql-result" id="prob-result" aria-live="polite"></div>
+<details><summary>Hint</summary><div class="detail-body"><p>julianday() turns a date into a number you can subtract.</p></div></details>
+<details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>SELECT id, subject, CAST(julianday(closed_on)-julianday(opened_on) AS INTEGER) AS resolution_days FROM tickets WHERE closed_on IS NOT NULL ORDER BY id;</code></pre><p>julianday difference gives elapsed days; CAST drops any fractional part. Postgres uses closed_on-opened_on, MySQL uses DATEDIFF. Filtering closed_on IS NOT NULL excludes still-open tickets instead of returning NULL rows.</p></div></details>
+
+<p class="report-row">Something wrong here? <button type="button" data-report>Report a mistake</button> · <a href="/prep/mentorship/">Get mentorship</a></p>
+<nav class="prob-nav"><a href="/prep/sql/email-domain-counts/">← Count signups by email domain</a>
+<a href="/prep/sql/order-size-buckets/">Bucket orders by size with CASE →</a></nav>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+</article>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-034", "slug": "ticket-resolution-days", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE tickets (id INTEGER, subject TEXT, opened_on TEXT, closed_on TEXT);\nINSERT INTO tickets VALUES (1,'Login fails','2026-01-01','2026-01-04'),(2,'Invoice copy','2026-01-05','2026-01-05'),(3,'Slow dashboard','2026-01-10','2026-01-17'),(4,'Password reset','2026-01-12',NULL),(5,'Export error','2026-01-20','2026-02-02');", "extra": "", "solution": "SELECT id, subject, CAST(julianday(closed_on)-julianday(opened_on) AS INTEGER) AS resolution_days FROM tickets WHERE closed_on IS NOT NULL ORDER BY id;"}</script>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

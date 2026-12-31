@@ -43,8 +43,8 @@
 ## Data engineer prep
 
 - [Prep hub](https://osamazaidi.com/prep/): free data-engineer preparation — interview questions, runnable SQL practice, learn tracks and a 90-day beginner roadmap; new material daily
-- [Data engineer interview questions](https://osamazaidi.com/prep/interview-questions/): 218 most-asked questions across SQL, Python, PySpark, Databricks, AWS, data modelling and pipeline design; 58 with full worked answers, rest with hints
-- [SQL interview practice](https://osamazaidi.com/prep/sql/): 32 runnable SQL coding questions with in-browser editor, run/check validation, hints and solutions
+- [Data engineer interview questions](https://osamazaidi.com/prep/interview-questions/): 218 most-asked questions across SQL, Python, PySpark, Databricks, AWS, data modelling and pipeline design; 100 with full worked answers, rest with hints
+- [SQL interview practice](https://osamazaidi.com/prep/sql/): 69 runnable SQL coding questions with in-browser editor, run/check validation, hints and solutions
 - [Python for data engineers](https://osamazaidi.com/prep/python/): learn path and interview questions
 - [PySpark interview prep](https://osamazaidi.com/prep/pyspark/): Spark performance, shuffles, skew, joins and interview questions
 - [Databricks interview prep](https://osamazaidi.com/prep/databricks/): Delta Lake, Unity Catalog, Auto Loader, medallion architecture and interview questions
@@ -52,6 +52,16 @@
 - [90-day data engineer roadmap](https://osamazaidi.com/prep/roadmap/): week-by-week beginner plan, SQL to cloud, with projects
 
 - [SQL window functions interview questions](https://osamazaidi.com/blog/sql-window-functions-interview-questions/): ROW_NUMBER, RANK vs DENSE_RANK, LAG/LEAD, running totals and top-N per group with worked examples
+
+- [Company-wise interview questions](https://osamazaidi.com/prep/companies/): 142 candidate-reported data engineer questions across 13 companies (Accenture, TCS, Amazon, Microsoft…) with source references
+
+- [Scenario-based interview questions](https://osamazaidi.com/prep/scenarios/): 30 scenarios (15 reported with references) with answer frameworks
+
+- [Mentorship](https://osamazaidi.com/prep/mentorship/): mock interviews, resume/project review and personalised prep plan; contact osamazaidi75@gmail.com
+
+- [Cheatsheets](https://osamazaidi.com/prep/cheatsheets/): printable SQL, Python, PySpark, Databricks, AWS one-pagers
+
+- [Kafka interview questions](https://osamazaidi.com/prep/kafka/) · [Airflow](https://osamazaidi.com/prep/airflow/) · [Data modeling](https://osamazaidi.com/prep/data-modeling/) · [ETL](https://osamazaidi.com/prep/etl/) · [AWS Glue](https://osamazaidi.com/prep/aws-glue/)
 
 ## Profiles
 

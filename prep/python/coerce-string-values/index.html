@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Coerce string values to typed values: Python Interview Problem With Online Practice | Osama Shahid</title>
+<meta name="description" content="Write `def solve(records):` where records is a list of dicts whose values are mostly strings, as they arrive from a CSV or JSON feed. Return a new lis Practise in a free browser Python editor with tests, hint and worked solution." />
+<link rel="canonical" href="https://osamazaidi.com/prep/python/coerce-string-values/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Coerce string values to typed values: Python Interview Problem With Online Practice | Osama Shahid" />
+<meta property="og:description" content="Write `def solve(records):` where records is a list of dicts whose values are mostly strings, as they arrive from a CSV or JSON feed. Return a new lis Practise in a free browser Python editor with tests, hint and worked solution." />
+<meta property="og:url" content="https://osamazaidi.com/prep/python/coerce-string-values/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Coerce string values to typed values: Python Interview Problem With Online Practice | Osama Shahid" />
+<meta name="twitter:description" content="Write `def solve(records):` where records is a list of dicts whose values are mostly strings, as they arrive from a CSV or JSON feed. Return a new lis Practise in a free browser Python editor with tests, hint and worked solution." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Coerce string values to typed values: Python Interview Problem With Online Practice | Osama Shahid",
+   "description": "Write `def solve(records):` where records is a list of dicts whose values are mostly strings, as they arrive from a CSV or JSON feed. Return a new lis Practise in a free browser Python editor with tests, hint and worked solution.",
+   "url": "https://osamazaidi.com/prep/python/coerce-string-values/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Python practice",
+     "item": "https://osamazaidi.com/prep/python/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Coerce string values to typed values",
+     "item": "https://osamazaidi.com/prep/python/coerce-string-values/"
+    }
+   ]
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Coerce string values to typed values",
+   "learningResourceType": "Practice problem",
+   "educationalLevel": "medium",
+   "teaches": "type coercion",
+   "isAccessibleForFree": true
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/python/">Python practice</a> <span class="sep">/</span> <a href="/prep/python/coerce-string-values/">Coerce string values to typed values</a></p>
+<p class="kicker">Prep · Python practice · type coercion · medium</p>
+<h1>Coerce string values to typed values: Python interview problem</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · Python runs in your browser (Pyodide)</p>
+<article class="article">
+<p class="lede">Write `def solve(records):` where records is a list of dicts whose values are mostly strings, as they arrive from a CSV or JSON feed. Return a new list of dicts with each string value converted: strip whitespace first; &quot;&quot; or &quot;null&quot; (any case) becomes None; &quot;true&quot;/&quot;false&quot; (any case) becomes a boolean; an integer pattern (optional minus, then digits) becomes an int; a decimal pattern (optional minus, digits, a dot, digits) becomes a float; anything else stays the stripped string. Non-string values are kept unchanged, and keys are unchanged.</p>
+<p class="sql-keys"><span data-solve-count="python:pyc-019"></span></p>
+<p class="section-label">Example</p><pre><code>solve([{&quot;id&quot;: &quot;101&quot;, &quot;price&quot;: &quot;2.5&quot;, &quot;active&quot;: &quot;true&quot;, &quot;note&quot;: &quot;null&quot;, &quot;name&quot;: &quot; Asha &quot;}])
+# returns [{&quot;id&quot;: 101, &quot;price&quot;: 2.5, &quot;active&quot;: true, &quot;note&quot;: null, &quot;name&quot;: &quot;Asha&quot;}]</code></pre>
+<p class="section-label">Your code</p>
+<div class="editor-wrap"><div class="line-numbers" id="prob-editor-lines">1</div>
+<textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="Python editor">def solve(records):
+    # your code here
+    pass
+</textarea></div>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run tests</button>
+<span class="sql-keys" id="py-status">First run loads Python in your browser · Ctrl/Cmd + Enter</span></div>
+<div class="sql-result" id="prob-result" aria-live="polite"></div>
+<details><summary>Hint</summary><div class="detail-body"><p>Decide the target type with explicit patterns before converting; try/except around int() and float() would also accept things like &quot;1e3&quot; and &quot;1_000&quot; that this spec leaves as strings.</p></div></details>
+<details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>import re
+
+def coerce(value):
+    if not isinstance(value, str):
+        return value
+    text = value.strip()
+    lowered = text.lower()
+    if text == &quot;&quot; or lowered == &quot;null&quot;:
+        return None
+    if lowered == &quot;true&quot;:
+        return True
+    if lowered == &quot;false&quot;:
+        return False
+    if re.fullmatch(r&quot;-?\d+&quot;, text):
+        return int(text)
+    if re.fullmatch(r&quot;-?\d+\.\d+&quot;, text):
+        return float(text)
+    return text
+
+def solve(records):
+    return [{key: coerce(value) for key, value in record.items()}
+            for record in records]
+</code></pre><p>Feeds often deliver every field as text. A strict, pattern-first coercion keeps surprises out: only the documented shapes change type.</p></div></details>
+<p class="report-row">Something wrong here? <button type="button" data-report>Report a mistake</button> · <a href="/prep/mentorship/">Get mentorship</a></p>
+<nav class="prob-nav"><a href="/prep/python/parse-nested-config/">← Parse a nested config file</a>
+<a href="/prep/python/retry-with-exponential-backoff/">Retry with exponential backoff →</a></nav>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+</article>
+<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-019", "slug": "coerce-string-values", "function_name": "solve", "tests": [{"args": [[{"id": "101", "price": "2.5", "active": "true", "note": "null", "name": " Asha "}]], "expected": [{"id": 101, "price": 2.5, "active": true, "note": null, "name": "Asha"}], "hidden": false}, {"args": [[]], "expected": [], "hidden": false}, {"args": [[{"a": 5, "b": true, "c": null, "d": 2.5}]], "expected": [{"a": 5, "b": true, "c": null, "d": 2.5}], "hidden": false}, {"args": [[{"a": "007", "b": "-12", "c": "", "d": "FALSE", "e": "1e3"}]], "expected": [{"a": 7, "b": -12, "c": null, "d": false, "e": "1e3"}], "hidden": false}, {"args": [[{"x": "-0.5", "y": "hello world", "z": "12a"}]], "expected": [{"x": -0.5, "y": "hello world", "z": "12a"}], "hidden": true}]}</script>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Bucket events by date: Python Interview Problem With Online Practice | Osama Shahid</title>
+<meta name="description" content="Write `def solve(timestamps):` where timestamps is a list of ISO timestamp strings like &quot;2026-01-01T10:30:00&quot; (date, the letter T, then time). Return  Practise in a free browser Python editor with tests, hint and worked solution." />
+<link rel="canonical" href="https://osamazaidi.com/prep/python/bucket-events-by-date/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Bucket events by date: Python Interview Problem With Online Practice | Osama Shahid" />
+<meta property="og:description" content="Write `def solve(timestamps):` where timestamps is a list of ISO timestamp strings like &quot;2026-01-01T10:30:00&quot; (date, the letter T, then time). Return  Practise in a free browser Python editor with tests, hint and worked solution." />
+<meta property="og:url" content="https://osamazaidi.com/prep/python/bucket-events-by-date/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Bucket events by date: Python Interview Problem With Online Practice | Osama Shahid" />
+<meta name="twitter:description" content="Write `def solve(timestamps):` where timestamps is a list of ISO timestamp strings like &quot;2026-01-01T10:30:00&quot; (date, the letter T, then time). Return  Practise in a free browser Python editor with tests, hint and worked solution." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Bucket events by date: Python Interview Problem With Online Practice | Osama Shahid",
+   "description": "Write `def solve(timestamps):` where timestamps is a list of ISO timestamp strings like \"2026-01-01T10:30:00\" (date, the letter T, then time). Return  Practise in a free browser Python editor with tests, hint and worked solution.",
+   "url": "https://osamazaidi.com/prep/python/bucket-events-by-date/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Python practice",
+     "item": "https://osamazaidi.com/prep/python/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Bucket events by date",
+     "item": "https://osamazaidi.com/prep/python/bucket-events-by-date/"
+    }
+   ]
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Bucket events by date",
+   "learningResourceType": "Practice problem",
+   "educationalLevel": "medium",
+   "teaches": "date bucketing",
+   "isAccessibleForFree": true
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/python/">Python practice</a> <span class="sep">/</span> <a href="/prep/python/bucket-events-by-date/">Bucket events by date</a></p>
+<p class="kicker">Prep · Python practice · date bucketing · medium</p>
+<h1>Bucket events by date: Python interview problem</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · Python runs in your browser (Pyodide)</p>
+<article class="article">
+<p class="lede">Write `def solve(timestamps):` where timestamps is a list of ISO timestamp strings like &quot;2026-01-01T10:30:00&quot; (date, the letter T, then time). Return a dict mapping each calendar date &quot;YYYY-MM-DD&quot; to how many timestamps fall on that date. Input may be unsorted. An empty list returns an empty dict.</p>
+<p class="sql-keys"><span data-solve-count="python:pyc-012"></span></p>
+<p class="section-label">Example</p><pre><code>solve([&quot;2026-01-01T10:30:00&quot;, &quot;2026-01-01T23:59:59&quot;, &quot;2026-01-02T00:00:01&quot;])
+# returns {&quot;2026-01-01&quot;: 2, &quot;2026-01-02&quot;: 1}</code></pre>
+<p class="section-label">Your code</p>
+<div class="editor-wrap"><div class="line-numbers" id="prob-editor-lines">1</div>
+<textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="Python editor">def solve(timestamps):
+    # your code here
+    pass
+</textarea></div>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run tests</button>
+<span class="sql-keys" id="py-status">First run loads Python in your browser · Ctrl/Cmd + Enter</span></div>
+<div class="sql-result" id="prob-result" aria-live="polite"></div>
+<details><summary>Hint</summary><div class="detail-body"><p>For ISO strings the date is everything before the T; no date parsing is needed just to bucket by day.</p></div></details>
+<details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>def solve(timestamps):
+    counts = {}
+    for stamp in timestamps:
+        day = stamp.split(&quot;T&quot;)[0]
+        counts[day] = counts.get(day, 0) + 1
+    return counts
+</code></pre><p>ISO-8601 strings sort and slice lexicographically, so the date prefix is a reliable bucket key. Reach for datetime parsing only when you need arithmetic, timezones or validation.</p></div></details>
+<p class="report-row">Something wrong here? <button type="button" data-report>Report a mistake</button> · <a href="/prep/mentorship/">Get mentorship</a></p>
+<nav class="prob-nav"><a href="/prep/python/chunk-records-into-batches/">← Chunk records into batches</a>
+<a href="/prep/python/latest-record-per-key/">Latest record per key →</a></nav>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+</article>
+<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-012", "slug": "bucket-events-by-date", "function_name": "solve", "tests": [{"args": [["2026-01-01T10:30:00", "2026-01-01T23:59:59", "2026-01-02T00:00:01"]], "expected": {"2026-01-01": 2, "2026-01-02": 1}, "hidden": false}, {"args": [[]], "expected": {}, "hidden": false}, {"args": [["2026-06-15T08:00:00"]], "expected": {"2026-06-15": 1}, "hidden": false}, {"args": [["2026-01-31T23:00:00", "2026-02-01T01:00:00", "2026-02-01T02:00:00"]], "expected": {"2026-01-31": 1, "2026-02-01": 2}, "hidden": false}, {"args": [["2026-03-02T00:00:00", "2026-03-01T00:00:00", "2026-03-02T12:00:00"]], "expected": {"2026-03-02": 2, "2026-03-01": 1}, "hidden": true}]}</script>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

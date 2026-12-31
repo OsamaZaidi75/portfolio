@@ -1,7 +1,7 @@
 {
  "meta": {
   "total": 218,
-  "answered": 58,
+  "answered": 100,
   "updated": "2026-12-31"
  },
  "questions": [
@@ -68,8 +68,8 @@
    "type": "theory",
    "question": "What is the difference between WHERE and HAVING?",
    "hint": "WHERE filters rows before grouping and cannot use aggregate results. HAVING filters groups after GROUP BY, so it can test SUM or COUNT.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "WHERE filters individual rows before grouping, while HAVING filters groups after GROUP BY and aggregation. That order matters: WHERE cannot test SUM(amount) because the sum does not exist yet, but HAVING can. Use WHERE for row conditions so unwanted rows are removed early, and reserve HAVING for group conditions. For example, WHERE status = 'paid' GROUP BY customer_id HAVING SUM(amount) > 10000 finds customers whose paid orders total over 10,000. A common trap is moving a simple row filter into HAVING; it may still return the right answer, but the database groups rows it could have discarded first.",
+   "status": "answered"
   },
   {
    "id": "sql-007",
@@ -167,8 +167,8 @@
    "type": "theory",
    "question": "How do you find customers with no orders, and which approach is safest?",
    "hint": "LEFT JOIN orders and filter where the order key IS NULL, or use NOT EXISTS. NOT EXISTS is safest because it is unaffected by NULLs and reads as the business question.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Use NOT EXISTS as the default: select customers where NOT EXISTS (select 1 from orders where orders.customer_id = customers.id). It states the business question directly and stops at the first matching order. A LEFT JOIN to orders with WHERE orders.id IS NULL also works and is fine when you need columns from the joined side. Avoid NOT IN with a subquery unless you can guarantee the subquery never returns NULL: one NULL customer_id makes every comparison unknown and the query silently returns no customers. That NULL trap is the main reason NOT EXISTS is the safest interview answer.",
+   "status": "answered"
   },
   {
    "id": "sql-016",
@@ -178,8 +178,8 @@
    "type": "theory",
    "question": "Why can a join multiply your totals, and how do you prevent it?",
    "hint": "If the joined table has many rows per key, measures from the other side repeat on every joined row. Aggregate to the join grain first, or join on a unique key, then check totals.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A join multiplies totals when one side has many rows per join key, because measures from the other side repeat on every matched row. Joining orders to order_items and then summing orders.total_amount counts each order once per item, inflating revenue. Prevent it by deciding the grain first: aggregate each table to the join key before joining, or join only on a key that is unique on the side carrying the measure. For example, pre-aggregate items to one row per order, then join to orders. Always reconcile row counts and totals before and after a join; a sudden jump usually means fan-out, not growth.",
+   "status": "answered"
   },
   {
    "id": "sql-017",
@@ -189,8 +189,8 @@
    "type": "theory",
    "question": "How is PARTITION BY different from GROUP BY?",
    "hint": "GROUP BY collapses rows into one row per group. PARTITION BY keeps every row and adds a calculation computed over its group, such as each row's share of the group total.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "GROUP BY collapses each group into a single output row, while PARTITION BY keeps every row and adds a value calculated over its group. With GROUP BY customer_id you get one row per customer with their total spend. With SUM(amount) OVER (PARTITION BY customer_id) every order row survives, carrying that customer's total alongside it, so you can compute each order's share of the total in the same query. The trap is reaching for GROUP BY when you still need row-level detail, then joining the aggregate back. A window function does that in one pass and keeps the original grain intact.",
+   "status": "answered"
   },
   {
    "id": "sql-018",
@@ -211,8 +211,8 @@
    "type": "theory",
    "question": "How do you report daily totals including days with no sales?",
    "hint": "Generate a date spine for the range, then left join the aggregated sales onto it and COALESCE missing totals to zero. Without the spine, empty days simply vanish from the report.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Generate a date spine for the reporting range, aggregate sales by day, then LEFT JOIN the totals onto the spine and COALESCE missing values to zero. The spine can come from a calendar table or a series generator such as generate_series, depending on the database. Without it, days with no sales simply have no row, so charts show gaps and averages divide by the wrong number of days. For example, a store closed on Sundays should report zero, not disappear, if the business expects a continuous daily series. Filter the sales aggregation to the same date range so the join stays small and predictable.",
+   "status": "answered"
   },
   {
    "id": "sql-020",
@@ -310,8 +310,8 @@
    "type": "theory",
    "question": "What is the difference between ROWS and RANGE in a window frame?",
    "hint": "ROWS counts physical rows around the current row. RANGE includes all rows whose ordering value falls within a value range, so peers with equal values are included together.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "ROWS defines a window frame by physical row position, while RANGE defines it by the ordering value. ROWS BETWEEN 2 PRECEDING AND CURRENT ROW always covers exactly three rows. RANGE BETWEEN INTERVAL '7' DAY PRECEDING AND CURRENT ROW covers every row whose date falls in that value range, however many that is. RANGE also treats peers together: rows with the same ORDER BY value are included or excluded as a group, which matters for running totals when timestamps tie. The trap is using the default frame, which is RANGE UNBOUNDED PRECEDING to CURRENT ROW, and getting a running total that jumps by all tied rows at once instead of row by row.",
+   "status": "answered"
   },
   {
    "id": "sql-029",
@@ -365,8 +365,8 @@
    "type": "theory",
    "question": "How do you read an EXPLAIN plan to find why a query is slow?",
    "hint": "Look for the most expensive node, large row estimates that differ from actuals, sequential scans on big tables, and sorts or hashes spilling to disk. Fix the biggest cost first, not every warning.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Start with the most expensive node in the plan, not the first warning. Compare estimated rows with actual rows where EXPLAIN ANALYZE is available, because bad estimates usually mean stale statistics and lead the optimiser to choose poor joins. Look for sequential scans on large tables with selective filters, joins producing far more rows than expected, and sorts or hash aggregates spilling to disk. Then fix the biggest cost first: add or adjust an index, rewrite a non-sargable predicate, pre-aggregate before a join, or refresh statistics. Re-run the plan after each change and confirm the expensive node actually improved, rather than assuming the fix worked.",
+   "status": "answered"
   },
   {
    "id": "sql-034",
@@ -497,8 +497,8 @@
    "type": "theory",
    "question": "When do you choose a list, tuple, set or dict?",
    "hint": "Lists are ordered and mutable, tuples are ordered and immutable, sets give fast membership tests with unique items, and dicts map keys to values. Pick by access pattern, not habit.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Choose by access pattern. A list is ordered and mutable, so use it for sequences you append to, sort, or index by position. A tuple is ordered and immutable, which suits fixed records and values that must not change, and it can be a dictionary key. A set holds unique items with fast membership tests, ideal for deduplication or checking whether an id has been seen. A dict maps keys to values for lookups by name or id, such as counts per customer. The trap is using a list for membership checks inside a loop over large data; that is quadratic, while a set lookup stays effectively constant time.",
+   "status": "answered"
   },
   {
    "id": "python-008",
@@ -508,8 +508,8 @@
    "type": "theory",
    "question": "What is the difference between a shallow copy and a deep copy?",
    "hint": "A shallow copy duplicates the outer container but shares nested objects, so mutating a nested list affects both. A deep copy duplicates nested objects too, at higher cost.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A shallow copy duplicates the outer container but shares the objects inside it, while a deep copy duplicates nested objects too. With rows = [{'tags': ['a']}], copy.copy(rows) creates a new list, but appending to rows[0]['tags'] also changes the copy, because both point at the same inner list. copy.deepcopy(rows) breaks that sharing at the cost of more time and memory. Shallow copies are usually enough for flat lists of numbers or strings, which are immutable. Reach for deepcopy when you will mutate nested structures and must not affect the original, and watch for the classic bug where a copied config dict silently edits the shared defaults.",
+   "status": "answered"
   },
   {
    "id": "python-009",
@@ -541,8 +541,8 @@
    "type": "theory",
    "question": "How should you handle exceptions in a data pipeline script?",
    "hint": "Catch specific exceptions, log enough context to debug, and fail loudly for problems that would corrupt output. Never swallow exceptions with a bare except and continue silently.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Catch specific exceptions, log enough context to debug, and fail loudly when continuing would corrupt output. A missing input file, a schema mismatch, or a failed write should stop the job with a clear error and a non-zero exit, not produce a partial load that looks successful. Retry only transient failures such as network timeouts, with backoff and a limit. Never use a bare except that swallows everything and continues; it hides bugs and makes bad data indistinguishable from good runs. For row-level problems, quarantine the bad records with a reason and continue if the business allows it, but report the count so silent data loss cannot accumulate.",
+   "status": "answered"
   },
   {
    "id": "python-012",
@@ -651,8 +651,8 @@
    "type": "theory",
    "question": "What pitfalls appear when parsing CSV and JSON from external sources?",
    "hint": "CSV brings quoting, embedded commas, encoding and type guessing problems; JSON brings nested structures, numbers as strings and missing keys. Validate the schema instead of trusting the file.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "External files rarely match their documentation. CSV brings quoted fields with embedded commas and newlines, inconsistent encodings, leading zeros stripped from codes, empty strings where you expect NULL, and dates in mixed formats. JSON brings nested objects, numbers encoded as strings, missing keys, and fields that change type between records. So read with an explicit schema or dtype mapping instead of trusting inference, open files with a stated encoding, and validate required fields, types, and ranges before loading. For example, a product code like 00123 read as an integer becomes 123 and will never join to the reference table. Quarantine records that fail validation with the reason attached.",
+   "status": "answered"
   },
   {
    "id": "python-022",
@@ -662,8 +662,8 @@
    "type": "theory",
    "question": "How do you call an external API reliably from a pipeline?",
    "hint": "Set explicit timeouts, retry only transient failures with backoff, handle rate limits, and paginate correctly. Never retry forever or hammer an API that is asking you to slow down.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Set an explicit timeout on every request, retry only transient failures with exponential backoff and jitter, and respect rate limits, including any Retry-After header. Paginate deliberately: follow cursors or page tokens until the API says there is no next page, rather than assuming one response holds everything. Make writes idempotent where the API supports idempotency keys, so a retry after a timeout does not create duplicates. Log status codes and request ids, but never log credentials. The trap is retrying everything forever, including 400 errors that will never succeed, or hammering an API that returned 429 and getting the account throttled or blocked during a production load.",
+   "status": "answered"
   },
   {
    "id": "python-023",
@@ -695,8 +695,8 @@
    "type": "theory",
    "question": "How do you read a large CSV with pandas without running out of memory?",
    "hint": "Use chunksize to process the file in pieces, specify dtypes and only the columns you need, and consider a columnar format. Aggregating per chunk keeps memory bounded.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Read the file in chunks and keep only what you need: pd.read_csv with chunksize, usecols for the required columns, and explicit dtypes so pandas does not guess expensive object columns. Aggregate or filter each chunk and combine the small results, which keeps memory bounded by chunk size rather than file size. Downcast numeric types where safe, and use categorical dtype for low-cardinality strings. If the file is read repeatedly, convert it once to Parquet, which is columnar, compressed, and preserves types. The trap is loading everything, then filtering; by then memory is already exhausted. Chunking only helps if each chunk is reduced before the next one arrives.",
+   "status": "answered"
   },
   {
    "id": "python-026",
@@ -794,8 +794,8 @@
    "type": "theory",
    "question": "How do you validate records in Python before loading them?",
    "hint": "Check required fields, types, ranges and allowed values, and route bad records to a quarantine output with a reason. Failing the whole load for one bad row is rarely the right default.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Validate against an explicit contract before loading: required fields present, correct types, values within allowed ranges or enumerations, dates parseable, and keys unique where they must be. Route failures to a quarantine output with the record and a specific reason, and load the valid records, unless the failure rate crosses a threshold that suggests the source itself is broken. Report counts by failure reason so a sudden spike is visible. For example, reject orders with negative quantities or unknown status codes, but do not fail a million-row load for three bad rows. Failing everything for one bad record is rarely right; silently loading it is worse.",
+   "status": "answered"
   },
   {
    "id": "pyspark-001",
@@ -893,8 +893,8 @@
    "type": "theory",
    "question": "What are predicate pushdown and column pruning, and why do they matter with Parquet?",
    "hint": "They push filters and column selection into the file scan, so Spark reads only matching row groups and needed columns. With columnar formats this can cut I/O dramatically.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Predicate pushdown moves filters into the file scan, and column pruning reads only the columns the query actually uses. With Parquet this matters because data is stored column by column with statistics per row group: Spark can skip whole row groups whose min-max ranges cannot match the filter, and never read unused columns at all. A query filtering on one date and selecting three columns from a wide table may read a small fraction of the bytes. Pushdown weakens when filters wrap columns in functions or casts the scan cannot evaluate, or when data is CSV, which has no column statistics. Partition pruning on directory columns is the coarser version of the same idea.",
+   "status": "answered"
   },
   {
    "id": "pyspark-010",
@@ -904,8 +904,8 @@
    "type": "theory",
    "question": "Why is schema inference risky for production Spark jobs?",
    "hint": "Inference scans data to guess types, which is slow and can guess differently between runs, breaking downstream jobs. Define an explicit schema so bad data fails visibly and types stay stable.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Schema inference scans data to guess column types, which costs an extra pass and can guess differently between runs as the data changes. A column inferred as integer today becomes string tomorrow when a stray value appears, breaking downstream jobs or silently changing results. Inference on JSON and CSV is especially fragile with missing fields and numbers stored as strings. Define an explicit StructType schema in production so types stay stable, bad records fail or land in a corrupt-record column visibly, and the job does not pay to scan the input twice. Inference is fine for quick exploration in a notebook; it is not a contract.",
+   "status": "answered"
   },
   {
    "id": "pyspark-011",
@@ -915,8 +915,8 @@
    "type": "theory",
    "question": "Why prefer built-in functions over Python UDFs in Spark?",
    "hint": "Built-ins run in the JVM, benefit from Catalyst optimisation and avoid serialising rows to Python. Python UDFs block many optimisations and are usually far slower; pandas UDFs are a middle ground.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Built-in functions run in the JVM, are understood by the Catalyst optimiser, and benefit from predicate pushdown, code generation, and vectorised execution. A Python UDF forces Spark to serialise rows out of the JVM into Python and back, blocks many optimisations because Catalyst cannot see inside it, and often becomes the slowest stage in the job. Check pyspark.sql.functions first; most string, date, and conditional logic already exists there. If custom logic is unavoidable, a pandas UDF processes batches with Arrow and is usually much faster than a row-at-a-time Python UDF. The trap is writing a UDF for something like date parsing that a built-in already handles.",
+   "status": "answered"
   },
   {
    "id": "pyspark-012",
@@ -926,8 +926,8 @@
    "type": "theory",
    "question": "How do sort-merge, shuffle-hash and broadcast joins differ?",
    "hint": "Broadcast copies the small side to all executors with no shuffle of the large side. Sort-merge shuffles and sorts both sides, handling large-large joins. Shuffle-hash builds a hash table from one shuffled side.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A broadcast hash join copies the small side to every executor, so the large side is never shuffled; it is fastest when one side genuinely fits in executor memory. Sort-merge join shuffles both sides by the join key, sorts each partition, and merges, which handles large-to-large joins reliably and spills gracefully. Shuffle-hash join also shuffles both sides but builds a hash table from one side, which can be faster when that side is much smaller yet too big to broadcast. Spark chooses using size estimates and the broadcast threshold, and adaptive query execution can switch strategies at runtime. The trap is broadcasting a side that only looked small before a filter was removed.",
+   "status": "answered"
   },
   {
    "id": "pyspark-013",
@@ -937,8 +937,8 @@
    "type": "theory",
    "question": "Why do Spark executors run out of memory, and how do you respond?",
    "hint": "Common causes are skewed partitions, huge shuffles, caching too much, and collecting to the driver. Diagnose from the UI first, then fix skew or partition sizes rather than only adding memory.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Executors usually run out of memory because of skewed partitions, oversized shuffles, caching more than fits, or operations that pull too much into one place, such as collect to the driver or a huge broadcast. Diagnose from the Spark UI first: compare task durations and shuffle sizes across partitions to spot skew, and check whether one stage dominates. Then fix the cause: salt or split hot keys, increase shuffle partitions so each task holds less, reduce cached data, or filter earlier. Adding memory alone often just delays the failure as data grows. A single partition holding half the data will OOM on any reasonable executor size.",
+   "status": "answered"
   },
   {
    "id": "pyspark-014",
@@ -970,8 +970,8 @@
    "type": "theory",
    "question": "What is the small files problem and how do you fix it?",
    "hint": "Thousands of tiny files create scheduling and listing overhead and slow scans. Compact them with a rewrite, coalesce before writing, or use a table format feature that merges small files.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "The small files problem is thousands of tiny files, often from streaming micro-batches or over-partitioned writes, where scheduling, listing, and opening files costs more than reading the data. Scans slow down, the driver spends time planning, and object-store request costs rise. Fix it by compacting: rewrite the data into fewer, larger files with coalesce or repartition before writing, reduce partition granularity, or use table-format maintenance such as Delta OPTIMIZE to merge small files. Aim for files in the tens to hundreds of megabytes rather than kilobytes. The trap is coalesce(1) on a large dataset, which fixes file count by funnelling everything through one task and creating a new bottleneck.",
+   "status": "answered"
   },
   {
    "id": "pyspark-017",
@@ -1080,8 +1080,8 @@
    "type": "theory",
    "question": "How do you deduplicate in Spark keeping the latest row per key?",
    "hint": "Use a window partitioned by key ordered by timestamp descending and keep row number 1. dropDuplicates keeps an arbitrary row, so it is wrong when which copy survives matters.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Partition a window by the key, order by the timestamp descending with a deterministic tie-breaker, keep row_number equal to 1, then drop the helper column. That guarantees the latest record per key survives. dropDuplicates on the key is simpler but keeps an arbitrary row, which is wrong when the copies differ and the newest must win. Watch for ties in the timestamp: add a sequence number or ingestion time as a secondary sort so reruns pick the same winner. For very large data the window shuffle is the cost of correctness; if the source is already deduplicated upstream, say so rather than paying for it again.",
+   "status": "answered"
   },
   {
    "id": "pyspark-027",
@@ -1322,8 +1322,8 @@
    "type": "theory",
    "question": "How does Delta time travel work and what limits it?",
    "hint": "You query an older table version or timestamp, and Delta reads the file set from that log version. VACUUM retention limits how far back you can go, because old files get deleted.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Delta time travel queries an older table version or timestamp, such as SELECT FROM table VERSION AS OF 42 or TIMESTAMP AS OF a given moment, and Delta reconstructs the file set recorded in the transaction log at that point. It is useful for auditing, reproducing a report, and recovering from a bad write, including RESTORE TABLE to roll back. The limit is retention: VACUUM deletes data files no longer referenced beyond the retention period, seven days by default, and log retention bounds how far back versions can be resolved. Time travel is a recovery tool, not a backup strategy or an archive.",
+   "status": "answered"
   },
   {
    "id": "databricks-013",
@@ -1333,8 +1333,8 @@
    "type": "theory",
    "question": "How is a Delta table different from a folder of Parquet files?",
    "hint": "Delta adds a transaction log giving ACID commits, schema enforcement, time travel and efficient updates and deletes. Plain Parquet has none of those, so concurrent writes and upserts are unsafe.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A Delta table is Parquet data files plus a transaction log in _delta_log that records every commit. That log gives ACID transactions, so concurrent readers see a consistent snapshot and writers do not corrupt each other, plus schema enforcement, time travel, and efficient UPDATE, DELETE, and MERGE operations. A plain folder of Parquet files has none of that: a half-finished write is visible to readers, upserts mean rewriting files by hand, and there is no record of what changed. On Databricks, Delta is the default table format in Unity Catalog, so the practical answer is to use Delta unless an external consumer strictly requires raw Parquet.",
+   "status": "answered"
   },
   {
    "id": "databricks-014",
@@ -1355,8 +1355,8 @@
    "type": "theory",
    "question": "What are Lakeflow declarative pipelines and expectations?",
    "hint": "You declare datasets and transformations and the platform manages orchestration, retries and incremental processing. Expectations are data quality rules that can warn, drop or fail on bad records.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Lakeflow declarative pipelines, formerly Delta Live Tables, let you declare datasets and the transformations between them, and the platform builds the dependency graph, manages orchestration and retries, and processes data incrementally where the dataset type supports it. Expectations are data quality rules declared alongside a dataset, such as a valid status or a non-null key, with a chosen behaviour: warn and keep the row, drop violating rows, or fail the update. Violations are tracked in pipeline metrics, so quality is observable rather than buried in logs. The trap is setting every expectation to fail; one bad source record then blocks the whole pipeline instead of being quarantined.",
+   "status": "answered"
   },
   {
    "id": "databricks-016",
@@ -1377,8 +1377,8 @@
    "type": "theory",
    "question": "What is the difference between all-purpose, job and serverless compute?",
    "hint": "All-purpose clusters are shared and interactive, job compute is created per run and cheaper, and serverless is managed by the platform with fast startup. Production pipelines should not run on all-purpose clusters.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "All-purpose compute is interactive and shareable, built for notebooks and exploration, and it is the most expensive way to run scheduled work. Jobs compute is created for a single job run and terminated afterwards, so it is cheaper and isolated per run. Serverless compute is managed by Databricks itself: no cluster sizing or startup wait, fast scaling, and billing for the work done, available for jobs, notebooks, and SQL warehouses. Production pipelines should run on jobs or serverless compute, never on a shared all-purpose cluster that someone can restart, resize, or leave running overnight. Choose serverless when startup time and operations matter more than fine-grained cluster control.",
+   "status": "answered"
   },
   {
    "id": "databricks-018",
@@ -1410,8 +1410,8 @@
    "type": "theory",
    "question": "What are Unity Catalog volumes and why avoid DBFS root?",
    "hint": "Volumes are governed storage for non-tabular files with the same permission model as tables. DBFS root is workspace-local, weakly governed and discouraged for production data.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Unity Catalog volumes are governed storage for non-tabular files such as CSV drops, images, and model artefacts, addressed as /Volumes/catalog/schema/volume and secured with the same grants model as tables. They can be managed by Unity Catalog or point at external cloud storage through an external location. DBFS root, by contrast, is workspace-local storage outside Unity Catalog governance, historically readable by far too many users, and Databricks discourages it for production data. Putting pipeline files in a volume means access is auditable and consistent across workspaces. The trap is hard-coding dbfs:/ paths in jobs; they break governance reviews and complicate migration to Unity Catalog.",
+   "status": "answered"
   },
   {
    "id": "databricks-021",
@@ -1487,8 +1487,8 @@
    "type": "theory",
    "question": "What is the difference between a streaming table and a materialised view?",
    "hint": "A streaming table processes data incrementally as it arrives, suited to bronze and silver ingestion. A materialised view recomputes or refreshes a query result, suited to gold aggregates.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A streaming table is designed for incremental, append-style ingestion: it processes new data as it arrives from a streaming or file source and is the natural fit for bronze and silver layers in Lakeflow declarative pipelines. A materialised view stores the result of a query and refreshes it, incrementally where possible or by recomputation, which suits gold-layer aggregates that must always reflect the current state of their inputs. Choose a streaming table when data only ever appends and each record is processed once. Choose a materialised view when the output is a derived result, such as daily totals, that should be recalculated as source data changes.",
+   "status": "answered"
   },
   {
    "id": "databricks-028",
@@ -1509,8 +1509,8 @@
    "type": "theory",
    "question": "When do you use COPY INTO instead of Auto Loader?",
    "hint": "COPY INTO loads files idempotently with SQL and suits scheduled batch loads from a known location. Auto Loader suits continuous arrival and very large file counts where listing gets expensive.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "COPY INTO loads files from a known location with SQL, tracks which files have already been loaded so reruns are idempotent, and suits scheduled batch loads of modest file counts. Auto Loader, using the cloudFiles source, incrementally discovers new files as they arrive, handles very large file counts efficiently through file notification or listing, and supports schema inference and evolution with a rescued data column for unexpected fields. Use COPY INTO for a simple daily drop from a partner folder. Use Auto Loader when files arrive continuously, volumes are large, or schema drift is expected. The trap is COPY INTO over millions of files, where listing alone becomes the bottleneck.",
+   "status": "answered"
   },
   {
    "id": "databricks-030",
@@ -1674,8 +1674,8 @@
    "type": "theory",
    "question": "How do S3 storage classes and lifecycle policies reduce cost?",
    "hint": "Move ageing data to cheaper classes such as Glacier tiers and expire temporary data automatically. Match retrieval needs to the class, because archive tiers add restore time and fees.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Lifecycle policies move objects to cheaper storage classes as they age and expire data that no longer needs keeping. Hot data stays in S3 Standard, infrequently accessed data moves to Standard-IA or Intelligent-Tiering, and archives go to the Glacier tiers, with Glacier Deep Archive cheapest for data rarely or never retrieved. Match the class to the retrieval pattern, because archive tiers add restore time and retrieval fees, and IA classes have minimum storage durations and per-request charges. For example, raw landing files might transition to IA after 30 days and expire after a year. Lifecycle rules also clean up incomplete multipart uploads and old versions, which quietly accumulate cost.",
+   "status": "answered"
   },
   {
    "id": "aws-009",
@@ -1685,8 +1685,8 @@
    "type": "theory",
    "question": "How do EMR, Glue and Lambda compare for transformation work?",
    "hint": "Lambda suits small event-driven transforms with strict time and memory limits. Glue is serverless Spark for managed ETL. EMR gives full cluster control for large or specialised Spark and Hadoop workloads.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Lambda suits small, event-driven transforms: it starts fast and scales per event, but runs are capped at 15 minutes with limited memory and ephemeral disk, so it cannot do large shuffles. Glue is serverless Spark for managed ETL, with a data catalog, job bookmarks, and no cluster to run, which fits most scheduled batch transformations. EMR gives full control over clusters, instance types, and Spark or Hadoop configuration, including EMR Serverless, and suits very large, long-running, or specialised workloads where tuning matters. The trap is forcing a multi-gigabyte join into Lambda because it is serverless, or running an always-on EMR cluster for a ten-minute daily job Glue would handle.",
+   "status": "answered"
   },
   {
    "id": "aws-010",
@@ -1707,8 +1707,8 @@
    "type": "theory",
    "question": "When do you use Step Functions to orchestrate a pipeline?",
    "hint": "When steps span multiple AWS services and you need retries, branching, waits and visual state without running a scheduler. It orchestrates; the heavy processing still happens in Glue, EMR or Lambda.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Use Step Functions when a pipeline spans several AWS services and needs branching, parallel steps, waits, retries with backoff, and error handling, without running your own scheduler. The state machine makes execution state visible, so you can see exactly which step failed and resume or inspect inputs. It orchestrates rather than processes: the heavy work still happens in Glue, EMR, Lambda, or Athena, and Step Functions coordinates them, including waiting for human approval through callback tasks. For a simple linear chain of two jobs, a scheduler may be enough. Step Functions earns its place when failure paths and conditional logic would otherwise become fragile glue code.",
+   "status": "answered"
   },
   {
    "id": "aws-012",
@@ -1795,8 +1795,8 @@
    "type": "theory",
    "question": "How do Athena workgroups help control cost?",
    "hint": "Workgroups separate teams, set per-query and per-workgroup scan limits, and track usage for chargeback. A scan limit stops one bad query from becoming a large bill.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Athena workgroups separate teams and workloads so usage, results locations, and engine settings are controlled per group. Their key cost feature is data usage limits: a per-query scanned-data cutoff stops a runaway query, and per-workgroup limits can alert or disable queries when a threshold is crossed, which supports chargeback by team. Since Athena charges by data scanned, the real optimisation is still Parquet format, partitioning, and partition pruning; workgroups are the guardrail that stops one unpartitioned full-table scan from becoming a large bill. Give each team its own workgroup with its own results bucket prefix, and set a sane per-query limit by default.",
+   "status": "answered"
   },
   {
    "id": "aws-020",
@@ -1806,8 +1806,8 @@
    "type": "theory",
    "question": "What are Glue job bookmarks and what are their limits?",
    "hint": "Bookmarks remember processed files or rows so reruns only handle new data. They depend on stable file paths and timestamps, and they are not a substitute for idempotent writes.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Glue job bookmarks record state between runs so a job processes only new data: for S3 sources they track processed files, and for JDBC sources they track rows using keys and timestamps. The job must commit the bookmark for state to advance. Limits matter in interviews: bookmarks depend on stable file paths and modification times, so overwritten or renamed files can be reprocessed or missed, backfills need bookmark resets or pauses, and they do not make the sink idempotent. A rerun after a partial write can still duplicate output if the target is append-only. Treat bookmarks as an optimisation for incremental reads, and design writes to be safe to repeat.",
+   "status": "answered"
   },
   {
    "id": "aws-021",
@@ -1905,8 +1905,8 @@
    "type": "theory",
    "question": "What does Kinesis Data Firehose do?",
    "hint": "It buffers streaming records and delivers them to S3, Redshift or OpenSearch with optional format conversion and partitioning. It is delivery plumbing, not a processing engine.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Amazon Data Firehose, formerly Kinesis Data Firehose, is a managed delivery stream: producers send records, Firehose buffers them by size or time, optionally transforms them with Lambda and converts JSON to Parquet or ORC, and delivers to destinations such as S3, Redshift, OpenSearch, or HTTP endpoints, with dynamic partitioning and backup of source records. It is delivery plumbing, not a processing engine; there is no stateful computation, joins, or exactly-once analytics. Buffering means latency is typically tens of seconds to minutes, which suits landing streaming data into a lake. If you need real-time processing or replay, that is Kinesis Data Streams or a stream processor instead.",
+   "status": "answered"
   },
   {
    "id": "aws-030",
@@ -2004,8 +2004,8 @@
    "type": "theory",
    "question": "What is a conformed dimension and why does it matter across marts?",
    "hint": "It is a dimension with identical keys and meaning shared by multiple fact tables, so sales and returns can be compared by the same product definition. Without it, reports disagree.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "A conformed dimension is a dimension with identical keys, attributes, and meaning shared across multiple fact tables and marts. Because sales and returns both join to the same product and date dimensions, revenue and returns can be compared by category or month and the numbers reconcile. Without conformance, each mart defines product or fiscal period slightly differently and reports disagree, which destroys trust in the warehouse. Conformed dimensions are the core of the Kimball bus architecture: agree the shared dimensions first, then build facts against them. The trap is copying a dimension into each mart and letting the copies drift as attributes are added independently.",
+   "status": "answered"
   },
   {
    "id": "modelling-007",
@@ -2048,8 +2048,8 @@
    "type": "theory",
    "question": "How do you handle a fact arriving before its dimension row exists?",
    "hint": "Insert an inferred dimension row with the natural key and placeholder attributes, then update it when the real dimension arrives. Dropping the fact loses data; the placeholder keeps totals correct.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Insert an inferred dimension row: a placeholder with the natural key from the fact, a generated surrogate key, and unknown or null attributes, flagged as inferred. The fact loads on time and totals stay correct, instead of being dropped or held back. When the real dimension record arrives, update the placeholder row in place with the true attributes, keeping the same surrogate key so existing facts need no change. This is common when orders reference a customer or product created moments earlier in another system. Monitor how many inferred rows remain unresolved; a growing count usually means the dimension feed is broken, not that facts are early.",
+   "status": "answered"
   },
   {
    "id": "modelling-011",
@@ -2070,8 +2070,8 @@
    "type": "theory",
    "question": "What are additive, semi-additive and non-additive measures?",
    "hint": "Additive measures sum across all dimensions, like revenue. Semi-additive measures sum across some dimensions but not time, like account balance. Non-additive measures, like ratios, must be recomputed from components.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Additive measures can be summed across every dimension, like revenue or quantity sold. Semi-additive measures sum across some dimensions but not time, like account balance or inventory level: adding balances across accounts is fine, adding them across days is meaningless, so you take the latest or average instead. Non-additive measures, like ratios, percentages, and unit prices, cannot be summed at all and must be recomputed from their components, so store numerator and denominator and divide at query time. The classic trap is averaging precomputed averages or summing a conversion rate across campaigns. Classify every measure when modelling the fact; it decides which aggregations are safe.",
+   "status": "answered"
   },
   {
    "id": "modelling-013",
@@ -2224,8 +2224,8 @@
    "type": "theory",
    "question": "How do you combine an initial snapshot with CDC without gaps or duplicates?",
    "hint": "Take the snapshot at a known log position, then apply changes from that position onward, deduplicating by key and sequence. The handover point is where gaps and duplicates usually appear.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Anchor the snapshot to a known position in the source log, then apply CDC changes from exactly that position onward. In practice you start capturing changes first or record the log sequence number at snapshot start, load the snapshot, then replay changes with a higher sequence, applying them as upserts and deletes keyed by primary key and ordered by sequence so replays are idempotent. The handover point is where gaps and duplicates appear: changes made during the snapshot must be neither lost nor double-applied. Deduplicate by key plus sequence, keep tombstones for deletes, and reconcile row counts and checksums against the source before declaring the replica trustworthy.",
+   "status": "answered"
   },
   {
    "id": "pipelines-009",
@@ -2235,8 +2235,8 @@
    "type": "theory",
    "question": "How should a pipeline react when a source adds, renames or drops a column?",
    "hint": "Detect the change against a contract, fail or quarantine rather than silently misloading, and version the schema change deliberately. Renames and type changes are breaking; added nullable columns usually are not.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Detect the change against a schema contract and respond by severity rather than silently misloading. An added nullable column is usually backward compatible: land it, version the schema, and let downstream models adopt it deliberately. A rename, a dropped column, or a type change is breaking, because positional or name-based mappings will put data in the wrong place; fail the load or quarantine the batch and alert the owner. Schema registries and contract tests in CI catch this before production. The trap is a pipeline that selects columns by position and keeps running after a rename, producing plausible but wrong data that nobody notices for weeks.",
+   "status": "answered"
   },
   {
    "id": "pipelines-010",
@@ -2246,8 +2246,8 @@
    "type": "theory",
    "question": "How do you avoid publishing partial data when a load fails halfway?",
    "hint": "Write to a staging location and publish atomically by swapping a partition, table version or pointer only after validation. Readers should see the old complete data or the new complete data, never half.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Write to staging and publish atomically only after validation passes. Readers should see either the old complete dataset or the new complete one, never half of each. With table formats such as Delta or Iceberg, a commit is atomic by design. With plain files, write the new partition to a temporary location, validate row counts and checksums, then swap it in by renaming, updating a pointer, or replacing the partition in one operation. Keep the previous version until the new one is confirmed, so rollback is a pointer change. The trap is overwriting files in place; a failure midway leaves a mixture that downstream jobs happily consume.",
+   "status": "answered"
   },
   {
    "id": "pipelines-011",
@@ -2268,8 +2268,8 @@
    "type": "theory",
    "question": "How do Kafka partitions and consumer groups affect ordering and parallelism?",
    "hint": "Ordering is guaranteed only within a partition, so key messages by entity if order matters. A consumer group parallelises by assigning partitions to consumers, capping parallelism at the partition count.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Ordering in Kafka is guaranteed only within a partition, so key messages by the entity whose order matters, such as customer or order id, and all its events land in one partition in sequence. Partitions are also the unit of parallelism: within a consumer group, each partition is assigned to one consumer, so throughput scales up to the partition count and extra consumers sit idle. Adding partitions later changes key-to-partition mapping and can break ordering for existing keys. Choose partition count for expected throughput with headroom. The trap is assuming global ordering across a topic, or adding consumers to fix lag when the real cap is too few partitions.",
+   "status": "answered"
   },
   {
    "id": "pipelines-013",
@@ -2301,8 +2301,8 @@
    "type": "theory",
    "question": "How do you monitor pipeline freshness and SLAs?",
    "hint": "Track when data for each period lands, alert when it misses its deadline, and show consumers a freshness indicator. A successful job that loaded stale data is still an incident.",
-   "answer": null,
-   "status": "hint-only"
+   "answer": "Monitor data freshness, not just job success. Track when data for each period actually lands, compare it against the SLA deadline, and alert when it is late, with a freshness indicator consumers can see on the dashboard or table. A green job that loaded yesterday's file again is still an incident. Measure end-to-end lag from source event time to queryable table, alert on volume drops and schema changes alongside lateness, and record historical SLA attainment so recurring near-misses are visible. Tie alerts to an owner and a runbook; an alert nobody acts on is noise. Freshness SLAs should reflect when the business needs the data, not when the job usually finishes.",
+   "status": "answered"
   },
   {
    "id": "pipelines-016",

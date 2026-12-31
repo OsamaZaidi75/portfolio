@@ -1,9 +1,8 @@
 {
  "meta": {
   "generated": "2026-12-31",
-  "site": "osamazaidi.com",
-  "cadence": "1 post/day",
-  "rotation": "7-track cycle sql -> python -> pyspark -> databricks -> aws -> interview -> beginner, repeating; no track runs two days in a row"
+  "total": 38,
+  "note": "Re-ranked by India keyword volume (DataForSEO via Claude) + intent, 31 Dec 2026. Daily cron publishes first queued item; add newly reported company/scenario questions with references when expanding answers."
  },
  "items": [
   {
@@ -23,79 +22,176 @@
    "status": "published",
    "notes": "Strongest opener: ranking, running totals and latest-row-per-group, each with a runnable practice query. Published early on 2026-12-31 as Day 1 launch piece; daily cron starts at Day 2 (2027-01-02 item).",
    "published_date": "2026-12-31",
-   "published_url": "https://osamazaidi.com/blog/sql-window-functions-interview-questions/"
+   "published_url": "https://osamazaidi.com/blog/sql-window-functions-interview-questions/",
+   "original_day": 1,
+   "original_date": "2027-01-01",
+   "keyword_volume": 70,
+   "is_new": false,
+   "rerank_reason": "Published Day 1; kept first, status unchanged.",
+   "rank": 1
   },
   {
    "date": "2027-01-02",
    "day": 2,
-   "slug": "python-generators-vs-iterators-interview-questions",
-   "keyword": "python generators vs iterators interview questions",
-   "title": "Python Generators vs Iterators: Interview Questions Data Engineers Actually Get Asked",
+   "slug": "python-for-data-engineers-beginner-guide",
+   "keyword": "python for data engineers beginner guide",
+   "title": "Python for Data Engineers: A Beginner Guide to the 20% You Use Every Day",
    "track": "python",
-   "intent": "interview-prep",
-   "format": "question-deep-dive",
+   "intent": "tutorial",
+   "format": "beginner-guide",
    "internal_links": [
     "/prep/python/",
-    "/prep/interview-questions/"
+    "/prep/roadmap/"
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Memory angle: streaming large files row by row instead of loading everything into RAM."
+   "notes": "Files, dicts, comprehensions and APIs - scoped to pipeline work, not web dev.",
+   "original_day": 9,
+   "original_date": "2027-01-09",
+   "keyword_volume": 5400,
+   "is_new": false,
+   "rerank_reason": "Highest known volume (python for data engineer 5400) with beginner funnel intent; promoted from Day 9.",
+   "rank": 2
   },
   {
    "date": "2027-01-03",
    "day": 3,
-   "slug": "pyspark-deduplicate-rows-keep-latest-record",
-   "keyword": "pyspark deduplicate rows keep latest record",
-   "title": "PySpark: How to Deduplicate Rows and Keep the Latest Record per Key",
+   "slug": "kafka-scenario-interview-questions-consumer-lag",
+   "keyword": "kafka scenario based interview questions",
+   "title": "Kafka Scenario Interview Questions: Consumer Lag, Rebalances, Duplicates and Lost Events",
+   "track": "kafka",
+   "intent": "interview-prep",
+   "format": "question-deep-dive",
+   "internal_links": [
+    "/prep/kafka/",
+    "/prep/interview-questions/",
+    "/blog/aws-dms-cdc/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Scenario format only (lag spike, rebalance storm, duplicate charge, hot partition) so it does not cannibalise the /prep/kafka/ concept page that targets kafka interview questions.",
+   "keyword_volume": 3600,
+   "rerank_reason": "kafka interview questions 3600 is the joint-second-highest volume; scenario angle captures it without duplicating the new prep page.",
+   "is_new": true,
+   "rank": 3
+  },
+  {
+   "date": "2027-01-04",
+   "day": 4,
+   "slug": "sql-joins-interview-questions-anti-join",
+   "keyword": "sql joins interview questions anti join",
+   "title": "SQL Joins Interview Questions: Inner, Left and Anti Joins With Tricky Examples",
+   "track": "sql",
+   "intent": "interview-prep",
+   "format": "question-deep-dive",
+   "internal_links": [
+    "/prep/sql/",
+    "/prep/interview-questions/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "NULL behaviour in NOT IN vs anti join is the centrepiece trap.",
+   "original_day": 8,
+   "original_date": "2027-01-08",
+   "keyword_volume": 590,
+   "is_new": false,
+   "rerank_reason": "sql joins 590 plus adjacent sql query interview demand (4400); interview intent beats generic tutorials.",
+   "rank": 4
+  },
+  {
+   "date": "2027-01-05",
+   "day": 5,
+   "slug": "scenario-based-sql-interview-questions",
+   "keyword": "scenario based sql interview questions",
+   "title": "Scenario-Based SQL Interview Questions: Duplicates, Gaps, Latest Row and Running Totals",
+   "track": "sql",
+   "intent": "interview-prep",
+   "format": "question-deep-dive",
+   "internal_links": [
+    "/prep/sql/",
+    "/prep/interview-questions/",
+    "/blog/sql-window-functions-interview-questions/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Workplace scenarios with runnable queries; distinct from the joins anti-join piece and the window-functions Day 1 post.",
+   "keyword_volume": 590,
+   "rerank_reason": "scenario based sql 590 with high interview intent; no existing queue item covers it.",
+   "is_new": true,
+   "rank": 5
+  },
+  {
+   "date": "2027-01-06",
+   "day": 6,
+   "slug": "data-modeling-interview-questions-star-schema",
+   "keyword": "data modeling interview questions star schema",
+   "title": "Data Modeling Interview Questions: Star Schema, Slowly Changing Dimensions and Grain",
+   "track": "interview",
+   "intent": "interview-prep",
+   "format": "question-deep-dive",
+   "internal_links": [
+    "/prep/interview-questions/",
+    "/prep/sql/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Grain first, then facts, dimensions and SCD type 1 vs 2 trade-offs.",
+   "original_day": 27,
+   "original_date": "2027-01-27",
+   "keyword_volume": 590,
+   "is_new": false,
+   "rerank_reason": "data modeling 590; supports new /prep/data-modeling/ page without duplicating it (star-schema deep dive).",
+   "rank": 6
+  },
+  {
+   "date": "2027-01-07",
+   "day": 7,
+   "slug": "spark-lazy-evaluation-explained-transformations-vs-actions",
+   "keyword": "lazy evaluation in spark",
+   "title": "Lazy Evaluation in Spark: Transformations vs Actions, Explained With a Failing Job",
    "track": "pyspark",
    "intent": "tutorial",
    "format": "blog",
    "internal_links": [
     "/prep/pyspark/",
-    "/blog/data-skew-in-spark/"
+    "/blog/spark-ui-explained/",
+    "/blog/spark-memory-and-spill/"
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Window-function dedupe pattern, plus when dropDuplicates is and is not enough."
+   "notes": "Why nothing runs until an action, what the DAG of stages looks like, and why errors surface late.",
+   "keyword_volume": 480,
+   "rerank_reason": "lazy evaluation spark 480; foundational PySpark topic missing from queue and existing blogs.",
+   "is_new": true,
+   "rank": 7
   },
   {
-   "date": "2027-01-04",
-   "day": 4,
-   "slug": "databricks-unity-catalog-managed-vs-external-tables",
-   "keyword": "databricks unity catalog managed vs external tables",
-   "title": "Unity Catalog Managed vs External Tables in Databricks: Which Should You Use?",
-   "track": "databricks",
-   "intent": "comparison",
-   "format": "blog",
-   "internal_links": [
-    "/prep/databricks/",
-    "/blog/databricks-schema-evolution/"
-   ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "Decision table on storage ownership, DROP behaviour, governance and migration effort."
-  },
-  {
-   "date": "2027-01-05",
-   "day": 5,
-   "slug": "aws-s3-partitioning-for-athena-queries",
-   "keyword": "aws s3 partitioning for athena queries",
-   "title": "S3 Partitioning for Athena: How Partition Layout Decides Your Query Bill",
-   "track": "aws",
+   "date": "2027-01-08",
+   "day": 8,
+   "slug": "pyspark-window-functions-row-number-examples",
+   "keyword": "pyspark window functions row_number examples",
+   "title": "PySpark Window Functions: row_number, rank and lag With Real Examples",
+   "track": "pyspark",
    "intent": "tutorial",
    "format": "blog",
    "internal_links": [
-    "/prep/aws/",
-    "/blog/metadata-driven-ingestion-databricks/"
+    "/prep/pyspark/",
+    "/blog/sql-window-functions-interview-questions/",
+    "/blog/pyspark-deduplicate-rows-keep-latest-record/"
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Date vs high-cardinality partitions, partition projection, and the small-files trap."
+   "notes": "Same patterns as the SQL opener, translated to the DataFrame API.",
+   "original_day": 24,
+   "original_date": "2027-01-24",
+   "keyword_volume": 480,
+   "is_new": false,
+   "rerank_reason": "window functions pyspark 480; this existing item already covers that topic, so it is promoted instead of adding a duplicate new item.",
+   "rank": 8
   },
   {
-   "date": "2027-01-06",
-   "day": 6,
+   "date": "2027-01-09",
+   "day": 9,
    "slug": "data-engineer-etl-scenario-interview-questions",
    "keyword": "data engineer etl scenario interview questions",
    "title": "Data Engineer ETL Scenario Interview Questions: Late Data, Duplicates and Failed Loads",
@@ -109,63 +205,83 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Scenario answers structured as detect, contain, backfill, prevent - not tool trivia."
-  },
-  {
-   "date": "2027-01-07",
-   "day": 7,
-   "slug": "data-engineer-roadmap-for-beginners-2027",
-   "keyword": "data engineer roadmap for beginners 2027",
-   "title": "Data Engineer Roadmap for Beginners in 2027: What to Learn, in What Order",
-   "track": "beginner",
-   "intent": "informational",
-   "format": "beginner-guide",
-   "internal_links": [
-    "/prep/roadmap/",
-    "/prep/",
-    "/prep/sql/"
-   ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "Sequenced SQL, Python, one cloud, Spark - with what to deliberately skip early."
-  },
-  {
-   "date": "2027-01-08",
-   "day": 8,
-   "slug": "sql-joins-interview-questions-anti-join",
-   "keyword": "sql joins interview questions anti join",
-   "title": "SQL Joins Interview Questions: Inner, Left and Anti Joins With Tricky Examples",
-   "track": "sql",
-   "intent": "interview-prep",
-   "format": "question-deep-dive",
-   "internal_links": [
-    "/prep/sql/",
-    "/prep/interview-questions/"
-   ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "NULL behaviour in NOT IN vs anti join is the centrepiece trap."
-  },
-  {
-   "date": "2027-01-09",
-   "day": 9,
-   "slug": "python-for-data-engineers-beginner-guide",
-   "keyword": "python for data engineers beginner guide",
-   "title": "Python for Data Engineers: A Beginner Guide to the 20% You Use Every Day",
-   "track": "python",
-   "intent": "tutorial",
-   "format": "beginner-guide",
-   "internal_links": [
-    "/prep/python/",
-    "/prep/roadmap/"
-   ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "Files, dicts, comprehensions and APIs - scoped to pipeline work, not web dev."
+   "notes": "Scenario answers structured as detect, contain, backfill, prevent - not tool trivia.",
+   "original_day": 6,
+   "original_date": "2027-01-06",
+   "keyword_volume": 390,
+   "is_new": false,
+   "rerank_reason": "etl 390; scenario intent, links new /prep/etl/ page.",
+   "rank": 9
   },
   {
    "date": "2027-01-10",
    "day": 10,
+   "slug": "azure-databricks-vs-databricks-on-aws",
+   "keyword": "azure databricks vs databricks",
+   "title": "Azure Databricks vs Databricks on AWS: Same Platform, Different Cloud Plumbing",
+   "track": "databricks",
+   "intent": "comparison",
+   "format": "blog",
+   "internal_links": [
+    "/prep/databricks/",
+    "/prep/aws/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Identity (Entra ID), ADLS Gen2 + access connector, networking and billing; explicitly not two rival engines. Pairs with the azure section note for the databricks track.",
+   "keyword_volume": 390,
+   "rerank_reason": "azure databricks 390; comparison intent and a common interview trap.",
+   "is_new": true,
+   "rank": 10
+  },
+  {
+   "date": "2027-01-11",
+   "day": 11,
+   "slug": "databricks-workflows-vs-airflow",
+   "keyword": "databricks workflows vs apache airflow",
+   "title": "Databricks Workflows vs Apache Airflow: Choosing Your Orchestrator",
+   "track": "databricks",
+   "intent": "comparison",
+   "format": "blog",
+   "internal_links": [
+    "/prep/databricks/",
+    "/blog/airflow-backfill/",
+    "/blog/delta-live-tables-lakeflow/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Native simplicity vs ecosystem and portability, judged on real pipeline shapes.",
+   "original_day": 18,
+   "original_date": "2027-01-18",
+   "keyword_volume": 390,
+   "is_new": false,
+   "rerank_reason": "airflow 390; comparison intent, links new /prep/airflow/ page. Airflow backfill blog already exists, so no new backfill item.",
+   "rank": 11
+  },
+  {
+   "date": "2027-01-12",
+   "day": 12,
+   "slug": "pyspark-join-types-inner-left-anti-semi-explained",
+   "keyword": "joins in pyspark",
+   "title": "PySpark Join Types Explained: Inner, Left, Anti and Semi Joins With Examples",
+   "track": "pyspark",
+   "intent": "tutorial",
+   "format": "blog",
+   "internal_links": [
+    "/prep/pyspark/",
+    "/prep/sql/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Join semantics and NULL behaviour in the DataFrame API; deliberately separate from the queued broadcast-vs-shuffle strategy piece.",
+   "keyword_volume": 320,
+   "rerank_reason": "joins pyspark 320; semantics piece missing, strategy piece already queued.",
+   "is_new": true,
+   "rank": 12
+  },
+  {
+   "date": "2027-01-13",
+   "day": 13,
    "slug": "pyspark-broadcast-join-vs-shuffle-join",
    "keyword": "pyspark broadcast join vs shuffle join",
    "title": "PySpark Broadcast Join vs Shuffle Join: How to Tell Which One Spark Picked",
@@ -180,29 +296,61 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Read the physical plan, check the broadcast threshold, verify in the Spark UI."
+   "notes": "Read the physical plan, check the broadcast threshold, verify in the Spark UI.",
+   "original_day": 10,
+   "original_date": "2027-01-10",
+   "keyword_volume": 320,
+   "is_new": false,
+   "rerank_reason": "joins pyspark 320 (strategy angle); kept after the new join-types piece so semantics come before optimisation.",
+   "rank": 13
   },
   {
-   "date": "2027-01-11",
-   "day": 11,
-   "slug": "delta-lake-merge-into-upsert-databricks",
-   "keyword": "delta lake merge into upsert databricks",
-   "title": "Delta Lake MERGE INTO on Databricks: A Practical Upsert Tutorial",
-   "track": "databricks",
+   "date": "2027-01-14",
+   "day": 14,
+   "slug": "aws-glue-job-bookmarks-incremental-loads",
+   "keyword": "aws glue job bookmarks",
+   "title": "AWS Glue Job Bookmarks: Incremental Loads Without Reprocessing Everything",
+   "track": "aws",
    "intent": "tutorial",
    "format": "blog",
    "internal_links": [
-    "/prep/databricks/",
-    "/blog/databricks-schema-evolution/",
-    "/blog/liquid-clustering-databricks/"
+    "/prep/aws-glue/",
+    "/prep/aws/",
+    "/prep/etl/"
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Insert, update and delete clauses with matched-condition pitfalls and idempotency."
+   "notes": "Enable/pause/reset, transformation_ctx, job.commit(), S3 vs JDBC tracking, and why the sink must still be idempotent.",
+   "keyword_volume": 260,
+   "rerank_reason": "aws glue 260; hands-on incremental angle distinct from the queued Glue-vs-EMR comparison and the /prep/aws-glue/ concept page.",
+   "is_new": true,
+   "rank": 14
   },
   {
-   "date": "2027-01-12",
-   "day": 12,
+   "date": "2027-01-15",
+   "day": 15,
+   "slug": "pyspark-coalesce-vs-repartition",
+   "keyword": "coalesce in pyspark",
+   "title": "PySpark coalesce vs repartition: Fewer Files Without a Full Shuffle",
+   "track": "pyspark",
+   "intent": "comparison",
+   "format": "blog",
+   "internal_links": [
+    "/prep/pyspark/",
+    "/blog/data-skew-in-spark/",
+    "/blog/salting-in-spark/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "When coalesce avoids a shuffle, when repartition is required, and the small-files / skewed-partition traps.",
+   "keyword_volume": 260,
+   "rerank_reason": "coalesce pyspark 260; precise long-tail intent, no existing coverage.",
+   "is_new": true,
+   "rank": 15
+  },
+  {
+   "date": "2027-01-16",
+   "day": 16,
    "slug": "aws-glue-vs-emr-for-etl",
    "keyword": "aws glue vs emr for etl",
    "title": "AWS Glue vs EMR for ETL: Cost, Control and When Each One Wins",
@@ -215,11 +363,155 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Serverless convenience vs cluster control, priced on a realistic daily batch."
+   "notes": "Serverless convenience vs cluster control, priced on a realistic daily batch.",
+   "original_day": 12,
+   "original_date": "2027-01-12",
+   "keyword_volume": 260,
+   "is_new": false,
+   "rerank_reason": "aws glue 260; comparison intent, links new /prep/aws-glue/ page.",
+   "rank": 16
   },
   {
-   "date": "2027-01-13",
-   "day": 13,
+   "date": "2027-01-17",
+   "day": 17,
+   "slug": "data-engineer-mock-interview-guide",
+   "keyword": "data engineer mock interview",
+   "title": "Data Engineer Mock Interview Guide: How to Practise SQL, Python and Pipeline Scenarios",
+   "track": "interview",
+   "intent": "interview-prep",
+   "format": "beginner-guide",
+   "internal_links": [
+    "/prep/interview-questions/",
+    "/prep/roadmap/",
+    "/prep/sql/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Timed practice structure across SQL coding, Python and scenario rounds, with a self-scoring rubric; funnels readers to the prep tracks and mock test rather than repeating question lists.",
+   "keyword_volume": 50,
+   "rerank_reason": "mock interview 50 is low volume but high intent and supports the prep hub; placed after higher-volume known terms.",
+   "is_new": true,
+   "rank": 17
+  },
+  {
+   "date": "2027-01-18",
+   "day": 18,
+   "slug": "data-engineer-roadmap-for-beginners-2027",
+   "keyword": "data engineer roadmap for beginners 2027",
+   "title": "Data Engineer Roadmap for Beginners in 2027: What to Learn, in What Order",
+   "track": "beginner",
+   "intent": "informational",
+   "format": "beginner-guide",
+   "internal_links": [
+    "/prep/roadmap/",
+    "/prep/",
+    "/prep/sql/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Sequenced SQL, Python, one cloud, Spark - with what to deliberately skip early.",
+   "original_day": 7,
+   "original_date": "2027-01-07",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 18
+  },
+  {
+   "date": "2027-01-19",
+   "day": 19,
+   "slug": "python-generators-vs-iterators-interview-questions",
+   "keyword": "python generators vs iterators interview questions",
+   "title": "Python Generators vs Iterators: Interview Questions Data Engineers Actually Get Asked",
+   "track": "python",
+   "intent": "interview-prep",
+   "format": "question-deep-dive",
+   "internal_links": [
+    "/prep/python/",
+    "/prep/interview-questions/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Memory angle: streaming large files row by row instead of loading everything into RAM.",
+   "original_day": 2,
+   "original_date": "2027-01-02",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 19
+  },
+  {
+   "date": "2027-01-20",
+   "day": 20,
+   "slug": "pyspark-deduplicate-rows-keep-latest-record",
+   "keyword": "pyspark deduplicate rows keep latest record",
+   "title": "PySpark: How to Deduplicate Rows and Keep the Latest Record per Key",
+   "track": "pyspark",
+   "intent": "tutorial",
+   "format": "blog",
+   "internal_links": [
+    "/prep/pyspark/",
+    "/blog/data-skew-in-spark/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Window-function dedupe pattern, plus when dropDuplicates is and is not enough.",
+   "original_day": 3,
+   "original_date": "2027-01-03",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 20
+  },
+  {
+   "date": "2027-01-21",
+   "day": 21,
+   "slug": "databricks-unity-catalog-managed-vs-external-tables",
+   "keyword": "databricks unity catalog managed vs external tables",
+   "title": "Unity Catalog Managed vs External Tables in Databricks: Which Should You Use?",
+   "track": "databricks",
+   "intent": "comparison",
+   "format": "blog",
+   "internal_links": [
+    "/prep/databricks/",
+    "/blog/databricks-schema-evolution/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Decision table on storage ownership, DROP behaviour, governance and migration effort.",
+   "original_day": 4,
+   "original_date": "2027-01-04",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 21
+  },
+  {
+   "date": "2027-01-22",
+   "day": 22,
+   "slug": "aws-s3-partitioning-for-athena-queries",
+   "keyword": "aws s3 partitioning for athena queries",
+   "title": "S3 Partitioning for Athena: How Partition Layout Decides Your Query Bill",
+   "track": "aws",
+   "intent": "tutorial",
+   "format": "blog",
+   "internal_links": [
+    "/prep/aws/",
+    "/blog/metadata-driven-ingestion-databricks/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Date vs high-cardinality partitions, partition projection, and the small-files trap.",
+   "original_day": 5,
+   "original_date": "2027-01-05",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 22
+  },
+  {
+   "date": "2027-01-23",
+   "day": 23,
    "slug": "data-engineering-system-design-interview-questions",
    "keyword": "data engineering system design interview questions",
    "title": "Data Engineering System Design Interview Questions: A Framework That Works on Any Prompt",
@@ -233,11 +525,17 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Requirements, ingestion, storage, processing, serving, reliability - in that order."
+   "notes": "Requirements, ingestion, storage, processing, serving, reliability - in that order.",
+   "original_day": 13,
+   "original_date": "2027-01-13",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 23
   },
   {
-   "date": "2027-01-14",
-   "day": 14,
+   "date": "2027-01-24",
+   "day": 24,
    "slug": "sql-for-beginners-where-to-start",
    "keyword": "sql for beginners where to start",
    "title": "SQL for Beginners: Where to Start and the First 10 Queries to Master",
@@ -251,11 +549,41 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "SELECT through GROUP BY in one sitting, ending with where window functions fit."
+   "notes": "SELECT through GROUP BY in one sitting, ending with where window functions fit.",
+   "original_day": 14,
+   "original_date": "2027-01-14",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 24
   },
   {
-   "date": "2027-01-15",
-   "day": 15,
+   "date": "2027-01-25",
+   "day": 25,
+   "slug": "delta-lake-merge-into-upsert-databricks",
+   "keyword": "delta lake merge into upsert databricks",
+   "title": "Delta Lake MERGE INTO on Databricks: A Practical Upsert Tutorial",
+   "track": "databricks",
+   "intent": "tutorial",
+   "format": "blog",
+   "internal_links": [
+    "/prep/databricks/",
+    "/blog/databricks-schema-evolution/",
+    "/blog/liquid-clustering-databricks/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Insert, update and delete clauses with matched-condition pitfalls and idempotency.",
+   "original_day": 11,
+   "original_date": "2027-01-11",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 25
+  },
+  {
+   "date": "2027-01-26",
+   "day": 26,
    "slug": "sql-cte-vs-subquery-when-to-use",
    "keyword": "sql cte vs subquery when to use each",
    "title": "CTE vs Subquery in SQL: When to Use Each (and When It Actually Matters for Performance)",
@@ -268,11 +596,17 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Readability first, then the materialisation myths worth unlearning."
+   "notes": "Readability first, then the materialisation myths worth unlearning.",
+   "original_day": 15,
+   "original_date": "2027-01-15",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 26
   },
   {
-   "date": "2027-01-16",
-   "day": 16,
+   "date": "2027-01-27",
+   "day": 27,
    "slug": "python-logging-for-etl-pipelines",
    "keyword": "python logging for etl pipelines best practices",
    "title": "Python Logging for ETL Pipelines: What to Log So Failures Debug Themselves",
@@ -285,11 +619,17 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Structured logs, run IDs and row counts that make a 3am failure readable."
+   "notes": "Structured logs, run IDs and row counts that make a 3am failure readable.",
+   "original_day": 16,
+   "original_date": "2027-01-16",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 27
   },
   {
-   "date": "2027-01-17",
-   "day": 17,
+   "date": "2027-01-28",
+   "day": 28,
    "slug": "pyspark-read-csv-with-schema-example",
    "keyword": "pyspark read csv with schema example",
    "title": "PySpark read.csv With an Explicit Schema: Why inferSchema Hurts in Production",
@@ -302,29 +642,17 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Explicit StructType, corrupt-record handling and schema drift checks."
+   "notes": "Explicit StructType, corrupt-record handling and schema drift checks.",
+   "original_day": 17,
+   "original_date": "2027-01-17",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 28
   },
   {
-   "date": "2027-01-18",
-   "day": 18,
-   "slug": "databricks-workflows-vs-airflow",
-   "keyword": "databricks workflows vs apache airflow",
-   "title": "Databricks Workflows vs Apache Airflow: Choosing Your Orchestrator",
-   "track": "databricks",
-   "intent": "comparison",
-   "format": "blog",
-   "internal_links": [
-    "/prep/databricks/",
-    "/blog/airflow-backfill/",
-    "/blog/delta-live-tables-lakeflow/"
-   ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "Native simplicity vs ecosystem and portability, judged on real pipeline shapes."
-  },
-  {
-   "date": "2027-01-19",
-   "day": 19,
+   "date": "2027-01-29",
+   "day": 29,
    "slug": "amazon-redshift-distribution-and-sort-keys",
    "keyword": "amazon redshift distribution keys and sort keys",
    "title": "Amazon Redshift Distribution Keys and Sort Keys, Explained With Examples",
@@ -337,11 +665,17 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "How data placement decides join cost, and how to spot a bad distribution style."
+   "notes": "How data placement decides join cost, and how to spot a bad distribution style.",
+   "original_day": 19,
+   "original_date": "2027-01-19",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 29
   },
   {
-   "date": "2027-01-20",
-   "day": 20,
+   "date": "2027-01-30",
+   "day": 30,
    "slug": "data-engineer-behavioral-interview-questions",
    "keyword": "data engineer behavioral interview questions star method",
    "title": "Data Engineer Behavioral Interview Questions: STAR Answers Without the Fluff",
@@ -354,28 +688,17 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Pipeline incident and stakeholder stories structured as situation, action, result."
+   "notes": "Pipeline incident and stakeholder stories structured as situation, action, result.",
+   "original_day": 20,
+   "original_date": "2027-01-20",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 30
   },
   {
-   "date": "2027-01-21",
-   "day": 21,
-   "slug": "git-for-data-engineers-beginner-guide",
-   "keyword": "git for data engineers beginner guide",
-   "title": "Git for Data Engineers: The Beginner Workflow for Notebooks, SQL and Pipelines",
-   "track": "beginner",
-   "intent": "tutorial",
-   "format": "beginner-guide",
-   "internal_links": [
-    "/prep/roadmap/",
-    "/prep/python/"
-   ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "Branch, commit, pull request - plus keeping secrets and data files out of repos."
-  },
-  {
-   "date": "2027-01-22",
-   "day": 22,
+   "date": "2027-01-31",
+   "day": 31,
    "slug": "sql-group-by-having-vs-where",
    "keyword": "sql group by having vs where interview questions",
    "title": "WHERE vs HAVING in SQL: Group By Interview Questions With Edge Cases",
@@ -388,98 +711,17 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Order of execution made concrete: filter rows before grouping, groups after."
+   "notes": "Order of execution made concrete: filter rows before grouping, groups after.",
+   "original_day": 22,
+   "original_date": "2027-01-22",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 31
   },
   {
-   "date": "2027-01-23",
-   "day": 23,
-   "slug": "pandas-vs-pyspark-when-to-use-each",
-   "keyword": "pandas vs pyspark when to use each",
-   "title": "Pandas vs PySpark: When to Use Each and When to Migrate",
-   "track": "python",
-   "intent": "comparison",
-   "format": "blog",
-   "internal_links": [
-    "/prep/python/",
-    "/prep/pyspark/",
-    "/blog/spark-memory-and-spill/"
-   ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "Memory ceiling, single-node speed and the honest migration trigger points."
-  },
-  {
-   "date": "2027-01-24",
-   "day": 24,
-   "slug": "pyspark-window-functions-row-number-examples",
-   "keyword": "pyspark window functions row_number examples",
-   "title": "PySpark Window Functions: row_number, rank and lag With Real Examples",
-   "track": "pyspark",
-   "intent": "tutorial",
-   "format": "blog",
-   "internal_links": [
-    "/prep/pyspark/",
-    "/blog/sql-window-functions-interview-questions/",
-    "/blog/pyspark-deduplicate-rows-keep-latest-record/"
-   ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "Same patterns as the SQL opener, translated to the DataFrame API."
-  },
-  {
-   "date": "2027-01-25",
-   "day": 25,
-   "slug": "databricks-sql-warehouse-vs-all-purpose-cluster",
-   "keyword": "databricks sql warehouse vs all purpose cluster",
-   "title": "Databricks SQL Warehouse vs All-Purpose Cluster: Which Compute for Which Job?",
-   "track": "databricks",
-   "intent": "comparison",
-   "format": "blog",
-   "internal_links": [
-    "/prep/databricks/",
-    "/blog/liquid-clustering-databricks/"
-   ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "BI concurrency and serverless scaling vs interactive notebook flexibility."
-  },
-  {
-   "date": "2027-01-26",
-   "day": 26,
-   "slug": "aws-kinesis-vs-msk-kafka-streaming",
-   "keyword": "aws kinesis vs msk kafka streaming",
-   "title": "Amazon Kinesis vs MSK: Choosing a Streaming Backbone on AWS",
-   "track": "aws",
-   "intent": "comparison",
-   "format": "blog",
-   "internal_links": [
-    "/prep/aws/",
-    "/blog/aws-dms-cdc/"
-   ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "Throughput, retention, ordering and operational load compared for CDC-style feeds."
-  },
-  {
-   "date": "2027-01-27",
-   "day": 27,
-   "slug": "data-modeling-interview-questions-star-schema",
-   "keyword": "data modeling interview questions star schema",
-   "title": "Data Modeling Interview Questions: Star Schema, Slowly Changing Dimensions and Grain",
-   "track": "interview",
-   "intent": "interview-prep",
-   "format": "question-deep-dive",
-   "internal_links": [
-    "/prep/interview-questions/",
-    "/prep/sql/"
-   ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "Grain first, then facts, dimensions and SCD type 1 vs 2 trade-offs."
-  },
-  {
-   "date": "2027-01-28",
-   "day": 28,
+   "date": "2027-02-01",
+   "day": 32,
    "slug": "data-modeling-for-beginners-star-schema",
    "keyword": "data modeling for beginners star schema explained",
    "title": "Data Modeling for Beginners: Star Schema Explained With a Sales Example",
@@ -493,11 +735,110 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "One fact table, three dimensions, and why grain is decided before columns."
+   "notes": "One fact table, three dimensions, and why grain is decided before columns.",
+   "original_day": 28,
+   "original_date": "2027-01-28",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 32
   },
   {
-   "date": "2027-01-29",
-   "day": 29,
+   "date": "2027-02-02",
+   "day": 33,
+   "slug": "pandas-vs-pyspark-when-to-use-each",
+   "keyword": "pandas vs pyspark when to use each",
+   "title": "Pandas vs PySpark: When to Use Each and When to Migrate",
+   "track": "python",
+   "intent": "comparison",
+   "format": "blog",
+   "internal_links": [
+    "/prep/python/",
+    "/prep/pyspark/",
+    "/blog/spark-memory-and-spill/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Memory ceiling, single-node speed and the honest migration trigger points.",
+   "original_day": 23,
+   "original_date": "2027-01-23",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 33
+  },
+  {
+   "date": "2027-02-03",
+   "day": 34,
+   "slug": "databricks-sql-warehouse-vs-all-purpose-cluster",
+   "keyword": "databricks sql warehouse vs all purpose cluster",
+   "title": "Databricks SQL Warehouse vs All-Purpose Cluster: Which Compute for Which Job?",
+   "track": "databricks",
+   "intent": "comparison",
+   "format": "blog",
+   "internal_links": [
+    "/prep/databricks/",
+    "/blog/liquid-clustering-databricks/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "BI concurrency and serverless scaling vs interactive notebook flexibility.",
+   "original_day": 25,
+   "original_date": "2027-01-25",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 34
+  },
+  {
+   "date": "2027-02-04",
+   "day": 35,
+   "slug": "aws-kinesis-vs-msk-kafka-streaming",
+   "keyword": "aws kinesis vs msk kafka streaming",
+   "title": "Amazon Kinesis vs MSK: Choosing a Streaming Backbone on AWS",
+   "track": "aws",
+   "intent": "comparison",
+   "format": "blog",
+   "internal_links": [
+    "/prep/aws/",
+    "/blog/aws-dms-cdc/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Throughput, retention, ordering and operational load compared for CDC-style feeds.",
+   "original_day": 26,
+   "original_date": "2027-01-26",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 35
+  },
+  {
+   "date": "2027-02-05",
+   "day": 36,
+   "slug": "git-for-data-engineers-beginner-guide",
+   "keyword": "git for data engineers beginner guide",
+   "title": "Git for Data Engineers: The Beginner Workflow for Notebooks, SQL and Pipelines",
+   "track": "beginner",
+   "intent": "tutorial",
+   "format": "beginner-guide",
+   "internal_links": [
+    "/prep/roadmap/",
+    "/prep/python/"
+   ],
+   "expands_question_ids": [],
+   "status": "queued",
+   "notes": "Branch, commit, pull request - plus keeping secrets and data files out of repos.",
+   "original_day": 21,
+   "original_date": "2027-01-21",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 36
+  },
+  {
+   "date": "2027-02-06",
+   "day": 37,
    "slug": "sql-self-join-examples-employee-manager",
    "keyword": "sql self join examples employee manager",
    "title": "SQL Self Join Examples: Employee-Manager Hierarchies and Consecutive-Day Problems",
@@ -510,11 +851,17 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Practice set: hierarchy lookup, duplicates check and gaps-and-islands intro."
+   "notes": "Practice set: hierarchy lookup, duplicates check and gaps-and-islands intro.",
+   "original_day": 29,
+   "original_date": "2027-01-29",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 37
   },
   {
-   "date": "2027-01-30",
-   "day": 30,
+   "date": "2027-02-07",
+   "day": 38,
    "slug": "python-unit-testing-etl-pipelines-pytest",
    "keyword": "python unit testing etl pipelines pytest",
    "title": "Unit Testing ETL Pipelines With pytest: Fixtures, Mocks and Data Assertions",
@@ -527,7 +874,13 @@
    ],
    "expands_question_ids": [],
    "status": "queued",
-   "notes": "Test transformations on tiny frames; mock the network, never the logic."
+   "notes": "Test transformations on tiny frames; mock the network, never the logic.",
+   "original_day": 30,
+   "original_date": "2027-01-30",
+   "keyword_volume": null,
+   "is_new": false,
+   "rerank_reason": "No matching volume in the supplied India keyword set (keyword_volume=null); ranked after known-volume items by intent and track rotation.",
+   "rank": 38
   }
  ]
 }

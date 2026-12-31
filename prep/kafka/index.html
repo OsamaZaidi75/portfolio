@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Kafka Interview Questions for Data Engineers, With Simple Answers</title>
+<meta name="description" content="Kafka interview questions with plain answers: partitions, consumer groups, offsets, delivery guarantees, schema registry and common failure scenarios." />
+<link rel="canonical" href="https://osamazaidi.com/prep/kafka/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Kafka Interview Questions for Data Engineers, With Simple Answers" />
+<meta property="og:description" content="Kafka interview questions with plain answers: partitions, consumer groups, offsets, delivery guarantees, schema registry and common failure scenarios." />
+<meta property="og:url" content="https://osamazaidi.com/prep/kafka/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Kafka Interview Questions for Data Engineers, With Simple Answers" />
+<meta name="twitter:description" content="Kafka interview questions with plain answers: partitions, consumer groups, offsets, delivery guarantees, schema registry and common failure scenarios." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Kafka Interview Questions for Data Engineers, With Simple Answers",
+   "description": "Kafka interview questions with plain answers: partitions, consumer groups, offsets, delivery guarantees, schema registry and common failure scenarios.",
+   "url": "https://osamazaidi.com/prep/kafka/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Kafka Interview Questions",
+     "item": "https://osamazaidi.com/prep/kafka/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Kafka a database?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Kafka is a durable event log with limited querying, so teams usually stream data from Kafka into a database, warehouse or lakehouse for analysis. It can hold state for stream processing, but it does not replace indexed tables and SQL joins."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many partitions should a topic have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Start from the parallelism you need: partitions must be at least the number of consumers you want working at once, with headroom for growth. More partitions are not free, because each one costs broker memory, file handles and longer leader elections during failures."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Kafka guarantee message ordering?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only inside a single partition. If events for one order must stay in sequence, send them with the order ID as the key so they land in the same partition, and keep one consumer processing that partition at a time."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/kafka/">Kafka Interview Questions</a></p>
+<p class="kicker">Prep · Kafka Interview Questions</p>
+<h1>Kafka Interview Questions</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 12 questions with answers</p>
+<article class="article">
+<p class="lede">Kafka is a distributed log where producers append events to topics and consumers read them at their own pace. Most interview questions test whether you understand partitions, offsets, consumer groups and delivery guarantees, because those four ideas decide ordering, scale and what happens when something fails.</p>
+<h2>Start with the log, not the queue</h2><p>A topic is split into partitions, and each partition is an ordered, append-only log. A record gets an offset inside its partition, so ordering is guaranteed only within one partition, never across the whole topic. Consumers remember offsets, which means old data can be replayed instead of being deleted after one read.</p><h2>Partitions decide parallelism</h2><p>One partition can be read by only one consumer in a consumer group at a time. So a group with more consumers than partitions leaves some consumers idle, while too few partitions caps your throughput forever. Adding partitions later is possible, but it changes key-to-partition mapping and can break ordering for existing keys.</p><h2>Keys, ordering and hot partitions</h2><p>Producers usually hash the record key to choose a partition, so all events for one customer or order land together in order. A bad key, such as a country code with one huge value, creates a hot partition that one consumer must process alone. In interviews, always name the key and say what ordering it protects.</p><h2>Delivery guarantees in plain words</h2><p>At-most-once can lose records, at-least-once can duplicate them, and exactly-once needs transactions plus a sink that respects them. Most data pipelines choose at-least-once and make the downstream write idempotent, for example by upserting on a business key. Saying exactly-once without naming the sink is a common weak answer.</p><h2>KRaft replaced ZooKeeper</h2><p>Kafka 4.0 only supports KRaft mode, and ZooKeeper mode has been removed, so new clusters manage metadata with a Raft-based controller quorum. Older clusters must migrate to KRaft before upgrading to 4.x. Source: https://kafka.apache.org/44/getting-started/zk2kraft/ . Mentioning this shows your knowledge is current, not copied from old notes.</p><h2>Retention, compaction and replay</h2><p>Retention deletes old segments by time or size, while log compaction keeps the latest record for each key. Retention suits event streams you replay for a fixed window, and compaction suits change-data-capture topics that represent current state. Choosing wrongly either loses history you needed or keeps state you meant to expire.</p>
+<p class="section-label">Interview questions</p>
+<details class="q-item"><summary><span class="q-num">001</span><span class="q-text">What is Kafka, and how is it different from a traditional message queue?</span>
+<span class="q-tags"><span class="tag">basics</span><span class="tag diff-beginner">beginner</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Kafka is a distributed, append-only log: producers write events to topics, brokers store them for a retention period, and consumers read them by offset at their own speed. A traditional queue usually deletes a message after one consumer acknowledges it. Because Kafka keeps the log, several independent consumer groups can read the same events, and a group can rewind its offsets to replay history after a bug. That replay ability is the main reason data teams use Kafka for ingestion and streaming pipelines.</p></div></details><details class="q-item"><summary><span class="q-num">002</span><span class="q-text">What is a partition, and why does Kafka split topics into partitions?</span>
+<span class="q-tags"><span class="tag">partitions</span><span class="tag diff-beginner">beginner</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>A partition is one ordered log inside a topic, stored on a broker and copied to replicas for safety. Splitting a topic into partitions lets Kafka spread data and read load across many brokers instead of one machine. It also sets the unit of parallelism, because one partition is read by at most one consumer in a group at a time. The trade-off is ordering: records are ordered inside a partition only, so related events must share a key to stay in sequence.</p></div></details><details class="q-item"><summary><span class="q-num">003</span><span class="q-text">How do consumer groups work in Kafka?</span>
+<span class="q-tags"><span class="tag">consumer groups</span><span class="tag diff-beginner">beginner</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>A consumer group is a set of consumers that share the work of reading a topic, with each partition assigned to exactly one member at a time. Adding consumers up to the partition count increases parallelism, and extra consumers simply stay idle. A different group gets its own offsets, so it reads the full stream independently, for example one group loading a warehouse and another sending alerts. When a member joins or leaves, Kafka rebalances partitions among the remaining members, which briefly pauses consumption.</p></div></details><details class="q-item"><summary><span class="q-num">004</span><span class="q-text">What is an offset, and when should a consumer commit it?</span>
+<span class="q-tags"><span class="tag">offsets</span><span class="tag diff-beginner">beginner</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>An offset is the position of a record inside its partition, like a page number in a log book. Committing an offset tells Kafka that this group has processed up to that point, so a restarted consumer resumes after it. Commit only after the downstream write succeeds, otherwise a crash loses records that were marked done but never saved. Committing too late is safer for data but causes duplicates on restart, so the sink should handle repeated records with an idempotent upsert.</p></div></details><details class="q-item"><summary><span class="q-num">005</span><span class="q-text">Explain at-most-once, at-least-once and exactly-once delivery.</span>
+<span class="q-tags"><span class="tag">delivery guarantees</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>At-most-once means a record may be lost but never duplicated, which happens when offsets are committed before processing. At-least-once means nothing is lost but duplicates are possible, which happens when you process first and commit after, then crash before committing. Exactly-once means each record affects the result once, and in Kafka it needs idempotent producers, transactions, and a consumer or sink that reads only committed data. Most pipelines accept at-least-once delivery and remove duplicates in the sink, because that is simpler to reason about.</p></div></details><details class="q-item"><summary><span class="q-num">006</span><span class="q-text">What do acks and the idempotent producer do?</span>
+<span class="q-tags"><span class="tag">producers</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>The acks setting controls how many replicas must confirm a write before the producer calls it successful. With `acks=all`, the leader waits for all in-sync replicas, which is slower but much safer against broker loss. The idempotent producer gives each batch a sequence number so retries after a timeout do not create duplicate records in the partition. Together they prevent the classic interview trap: a producer retries, the first write actually succeeded, and the topic silently gets the event twice.</p></div></details><details class="q-item"><summary><span class="q-num">007</span><span class="q-text">What are replicas, the leader and the in-sync replica set?</span>
+<span class="q-tags"><span class="tag">replication</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Each partition has one leader replica that handles reads and writes, plus follower replicas on other brokers that copy the leader. Followers that keep up are called in-sync replicas, and only they can become leader if the current leader dies. The replication factor says how many copies exist, while `min.insync.replicas` says how many must acknowledge a write when the producer uses `acks=all`. If too few replicas are in sync, writes fail loudly instead of being accepted and then lost.</p></div></details><details class="q-item"><summary><span class="q-num">008</span><span class="q-text">Your consumer lag keeps growing. How do you debug it?</span>
+<span class="q-tags"><span class="tag">consumer lag</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Consumer lag is the gap between the newest offset in a partition and the offset your group has committed. First check whether lag grows on all partitions or only one, because one hot partition points to a bad key or a single slow record. Then check consumer processing time, downstream write latency, rebalance frequency and whether you have fewer consumers than partitions. Fixes include adding consumers up to the partition count, batching sink writes, and removing slow per-record calls from the hot path.</p></div></details><details class="q-item"><summary><span class="q-num">009</span><span class="q-text">What causes frequent consumer rebalances, and how do you reduce them?</span>
+<span class="q-tags"><span class="tag">rebalancing</span><span class="tag diff-advanced">advanced</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Rebalances happen when group members join, leave, crash, or stop sending heartbeats within the session timeout. Slow processing can also trigger one if the consumer does not poll within `max.poll.interval.ms`, so Kafka assumes it is dead. Frequent rebalances pause consumption and can cause duplicate processing. Reduce them with static group membership, sensible session and poll timeouts, smaller batches per poll, and by moving slow work out of the poll loop so heartbeats and polling stay regular.</p></div></details><details class="q-item"><summary><span class="q-num">010</span><span class="q-text">Why use a schema registry with Kafka?</span>
+<span class="q-tags"><span class="tag">schema registry</span><span class="tag diff-intermediate">intermediate</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>A schema registry stores the agreed structure of records, usually Avro, Protobuf or JSON Schema, and producers register each new version before publishing. Consumers fetch the schema by ID from the record, so they always know how to decode it. Compatibility rules stop a producer from shipping a breaking change, such as removing a required field, that would crash every consumer. Without a registry, one team renaming a field can silently corrupt downstream tables, and nobody notices until reports look wrong.</p></div></details><details class="q-item"><summary><span class="q-num">011</span><span class="q-text">When would you use log compaction instead of time-based retention?</span>
+<span class="q-tags"><span class="tag">retention and compaction</span><span class="tag diff-advanced">advanced</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>Use time-based retention when events are history you may replay for a fixed window, such as clicks or payments kept for seven days. Use log compaction when the topic represents current state per key, such as the latest profile or inventory level from change data capture. Compaction keeps at least the newest record for each key and removes older ones, and a null value, called a tombstone, deletes the key. A compacted topic lets a new consumer rebuild full current state by reading from the start.</p></div></details><details class="q-item"><summary><span class="q-num">012</span><span class="q-text">A payment event was processed twice and the customer was charged twice. What went wrong?</span>
+<span class="q-tags"><span class="tag">exactly-once scenarios</span><span class="tag diff-advanced">advanced</span></span></summary>
+<div class="q-body"><p class="ans-label">Answer</p><p>The likely cause is at-least-once delivery meeting a non-idempotent sink: the consumer processed the event, crashed before committing its offset, and processed it again after restart. The fix is not to promise that Kafka never redelivers, because retries and rebalances make redelivery normal. Make the charge operation idempotent by storing the payment ID and ignoring repeats, or use a unique constraint in the database. In interviews, naming the idempotency key is the detail that separates a strong answer from a vague one.</p></div></details>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+<p class="section-label">FAQ</p><div class="faq"><h3>Is Kafka a database?</h3><p>No. Kafka is a durable event log with limited querying, so teams usually stream data from Kafka into a database, warehouse or lakehouse for analysis. It can hold state for stream processing, but it does not replace indexed tables and SQL joins.</p><h3>How many partitions should a topic have?</h3><p>Start from the parallelism you need: partitions must be at least the number of consumers you want working at once, with headroom for growth. More partitions are not free, because each one costs broker memory, file handles and longer leader elections during failures.</p><h3>Does Kafka guarantee message ordering?</h3><p>Only inside a single partition. If events for one order must stay in sequence, send them with the order ID as the key so they land in the same partition, and keep one consumer processing that partition at a time.</p></div>
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/interview-questions/">All 218 interview questions</a></li>
+<li><a href="/prep/scenarios/">Scenario-based questions</a></li>
+<li><a href="/prep/sql/">SQL practice</a> · <a href="/prep/python/">Python practice</a></li></ul></div>
+</article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

@@ -92,3 +92,34 @@
   .q-item summary{flex-wrap:wrap}
   .path-steps li{padding-left:20px;padding-top:64px}
 }
+/* Phase 2 additions */
+.mentor-card{border:1px solid var(--border);background:linear-gradient(180deg,rgba(51,255,102,.07),transparent 60%),var(--panel);border-radius:12px;padding:24px;margin:28px 0}
+.mentor-card .m-label{font-family:var(--font-mono);font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.mentor-card h3{font-family:var(--font-display);font-size:21px;margin:0 0 8px}
+.mentor-card p{color:var(--muted);margin:0 0 14px}
+.scn-item{border:1px solid var(--border-soft);background:var(--panel);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.scn-item[hidden]{display:none}
+.scn-item summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.scn-item summary::-webkit-details-marker{display:none}
+.scn-body{border-top:1px solid var(--border-soft);padding:18px 20px;color:#d7e4d8}
+.scn-body h4{font-family:var(--font-mono);font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin:16px 0 8px}
+.tag.reported{color:#7dffab;border-color:rgba(51,255,102,.4)}
+.tag.practice{color:#ffd97d;border-color:rgba(255,217,125,.4)}
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:0 0 24px}
+.sheet-sec{border:1px solid var(--border-soft);background:var(--panel);border-radius:12px;padding:18px 20px}
+.sheet-sec h3{font-family:var(--font-display);font-size:17px;margin:0 0 12px;color:var(--accent)}
+.sheet-sec dl{margin:0}
+.sheet-sec dt{font-family:var(--font-mono);font-size:13px;color:var(--text);margin-top:10px}
+.sheet-sec dd{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+.company-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:0 0 24px}
+.mock-box{border:1px solid var(--border);border-radius:12px;padding:24px;margin:0 0 30px;background:var(--panel)}
+.prob-nav{display:flex;justify-content:space-between;gap:12px;margin:24px 0;font-family:var(--font-mono);font-size:13px}
+.report-row{margin:18px 0;font-family:var(--font-mono);font-size:12.5px;color:var(--faint)}
+.report-row button{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+@media print{
+  .nav,.footer,.mentor-card,.report-row,.prob-nav,.sql-actions,.filter-bar{display:none!important}
+  body{background:#fff;color:#000}
+  .sheet-sec,.track-card{border-color:#bbb;background:#fff;break-inside:avoid}
+  .sheet-sec h3{color:#000}.sheet-sec dt{color:#000}.sheet-sec dd{color:#222}
+  a{color:#000;text-decoration:none}
+}

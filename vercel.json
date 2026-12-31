@@ -44,6 +44,66 @@
       ],
       "destination": "https://osamazaidi.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/prep/pyspark-interview-questions/",
+      "destination": "/prep/pyspark/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/pyspark-interview-questions",
+      "destination": "/prep/pyspark/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/databricks-interview-questions/",
+      "destination": "/prep/databricks/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/databricks-interview-questions",
+      "destination": "/prep/databricks/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/aws-data-engineer-interview-questions/",
+      "destination": "/prep/aws/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/aws-data-engineer-interview-questions",
+      "destination": "/prep/aws/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/data-engineer-roadmap/",
+      "destination": "/prep/roadmap/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/data-engineer-roadmap",
+      "destination": "/prep/roadmap/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/python-interview-questions/",
+      "destination": "/prep/python/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/python-interview-questions",
+      "destination": "/prep/python/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/sql-interview-questions/",
+      "destination": "/prep/sql/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/sql-interview-questions",
+      "destination": "/prep/sql/",
+      "permanent": true
     }
   ],
   "headers": [

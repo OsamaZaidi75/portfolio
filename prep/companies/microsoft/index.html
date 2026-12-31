@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Microsoft Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid</title>
+<meta name="description" content="10 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<link rel="canonical" href="https://osamazaidi.com/prep/companies/microsoft/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Microsoft Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid" />
+<meta property="og:description" content="10 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta property="og:url" content="https://osamazaidi.com/prep/companies/microsoft/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Microsoft Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid" />
+<meta name="twitter:description" content="10 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Microsoft Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid",
+   "description": "10 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
+   "url": "https://osamazaidi.com/prep/companies/microsoft/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Companies",
+     "item": "https://osamazaidi.com/prep/companies/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Microsoft",
+     "item": "https://osamazaidi.com/prep/companies/microsoft/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the Microsoft data engineer interview focus on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A candidate's six-round account on Grow Data Skills (published 2026) covers SQL, Delta Lake, incremental loads, real-time design and Azure; D8Loop's collection adds further candidate-reported questions. These are candidate reports, not Microsoft-confirmed questions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are these Microsoft questions verified?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. They are candidate-reported from public posts, paraphrased with a reference link each. Panels vary; prepare patterns, not exact wording."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/companies/">Companies</a> <span class="sep">/</span> <a href="/prep/companies/microsoft/">Microsoft</a></p>
+<p class="kicker">Prep · Companies · Microsoft</p>
+<h1>Microsoft data engineer interview questions</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 10 reported questions</p>
+<article class="article">
+<p class="lede">A candidate&#x27;s six-round account on Grow Data Skills (published 2026) covers SQL, Delta Lake, incremental loads, real-time design and Azure; D8Loop&#x27;s collection adds further candidate-reported questions. These are candidate reports, not Microsoft-confirmed questions.</p>
+<div class="callout"><p class="callout-label">Honesty note</p><p>Candidate-reported from public sources (Reddit, AmbitionBox, GeeksforGeeks, LinkedIn, Medium and similar), paraphrased with references. Not confirmed by Microsoft; your panel will ask its own questions — use these to learn the patterns.</p></div>
+<details class="q-item" data-track="sql" data-difficulty="advanced">
+<summary><span class="q-num">001</span><span class="q-text">Find the top three customers by revenue each month, including only customers who bought in at least three product categories.</span>
+<span class="q-tags"><span class="tag">window functions</span><span class="tag diff-advanced">advanced</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Aggregate first to customer-month level with SUM(revenue) and COUNT(DISTINCT category), filtering HAVING COUNT(DISTINCT category) &gt;= 3. Then apply DENSE_RANK() or ROW_NUMBER() OVER (PARTITION BY month ORDER BY revenue DESC) and keep ranks up to three. Clarify tie handling before coding: dense rank can return more than three customers, row number returns exactly three but breaks ties arbitrarily unless a secondary sort is added.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.growdataskills.com/interview-experience/microsoft-data-engineer" rel="nofollow noopener" target="_blank">Grow Data Skills candidate account, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="intermediate">
+<summary><span class="q-num">002</span><span class="q-text">What happens internally when you delete data from a Delta Lake table, and what is the transaction log?</span>
+<span class="q-tags"><span class="tag">delta lake</span><span class="tag diff-intermediate">intermediate</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Delta writes new Parquet files and appends a commit to the transaction log in _delta_log recording which files were added and removed, rather than rewriting files in place immediately. Readers use the log to see a consistent snapshot, enabling ACID transactions and time travel to older versions. Removed files stay until VACUUM deletes those older than the retention period, which is why deletes do not instantly reclaim storage.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.growdataskills.com/interview-experience/microsoft-data-engineer" rel="nofollow noopener" target="_blank">Grow Data Skills candidate account, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="pipelines" data-difficulty="advanced">
+<summary><span class="q-num">003</span><span class="q-text">How would you implement incremental loading for a billion-row table?</span>
+<span class="q-tags"><span class="tag">incremental loads</span><span class="tag diff-advanced">advanced</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Prefer change data capture or a reliable updated-at watermark with a small overlap window to catch late commits. Land changes in staging, deduplicate by primary key keeping the latest version, then MERGE into the target partitioned by date so only touched partitions rewrite. Make the job idempotent so reruns are safe, reconcile row counts and checksums per batch, and keep a full-reload fallback for schema breaks.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.growdataskills.com/interview-experience/microsoft-data-engineer" rel="nofollow noopener" target="_blank">Grow Data Skills candidate account, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/interview-questions/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="advanced">
+<summary><span class="q-num">004</span><span class="q-text">Calculate a seven-day rolling average revenue per product, excluding weekends and handling gaps.</span>
+<span class="q-tags"><span class="tag">rolling windows</span><span class="tag diff-advanced">advanced</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Filter to weekdays first, then decide whether the window means seven calendar days or seven valid business days; interviewers usually probe this. For seven business days, use AVG(revenue) OVER (PARTITION BY product ORDER BY date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) after filling missing product-days with zero or excluding them deliberately. State how partial windows at the start are handled, since averaging fewer days can mislead.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.growdataskills.com/interview-experience/microsoft-data-engineer" rel="nofollow noopener" target="_blank">Grow Data Skills candidate account, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="python" data-difficulty="beginner">
+<summary><span class="q-num">005</span><span class="q-text">Convert a Roman numeral string to an integer in Python.</span>
+<span class="q-tags"><span class="tag">python coding</span><span class="tag diff-beginner">beginner</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Map each symbol to its value and scan left to right, keeping the previous value. If the current value is greater than the previous, subtract twice the previous from the total, because it was already added; otherwise add the current value. This handles subtractive pairs like IV and IX in one pass. Validate input characters and empty strings, and mention that strict Roman numeral validation needs extra rules.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.growdataskills.com/interview-experience/microsoft-data-engineer" rel="nofollow noopener" target="_blank">Grow Data Skills candidate account, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/python/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="intermediate">
+<summary><span class="q-num">006</span><span class="q-text">Remove duplicate customer records, keeping only the most recent record per customer.</span>
+<span class="q-tags"><span class="tag">deduplication</span><span class="tag diff-intermediate">intermediate</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Rank rows with ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY updated_at DESC, tiebreaker DESC) and keep rank one. In production, write the survivors to a new table and swap, or delete using the ranked keys, rather than deleting in place without a backup. Define the tiebreaker for equal timestamps, such as a source sequence id, otherwise which record survives is arbitrary and unreproducible.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.growdataskills.com/interview-experience/microsoft-data-engineer" rel="nofollow noopener" target="_blank">Grow Data Skills candidate account, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="pipelines" data-difficulty="advanced">
+<summary><span class="q-num">007</span><span class="q-text">Design a system processing ten million IoT events per minute for real-time analytics and historical analysis.</span>
+<span class="q-tags"><span class="tag">streaming design</span><span class="tag diff-advanced">advanced</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Ingest through a partitioned streaming platform, process with a stream engine for aggregations, and serve hot results from a low-latency store or cache while landing raw events in lake storage for replay and history. Discuss partitioning by device, backpressure, exactly-once versus at-least-once with idempotent sinks, late data, and retention tiers. Separate the hot path for dashboards from the cold path so historical queries never compete with live traffic.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.growdataskills.com/interview-experience/microsoft-data-engineer" rel="nofollow noopener" target="_blank">Grow Data Skills candidate account, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/interview-questions/">related prep</a>.</p></div></details><details class="q-item" data-track="aws" data-difficulty="intermediate">
+<summary><span class="q-num">008</span><span class="q-text">Compare dedicated and serverless SQL pools in Synapse, and when you would use each.</span>
+<span class="q-tags"><span class="tag">azure architecture</span><span class="tag diff-intermediate">intermediate</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Dedicated pools provision fixed compute with data stored in distributed tables, suiting predictable, heavy, repeated warehouse workloads where you tune distributions and indexes. Serverless pools query files in the lake on demand and bill per data processed, suiting ad-hoc exploration and infrequent queries without provisioning. The trade-off is control and steady performance versus elasticity and zero idle cost; many teams use serverless for exploration and dedicated for production reporting.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.growdataskills.com/interview-experience/microsoft-data-engineer" rel="nofollow noopener" target="_blank">Grow Data Skills candidate account, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/aws/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="advanced">
+<summary><span class="q-num">009</span><span class="q-text">Optimise a Spark job processing one terabyte that runs out of memory.</span>
+<span class="q-tags"><span class="tag">spark tuning</span><span class="tag diff-advanced">advanced</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Check the Spark UI first: skewed partitions, shuffle size, spill and GC time tell you whether it is skew, partition count or executor sizing. Increase shuffle partitions, broadcast small join sides, avoid collecting to the driver, and filter or pre-aggregate early. Tune executor memory and overhead together, cache only reused data, and fix skew with salting or adaptive query execution rather than simply adding memory.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.growdataskills.com/interview-experience/microsoft-data-engineer" rel="nofollow noopener" target="_blank">Grow Data Skills candidate account, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="intermediate">
+<summary><span class="q-num">010</span><span class="q-text">Rewrite a SQL query in PySpark, drop null rows, then find top users by daily activity.</span>
+<span class="q-tags"><span class="tag">pyspark translation</span><span class="tag diff-intermediate">intermediate</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Mirror the SQL logic with DataFrame operations: filter or dropna on the specified columns, derive the activity date, groupBy user and date with a count, then rank within each day using a window function. Be explicit about which columns nulls are dropped on, since dropna() on all columns can silently remove valid rows. Compare row counts against the SQL version on a sample to prove the translation matches.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.d8loop.com/modules/knowledge-corner/interview-experiences/microsoft" rel="nofollow noopener" target="_blank">D8Loop candidate-report collection</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details>
+
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+<p class="section-label">FAQ</p><div class="faq"><h3>What does the Microsoft data engineer interview focus on?</h3><p>A candidate&#x27;s six-round account on Grow Data Skills (published 2026) covers SQL, Delta Lake, incremental loads, real-time design and Azure; D8Loop&#x27;s collection adds further candidate-reported questions. These are candidate reports, not Microsoft-confirmed questions.</p><h3>Are these Microsoft questions verified?</h3><p>No. They are candidate-reported from public posts, paraphrased with a reference link each. Panels vary; prepare patterns, not exact wording.</p></div>
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/companies/">All companies</a></li>
+<li><a href="/prep/scenarios/">Scenario-based questions</a></li>
+<li><a href="/prep/sql/">SQL practice</a> · <a href="/prep/python/">Python practice</a></li></ul></div>
+</article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Databricks Cheatsheet for Data Engineer Interviews | Osama Shahid</title>
+<meta name="description" content="One-page Databricks cheatsheet: medallion, Delta log, time travel, OPTIMIZE, VACUUM, Unity Catalog, Auto Loader, Lakeflow and cost." />
+<link rel="canonical" href="https://osamazaidi.com/prep/cheatsheets/databricks/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Databricks Cheatsheet for Data Engineer Interviews | Osama Shahid" />
+<meta property="og:description" content="One-page Databricks cheatsheet: medallion, Delta log, time travel, OPTIMIZE, VACUUM, Unity Catalog, Auto Loader, Lakeflow and cost." />
+<meta property="og:url" content="https://osamazaidi.com/prep/cheatsheets/databricks/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Databricks Cheatsheet for Data Engineer Interviews | Osama Shahid" />
+<meta name="twitter:description" content="One-page Databricks cheatsheet: medallion, Delta log, time travel, OPTIMIZE, VACUUM, Unity Catalog, Auto Loader, Lakeflow and cost." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Databricks Cheatsheet for Data Engineer Interviews | Osama Shahid",
+   "description": "One-page Databricks cheatsheet: medallion, Delta log, time travel, OPTIMIZE, VACUUM, Unity Catalog, Auto Loader, Lakeflow and cost.",
+   "url": "https://osamazaidi.com/prep/cheatsheets/databricks/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cheatsheets",
+     "item": "https://osamazaidi.com/prep/cheatsheets/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Databricks Cheatsheet for Data Engineer Interviews",
+     "item": "https://osamazaidi.com/prep/cheatsheets/databricks/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the medallion architecture in Databricks?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A layered design: bronze stores raw data as ingested, silver holds cleaned and deduplicated conformed data, and gold contains business-ready aggregates for reporting. Because bronze is kept, silver and gold can always be rebuilt."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does Delta Lake time travel work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every write appends a transaction to the Delta log, so older snapshots remain addressable by version or timestamp until VACUUM deletes the underlying files past the retention period (7 days by default)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "OPTIMIZE vs VACUUM \u2014 what does each do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "OPTIMIZE compacts small files into larger ones and can Z-order data for better file skipping. VACUUM permanently deletes files no longer referenced by the log beyond retention, reclaiming storage but ending time travel to those versions."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/cheatsheets/">Cheatsheets</a> <span class="sep">/</span> <a href="/prep/cheatsheets/databricks/">Databricks Cheatsheet for Data Engineer Interviews</a></p>
+<p class="kicker">Prep · Cheatsheets</p>
+<h1>Databricks Cheatsheet for Data Engineer Interviews</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · printable — use your browser print / save as PDF</p>
+<article class="article">
+<p class="lede">Databricks concepts interviewers actually probe: medallion design, how Delta Lake works under the hood, Unity Catalog governance, and keeping compute costs sane.</p>
+<div class="sheet-grid"><section class="sheet-sec"><h3>Medallion Architecture</h3><dl><dt>Bronze</dt><dd>Raw ingested data as-is, append-only, with ingestion timestamp and source metadata kept.</dd><dt>Silver</dt><dd>Cleaned, deduplicated, conformed data: typed columns, valid keys, one row per entity/event.</dd><dt>Gold</dt><dd>Business-ready aggregates and dimensional models shaped for BI and reporting queries.</dd><dt>Why layer</dt><dd>Each layer is replayable: fix silver logic and rebuild from bronze without re-ingesting.</dd><dt>Quarantine bad rows</dt><dd>Route records failing quality checks aside with the failure reason instead of dropping silently.</dd><dt>One table per grain</dt><dd>State each table&#x27;s grain (one row per order) and enforce it with dedup/merge keys.</dd></dl></section><section class="sheet-sec"><h3>Delta Lake and Time Travel</h3><dl><dt>Delta = Parquet + log</dt><dd>Data files are Parquet; the _delta_log JSON/Checkpoint files record every transaction.</dd><dt>ACID transactions</dt><dd>Optimistic concurrency: writers commit atomically via the log; readers see a consistent snapshot.</dd><dt>Time travel</dt><dd>SELECT * FROM t VERSION AS OF 5 or TIMESTAMP AS OF &#x27;2026-01-01&#x27; reads an older snapshot.</dd><dt>RESTORE</dt><dd>RESTORE TABLE t TO VERSION AS OF 5 rolls the table back after a bad write.</dd><dt>DESCRIBE HISTORY</dt><dd>Shows every commit: operation, user, metrics — your audit trail and debugging starting point.</dd><dt>Schema enforcement</dt><dd>Writes with mismatched schema are rejected; mergeSchema opts into adding new columns.</dd></dl></section><section class="sheet-sec"><h3>OPTIMIZE, VACUUM, Layout</h3><dl><dt>OPTIMIZE</dt><dd>Compacts many small files into larger ones (target ~1GB) for faster scans.</dd><dt>Z-ORDER</dt><dd>OPTIMIZE t ZORDER BY (user_id) co-locates related values so file skipping prunes more.</dd><dt>Liquid clustering</dt><dd>Newer alternative to partitioning/Z-order: CLUSTER BY keys, layout maintained incrementally.</dd><dt>VACUUM</dt><dd>Deletes files no longer in the log past retention (default 7 days); older time travel is lost.</dd><dt>Data skipping</dt><dd>Min/max stats per file let Delta skip files that cannot match your filter.</dd><dt>Partition sparingly</dt><dd>Partition only low-cardinality columns (date); high-cardinality partitions create tiny files.</dd></dl></section><section class="sheet-sec"><h3>Unity Catalog</h3><dl><dt>Three-level namespace</dt><dd>catalog.schema.table — one metastore governs tables, views, volumes and models.</dd><dt>Grants</dt><dd>GRANT SELECT ON TABLE c.s.t TO group; least-privilege, group-based, auditable.</dd><dt>External locations</dt><dd>Registered cloud storage paths with a storage credential; access is governed, not ad hoc.</dd><dt>Volumes</dt><dd>Governed storage for non-tabular files (raw landing, ML artifacts) inside Unity Catalog.</dd><dt>Lineage</dt><dd>Unity Catalog captures table/column lineage automatically across notebooks and jobs.</dd><dt>Row/column security</dt><dd>Row filters and column masks enforce per-user visibility at query time.</dd></dl></section><section class="sheet-sec"><h3>Auto Loader and Lakeflow</h3><dl><dt>Auto Loader</dt><dd>cloudFiles format incrementally ingests new files from cloud storage as they land.</dd><dt>Schema inference</dt><dd>Auto Loader infers and evolves schema, rescuing unexpected columns instead of failing.</dd><dt>Exactly-once ingest</dt><dd>Checkpointed file tracking means each file is processed once, even across restarts.</dd><dt>Lakeflow / DLT</dt><dd>Declarative pipelines: define datasets and expectations; the platform manages orchestration.</dd><dt>Expectations</dt><dd>Data-quality rules on datasets: warn, drop bad rows, or fail the pipeline on violation.</dd><dt>CDC with APPLY CHANGES</dt><dd>Applies change feeds into SCD Type 1 or Type 2 tables using keys and sequence columns.</dd></dl></section><section class="sheet-sec"><h3>Workflows and Cost</h3><dl><dt>Jobs / Workflows</dt><dd>Scheduled multi-task DAGs with dependencies, retries, alerts and parameter passing.</dd><dt>Job clusters</dt><dd>Ephemeral clusters per job run: cheaper than all-purpose clusters and auto-terminate.</dd><dt>Serverless / SQL warehouses</dt><dd>Managed compute that scales and stops when idle; good for BI and bursty workloads.</dd><dt>Photon</dt><dd>Vectorized C++ engine accelerating SQL/DataFrame workloads; costs more per DBU, often faster.</dd><dt>Spot / autoscaling</dt><dd>Spot workers cut cost for fault-tolerant batch; autoscaling matches workers to load.</dd><dt>Cost controls</dt><dd>Auto-termination, cluster policies, job clusters, and tagging for chargeback by team.</dd></dl></section></div>
+<p><a class="btn btn-primary" href="/prep/databricks/">Practise this track</a>
+<a class="btn btn-ghost" href="/prep/cheatsheets/">All cheatsheets</a></p>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+<p class="section-label">FAQ</p><div class="faq"><h3>What is the medallion architecture in Databricks?</h3><p>A layered design: bronze stores raw data as ingested, silver holds cleaned and deduplicated conformed data, and gold contains business-ready aggregates for reporting. Because bronze is kept, silver and gold can always be rebuilt.</p><h3>How does Delta Lake time travel work?</h3><p>Every write appends a transaction to the Delta log, so older snapshots remain addressable by version or timestamp until VACUUM deletes the underlying files past the retention period (7 days by default).</p><h3>OPTIMIZE vs VACUUM — what does each do?</h3><p>OPTIMIZE compacts small files into larger ones and can Z-order data for better file skipping. VACUUM permanently deletes files no longer referenced by the log beyond retention, reclaiming storage but ending time travel to those versions.</p></div>
+</article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

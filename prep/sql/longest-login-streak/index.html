@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Longest login streak per user: SQL Interview Question With Online Practice | Osama Shahid</title>
+<meta name="description" content="Return each user_id and the length in days of their longest run of consecutive login days. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<link rel="canonical" href="https://osamazaidi.com/prep/sql/longest-login-streak/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Longest login streak per user: SQL Interview Question With Online Practice | Osama Shahid" />
+<meta property="og:description" content="Return each user_id and the length in days of their longest run of consecutive login days. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<meta property="og:url" content="https://osamazaidi.com/prep/sql/longest-login-streak/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Longest login streak per user: SQL Interview Question With Online Practice | Osama Shahid" />
+<meta name="twitter:description" content="Return each user_id and the length in days of their longest run of consecutive login days. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Longest login streak per user: SQL Interview Question With Online Practice | Osama Shahid",
+   "description": "Return each user_id and the length in days of their longest run of consecutive login days. Solve it in a free online SQL editor with instant check, hint, solution and common mistakes.",
+   "url": "https://osamazaidi.com/prep/sql/longest-login-streak/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SQL practice",
+     "item": "https://osamazaidi.com/prep/sql/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Longest login streak per user",
+     "item": "https://osamazaidi.com/prep/sql/longest-login-streak/"
+    }
+   ]
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Longest login streak per user",
+   "learningResourceType": "Practice problem",
+   "educationalLevel": "hard",
+   "teaches": "Gaps and islands",
+   "isAccessibleForFree": true
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/sql/">SQL practice</a> <span class="sep">/</span> <a href="/prep/sql/longest-login-streak/">Longest login streak per user</a></p>
+<p class="kicker">Prep · SQL practice · Gaps and islands · hard</p>
+<h1>Longest login streak per user: SQL interview question</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · PostgreSQL in your browser (PGlite)</p>
+<article class="article">
+<p class="lede">Return each user_id and the length in days of their longest run of consecutive login days.</p>
+<p class="sql-keys"><span data-solve-count="sql:sqlc-066"></span></p>
+<div class="schema-table"><p class="st-name">Table: logins (user_id, login_date)</p><div class="result-scroll"><table><thead><tr><th>user_id</th><th>login_date</th></tr></thead><tbody><tr><td>1</td><td>2026-05-01</td></tr><tr><td>1</td><td>2026-05-02</td></tr><tr><td>1</td><td>2026-05-02</td></tr><tr><td>1</td><td>2026-05-03</td></tr><tr><td>1</td><td>2026-05-06</td></tr><tr><td>2</td><td>2026-05-01</td></tr><tr><td>2</td><td>2026-05-03</td></tr><tr><td>2</td><td>2026-05-04</td></tr><tr><td>3</td><td>2026-05-10</td></tr><tr><td>3</td><td>2026-05-11</td></tr><tr><td>3</td><td>2026-05-12</td></tr><tr><td>3</td><td>2026-05-13</td></tr><tr><td>3</td><td>2026-05-20</td></tr></tbody></table></div></div><div class="schema-table"><p class="st-name">Table: page_views (user_id, viewed_at, page)</p><div class="result-scroll"><table><thead><tr><th>user_id</th><th>viewed_at</th><th>page</th></tr></thead><tbody><tr><td>1</td><td>2026-05-01 09:00</td><td>home</td></tr><tr><td>1</td><td>2026-05-01 09:10</td><td>pricing</td></tr><tr><td>1</td><td>2026-05-01 09:45</td><td>docs</td></tr><tr><td>1</td><td>2026-05-01 10:00</td><td>home</td></tr><tr><td>2</td><td>2026-05-01 12:00</td><td>home</td></tr><tr><td>2</td><td>2026-05-01 12:31</td><td>docs</td></tr><tr><td>2</td><td>2026-05-01 12:35</td><td>pricing</td></tr><tr><td>3</td><td>2026-05-02 08:00</td><td>home</td></tr></tbody></table></div></div>
+<p class="section-label">Expected output</p>
+
+<p class="section-label">Your query</p>
+<div class="editor-wrap"><div class="line-numbers" id="prob-editor-lines">1</div>
+<textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Check also runs your query on hidden rows (ties, NULLs, new values) — a query that only fits the sample will fail.</span></div>
+<div class="sql-result" id="prob-result" aria-live="polite"></div>
+<details><summary>Hint</summary><div class="detail-body"><p>Build the islands, count each one, then take the maximum.</p></div></details>
+<details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH days AS (
+  SELECT DISTINCT user_id, login_date FROM logins
+), islands AS (
+  SELECT user_id,
+         login_date - (ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date))::int AS grp
+  FROM days
+), streaks AS (
+  SELECT user_id, COUNT(*) AS streak
+  FROM islands
+  GROUP BY user_id, grp
+)
+SELECT user_id, MAX(streak) AS longest_streak
+FROM streaks
+GROUP BY user_id;</code></pre><p>Each island becomes one row with its length, and the last step keeps the longest one per user.</p></div></details>
+<details><summary>Common mistake</summary><div class="detail-body"><p>Users with only single-day logins should still appear with a streak of 1.</p></div></details><details><summary>Follow-up question</summary><div class="detail-body"><p>Return the start and end dates of the longest streak.</p></div></details>
+<p class="report-row">Something wrong here? <button type="button" data-report>Report a mistake</button> · <a href="/prep/mentorship/">Get mentorship</a></p>
+<nav class="prob-nav"><a href="/prep/sql/first-order-value-per-customer/">← Value of each customer&#x27;s first order</a>
+<a href="/prep/sql/scd-type-2-point-in-time-join/">SCD Type 2 point-in-time join →</a></nav>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+</article>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-066", "slug": "longest-login-streak", "engine": "pglite", "ordered": false, "setup": "CREATE TABLE logins (user_id int, login_date date);\nINSERT INTO logins VALUES (1,'2026-05-01'),(1,'2026-05-02'),(1,'2026-05-02'),(1,'2026-05-03'),(1,'2026-05-06'),\n(2,'2026-05-01'),(2,'2026-05-03'),(2,'2026-05-04'),(3,'2026-05-10'),(3,'2026-05-11'),(3,'2026-05-12'),(3,'2026-05-13'),(3,'2026-05-20');\nCREATE TABLE page_views (user_id int, viewed_at timestamp, page text);\nINSERT INTO page_views VALUES (1,'2026-05-01 09:00','home'),(1,'2026-05-01 09:10','pricing'),(1,'2026-05-01 09:45','docs'),(1,'2026-05-01 10:00','home'),\n(2,'2026-05-01 12:00','home'),(2,'2026-05-01 12:31','docs'),(2,'2026-05-01 12:35','pricing'),(3,'2026-05-02 08:00','home');", "extra": "INSERT INTO logins VALUES (4,'2026-05-30'),(4,'2026-05-31'),(4,'2026-06-01'),(2,'2026-05-05');\nINSERT INTO page_views VALUES (3,'2026-05-02 08:30','docs'),(3,'2026-05-02 09:01','home');", "solution": "WITH days AS (\n  SELECT DISTINCT user_id, login_date FROM logins\n), islands AS (\n  SELECT user_id,\n         login_date - (ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date))::int AS grp\n  FROM days\n), streaks AS (\n  SELECT user_id, COUNT(*) AS streak\n  FROM islands\n  GROUP BY user_id, grp\n)\nSELECT user_id, MAX(streak) AS longest_streak\nFROM streaks\nGROUP BY user_id;"}</script>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

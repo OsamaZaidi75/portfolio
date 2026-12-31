@@ -1,0 +1,909 @@
+{
+ "meta": {
+  "total": 30,
+  "reported": 15,
+  "practice": 15
+ },
+ "scenarios": [
+  {
+   "id": "scn-001",
+   "slug": "spark-job-suddenly-4x-slower",
+   "title": "Spark job jumps from 40 minutes to 2.5 hours",
+   "theme": "Spark performance",
+   "kind": "reported",
+   "company": "Presidio",
+   "question": "A PySpark job processing about 2 TB normally finishes in 40 minutes. It now takes 2.5 hours, data volume is only about 10% higher, and no code changed. How do you investigate before scaling the cluster?",
+   "source_name": "LinkedIn (candidate post)",
+   "source_url": "https://www.linkedin.com/posts/suma-donoju-b71980256_presidio-dataengineering-seniordataengineer-activity-7510756981935206400-J4fW",
+   "reported_year": 2026,
+   "track": "pyspark",
+   "difficulty": "advanced",
+   "testing": "Whether you diagnose from evidence (Spark UI, what changed) instead of reflexively adding compute, and whether you know skew, shuffle, spill and GC signals.",
+   "clarifying": [
+    "Is the slowdown in one stage or spread across all stages?",
+    "Did input file count, schema or upstream partitioning change?",
+    "Is there a hard SLA, and can we rerun safely to compare?"
+   ],
+   "approach": [
+    "Compare today's run with the last good run: input bytes, file count, row counts, plan and cluster config \u2014 find what actually changed.",
+    "Open the Spark UI: longest stage first, then task duration spread (max vs median) to spot skew or stragglers.",
+    "Check shuffle read/write, disk spill, GC time and executor loss in that stage; a few huge tasks point to a hot key.",
+    "Profile the join/group keys: top key frequencies, null or sentinel keys, and whether a broadcast join flipped to sort-merge.",
+    "Fix the cause cheapest-first: filter earlier, broadcast the small side, enable AQE skew handling, salt or isolate the hot key, fix partition count.",
+    "Rerun on the same input, verify identical output counts/checksums and runtime, then alert on runtime and top-key share."
+   ],
+   "tradeoffs": "Adding executors is fast but masks skew and raises cost every run; salting fixes a hot key but complicates joins and can multiply the other side. AQE is nearly free to enable, yet it cannot rescue a genuinely bad join key or a collect() to the driver.",
+   "spoken_outline": "First, I would not add nodes yet, because ten percent more data causing nearly four times the runtime means something non-linear changed. I would compare this run with the last good one: input size, file count, schema and plan. Then in the Spark UI I would find the longest stage and compare maximum task time against the median. If a few tasks dominate, that is skew, so I would profile the join keys for a hot or null value. Then I would fix the cause, verify identical output, and add a runtime alert."
+  },
+  {
+   "id": "scn-002",
+   "slug": "small-files-80000-parquet",
+   "title": "500 GB a day lands as 80,000 small Parquet files",
+   "theme": "Small files",
+   "kind": "reported",
+   "company": "Presidio",
+   "question": "A pipeline writes 500 GB per day to S3 as roughly 80,000 Parquet files and downstream Spark jobs keep slowing down. How would you move toward far fewer, larger files efficiently?",
+   "source_name": "LinkedIn (candidate post)",
+   "source_url": "https://www.linkedin.com/posts/suma-donoju-b71980256_presidio-dataengineering-seniordataengineer-activity-7510756981935206400-J4fW",
+   "reported_year": 2026,
+   "track": "aws",
+   "difficulty": "intermediate",
+   "testing": "Whether you connect file size to listing/open overhead and task scheduling, and can choose coalesce vs repartition and a sane partition strategy.",
+   "clarifying": [
+    "What creates the files: streaming micro-batches, over-partitioning, or many small writes?",
+    "What do downstream queries filter on, and how fresh must data be?",
+    "Is the table Delta/Iceberg or plain Parquet on S3?"
+   ],
+   "approach": [
+    "Measure first: file-size distribution, files per partition, and downstream scan time, so the target is evidence-based.",
+    "Find the producer cause: tiny streaming triggers, partitionBy on a high-cardinality column, or excessive shuffle partitions.",
+    "Set a target file size around 128 MB-1 GB and fix writes: coalesce before write for fewer files without a full shuffle, repartition only when rebalancing is needed.",
+    "Reduce partition cardinality: partition by date, not by date plus user or hour plus region, unless queries truly filter that way.",
+    "Compact existing data with OPTIMIZE/compaction jobs scheduled off-peak, and expire old file versions after a safe retention window.",
+    "Verify downstream job runtime and listing time improved, then monitor average file size so the problem cannot silently return."
+   ],
+   "tradeoffs": "Coalesce is cheap but can leave uneven partitions and one slow writer; repartition balances data but pays a full shuffle. Aggressive compaction improves reads yet costs compute and storage churn, so frequency should match query pressure, not habit.",
+   "spoken_outline": "I would start by measuring the file-size distribution, because eighty thousand files for five hundred gigabytes means most files are only a few megabytes, so listing and opening them dominates downstream jobs. Then I would find why: usually tiny streaming batches or partitioning by a high-cardinality column. I would target files of roughly one hundred twenty-eight megabytes to one gigabyte, coalesce before writing, and simplify the partition scheme. For existing data I would run scheduled compaction off-peak. Finally I would verify downstream runtime actually improved and monitor average file size."
+  },
+  {
+   "id": "scn-003",
+   "slug": "enrichment-api-http-429",
+   "title": "Enrichment API returns 20-30% HTTP 429 at month-end",
+   "theme": "Pipeline failure",
+   "kind": "reported",
+   "company": "Presidio",
+   "question": "During month-end, an enrichment API your pipeline depends on starts returning HTTP 429 for 20-30% of calls. How do you keep the pipeline correct and on time?",
+   "source_name": "LinkedIn (candidate post)",
+   "source_url": "https://www.linkedin.com/posts/suma-donoju-b71980256_presidio-dataengineering-seniordataengineer-activity-7510756981935206400-J4fW",
+   "reported_year": 2026,
+   "track": "pipelines",
+   "difficulty": "intermediate",
+   "testing": "Production judgement under partial failure: backoff, quotas, caching, and an explicit business policy for incomplete enrichment.",
+   "clarifying": [
+    "Is enrichment mandatory for correctness, or can rows publish unenriched and be patched later?",
+    "What is the API quota, and is it shared with other teams?",
+    "What is the deadline, and how many records need enrichment?"
+   ],
+   "approach": [
+    "Confirm scope: which endpoints, error rate over time, and whether the quota or a downstream outage is the cause.",
+    "Slow down intelligently: respect Retry-After, exponential backoff with jitter, and a client-side rate limiter under the quota.",
+    "Cut call volume: batch/bulk endpoints, cache stable lookups, and only enrich changed records using a hash or last-seen check.",
+    "Make failures recoverable: persist failed keys to a retry/dead-letter table with attempt counts, never drop them silently.",
+    "Agree the business policy with stakeholders: publish partial with a flag, hold the load, or extend the SLA \u2014 and alert before the deadline, not after.",
+    "Replay the dead-letter queue once quota recovers, reconcile enriched vs total rows, and add quota-usage dashboards."
+   ],
+   "tradeoffs": "Retrying harder worsens throttling and can get the key banned; publishing partial data protects the SLA but risks wrong reports. Caching saves quota yet can serve stale enrichment, so TTL must match how fast the reference data changes.",
+   "spoken_outline": "First I would check whether this is our quota, a shared quota, or the provider struggling, and I would immediately respect Retry-After with exponential backoff and jitter instead of retrying harder. Then I would reduce call volume: batch endpoints, caching stable lookups, and only enriching records that actually changed. Failed keys would go to a dead-letter table so nothing is silently lost. I would agree with the business whether we publish partial data with a flag or hold the load. Once quota recovers, I would replay failures and reconcile counts."
+  },
+  {
+   "id": "scn-004",
+   "slug": "billing-workflow-fails-at-60-percent",
+   "title": "Billing workflow fails after 60% of customers are processed",
+   "theme": "Pipeline failure",
+   "kind": "reported",
+   "company": "Presidio",
+   "question": "Billing must finish by 6 PM. At 2 PM an AWS Step Functions workflow starts failing after about 60% of customers are already processed. How do you recover the remaining 40% without rerunning successful customers?",
+   "source_name": "LinkedIn (candidate post)",
+   "source_url": "https://www.linkedin.com/posts/suma-donoju-b71980256_presidio-dataengineering-seniordataengineer-activity-7510756981935206400-J4fW",
+   "reported_year": 2026,
+   "track": "aws",
+   "difficulty": "advanced",
+   "testing": "Idempotency, checkpointing and partial-failure recovery under a hard deadline, plus stakeholder communication.",
+   "clarifying": [
+    "Is each customer's billing idempotent, with a stable key the downstream system deduplicates on?",
+    "Where is per-customer state recorded: execution history, a control table, or nowhere?",
+    "Is the failure transient (throttling, a downstream outage) or bad data for specific customers?"
+   ],
+   "approach": [
+    "Stop the bleeding: pause new executions, check CloudWatch and execution history to classify the failure before retrying anything.",
+    "Establish ground truth per customer from a control/status table, not from memory: succeeded, failed, or never attempted.",
+    "Fix or route around the root cause, then resume only the failed and unattempted set using idempotency keys so a repeat cannot double-bill.",
+    "Use Retry/Catch with backoff for transient errors and a dead-letter path for poison records that need manual handling.",
+    "Validate totals: customers billed plus exceptions equals the eligible population, and amounts reconcile to source.",
+    "Communicate ETA and risk to stakeholders early, then post-incident: add checkpointing, alarms on failure rate, and a rehearsed resume runbook."
+   ],
+   "tradeoffs": "Rerunning everything is simplest but risks double-billing, which is far worse than a late run. Fine-grained checkpointing costs a status write per customer, yet it is exactly what makes a safe resume possible.",
+   "spoken_outline": "I would first pause and classify the failure from execution history and CloudWatch, because blind retries can double-bill people. Then I would build ground truth per customer from a control table: who succeeded, who failed, and who was never attempted. After fixing the root cause, I would resume only the failed and remaining customers, using idempotency keys so any repeat is harmless. Poison records would go to a dead-letter path instead of blocking everyone. Finally I would reconcile billed plus exceptions against the eligible population and keep stakeholders updated on the six o'clock deadline."
+  },
+  {
+   "id": "scn-005",
+   "slug": "schema-drift-100m-records-a-day",
+   "title": "Schema drift on a 100M-record-a-day AWS pipeline",
+   "theme": "Schema change",
+   "kind": "reported",
+   "company": "Presidio",
+   "question": "You design an AWS pipeline for about 100 million records a day. Sources keep adding columns, changing datatypes and drifting incompatibly. How do you absorb that without breaking downstream consumers?",
+   "source_name": "LinkedIn (candidate post)",
+   "source_url": "https://www.linkedin.com/posts/suma-donoju-b71980256_presidio-dataengineering-seniordataengineer-activity-7510756981935206400-J4fW",
+   "reported_year": 2026,
+   "track": "pipelines",
+   "difficulty": "advanced",
+   "testing": "Layered schema strategy: permissive raw layer, strict curated layers, compatibility rules and quarantine instead of silent corruption.",
+   "clarifying": [
+    "Which changes are additive and safe, and which change meaning (for example cents to dollars)?",
+    "Who owns the source contract, and can producers be versioned?",
+    "Must downstream see new columns immediately, or is a reviewed promotion acceptable?"
+   ],
+   "approach": [
+    "Land raw data as-is in Bronze with source schema version and ingestion timestamp, so nothing is lost and everything is replayable.",
+    "Register schemas (for example Glue Schema Registry) and classify each change: additive, widening, renaming, type-breaking or semantic.",
+    "Promote to Silver through explicit mappings with a strict schema; unknown columns are ignored or quarantined, never auto-propagated to Gold.",
+    "Quarantine incompatible records with the reason, alert the producer, and keep the rest of the pipeline flowing.",
+    "Version contracts and transformations; backfill a renamed column from the old one, then deprecate safely after consumers migrate.",
+    "Add contract tests in CI and drift alerts on new columns, null-rate jumps and type changes before they reach reports."
+   ],
+   "tradeoffs": "Auto-evolving every layer is fast but lets a producer silently break finance reports; freezing the schema is safe but blocks legitimate new data. The middle path costs mapping effort per source and buys blast-radius control.",
+   "spoken_outline": "I would separate absorbing change from publishing change. Bronze lands everything raw with its schema version, so nothing is lost and any day can be replayed. Silver promotes data through explicit mappings under a strict schema, so a new or renamed column cannot silently reach Gold reports. Each change gets classified: additive changes flow through, breaking or semantic changes are quarantined with an alert to the producer. Renames are backfilled from the old column and deprecated after consumers migrate. Contract tests in CI catch drift before production does."
+  },
+  {
+   "id": "scn-006",
+   "slug": "cdc-oracle-to-snowflake",
+   "title": "Design CDC from Oracle to Snowflake",
+   "theme": "CDC and SCD2",
+   "kind": "reported",
+   "company": "BNSF Railway",
+   "question": "How would you design a change-data-capture pipeline that moves inserts, updates and deletes from an Oracle source into Snowflake with low latency and no duplicates?",
+   "source_name": "Medium (candidate post)",
+   "source_url": "https://medium.com/@kundansrikanth39/real-data-engineering-interview-questions-from-my-bnsf-interview-and-how-to-think-about-them-cc71ef9fb0e7",
+   "reported_year": 2025,
+   "track": "pipelines",
+   "difficulty": "advanced",
+   "testing": "Log-based CDC mechanics, ordering, deletes, initial load plus streaming catch-up, and idempotent merge into the target.",
+   "clarifying": [
+    "What latency is required: minutes or seconds, and what is the change volume per day?",
+    "Does every table have a primary key and a reliable update timestamp?",
+    "Must deletes be hard deletes, soft deletes, or retained for audit?"
+   ],
+   "approach": [
+    "Take a consistent initial snapshot, record the log position (SCN/LSN), then stream changes from that exact point so nothing is missed or double-applied.",
+    "Capture log-based CDC with a tool such as Debezium or GoldenGate into Kafka, keyed by primary key to preserve per-key ordering.",
+    "Land raw change events append-only with operation type, before/after image, source timestamp and log position for replay and audit.",
+    "Deduplicate and order events per key, handling out-of-order and repeated delivery from at-least-once transport.",
+    "Merge into Snowflake idempotently: apply only if the incoming log position is newer than the stored one; deletes become tombstones or soft deletes per policy.",
+    "Reconcile row counts and checksums per table, monitor lag and dead-letter events, and rehearse a replay from the raw layer."
+   ],
+   "tradeoffs": "Polling with updated_at is simpler but misses deletes and same-timestamp updates; log-based CDC is accurate yet adds Kafka operations and schema-evolution work. Hard deletes keep the target clean but destroy audit history.",
+   "spoken_outline": "I would start with a consistent snapshot and record the exact log position, then stream changes from that point so nothing is missed. Log-based capture through Debezium or GoldenGate into Kafka preserves inserts, updates and deletes, keyed by primary key for ordering. Raw events land append-only, which gives replay and audit. In Snowflake I would merge idempotently, applying an event only if its log position is newer than what is stored, so redelivery cannot corrupt data. Finally I would reconcile counts and checksums and monitor replication lag."
+  },
+  {
+   "id": "scn-007",
+   "slug": "kafka-exactly-once",
+   "title": "How does Kafka guarantee exactly-once delivery?",
+   "theme": "Streaming exactly-once",
+   "kind": "reported",
+   "company": "BNSF Railway",
+   "question": "Your streaming pipeline must not double-count events. Explain how Kafka supports exactly-once semantics, and where the guarantee actually ends.",
+   "source_name": "Medium (candidate post)",
+   "source_url": "https://medium.com/@kundansrikanth39/real-data-engineering-interview-questions-from-my-bnsf-interview-and-how-to-think-about-them-cc71ef9fb0e7",
+   "reported_year": 2025,
+   "track": "pipelines",
+   "difficulty": "advanced",
+   "testing": "Whether you know exactly-once is a system property (idempotent producer, transactions, idempotent sink), not a single Kafka flag.",
+   "clarifying": [
+    "Is the sink transactional (Delta, a database) or append-only files and dashboards?",
+    "Where do duplicates originate: producer retries, consumer rebalancing, or reruns?",
+    "What latency budget do we have for transactional commits?"
+   ],
+   "approach": [
+    "Enable the idempotent producer so broker-side retries of the same batch are deduplicated by producer ID and sequence number.",
+    "Use Kafka transactions so producing output and committing consumer offsets happen atomically in a read-process-write loop.",
+    "Read with read_committed isolation so aborted transactions are invisible downstream.",
+    "Make the sink idempotent anyway: merge on event ID or write with a transaction/batch ID, because external systems are outside Kafka's transaction.",
+    "Handle rebalancing and restarts by committing offsets only after the sink write is durable.",
+    "Prove it with a chaos test: kill consumers mid-batch, replay, and show totals are unchanged; monitor duplicate rate by event ID."
+   ],
+   "tradeoffs": "Transactions add latency and operational complexity, and they only span Kafka; the moment data lands in a warehouse, sink idempotency carries the guarantee. At-least-once plus dedup is often the pragmatic, cheaper design.",
+   "spoken_outline": "I would explain that exactly-once is really at-least-once delivery plus an idempotent sink. Inside Kafka, the idempotent producer stops retry duplicates, and transactions make producing output and committing offsets atomic, with read-committed consumers ignoring aborted work. But that guarantee ends at Kafka's boundary. Once data lands in a warehouse, I still merge on a stable event ID so a replayed batch changes nothing. Then I would prove it by killing a consumer mid-batch and showing the totals do not move."
+  },
+  {
+   "id": "scn-008",
+   "slug": "sensor-ingestion-3000-trains",
+   "title": "Ingest sensor data from 3,000+ trains",
+   "theme": "Real-time design",
+   "kind": "reported",
+   "company": "BNSF Railway",
+   "question": "Design a scalable ingestion system for sensor telemetry from more than 3,000 trains: ingestion, processing, storage, monitoring and governance.",
+   "source_name": "Medium (candidate post)",
+   "source_url": "https://medium.com/@kundansrikanth39/real-data-engineering-interview-questions-from-my-bnsf-interview-and-how-to-think-about-them-cc71ef9fb0e7",
+   "reported_year": 2025,
+   "track": "pipelines",
+   "difficulty": "advanced",
+   "testing": "End-to-end design under real constraints: intermittent connectivity, late and duplicate events, retention tiers and operational monitoring.",
+   "clarifying": [
+    "What is the event rate and payload size per train, and what latency do consumers need?",
+    "Do trains buffer data when connectivity drops, and for how long?",
+    "Which use cases are real-time alerts versus historical analysis?"
+   ],
+   "approach": [
+    "Estimate scale first: events per second at peak, payload size, retention, and the freshness each consumer actually needs.",
+    "Ingest through a streaming backbone (Kafka or Pub/Sub) with a schema registry, device identity and per-device keys; edge buffering covers connectivity gaps.",
+    "Land raw events append-only in Bronze with event time and ingestion time, so late data can be replayed and audited.",
+    "Process with Structured Streaming or Dataflow: validate, deduplicate on device plus event ID, apply watermarks for late events, quarantine malformed payloads.",
+    "Serve two paths: a low-latency store for alerts and dashboards, and curated Silver/Gold tables for historical analysis with tiered retention.",
+    "Monitor ingestion lag per device, dead-letter rate and schema rejections; govern access with IAM and catalogued lineage."
+   ],
+   "tradeoffs": "Streaming everything is impressive but expensive; only alerting paths usually need seconds-level latency. Longer raw retention aids replay and forensics but raises storage and privacy cost, so tier it deliberately.",
+   "spoken_outline": "I would start with scale and freshness: how many events per second, how big, and which consumers truly need seconds rather than minutes. Trains lose connectivity, so edge buffering and late-arrival handling are first-class, not afterthoughts. Events flow through Kafka with a schema registry into an append-only raw layer stamped with event and ingestion time. Streaming jobs validate, deduplicate on device and event ID, and quarantine bad payloads. Alerts get a low-latency path, history gets curated tables, and I would monitor lag per device so a silent train is visible."
+  },
+  {
+   "id": "scn-009",
+   "slug": "data-quality-checks-in-cicd",
+   "title": "Embed data quality checks in CI/CD",
+   "theme": "Data quality",
+   "kind": "reported",
+   "company": "BNSF Railway",
+   "question": "How do you embed data quality checks into CI/CD so bad data or a bad transformation cannot reach production unnoticed?",
+   "source_name": "Medium (candidate post)",
+   "source_url": "https://medium.com/@kundansrikanth39/real-data-engineering-interview-questions-from-my-bnsf-interview-and-how-to-think-about-them-cc71ef9fb0e7",
+   "reported_year": 2025,
+   "track": "pipelines",
+   "difficulty": "intermediate",
+   "testing": "Shifting quality left: contract and unit tests before deploy, data tests at runtime, and clear fail-versus-warn policy.",
+   "clarifying": [
+    "Which failures must block a release, and which should only warn?",
+    "Do we have representative test data, including edge cases and PII-safe samples?",
+    "Who owns fixing a failing check: producer, pipeline team, or consumer?"
+   ],
+   "approach": [
+    "Version pipeline code and schemas in Git; every change runs unit tests for transformation logic on small fixtures.",
+    "Add contract tests: expected columns, types, nullability and value ranges for each source and output.",
+    "Run data tests in the pipeline itself: row-count reconciliation, uniqueness of keys, referential integrity, freshness and distribution checks.",
+    "Set severity policy: contract breaks and key duplication fail the run; soft anomalies warn and ticket, so alerts stay credible.",
+    "Deploy dev to QA to prod with the same checks, plus a rollback path for a bad DAG or schema version.",
+    "Publish quality results as metrics and lineage so consumers can see trust signals, and review flaky checks monthly."
+   ],
+   "tradeoffs": "Blocking on every anomaly creates alert fatigue and stalled releases; warning on everything lets corruption through. The work is choosing a small set of checks whose failure genuinely means stop.",
+   "spoken_outline": "I would treat data quality like code quality: checks run before and during deployment, not after a dashboard breaks. Transformation logic gets unit tests on fixtures, sources and outputs get contract tests for schema and value ranges, and each run reconciles counts, key uniqueness and freshness. The key decision is severity: contract breaks and duplicate keys fail the run, soft anomalies warn and create a ticket. That keeps alerts credible. Results are published as metrics so consumers can see whether a table is trustworthy today."
+  },
+  {
+   "id": "scn-010",
+   "slug": "spark-application-failing-in-production",
+   "title": "Spark application is failing in production",
+   "theme": "Pipeline failure",
+   "kind": "reported",
+   "company": null,
+   "question": "A Spark application is failing in production. Walk through how you would troubleshoot and fix it, and how you would estimate the effort and time required.",
+   "source_name": "LinkedIn (candidate post)",
+   "source_url": "https://www.linkedin.com/posts/soureenganguly5_dataengineering-dataengineer-seniordataengineer-activity-7497366551273263104-5RgZ",
+   "reported_year": 2026,
+   "track": "pyspark",
+   "difficulty": "intermediate",
+   "testing": "Structured incident method: classify the error, read logs and Spark UI, separate data, code, resource and dependency causes, and communicate an estimate.",
+   "clarifying": [
+    "Is it failing every run or intermittently, and did anything change recently?",
+    "What is the exact error: OOM, shuffle fetch failure, schema mismatch, or a dependency timeout?",
+    "What is the SLA impact and is there a workaround or last good output?"
+   ],
+   "approach": [
+    "Read the driver log and first real exception, not the last retry noise; note the stage and task where it dies.",
+    "Classify: data (bad records, schema change), code (recent deploy), resources (executor OOM, disk), or dependency (source, metastore, network).",
+    "Check what changed: deploys, input volume and file count, upstream schema, cluster config.",
+    "Reproduce on a sampled or single-partition run in dev before touching production parameters.",
+    "Fix the cause, not the symptom: handle bad records with quarantine, fix skew or memory sizing with evidence, roll back a bad deploy if needed.",
+    "Rerun idempotently, validate output counts, and give stakeholders an estimate based on the failure class, updating it as evidence arrives."
+   ],
+   "tradeoffs": "Raising memory often makes the error disappear today and return bigger next month. A quick rollback protects the SLA but delays the real fix, so state both options and their risks plainly.",
+   "spoken_outline": "I would start with the first real exception in the driver log and the stage where it died, then classify the failure: data, code, resources or a dependency. Next I would check what changed, because most production failures follow a deploy, a schema change or a volume jump. I would reproduce on a sample before changing production settings, since raising memory blindly just postpones the problem. For the estimate, I would give a range based on the failure class and update it as evidence arrives, while protecting the SLA with the last good output."
+  },
+  {
+   "id": "scn-011",
+   "slug": "identify-and-fix-data-skew",
+   "title": "You are dealing with data skew in Spark",
+   "theme": "Skew and OOM",
+   "kind": "reported",
+   "company": null,
+   "question": "Your Spark job has data skew. How would you identify it conclusively and optimise the job?",
+   "source_name": "LinkedIn (candidate post)",
+   "source_url": "https://www.linkedin.com/posts/soureenganguly5_dataengineering-dataengineer-seniordataengineer-activity-7497366551273263104-5RgZ",
+   "reported_year": 2026,
+   "track": "pyspark",
+   "difficulty": "intermediate",
+   "testing": "Evidence-based skew detection (task metrics, key frequencies) and choosing between AQE, salting, broadcast and hot-key isolation.",
+   "clarifying": [
+    "Which operation is skewed: join, groupBy, window, or distinct?",
+    "Is the hot key legitimate business data or junk such as null, zero or a test account?",
+    "How large is the other side of the join?"
+   ],
+   "approach": [
+    "Confirm in the Spark UI: one stage where max task time and shuffle read dwarf the median, repeated across runs.",
+    "Profile key frequencies on the skewed column to name the hot keys and their share of rows.",
+    "Remove junk keys first: filter or separately handle nulls and sentinel values that never match anyway.",
+    "If the other join side is small, broadcast it and remove the shuffle entirely.",
+    "For a genuine hot key, enable AQE skew-join splitting, or salt the key and replicate the small side, or process the hot key in a separate branch and union.",
+    "Verify identical results and task-time spread after the fix; alert on top-key share so new hot keys are caught early."
+   ],
+   "tradeoffs": "Salting spreads work but multiplies the replicated side and complicates code; AQE is automatic but only helps joins it can split. Filtering a hot key is cheapest and wrong if that key is real revenue.",
+   "spoken_outline": "I would prove skew before fixing it: in the Spark UI, one stage where the slowest task reads far more shuffle data than the median, run after run. Then I would profile the key frequencies to name the hot key and check whether it is real data or junk like nulls and test accounts. Junk gets filtered or handled separately. If the other side is small, I broadcast it. For a genuine hot key I would use AQE skew handling or salting, then verify the output is unchanged and task times are even."
+  },
+  {
+   "id": "scn-012",
+   "slug": "scd-type2-delta-merge",
+   "title": "Implement SCD Type 2 with a Delta MERGE",
+   "theme": "CDC and SCD2",
+   "kind": "reported",
+   "company": null,
+   "question": "Given a customer dataset whose attributes change over time, implement SCD Type 2 in Databricks and perform the Delta MERGE so history is preserved and reruns are safe.",
+   "source_name": "LinkedIn (candidate post)",
+   "source_url": "https://www.linkedin.com/posts/soureenganguly5_dataengineering-dataengineer-seniordataengineer-activity-7497366551273263104-5RgZ",
+   "reported_year": 2026,
+   "track": "databricks",
+   "difficulty": "advanced",
+   "testing": "Dimension modelling mechanics: business key, effective dating, change detection, two-step merge and idempotency under late or duplicate input.",
+   "clarifying": [
+    "Which attributes are tracked historically, and which are Type 1 overwrites?",
+    "Can changes arrive late or out of order, and what timestamp defines effectiveness?",
+    "How will facts join: surrogate key at event time, or business key plus date range?"
+   ],
+   "approach": [
+    "Define the grain: one row per business key per version, with surrogate key, effective_from, effective_to, is_current and a hash of tracked attributes.",
+    "Deduplicate the incoming batch to the latest record per key before merging, so one batch cannot create two current rows.",
+    "Detect change by comparing the tracked-attribute hash with the current row; unchanged keys are ignored.",
+    "Expire changed current rows (set effective_to and is_current false) and insert the new version, using a two-step merge or a staged union approach.",
+    "Make it idempotent: rerunning the same batch produces no new versions, and late-arriving changes splice history or are flagged per policy.",
+    "Validate: exactly one current row per key, no overlapping date ranges, and point-in-time queries return the expected version."
+   ],
+   "tradeoffs": "SCD2 preserves history at the cost of a bigger dimension and date-range joins; Type 1 is simpler and destroys the past. Hash-based change detection is compact but must include exactly the tracked columns, no more.",
+   "spoken_outline": "I would define one row per customer per version, with a surrogate key, effective dates, a current flag and a hash of the tracked attributes. Incoming data is deduplicated to the latest record per key first. Then I compare hashes with the current row: unchanged customers are ignored, changed ones expire the old version and insert a new one through the Delta merge. Rerunning the same batch must create nothing new, so idempotency is part of the design. Finally I validate one current row per key and no overlapping date ranges."
+  },
+  {
+   "id": "scn-013",
+   "slug": "dropped-external-hive-table",
+   "title": "Someone dropped an external Hive table by mistake",
+   "theme": "Backfill and recovery",
+   "kind": "reported",
+   "company": "Morgan Stanley",
+   "question": "A Hive external table was dropped by mistake. How do you recover the data, and how does that differ from a managed table?",
+   "source_name": "GeeksforGeeks (candidate post)",
+   "source_url": "https://www.geeksforgeeks.org/interview-experiences/morgan-stanley-interview-experience-for-data-engineer-2021/",
+   "reported_year": 2021,
+   "track": "sql",
+   "difficulty": "intermediate",
+   "testing": "Understanding metadata versus data: external tables keep files in HDFS/S3, so recovery is recreating the definition and repairing partitions.",
+   "clarifying": [
+    "Were the underlying files deleted, or only the metastore entry?",
+    "Do we have the original DDL, partition layout and file format?",
+    "Is there a backup, snapshot or upstream source if files are gone?"
+   ],
+   "approach": [
+    "Stay calm and check the storage location first: for an external table, DROP removes metadata, not the data files.",
+    "Verify files and partition folders still exist in HDFS or S3 and note the format and schema.",
+    "Recreate the table as external with the original DDL pointing at the same location.",
+    "Run MSCK REPAIR TABLE or add partitions explicitly so the metastore knows every partition folder.",
+    "Validate row counts per partition against expectations or downstream reports before reopening access.",
+    "Prevent recurrence: restrict DROP permissions, prefer external tables for shared data, version DDL in Git, and back up the metastore."
+   ],
+   "tradeoffs": "External tables are recoverable precisely because Hive does not own the files, but that also means anyone with storage access can delete data underneath. Managed tables clean up neatly and make an accidental drop far more destructive.",
+   "spoken_outline": "The first thing I would check is the storage location, because dropping an external Hive table removes only the metadata, not the data files. If the Parquet files and partition folders are still in HDFS or S3, recovery is recreating the table definition pointing at the same location and repairing partitions so the metastore sees them again. Then I would validate row counts per partition before reopening access. A managed table is different: Hive owns the data, so a drop deletes files and recovery means restoring from backup."
+  },
+  {
+   "id": "scn-014",
+   "slug": "incremental-load-use-case",
+   "title": "Design an incremental load for a relational source",
+   "theme": "Incremental load",
+   "kind": "reported",
+   "company": "Morgan Stanley",
+   "question": "Design an incremental load (the original report used Sqoop) that repeatedly imports only new and changed rows from a relational table into the lake, without missing updates or duplicating rows.",
+   "source_name": "GeeksforGeeks (candidate post)",
+   "source_url": "https://www.geeksforgeeks.org/interview-experiences/morgan-stanley-interview-experience-for-data-engineer-2021/",
+   "reported_year": 2021,
+   "track": "pipelines",
+   "difficulty": "intermediate",
+   "testing": "Watermark design, late data lookback, deletes, and idempotent merge rather than append.",
+   "clarifying": [
+    "Is there a reliable updated_at or an auto-incrementing key, and is it indexed?",
+    "Can rows be updated or deleted after first load?",
+    "How late can changes arrive relative to the watermark?"
+   ],
+   "approach": [
+    "Choose the change signal: CDC if available, else an indexed updated_at watermark, else a monotonically increasing ID for inserts only.",
+    "Store the watermark in a control table and advance it only after a successful, validated load.",
+    "Extract with a lookback overlap window to catch late commits, then deduplicate on the primary key keeping the latest version.",
+    "Merge into the target idempotently on the primary key instead of appending, so reruns and overlaps are harmless.",
+    "Handle deletes explicitly: CDC tombstones or periodic reconciliation against source keys, since watermarks never see deletions.",
+    "Reconcile counts and max watermark per run, alert on zero-row or abnormal-volume loads, and test a rerun of the same window."
+   ],
+   "tradeoffs": "Watermark polling is simple and cheap but blind to deletes and clock skew; CDC sees everything at higher operational cost. A lookback window trades a little reprocessing for not missing late data.",
+   "spoken_outline": "I would first ask what change signal the source offers. CDC is best because it captures deletes; otherwise I use an indexed updated_at watermark stored in a control table, advanced only after a successful load. I extract with a small lookback window so late commits are not missed, deduplicate on the primary key, and merge into the target instead of appending, which makes reruns safe. Deletes need explicit handling through tombstones or reconciliation, because a watermark never sees them. Every run reconciles counts before the watermark moves."
+  },
+  {
+   "id": "scn-015",
+   "slug": "build-scalable-reliable-etl-pipeline",
+   "title": "Scenario: build a scalable, reliable ETL pipeline",
+   "theme": "Pipeline design",
+   "kind": "reported",
+   "company": "Amazon",
+   "question": "You are given a scenario and asked to design an ETL pipeline on a whiteboard: clarify requirements, then design for scale, reliability and data modelling correctness.",
+   "source_name": "LeetCode Discuss (candidate post)",
+   "source_url": "https://leetcode.com/discuss/post/2211383/",
+   "reported_year": 2022,
+   "track": "pipelines",
+   "difficulty": "advanced",
+   "testing": "Structured design thinking: clarify first, estimate scale, model the data, then address failure modes unprompted.",
+   "clarifying": [
+    "What are the sources, volumes, freshness requirement and main query patterns?",
+    "What correctness guarantees matter: duplicates, late data, exactly-once effect?",
+    "What are the cost, latency and team-skill constraints?"
+   ],
+   "approach": [
+    "Clarify before drawing: sources, volume and growth, freshness SLA, consumers, and what wrong data would cost.",
+    "Estimate scale and choose batch versus streaming per source, not one pattern for everything.",
+    "Model first: grain, facts and dimensions, keys, and how history and late data are represented.",
+    "Draw ingestion to raw, curated and serving layers with idempotent writes, deduplication keys and replay from raw.",
+    "Surface failure modes unprompted: partial writes, schema drift, duplicates, backfills, and how each is contained.",
+    "Close with observability and cost: freshness and quality monitors, lineage, partition and retention strategy."
+   ],
+   "tradeoffs": "Streaming everything maximises freshness and cost; batch is cheaper and simpler where the SLA allows. A heavily normalised model saves storage but taxes every query, so model for the dominant access pattern.",
+   "spoken_outline": "I would clarify before drawing anything: sources, volume, freshness, consumers and what incorrect data would cost the business. Then I would estimate scale and choose batch or streaming per source rather than forcing one pattern. Next comes the data model: grain, keys, history and late data. Only then the pipeline layers, with raw landing for replay, idempotent writes and deduplication keys. I would raise failure modes myself: partial writes, schema drift, duplicates and backfills. I would finish with monitoring, lineage and cost, because a pipeline nobody can observe is not reliable."
+  },
+  {
+   "id": "scn-016",
+   "slug": "pipeline-failed-2am-sla-miss",
+   "title": "Pipeline failed at 2 AM and the 7 AM SLA is at risk",
+   "theme": "Pipeline failure",
+   "kind": "practice",
+   "company": null,
+   "question": "Your daily pipeline failed at 2 AM, the dashboard SLA is 7 AM, and you are on call. Walk through your first hour.",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "pipelines",
+   "difficulty": "intermediate",
+   "testing": "Incident triage under time pressure: impact, containment, communication and a safe rerun, in that order.",
+   "clarifying": [
+    "Which consumers and decisions depend on the 7 AM data?",
+    "Is partial or yesterday's data publishable with a clear stale flag?",
+    "Is the failure transient, data-related, or a bad deploy?"
+   ],
+   "approach": [
+    "Acknowledge, check impact and blast radius: which tables, dashboards and downstream jobs are affected.",
+    "Read the first real error and recent changes (deploys, schema, volume) before retrying; a blind retry wastes the window.",
+    "Communicate early: stakeholders get impact, workaround and next update time, not silence.",
+    "Choose the fastest safe path: rerun from checkpoint, roll back the deploy, or publish last good data flagged as stale.",
+    "Rerun idempotently for the affected partition only, then reconcile counts before declaring recovery.",
+    "Write the post-incident note: root cause, detection gap, and the alert or test that would have caught it earlier."
+   ],
+   "tradeoffs": "Publishing stale data keeps the business moving but risks decisions on old numbers; holding for perfect data protects correctness and breaks the SLA. The honest middle is stale data, clearly labelled, with an ETA.",
+   "spoken_outline": "My first move is impact, not debugging: which dashboards and decisions depend on the seven o'clock data, and is yesterday's data publishable with a stale flag. Then I read the first real error and check recent deploys or schema changes before retrying, because a blind retry burns the recovery window. I would update stakeholders early with impact and the next update time. Then I take the fastest safe path: rerun from checkpoint, roll back, or publish labelled stale data. After recovery I reconcile counts and write up the detection gap."
+  },
+  {
+   "id": "scn-017",
+   "slug": "duplicate-late-corrupt-source-file",
+   "title": "Source sends duplicates, late rows and corrupt records in one file",
+   "theme": "Bad source data",
+   "kind": "practice",
+   "company": null,
+   "question": "A vendor file arrives with duplicate rows, records from three days ago, and some corrupt lines that fail parsing. How does your pipeline handle all three without losing good data?",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "pipelines",
+   "difficulty": "intermediate",
+   "testing": "Defensive ingestion: raw landing, quarantine, deduplication keys and late-data restatement instead of all-or-nothing failure.",
+   "clarifying": [
+    "Is there a stable business key and event timestamp on every row?",
+    "What share of corrupt rows is acceptable before the whole file is rejected?",
+    "Must late rows restate already-published aggregates?"
+   ],
+   "approach": [
+    "Land the file raw and immutable first, with file name, checksum and arrival time, so every decision is replayable.",
+    "Parse defensively: valid rows flow on, corrupt rows go to a quarantine table with the raw line and error reason.",
+    "Deduplicate on the business key keeping the latest version, and detect whole-file resends by checksum.",
+    "Route late rows by event date into their correct partitions and mark affected aggregates for recomputation.",
+    "Apply a quality gate: if corrupt or duplicate share crosses an agreed threshold, hold publication and alert the vendor.",
+    "Report per-file metrics back to the producer so quality improves at the source, not just in your pipeline."
+   ],
+   "tradeoffs": "Rejecting the whole file is clean but punishes good data and misses SLAs; accepting everything silently corrupts reports. Quarantine plus thresholds costs storage and bookkeeping, and buys both safety and flow.",
+   "spoken_outline": "I would land the file raw first, with its checksum, so every later decision can be replayed. Valid rows flow through, corrupt lines go to quarantine with the error reason instead of failing the whole load. Duplicates are removed on the business key, keeping the latest version, and a resent file is caught by checksum. Late rows are routed to their correct event-date partitions and the affected aggregates are recomputed. If the corrupt share crosses an agreed threshold, I hold publication and alert the vendor with per-file metrics."
+  },
+  {
+   "id": "scn-018",
+   "slug": "unannounced-column-rename-and-type-change",
+   "title": "Source renames a column and changes its type overnight",
+   "theme": "Schema change",
+   "kind": "practice",
+   "company": null,
+   "question": "Overnight, a source renames amount to amount_inr and changes it from decimal to string, with no announcement. Your job failed and downstream is stale. What do you do?",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "databricks",
+   "difficulty": "intermediate",
+   "testing": "Incident handling of breaking schema change: verify meaning, restore service, then enforce a contract so it cannot recur silently.",
+   "clarifying": [
+    "Is amount_inr the same measure and unit, or did the meaning change too?",
+    "Are historical rows in the old column, and must they be backfilled?",
+    "Who owns the source, and is there a schema registry or contract?"
+   ],
+   "approach": [
+    "Confirm the actual change by diffing source schema against the registered contract; do not guess from the error alone.",
+    "Check semantics with the producer: same unit and precision, or a silent cents-to-rupees change hiding inside the rename.",
+    "Restore service: map the new column with a safe cast, backfill it from the old column for history, keep the old name as a deprecated alias for consumers.",
+    "Quarantine values that fail casting instead of coercing them to null silently.",
+    "Add schema-drift detection that alerts on rename, drop and type change before the main job fails.",
+    "Agree a data contract with versioning and notice periods, enforced in CI for producer and consumer."
+   ],
+   "tradeoffs": "Quickly casting and moving on restores the SLA but can bake in a unit error that finance finds weeks later. Waiting for perfect confirmation protects correctness while dashboards stay stale, so communicate the trade-off explicitly.",
+   "spoken_outline": "I would first diff the source schema against our contract to see exactly what changed, then confirm with the producer whether amount_inr is the same measure and unit, because a rename can hide a cents-to-rupees change. To restore service I would map the new column with a safe cast, backfill history from the old column, and keep the old name as a deprecated alias. Values that fail casting go to quarantine, not silent nulls. Then I would add drift detection and a versioned contract so the next change arrives with notice."
+  },
+  {
+   "id": "scn-019",
+   "slug": "spark-executor-and-driver-oom",
+   "title": "Spark job dies with out-of-memory errors",
+   "theme": "Skew and OOM",
+   "kind": "practice",
+   "company": null,
+   "question": "A Spark job intermittently dies with executor OOM, and once the driver died too. How do you tell the causes apart and fix them?",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "pyspark",
+   "difficulty": "advanced",
+   "testing": "Distinguishing driver memory (collect, broadcast, metadata) from executor memory (skew, partition size, shuffle) and fixing causes, not just sizes.",
+   "clarifying": [
+    "Where exactly does it OOM: driver, executor, or shuffle service, and at which stage?",
+    "Is there a collect, toPandas, or a huge broadcast in the code?",
+    "How big are partitions, and is one key dominating?"
+   ],
+   "approach": [
+    "Read the logs to locate the OOM: driver heap, executor heap, or container killed by the cluster manager are different problems.",
+    "For driver OOM, hunt collect/toPandas, oversized broadcasts and huge numbers of partitions or files in metadata.",
+    "For executor OOM, check partition sizes and task skew in the Spark UI; one giant partition means a hot key, not small executors.",
+    "Reduce memory pressure: filter and select only needed columns early, avoid wide shuffles, increase shuffle partitions, use AQE.",
+    "Replace Python UDFs and row-wise code with built-in functions where memory and speed both suffer.",
+    "Retest at production scale, then set memory from measured peak usage with headroom, and alert on spill and GC time."
+   ],
+   "tradeoffs": "Bigger executors are the fastest patch and the most expensive habit; they also hide skew until data grows again. More partitions reduce per-task memory but add scheduling and small-file overhead.",
+   "spoken_outline": "I would first locate the OOM, because driver, executor and container kills are different problems. Driver OOM usually means a collect, a toPandas, or an oversized broadcast. Executor OOM usually means partitions are too large or one hot key is loading a single task. I would check partition sizes and task skew in the Spark UI, filter early, select only needed columns, and let AQE split skewed partitions. Only after fixing the cause would I size memory from measured peak usage, with headroom, and alert on spill."
+  },
+  {
+   "id": "scn-020",
+   "slug": "backfill-two-years-safely",
+   "title": "Backfill two years of history without breaking production",
+   "theme": "Backfill and recovery",
+   "kind": "practice",
+   "company": null,
+   "question": "A logic bug affected two years of daily partitions. How do you backfill safely while today's pipeline keeps running and reports stay consistent?",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "pipelines",
+   "difficulty": "advanced",
+   "testing": "Backfill engineering: idempotent partition overwrite, throttling, validation, and atomic cutover of corrected history.",
+   "clarifying": [
+    "Is the transformation deterministic and partition-scoped, so one day can be recomputed independently?",
+    "Can consumers tolerate history changing gradually, or must it switch atomically?",
+    "What compute budget and deadline govern the backfill?"
+   ],
+   "approach": [
+    "Fix and test the logic on a few representative partitions first, including edge dates like month-ends.",
+    "Make the job safely rerunnable per partition: overwrite exactly that partition, never append, with the same code path as daily runs.",
+    "Run the backfill in controlled chunks with concurrency limits so production SLAs and source systems are not starved.",
+    "Write to a staging or versioned location when consumers need atomicity, then swap partitions or table versions at cutover.",
+    "Validate per partition: row counts, sums and spot checks against source and against the old values with explained deltas.",
+    "Track progress in a control table so the backfill is resumable, and announce the restatement window to consumers."
+   ],
+   "tradeoffs": "Recomputing everything at once is fastest and riskiest for cost and production contention. Gradual partition swaps are safer but leave reports mixing old and new logic until the backfill completes, which must be communicated.",
+   "spoken_outline": "I would fix the logic and prove it on a few representative partitions first, including month-ends. The job must overwrite exactly one partition at a time using the same code path as daily runs, so backfill and production cannot diverge. I would run it in throttled chunks to protect today's SLA, tracking progress in a control table so it is resumable. If consumers need atomicity, corrected data lands in a versioned location and swaps at cutover. Each partition is validated with counts and explained deltas before I call it done."
+  },
+  {
+   "id": "scn-021",
+   "slug": "data-quality-check-failing-in-production",
+   "title": "A data quality check starts failing in production",
+   "theme": "Data quality",
+   "kind": "practice",
+   "company": null,
+   "question": "A key uniqueness and null-rate check that passed for months starts failing at 6 AM. Do you block publication, publish with a warning, or something else?",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "pipelines",
+   "difficulty": "intermediate",
+   "testing": "Judgement under a failing gate: verify the check, measure blast radius, and decide fail-versus-warn with stakeholders.",
+   "clarifying": [
+    "Is the check itself correct, or did a legitimate business change break its assumption?",
+    "How large is the violation: ten rows or ten percent?",
+    "Which consumers are blocked, and what is the cost of stale versus wrong data?"
+   ],
+   "approach": [
+    "Verify the check first: sample the violating rows and confirm they are genuinely bad, not a check bug or new valid category.",
+    "Quantify blast radius: affected partitions, share of rows, and which reports consume them.",
+    "Contain: quarantine violating rows or hold only the affected partition, rather than blocking everything by default.",
+    "Decide with stakeholders using pre-agreed severity: correctness-critical checks block, soft checks publish with a visible warning.",
+    "Fix at the source where possible, backfill the affected window, and re-run the check to green.",
+    "Tune the check if the business legitimately changed, versioning the change so history stays interpretable."
+   ],
+   "tradeoffs": "Blocking protects trust and can break every downstream SLA for a trivial violation; publishing keeps flow and can poison finance numbers. Pre-agreed severity levels turn a 6 AM argument into a lookup.",
+   "spoken_outline": "I would first sample the violating rows, because sometimes the check is wrong or the business legitimately changed. Then I would quantify the blast radius: how many rows, which partitions, which reports. Containment is targeted: quarantine the bad rows or hold only the affected partition. The publish decision follows pre-agreed severity, so correctness-critical checks block and soft checks publish with a visible warning. Then I fix at the source, backfill the window, and only tune the check if the business rule truly changed, with the change versioned."
+  },
+  {
+   "id": "scn-022",
+   "slug": "databricks-cost-doubled",
+   "title": "Databricks and AWS bill doubled this month",
+   "theme": "Cost optimisation",
+   "kind": "practice",
+   "company": null,
+   "question": "Finance reports the Databricks/AWS data platform bill has doubled month over month. How do you find the cause and bring it down without hurting SLAs?",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "databricks",
+   "difficulty": "advanced",
+   "testing": "Cost forensics: attribute spend to jobs, clusters and storage, separate waste from growth, and prioritise fixes by savings per risk.",
+   "clarifying": [
+    "Is the jump compute, storage, data transfer, or a new workload?",
+    "Which jobs and teams own the top spend, and what are their SLAs?",
+    "Did data volume or query count genuinely grow?"
+   ],
+   "approach": [
+    "Attribute before acting: break spend down by job, cluster, workspace and storage using billing and system tables.",
+    "Separate growth from waste: compare cost per record or per query against last month, not just the total.",
+    "Hunt classic waste: all-purpose clusters left running, oversized drivers, no autoscaling or auto-termination, full-table scans, tiny files, redundant copies.",
+    "Fix highest saving per risk first: job clusters over all-purpose, right-size from measured utilisation, schedule compaction, add partition pruning and caching where reused.",
+    "Set guardrails: budgets and alerts per team, cluster policies, and cost tags so the next spike is attributed in a day, not a month.",
+    "Verify savings on the next billing cycle and report cost per pipeline run alongside runtime and SLA."
+   ],
+   "tradeoffs": "Cutting compute blindly saves money and breaks freshness; the win is removing idle and oversized resources first. Reserved capacity discounts help only after usage is stable and understood.",
+   "spoken_outline": "I would attribute the spend before cutting anything: by job, cluster and storage, using billing and system tables. Then I would compare cost per record against last month to separate real growth from waste. The usual waste is all-purpose clusters left running, oversized drivers, full-table scans and tiny files. I would fix the highest saving per risk first: job clusters, right-sizing from measured utilisation, and auto-termination. Finally I would add budgets, alerts and cost tags so the next spike is explained in a day, and verify savings next cycle."
+  },
+  {
+   "id": "scn-023",
+   "slug": "stakeholder-numbers-do-not-match",
+   "title": "Finance says your dashboard revenue is wrong",
+   "theme": "Stakeholder mismatch",
+   "kind": "practice",
+   "company": null,
+   "question": "Finance says dashboard revenue is 4% lower than their spreadsheet, but your pipeline ran green. How do you resolve it?",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "sql",
+   "difficulty": "intermediate",
+   "testing": "Reconciliation method and stakeholder handling: definitions first, then layer-by-layer counts and sums, without defensiveness.",
+   "clarifying": [
+    "Are both sides using the same revenue definition, timezone, currency and refund treatment?",
+    "Which exact date range and filters is Finance comparing?",
+    "When did the gap start: suddenly, or always present and just noticed?"
+   ],
+   "approach": [
+    "Align definitions first: gross versus net, refunds, cancellations, timezone boundaries and currency conversion explain most gaps.",
+    "Reconcile layer by layer for one agreed day: source, raw, curated and dashboard counts and sums, so the divergence point is isolated.",
+    "Slice the difference by status, region and channel; a concentrated gap points at a filter or a new enum value, a uniform gap at a definition.",
+    "Check late-arriving data and join losses: inner joins to incomplete dimensions quietly drop revenue.",
+    "Fix the cause, backfill the affected window, and show Finance the reconciled numbers with the explanation.",
+    "Prevent recurrence with a shared metric definition, reconciliation checks in the pipeline, and a published data freshness and coverage note."
+   ],
+   "tradeoffs": "Matching Finance by tweaking filters until numbers agree is fast and dangerous; the spreadsheet can be the wrong side. A shared, versioned metric definition costs a meeting and ends recurring arguments.",
+   "spoken_outline": "I would not start by defending the pipeline. First I would align definitions: gross or net, refunds, timezone and currency, because most four-percent gaps live there. Then I would reconcile one agreed day layer by layer, source to raw to curated to dashboard, to isolate where numbers diverge. Slicing by status and region usually reveals a missed enum value or a join dropping rows. Once fixed and backfilled, I would show Finance the reconciled figures and lock in a shared metric definition with pipeline reconciliation checks."
+  },
+  {
+   "id": "scn-024",
+   "slug": "zero-downtime-warehouse-migration",
+   "title": "Migrate the warehouse with zero downtime",
+   "theme": "Migration cutover",
+   "kind": "practice",
+   "company": null,
+   "question": "You must migrate pipelines and tables from the old warehouse to a new platform with no downtime and no report breakage. Plan the cutover.",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "aws",
+   "difficulty": "advanced",
+   "testing": "Migration engineering: dual writes or replication, reconciliation, shadow validation, cutover and rollback criteria.",
+   "clarifying": [
+    "What is the data volume, change rate, and acceptable cutover window?",
+    "Can sources dual-write or be replicated, or must pipelines be rebuilt?",
+    "What is the rollback trigger and who decides?"
+   ],
+   "approach": [
+    "Inventory everything: tables, pipelines, consumers, schedules and owners, ranked by criticality.",
+    "Replicate or dual-run: load history into the new platform, then keep it current with CDC or parallel pipeline runs.",
+    "Validate in shadow: row counts, checksums, key aggregates and sample report outputs compared daily between platforms.",
+    "Move consumers in waves behind views or aliases, so switching back is a pointer change, not a rebuild.",
+    "Cut over in a low-risk window with a freeze on schema changes, a named decision-maker and pre-agreed rollback criteria.",
+    "Keep the old platform read-only for an agreed period, monitor freshness and cost, then decommission with sign-off."
+   ],
+   "tradeoffs": "Big-bang cutover is simpler and concentrates all risk into one night; dual-running costs double compute for a while and buys evidence. Aliases and views add a layer and make rollback trivial.",
+   "spoken_outline": "I would start with an inventory of tables, pipelines and consumers ranked by criticality. History loads first, then CDC or parallel runs keep the new platform current while the old one still serves reports. Every day I would compare counts, checksums and sample report outputs between platforms, because shadow validation is the evidence that cutover is safe. Consumers move in waves behind views or aliases, so rollback is a pointer change. Cutover happens in a quiet window with agreed rollback criteria, and the old platform stays read-only until sign-off."
+  },
+  {
+   "id": "scn-025",
+   "slug": "metadata-driven-ingestion-100-sources",
+   "title": "Onboard 100 sources without 100 pipelines",
+   "theme": "Metadata-driven ingestion",
+   "kind": "practice",
+   "company": null,
+   "question": "The business wants 100 new source tables ingested next quarter. How do you avoid writing and maintaining 100 bespoke pipelines?",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "pipelines",
+   "difficulty": "advanced",
+   "testing": "Platform thinking: config-driven ingestion, schema registry, templated quality checks and escape hatches for the exceptions.",
+   "clarifying": [
+    "How similar are the sources: same database type, keys and change patterns?",
+    "Which sources need custom logic, and how many is that really?",
+    "What freshness and quality guarantees apply per source tier?"
+   ],
+   "approach": [
+    "Classify sources by pattern: database CDC, file drop, API; most will fit two or three templates.",
+    "Build one metadata-driven framework: a config table per source with connection, key, watermark, schedule, target and quality rules.",
+    "Generate or parameterise jobs from config; onboarding becomes a reviewed config change plus contract tests, not new code.",
+    "Standardise raw landing, schema registration, deduplication and quarantine across all sources.",
+    "Tier the guarantees: critical sources get strict checks and alerts, long-tail sources get basic freshness and count checks.",
+    "Keep an escape hatch for genuinely custom sources, and track onboarding time and failure rate per source to prove the platform works."
+   ],
+   "tradeoffs": "A framework costs more upfront and can become a straitjacket if every source is truly unique. The saving is real only if templates cover the majority and config changes stay reviewed and tested.",
+   "spoken_outline": "I would classify the hundred sources by pattern first, because most will be database CDC, file drops or APIs. Then I would build one metadata-driven framework where each source is a config row: connection, key, watermark, schedule and quality rules. Onboarding becomes a reviewed config change with contract tests instead of a new pipeline. Raw landing, deduplication and quarantine are standard for everyone, with stricter checks for critical sources. Genuinely custom sources get an escape hatch, and I would track onboarding time to prove the platform pays off."
+  },
+  {
+   "id": "scn-026",
+   "slug": "real-time-orders-dashboard",
+   "title": "Design a real-time orders dashboard",
+   "theme": "Real-time design",
+   "kind": "practice",
+   "company": null,
+   "question": "Product wants an orders dashboard refreshing within a minute, showing orders per minute, revenue and top products, with numbers that still reconcile at day end.",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "aws",
+   "difficulty": "advanced",
+   "testing": "Balancing streaming freshness with batch-grade correctness: event design, deduplication, late data and reconciliation.",
+   "clarifying": [
+    "What does within a minute mean: event time to visible, and for which regions?",
+    "Must intraday numbers match finance exactly, or is a labelled estimate acceptable?",
+    "What is peak order rate and how spiky is it?"
+   ],
+   "approach": [
+    "Define the metrics and freshness contract precisely, including how late and cancelled orders restate the numbers.",
+    "Capture order events with stable IDs into a stream (Kinesis or Kafka), keyed by order ID, with schema versioning.",
+    "Process with streaming aggregation using watermarks; deduplicate on event ID so retries cannot double-count revenue.",
+    "Serve aggregates from a low-latency store, and keep raw events append-only for replay and audit.",
+    "Reconcile streaming totals against the batch warehouse daily; investigate and restate beyond an agreed tolerance.",
+    "Monitor end-to-end lag, duplicate rate and dead-letter events, and show data freshness on the dashboard itself."
+   ],
+   "tradeoffs": "True streaming costs more and complicates correctness; micro-batch every minute often meets the visible requirement at a fraction of the complexity. Labelling intraday numbers as provisional protects trust when late data restates them.",
+   "spoken_outline": "I would pin down the freshness contract first: event to visible within a minute, and whether intraday revenue must match finance exactly. Order events with stable IDs flow through a stream, keyed by order ID, and streaming aggregation deduplicates on event ID so retries cannot double-count. Watermarks handle late orders, raw events stay append-only for replay, and aggregates serve from a low-latency store. Every day the streaming totals reconcile against the batch warehouse. I would also show freshness on the dashboard, because users trust numbers they can see are current."
+  },
+  {
+   "id": "scn-027",
+   "slug": "rerun-doubled-revenue-idempotency",
+   "title": "A rerun doubled yesterday's revenue",
+   "theme": "Idempotency and rerun",
+   "kind": "practice",
+   "company": null,
+   "question": "Yesterday's job was rerun after a failure and revenue for the day doubled. Explain the root cause and redesign the load so any rerun is safe.",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "databricks",
+   "difficulty": "intermediate",
+   "testing": "Idempotent load design: partition overwrite or merge on business key, batch identity and validation before publish.",
+   "clarifying": [
+    "Does the load append, and is there a business key or partition key to replace by?",
+    "Was the first run partially successful, and who triggered the rerun?",
+    "Which downstream reports consumed the doubled data?"
+   ],
+   "approach": [
+    "Contain: identify affected partitions and consumers, and correct or flag the doubled numbers before more decisions use them.",
+    "Confirm the mechanism: append load plus rerun, or overlapping watermark windows loading the same rows twice.",
+    "Redesign the write: overwrite the target partition atomically, or merge on the business key, so the same input always yields the same table.",
+    "Stamp every batch with a run ID and source window in a control table; refuse or no-op an already-applied window.",
+    "Add a post-load check comparing row counts and sums with source for the window, alerting before publish.",
+    "Test the failure explicitly: run the job twice and after a mid-run kill, and prove totals are identical."
+   ],
+   "tradeoffs": "Partition overwrite is simple and safe when data is date-partitioned; merge handles late updates to old partitions at higher cost and complexity. Deduplication after the fact is a cleanup, not a design.",
+   "spoken_outline": "The root cause is almost certainly an append load: the rerun inserted the same day again because nothing told the table those rows already existed. I would first contain the damage by identifying affected partitions and consumers. Then I would redesign the write to overwrite the target partition atomically, or merge on the business key, so running twice produces the same table as running once. Each batch gets a run ID and source window in a control table, and a post-load reconciliation check runs before publish. Finally I would test reruns and mid-run kills explicitly."
+  },
+  {
+   "id": "scn-028",
+   "slug": "partition-strategy-events-table",
+   "title": "Choose a partition strategy for a huge events table",
+   "theme": "Partition strategy",
+   "kind": "practice",
+   "company": null,
+   "question": "An events table grows by 2 TB a month and queries filter mostly by date, sometimes by region and user. How do you partition and cluster it?",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "modelling",
+   "difficulty": "advanced",
+   "testing": "Partition design trade-offs: pruning benefit versus small files and metadata overhead, matched to real query patterns.",
+   "clarifying": [
+    "What are the top query patterns and their filters, from actual query logs?",
+    "What is the retention period and how is old data expired?",
+    "Which engine: Delta, Iceberg, or a warehouse with clustering?"
+   ],
+   "approach": [
+    "Start from query logs, not intuition: rank filters by frequency and selectivity.",
+    "Partition by date at the granularity queries use, usually day; avoid high-cardinality columns like user ID as partitions.",
+    "Use clustering or Z-ordering on region and user within date partitions for the secondary filters.",
+    "Size partitions to produce healthy files, roughly 128 MB to 1 GB, adjusting granularity as volume grows.",
+    "Plan lifecycle: compact older partitions, tier or expire beyond retention, and vacuum safely.",
+    "Measure scan bytes and runtime for the top queries before and after, and revisit as patterns change."
+   ],
+   "tradeoffs": "More partition columns prune more and explode file counts and metadata; date-only partitioning is robust but leaves region queries scanning a full day. Clustering costs rewrite compute and pays back on repeated selective queries.",
+   "spoken_outline": "I would start from query logs, because partitioning should match how people actually filter. Date is the dominant filter, so I partition by day, and I avoid user ID as a partition column because high cardinality creates a small-file disaster. Region and user become clustering or Z-order columns inside each date partition. I would size things so files land around one hundred twenty-eight megabytes to a gigabyte, compact older partitions, and expire beyond retention. Then I would measure scan bytes on the top queries to prove the design works."
+  },
+  {
+   "id": "scn-029",
+   "slug": "pii-found-in-raw-zone-and-logs",
+   "title": "PII is found in the raw zone and application logs",
+   "theme": "PII governance",
+   "kind": "practice",
+   "company": null,
+   "question": "A scan finds email addresses and phone numbers in the raw data lake and in pipeline logs, readable by most of the data team. What do you do?",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "aws",
+   "difficulty": "advanced",
+   "testing": "Governance under pressure: containment, access control, minimisation, retention and audit, without breaking legitimate pipelines.",
+   "clarifying": [
+    "Which regulations and retention rules apply, and who is the data owner?",
+    "Who currently has access, and has the data been shared externally?",
+    "Which pipelines genuinely need the raw PII, and for what purpose?"
+   ],
+   "approach": [
+    "Contain first: restrict access to the affected locations, rotate any exposed credentials, and preserve audit logs of who accessed what.",
+    "Inventory the exposure: which tables, logs and exports contain which PII fields, using automated scanning.",
+    "Classify and minimise: drop or tokenise fields nobody needs, mask or hash identifiers for analytics use.",
+    "Enforce least privilege with role-based and column-level controls, plus row filters where region or tenant matters.",
+    "Purge or expire historical copies per retention policy, including log archives and backups where feasible.",
+    "Prevent recurrence: PII scanning in CI and ingestion, log redaction, and a data catalogue with owners and classifications."
+   ],
+   "tradeoffs": "Deleting everything immediately feels safe and can destroy evidence and break legal holds; leaving it while planning prolongs exposure. Containment plus inventory first is the defensible sequence.",
+   "spoken_outline": "I would contain before I clean: restrict access to the affected locations and preserve audit logs so we know who saw what. Then I would inventory every table, log and export containing PII with automated scanning. Fields nobody needs get dropped or tokenised, identifiers get masked or hashed for analytics, and access becomes least-privilege with column-level controls. Historical copies expire under retention policy. To prevent recurrence, PII scanning goes into CI and ingestion, logs get redaction, and every dataset gets an owner and classification in the catalogue."
+  },
+  {
+   "id": "scn-030",
+   "slug": "data-contract-breaking-change",
+   "title": "Enforce a data contract with an upstream producer",
+   "theme": "Data contract",
+   "kind": "practice",
+   "company": null,
+   "question": "An upstream team keeps making breaking changes to a feed your finance reports depend on. How do you introduce and enforce a data contract without a political war?",
+   "source_name": null,
+   "source_url": null,
+   "reported_year": null,
+   "track": "pipelines",
+   "difficulty": "advanced",
+   "testing": "Contract design: schema, semantics, SLAs, versioning, automated enforcement and producer incentives.",
+   "clarifying": [
+    "What exactly breaks today: schema, semantics, freshness, or volume?",
+    "Who owns the producer, and what do they gain from complying?",
+    "Can enforcement block a deploy, or only warn at first?"
+   ],
+   "approach": [
+    "Document the current reality as version one: schema, field meanings, freshness and volume expectations, owners on both sides.",
+    "Encode the contract as code: schema registry with compatibility rules and contract tests in the producer's CI.",
+    "Start in warn mode with a shared dashboard of violations, so the producer sees impact before enforcement bites.",
+    "Agree versioning and notice: additive changes anytime, breaking changes need a new version and a migration window.",
+    "Move to blocking enforcement for breaking changes once the producer has tooling and a track record.",
+    "Review the contract quarterly: fields nobody uses, SLA performance, and upcoming producer roadmap changes."
+   ],
+   "tradeoffs": "Blocking enforcement without producer buy-in creates shadow feeds and resentment; warn-only forever changes nothing. The sequence that works is visibility, tooling, then enforcement with a migration path.",
+   "spoken_outline": "I would start by documenting current reality as version one: schema, field meanings, freshness and owners. Then the contract becomes code, with a schema registry, compatibility rules and contract tests in the producer's CI. Initially it runs in warn mode with a shared violations dashboard, so the producer sees impact before anything blocks. We agree that additive changes are fine anytime, while breaking changes need a new version and migration window. Only then does enforcement block, with tooling already in place. That sequence avoids a political war."
+  }
+ ]
+}

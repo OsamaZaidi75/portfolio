@@ -6,22 +6,22 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
-<title>Wipro Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid</title>
-<meta name="description" content="12 candidate-reported Wipro data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<title>Wipro Data Engineer Interview Questions (29 Reported, With References) | Osama Shahid</title>
+<meta name="description" content="29 candidate-reported Wipro data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <link rel="canonical" href="https://osamazaidi.com/prep/companies/wipro/" />
 <meta name="author" content="Osama Shahid" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
-<meta property="og:title" content="Wipro Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid" />
-<meta property="og:description" content="12 candidate-reported Wipro data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta property="og:title" content="Wipro Data Engineer Interview Questions (29 Reported, With References) | Osama Shahid" />
+<meta property="og:description" content="29 candidate-reported Wipro data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta property="og:url" content="https://osamazaidi.com/prep/companies/wipro/" />
 <meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Wipro Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid" />
-<meta name="twitter:description" content="12 candidate-reported Wipro data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta name="twitter:title" content="Wipro Data Engineer Interview Questions (29 Reported, With References) | Osama Shahid" />
+<meta name="twitter:description" content="29 candidate-reported Wipro data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -37,8 +37,8 @@
  "@graph": [
   {
    "@type": "CollectionPage",
-   "name": "Wipro Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid",
-   "description": "12 candidate-reported Wipro data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
+   "name": "Wipro Data Engineer Interview Questions (29 Reported, With References) | Osama Shahid",
+   "description": "29 candidate-reported Wipro data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
    "url": "https://osamazaidi.com/prep/companies/wipro/",
    "author": {
     "@type": "Person",
@@ -136,7 +136,7 @@
 <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/companies/">Companies</a> <span class="sep">/</span> <a href="/prep/companies/wipro/">Wipro</a></p>
 <p class="kicker">Prep · Companies · Wipro</p>
 <h1>Wipro data engineer interview questions</h1>
-<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 12 reported questions</p>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 29 reported questions</p>
 <article class="article">
 <p class="lede">Candidate reports describe resume- and project-led technical rounds heavy on SQL and PySpark, with Azure/Databricks topics for cloud roles and assessment plus voice/business stages for some hiring channels (Interview Query candidate reports; LinkedIn public posts, 2025-2026). Candidate-reported, not company-confirmed.</p>
 <div class="callout"><p class="callout-label">Honesty note</p><p>Candidate-reported from public sources (Reddit, AmbitionBox, GeeksforGeeks, LinkedIn, Medium and similar), paraphrased with references. Not confirmed by Wipro; your panel will ask its own questions — use these to learn the patterns.</p></div>
@@ -188,8 +188,76 @@
 <summary><span class="q-num">012</span><span class="q-text">A source table has no timestamp column — how do you load it incrementally?</span>
 <span class="q-tags"><span class="tag">Incremental loads</span><span class="tag diff-advanced">advanced</span><span class="tag reported">reported</span></span></summary>
 <div class="q-body"><p class="ans-label">How to answer</p><p>Options in order of reliability: enable CDC or change tracking on the source; use a monotonic identity or sequence column as the watermark; snapshot-diff by hashing rows and comparing with the previous extract; or full-load and merge, acceptable only for small tables. Hash-diffing detects updates but not deletes without a key comparison. State the trade-off honestly and push for a proper change mechanism at the source.</p>
-<p class="queued-note">Reported by a candidate on <a href="https://www.linkedin.com/posts/shubhamdangii_wipro-data-engineer-interview-ctc-3-years-activity-7475497939411562496-erKP" rel="nofollow noopener" target="_blank">LinkedIn public post, 2026</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/interview-questions/">related prep</a>.</p></div></details>
-
+<p class="queued-note">Reported by a candidate on <a href="https://www.linkedin.com/posts/shubhamdangii_wipro-data-engineer-interview-ctc-3-years-activity-7475497939411562496-erKP" rel="nofollow noopener" target="_blank">LinkedIn public post, 2026</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/interview-questions/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="easy">
+<summary><span class="q-num">013</span><span class="q-text">What are widgets for in a Databricks notebook?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>They pass parameters into a notebook from a user or a job. Mention dbutils.widgets.get, default values, and using them for run date or environment.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="azure" data-difficulty="easy">
+<summary><span class="q-num">014</span><span class="q-text">How does Lookup differ from Get Metadata in ADF?</span>
+<span class="q-tags"><span class="tag">Azure</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Lookup returns data rows from a dataset, commonly a control table. Get Metadata returns facts about files or folders such as names, size and modified date. Both often feed a ForEach.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="azure" data-difficulty="medium">
+<summary><span class="q-num">015</span><span class="q-text">When do you use a tumbling window trigger instead of an event-based trigger?</span>
+<span class="q-tags"><span class="tag">Azure</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Tumbling windows fire for fixed, non-overlapping periods, support backfill, dependencies and retries. Event triggers fire when a blob lands. Choose by whether the work is time-sliced or file-driven.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="azure" data-difficulty="medium">
+<summary><span class="q-num">016</span><span class="q-text">Can you nest If Condition or ForEach activities in ADF, and if not, what is the workaround?</span>
+<span class="q-tags"><span class="tag">Azure</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>ForEach cannot be nested inside ForEach, and there are limits on control activities inside If. The usual workaround is Execute Pipeline to call a child pipeline that holds the inner loop.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="medium">
+<summary><span class="q-num">017</span><span class="q-text">How do you connect Databricks to an Azure storage account?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Older projects mount with a service principal and secrets. The current approach is Unity Catalog external locations with a managed identity. Explain why mounts are discouraged: shared access and weak governance.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="medium">
+<summary><span class="q-num">018</span><span class="q-text">How do you handle exceptions in Databricks notebooks?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Wrap risky steps in try and except, log context, then re-raise so the job is marked failed. Use task retries for transient errors and write a status row for monitoring.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="easy">
+<summary><span class="q-num">019</span><span class="q-text">UNION or UNION ALL: how do they behave differently, and which is faster?</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>UNION removes duplicates and pays for a sort or hash; UNION ALL keeps every row and is faster. Use UNION ALL unless you truly need deduplication.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="easy">
+<summary><span class="q-num">020</span><span class="q-text">Get the second highest salary using Spark.</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Use dense_rank over salary descending and filter to 2, or take distinct salaries, sort and pick the second. Explain that a window without a partition pulls data to one task.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="easy">
+<summary><span class="q-num">021</span><span class="q-text">What is Auto Loader and why use it over a plain file read?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>It tracks which files are already processed through a checkpoint, so you ingest only new ones. Mention scale on large folders and schema evolution support.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="medium">
+<summary><span class="q-num">022</span><span class="q-text">How do you flatten and normalise nested JSON?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Apply a schema, explode arrays and select struct fields into columns. Split repeating groups into child tables with a parent key so you do not multiply rows by accident.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="azure" data-difficulty="medium">
+<summary><span class="q-num">023</span><span class="q-text">How does your Azure setup reach on-premises sources?</span>
+<span class="q-tags"><span class="tag">Azure</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Through a self-hosted integration runtime installed inside the network, with outbound-only connections. Mention high availability with multiple nodes and Key Vault for credentials.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="kafka" data-difficulty="medium">
+<summary><span class="q-num">024</span><span class="q-text">How do you read data from Kafka in your pipeline?</span>
+<span class="q-tags"><span class="tag">Kafka</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Use Spark Structured Streaming with bootstrap servers and topic, cast the value and parse it with a schema or registry. Cover starting offsets, checkpointing and idempotent writes.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/azure-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/kafka/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="easy">
+<summary><span class="q-num">025</span><span class="q-text">Combine two DataFrames into one.</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Clarify whether they mean stacking rows or joining. For rows use unionByName with allowMissingColumns; for columns join on a key. Point out that union matches by position.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="python" data-difficulty="easy">
+<summary><span class="q-num">026</span><span class="q-text">Turn a Python dictionary into a DataFrame.</span>
+<span class="q-tags"><span class="tag">Python</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>For pandas pass the dict of lists directly; for Spark convert it to a list of rows or tuples with a schema. Clarify whether keys are columns or records.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/python/">related prep</a>.</p></div></details><details class="q-item" data-track="python" data-difficulty="medium">
+<summary><span class="q-num">027</span><span class="q-text">You get two arrays in no particular order. Combine them into one sorted output.</span>
+<span class="q-tags"><span class="tag">Python</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Concatenate and sort in O(n log n), or sort each then use two pointers. Say that two-pointer merging alone only works when the inputs are already sorted.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/python/">related prep</a>.</p></div></details><details class="q-item" data-track="scenario" data-difficulty="medium">
+<summary><span class="q-num">028</span><span class="q-text">Take me through your plan for moving data from an old platform to a new one.</span>
+<span class="q-tags"><span class="tag">Scenario</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Assess sources and dependencies, map schemas, do a full load and then incremental sync, and run both systems in parallel. Validate with counts, sums and sample comparisons, then cut over with a rollback plan.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="medium">
+<summary><span class="q-num">029</span><span class="q-text">What are shared variables in PySpark?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Broadcast variables send a read-only copy to each executor. Accumulators collect counts back on the driver. Warn that accumulators used in transformations can double count on retries.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/wipro-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by Wipro. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details>
+<p class="section-label">Scenario questions reported here</p><p><a href="/prep/scenarios/#wipro-how-do-you-handle-exceptions-in-databricks-notebooks">How do you handle exceptions in Databricks notebooks?</a> — Databricks</p><p><a href="/prep/scenarios/#wipro-take-me-through-your-plan-for-moving-data-from-an-old-platform-to-a-new-on">Take me through your plan for moving data from an old platform to a new one.</a> — Scenario</p>
 <section class="mentor-card" aria-label="Mentorship">
 <p class="m-label">Mentorship · Mock interviews</p>
 <h3>Want help cracking your data engineer interview?</h3>

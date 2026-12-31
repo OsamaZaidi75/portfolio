@@ -6,22 +6,22 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
-<title>Microsoft Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid</title>
-<meta name="description" content="10 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<title>Microsoft Data Engineer Interview Questions (25 Reported, With References) | Osama Shahid</title>
+<meta name="description" content="25 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <link rel="canonical" href="https://osamazaidi.com/prep/companies/microsoft/" />
 <meta name="author" content="Osama Shahid" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
-<meta property="og:title" content="Microsoft Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid" />
-<meta property="og:description" content="10 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta property="og:title" content="Microsoft Data Engineer Interview Questions (25 Reported, With References) | Osama Shahid" />
+<meta property="og:description" content="25 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta property="og:url" content="https://osamazaidi.com/prep/companies/microsoft/" />
 <meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Microsoft Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid" />
-<meta name="twitter:description" content="10 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta name="twitter:title" content="Microsoft Data Engineer Interview Questions (25 Reported, With References) | Osama Shahid" />
+<meta name="twitter:description" content="25 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -37,8 +37,8 @@
  "@graph": [
   {
    "@type": "CollectionPage",
-   "name": "Microsoft Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid",
-   "description": "10 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
+   "name": "Microsoft Data Engineer Interview Questions (25 Reported, With References) | Osama Shahid",
+   "description": "25 candidate-reported Microsoft data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
    "url": "https://osamazaidi.com/prep/companies/microsoft/",
    "author": {
     "@type": "Person",
@@ -136,7 +136,7 @@
 <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/companies/">Companies</a> <span class="sep">/</span> <a href="/prep/companies/microsoft/">Microsoft</a></p>
 <p class="kicker">Prep · Companies · Microsoft</p>
 <h1>Microsoft data engineer interview questions</h1>
-<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 10 reported questions</p>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 25 reported questions</p>
 <article class="article">
 <p class="lede">A candidate&#x27;s six-round account on Grow Data Skills (published 2026) covers SQL, Delta Lake, incremental loads, real-time design and Azure; D8Loop&#x27;s collection adds further candidate-reported questions. These are candidate reports, not Microsoft-confirmed questions.</p>
 <div class="callout"><p class="callout-label">Honesty note</p><p>Candidate-reported from public sources (Reddit, AmbitionBox, GeeksforGeeks, LinkedIn, Medium and similar), paraphrased with references. Not confirmed by Microsoft; your panel will ask its own questions — use these to learn the patterns.</p></div>
@@ -180,8 +180,68 @@
 <summary><span class="q-num">010</span><span class="q-text">Rewrite a SQL query in PySpark, drop null rows, then find top users by daily activity.</span>
 <span class="q-tags"><span class="tag">pyspark translation</span><span class="tag diff-intermediate">intermediate</span><span class="tag reported">reported</span></span></summary>
 <div class="q-body"><p class="ans-label">How to answer</p><p>Mirror the SQL logic with DataFrame operations: filter or dropna on the specified columns, derive the activity date, groupBy user and date with a count, then rank within each day using a window function. Be explicit about which columns nulls are dropped on, since dropna() on all columns can silently remove valid rows. Compare row counts against the SQL version on a sample to prove the translation matches.</p>
-<p class="queued-note">Reported by a candidate on <a href="https://www.d8loop.com/modules/knowledge-corner/interview-experiences/microsoft" rel="nofollow noopener" target="_blank">D8Loop candidate-report collection</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details>
-
+<p class="queued-note">Reported by a candidate on <a href="https://www.d8loop.com/modules/knowledge-corner/interview-experiences/microsoft" rel="nofollow noopener" target="_blank">D8Loop candidate-report collection</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="scenario" data-difficulty="hard">
+<summary><span class="q-num">011</span><span class="q-text">Design a batch processing system for a given case, covering schema drift, history and optimisation.</span>
+<span class="q-tags"><span class="tag">Scenario</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Clarify volume and SLA, then lay out ingestion, layered storage and serving. Add drift detection, Type 2 dimensions, incremental loads and partitioning, with monitoring and backfill.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1rlid4q/microsoft_de_interview/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="hard">
+<summary><span class="q-num">012</span><span class="q-text">Solve a self-join problem, then extend it with a recursive CTE.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>The usual case is employee and manager. Use an anchor for the top level and a recursive member that joins children, tracking depth. Guard against cycles.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1rlid4q/microsoft_de_interview/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="medium">
+<summary><span class="q-num">013</span><span class="q-text">How would you configure a Spark cluster for a workload?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Work from data size to partitions, cores and executor memory. Consider shuffle-heavy versus CPU-heavy work, leave overhead and use autoscaling with limits.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1rlid4q/microsoft_de_interview/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="hard">
+<summary><span class="q-num">014</span><span class="q-text">A Delta table&#x27;s incoming schema changes. Show how you would handle it hands-on.</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Demonstrate the write failing under schema enforcement, then mergeSchema for new columns. For type changes or renames, use a controlled migration, and alert consumers.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1j75yq1/microsoft_data_engineer/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2025</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="modeling" data-difficulty="medium">
+<summary><span class="q-num">015</span><span class="q-text">Design a schema that works out hours spent on an application from check-in and check-out times.</span>
+<span class="q-tags"><span class="tag">Data modeling</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Store one row per event or per session with employee, in time and out time. Handle missing check-outs, sessions crossing midnight and overlaps, then sum by employee and day.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://leetcode.com/discuss/post/5147799/microsoft-data-engineer-senior-software-089eb/" rel="nofollow noopener" target="_blank">LeetCode Discuss, 2024</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/data-modeling/">related prep</a>.</p></div></details><details class="q-item" data-track="scenario" data-difficulty="hard">
+<summary><span class="q-num">016</span><span class="q-text">Design data reconciliation and validation between a source and a target.</span>
+<span class="q-tags"><span class="tag">Scenario</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Compare counts, sums and hashes by partition, then drill into mismatched keys. Store results, set tolerances, alert on breach and separate timing differences from real errors.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://leetcode.com/discuss/post/5147799/microsoft-data-engineer-senior-software-089eb/" rel="nofollow noopener" target="_blank">LeetCode Discuss, 2024</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="hard">
+<summary><span class="q-num">017</span><span class="q-text">How would your Spark resources change for different input sizes?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Derive partitions from size, choose total cores for the target run time and memory per core from the operation. Show the sum for a small and a large input.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://leetcode.com/discuss/post/5147799/microsoft-data-engineer-senior-software-089eb/" rel="nofollow noopener" target="_blank">LeetCode Discuss, 2024</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="pipelines" data-difficulty="hard">
+<summary><span class="q-num">018</span><span class="q-text">Daily files land in S3. Design an incremental load into an Oracle database.</span>
+<span class="q-tags"><span class="tag">Pipelines</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Trigger on arrival, keep a file manifest, load to staging and MERGE into the target. Make reruns safe by batch id, and cover late files and rejected rows.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://leetcode.com/discuss/post/5147799/microsoft-data-engineer-senior-software-089eb/" rel="nofollow noopener" target="_blank">LeetCode Discuss, 2024</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="hard">
+<summary><span class="q-num">019</span><span class="q-text">How much executor memory do you need to process 1 TB?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>You do not need 1 TB of memory: Spark works partition by partition. About 8,000 partitions of 128 MB, processed in waves by the available cores, with memory sized per task and joins considered.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://leetcode.com/discuss/post/5147799/microsoft-data-engineer-senior-software-089eb/" rel="nofollow noopener" target="_blank">LeetCode Discuss, 2024</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="modeling" data-difficulty="medium">
+<summary><span class="q-num">020</span><span class="q-text">Design a schema for an e-commerce site with products, orders and customers.</span>
+<span class="q-tags"><span class="tag">Data modeling</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Use an order header and order line, with price captured at sale time. Add keys and constraints, then answer sample queries on it.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://leetcode.com/discuss/post/5147799/microsoft-data-engineer-senior-software-089eb/" rel="nofollow noopener" target="_blank">LeetCode Discuss, 2024</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/data-modeling/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="medium">
+<summary><span class="q-num">021</span><span class="q-text">Find the five most active users for each day, then write the same in PySpark.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Aggregate by user and day, rank within the day and keep 5. Use RANK if ties should all show. The PySpark version uses the same Window.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.jointaro.com/interviews/companies/microsoft/experiences/data-engineer-india-september-1-2024-no-offer-negative-35c09a9c/" rel="nofollow noopener" target="_blank">Taro (jointaro.com), 2024</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="easy">
+<summary><span class="q-num">022</span><span class="q-text">Drop records with missing or null values in SQL and in PySpark.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>IS NOT NULL per required column, or dropna with a subset. Ask whether blanks and placeholder strings count as missing, and keep the rejects.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.jointaro.com/interviews/companies/microsoft/experiences/data-engineer-india-september-1-2024-no-offer-negative-35c09a9c/" rel="nofollow noopener" target="_blank">Taro (jointaro.com), 2024</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="medium">
+<summary><span class="q-num">023</span><span class="q-text">What is Z-ordering?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>It co-locates related values in files so Delta skips more data on filters. Combine with OPTIMIZE, limit to a few columns and mention liquid clustering.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.jointaro.com/interviews/companies/microsoft/experiences/data-engineer-india-september-1-2024-no-offer-negative-35c09a9c/" rel="nofollow noopener" target="_blank">Taro (jointaro.com), 2024</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="azure" data-difficulty="medium">
+<summary><span class="q-num">024</span><span class="q-text">How do you build an incremental load in ADF?</span>
+<span class="q-tags"><span class="tag">Azure</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Lookup the old watermark, get the new maximum, copy rows in between and update the watermark after success. For databases with CDC, use the change feed instead.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.jointaro.com/interviews/companies/microsoft/experiences/data-engineer-india-september-1-2024-no-offer-negative-35c09a9c/" rel="nofollow noopener" target="_blank">Taro (jointaro.com), 2024</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="modeling" data-difficulty="easy">
+<summary><span class="q-num">025</span><span class="q-text">What are normalisation and denormalisation?</span>
+<span class="q-tags"><span class="tag">Data modeling</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Normalising removes repeated data and protects updates. Denormalising adds repetition to cut joins for reads. Match to transactional versus analytical use.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.jointaro.com/interviews/companies/microsoft/experiences/data-engineer-india-september-1-2024-no-offer-negative-35c09a9c/" rel="nofollow noopener" target="_blank">Taro (jointaro.com), 2024</a>. Paraphrased; not verified by Microsoft. Practise the pattern: <a href="/prep/data-modeling/">related prep</a>.</p></div></details>
+<p class="section-label">Scenario questions reported here</p><p><a href="/prep/scenarios/#microsoft-design-a-batch-processing-system-for-a-given-case-covering-schema-drif">Design a batch processing system for a given case, covering schema drift, history and opti…</a> — Scenario</p><p><a href="/prep/scenarios/#microsoft-a-delta-table-s-incoming-schema-changes-show-how-you-would-handle-it-h">A Delta table&#x27;s incoming schema changes. Show how you would handle it hands-on.</a> — Databricks</p><p><a href="/prep/scenarios/#microsoft-design-a-schema-that-works-out-hours-spent-on-an-application-from-chec">Design a schema that works out hours spent on an application from check-in and check-out t…</a> — Data modeling</p><p><a href="/prep/scenarios/#microsoft-design-data-reconciliation-and-validation-between-a-source-and-a-targe">Design data reconciliation and validation between a source and a target.</a> — Scenario</p><p><a href="/prep/scenarios/#microsoft-how-would-your-spark-resources-change-for-different-input-sizes">How would your Spark resources change for different input sizes?</a> — PySpark</p><p><a href="/prep/scenarios/#microsoft-daily-files-land-in-s3-design-an-incremental-load-into-an-oracle-datab">Daily files land in S3. Design an incremental load into an Oracle database.</a> — Pipelines</p><p><a href="/prep/scenarios/#microsoft-how-much-executor-memory-do-you-need-to-process-1-tb">How much executor memory do you need to process 1 TB?</a> — PySpark</p><p><a href="/prep/scenarios/#microsoft-design-a-schema-for-an-e-commerce-site-with-products-orders-and-custom">Design a schema for an e-commerce site with products, orders and customers.</a> — Data modeling</p><p><a href="/prep/scenarios/#microsoft-how-do-you-build-an-incremental-load-in-adf">How do you build an incremental load in ADF?</a> — Azure</p>
 <section class="mentor-card" aria-label="Mentorship">
 <p class="m-label">Mentorship · Mock interviews</p>
 <h3>Want help cracking your data engineer interview?</h3>

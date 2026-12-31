@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Count distinct target products per customer.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>SELECT customer_id FROM purchases WHERE product IN (&#x27;Keyboard&#x27;,&#x27;Mouse&#x27;) GROUP BY customer_id HAVING COUNT(DISTINCT product) = 2 ORDER BY customer_id ASC;</code></pre><p>COUNT(DISTINCT product) = 2 ensures both products were bought, while repeated purchases of one product do not fool the check. This generalises to &#x27;bought all N items in a set&#x27; questions.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-023", "slug": "customers-bought-both", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE purchases (id INTEGER, customer_id INTEGER, product TEXT);\nINSERT INTO purchases VALUES (1,1,'Keyboard'),(2,1,'Mouse'),(3,2,'Keyboard'),(4,3,'Mouse'),(5,3,'Keyboard'),(6,3,'Monitor'),(7,4,'Mouse'),(8,4,'Mouse'),(9,5,'Keyboard'),(10,5,'Keyboard');", "extra": "", "solution": "SELECT customer_id FROM purchases WHERE product IN ('Keyboard','Mouse') GROUP BY customer_id HAVING COUNT(DISTINCT product) = 2 ORDER BY customer_id ASC;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-023", "slug": "customers-bought-both", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE purchases (id INTEGER, customer_id INTEGER, product TEXT);\nINSERT INTO purchases VALUES (1,1,'Keyboard'),(2,1,'Mouse'),(3,2,'Keyboard'),(4,3,'Mouse'),(5,3,'Keyboard'),(6,3,'Monitor'),(7,4,'Mouse'),(8,4,'Mouse'),(9,5,'Keyboard'),(10,5,'Keyboard');", "extra": "", "solution": "SELECT customer_id FROM purchases WHERE product IN ('Keyboard','Mouse') GROUP BY customer_id HAVING COUNT(DISTINCT product) = 2 ORDER BY customer_id ASC;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

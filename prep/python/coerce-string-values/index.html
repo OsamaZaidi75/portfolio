@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,8 @@
     # your code here
     pass
 </textarea></div>
-<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run tests</button>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-ghost" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-run" id="prob-check">Submit</button>
 <span class="sql-keys" id="py-status">First run loads Python in your browser · Ctrl/Cmd + Enter</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Decide the target type with explicit patterns before converting; try/except around int() and float() would also accept things like &quot;1e3&quot; and &quot;1_000&quot; that this spec leaves as strings.</p></div></details>
@@ -174,12 +176,13 @@ def solve(records):
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-019", "slug": "coerce-string-values", "function_name": "solve", "tests": [{"args": [[{"id": "101", "price": "2.5", "active": "true", "note": "null", "name": " Asha "}]], "expected": [{"id": 101, "price": 2.5, "active": true, "note": null, "name": "Asha"}], "hidden": false}, {"args": [[]], "expected": [], "hidden": false}, {"args": [[{"a": 5, "b": true, "c": null, "d": 2.5}]], "expected": [{"a": 5, "b": true, "c": null, "d": 2.5}], "hidden": false}, {"args": [[{"a": "007", "b": "-12", "c": "", "d": "FALSE", "e": "1e3"}]], "expected": [{"a": 7, "b": -12, "c": null, "d": false, "e": "1e3"}], "hidden": false}, {"args": [[{"x": "-0.5", "y": "hello world", "z": "12a"}]], "expected": [{"x": -0.5, "y": "hello world", "z": "12a"}], "hidden": true}]}</script>
+<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-019", "slug": "coerce-string-values", "section": "Cleaning and validation", "function_name": "solve", "tests": [{"args": [[{"id": "101", "price": "2.5", "active": "true", "note": "null", "name": " Asha "}]], "expected": [{"id": 101, "price": 2.5, "active": true, "note": null, "name": "Asha"}], "hidden": false}, {"args": [[]], "expected": [], "hidden": false}, {"args": [[{"a": 5, "b": true, "c": null, "d": 2.5}]], "expected": [{"a": 5, "b": true, "c": null, "d": 2.5}], "hidden": false}, {"args": [[{"a": "007", "b": "-12", "c": "", "d": "FALSE", "e": "1e3"}]], "expected": [{"a": 7, "b": -12, "c": null, "d": false, "e": "1e3"}], "hidden": false}, {"args": [[{"x": "-0.5", "y": "hello world", "z": "12a"}]], "expected": [{"x": -0.5, "y": "hello world", "z": "12a"}], "hidden": true}]}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

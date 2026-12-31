@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Compute department averages in a CTE, then join back.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH dept_avg AS (SELECT department, AVG(salary) AS avg_salary FROM employees GROUP BY department)
@@ -153,12 +154,13 @@ SELECT e.name, e.department, e.salary FROM employees e INNER JOIN dept_avg d ON 
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-025", "slug": "above-department-average", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering',120000),(2,'Rohan Mehta','Engineering',100000),(3,'Priya Nair','Engineering',80000),(4,'Karan Singh','Sales',90000),(5,'Meera Joshi','Sales',70000),(6,'Arjun Patel','HR',60000),(7,'Sana Khan','HR',80000),(8,'Vikram Das','Sales',80000);", "extra": "", "solution": "WITH dept_avg AS (SELECT department, AVG(salary) AS avg_salary FROM employees GROUP BY department)\nSELECT e.name, e.department, e.salary FROM employees e INNER JOIN dept_avg d ON d.department = e.department WHERE e.salary > d.avg_salary ORDER BY e.department ASC, e.salary DESC;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-025", "slug": "above-department-average", "engine": "oracle", "section": "CTEs, subqueries and sets", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering',120000),(2,'Rohan Mehta','Engineering',100000),(3,'Priya Nair','Engineering',80000),(4,'Karan Singh','Sales',90000),(5,'Meera Joshi','Sales',70000),(6,'Arjun Patel','HR',60000),(7,'Sana Khan','HR',80000),(8,'Vikram Das','Sales',80000);", "extra": "", "solution": "WITH dept_avg AS (SELECT department, AVG(salary) AS avg_salary FROM employees GROUP BY department)\nSELECT e.name, e.department, e.salary FROM employees e INNER JOIN dept_avg d ON d.department = e.department WHERE e.salary > d.avg_salary ORDER BY e.department ASC, e.salary DESC;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

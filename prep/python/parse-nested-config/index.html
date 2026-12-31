@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,8 @@
     # your code here
     pass
 </textarea></div>
-<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run tests</button>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-ghost" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-run" id="prob-check">Submit</button>
 <span class="sql-keys" id="py-status">First run loads Python in your browser · Ctrl/Cmd + Enter</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Keep a `current` pointer to the dict being filled; a section header just repoints it. Split on the first = so values may contain =.</p></div></details>
@@ -181,12 +183,13 @@ def solve(text):
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-018", "slug": "parse-nested-config", "function_name": "solve", "tests": [{"args": ["host = localhost\nport = 5432\n[cache]\nenabled = true\nttl = 300\n[logging]\nlevel = debug"], "expected": {"host": "localhost", "port": 5432, "cache": {"enabled": true, "ttl": 300}, "logging": {"level": "debug"}}, "hidden": false}, {"args": [""], "expected": {}, "hidden": false}, {"args": ["# comment\n; another\n\n[app]\nname = prep\n# trailing"], "expected": {"app": {"name": "prep"}}, "hidden": false}, {"args": ["[db]\nretries = 3\nretries = 5\nssl = false\ntimeout = -1"], "expected": {"db": {"retries": 5, "ssl": false, "timeout": -1}}, "hidden": false}, {"args": ["not a config line\n[app]\nurl = a=b\nempty ="], "expected": {"app": {"url": "a=b", "empty": ""}}, "hidden": true}]}</script>
+<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-018", "slug": "parse-nested-config", "section": "JSON, files and logs", "function_name": "solve", "tests": [{"args": ["host = localhost\nport = 5432\n[cache]\nenabled = true\nttl = 300\n[logging]\nlevel = debug"], "expected": {"host": "localhost", "port": 5432, "cache": {"enabled": true, "ttl": 300}, "logging": {"level": "debug"}}, "hidden": false}, {"args": [""], "expected": {}, "hidden": false}, {"args": ["# comment\n; another\n\n[app]\nname = prep\n# trailing"], "expected": {"app": {"name": "prep"}}, "hidden": false}, {"args": ["[db]\nretries = 3\nretries = 5\nssl = false\ntimeout = -1"], "expected": {"db": {"retries": 5, "ssl": false, "timeout": -1}}, "hidden": false}, {"args": ["not a config line\n[app]\nurl = a=b\nempty ="], "expected": {"app": {"url": "a=b", "empty": ""}}, "hidden": true}]}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

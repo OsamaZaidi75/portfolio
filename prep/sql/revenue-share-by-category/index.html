@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>SUM(revenue) OVER () gives the grand total on every row.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH per_category AS (SELECT category, SUM(amount) AS revenue FROM sales GROUP BY category)
@@ -153,12 +154,13 @@ SELECT category, revenue, ROUND(100.0 * revenue / SUM(revenue) OVER (), 2) AS re
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-020", "slug": "revenue-share-by-category", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE sales (id INTEGER, category TEXT, amount INTEGER);\nINSERT INTO sales VALUES (1,'Electronics',40000),(2,'Fashion',15000),(3,'Electronics',20000),(4,'Groceries',10000),(5,'Fashion',5000),(6,'Groceries',10000);", "extra": "", "solution": "WITH per_category AS (SELECT category, SUM(amount) AS revenue FROM sales GROUP BY category)\nSELECT category, revenue, ROUND(100.0 * revenue / SUM(revenue) OVER (), 2) AS revenue_pct FROM per_category ORDER BY revenue DESC, category ASC;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-020", "slug": "revenue-share-by-category", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE sales (id INTEGER, category TEXT, amount INTEGER);\nINSERT INTO sales VALUES (1,'Electronics',40000),(2,'Fashion',15000),(3,'Electronics',20000),(4,'Groceries',10000),(5,'Fashion',5000),(6,'Groceries',10000);", "extra": "", "solution": "WITH per_category AS (SELECT category, SUM(amount) AS revenue FROM sales GROUP BY category)\nSELECT category, revenue, ROUND(100.0 * revenue / SUM(revenue) OVER (), 2) AS revenue_pct FROM per_category ORDER BY revenue DESC, category ASC;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

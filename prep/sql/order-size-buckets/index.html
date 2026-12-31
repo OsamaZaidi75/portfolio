@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>CASE evaluates top to bottom, so each WHEN only needs its upper bound.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>SELECT CASE WHEN amount&lt;500 THEN &#x27;small&#x27; WHEN amount&lt;2000 THEN &#x27;medium&#x27; ELSE &#x27;large&#x27; END AS bucket, COUNT(*) AS order_count FROM orders GROUP BY bucket ORDER BY CASE bucket WHEN &#x27;small&#x27; THEN 1 WHEN &#x27;medium&#x27; THEN 2 ELSE 3 END;</code></pre><p>Boundary values matter: 500 lands in medium and 2000 in large because the tests are strict &lt;. A second CASE in ORDER BY gives business order instead of alphabetical. The same pattern buckets ages, scores and SLA bands.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-035", "slug": "order-size-buckets", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE orders (id INTEGER, amount INTEGER);\nINSERT INTO orders VALUES (1,250),(2,499),(3,500),(4,1200),(5,1999),(6,2000),(7,5400),(8,750);", "extra": "", "solution": "SELECT CASE WHEN amount<500 THEN 'small' WHEN amount<2000 THEN 'medium' ELSE 'large' END AS bucket, COUNT(*) AS order_count FROM orders GROUP BY bucket ORDER BY CASE bucket WHEN 'small' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-035", "slug": "order-size-buckets", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE orders (id INTEGER, amount INTEGER);\nINSERT INTO orders VALUES (1,250),(2,499),(3,500),(4,1200),(5,1999),(6,2000),(7,5400),(8,750);", "extra": "", "solution": "SELECT CASE WHEN amount<500 THEN 'small' WHEN amount<2000 THEN 'medium' ELSE 'large' END AS bucket, COUNT(*) AS order_count FROM orders GROUP BY bucket ORDER BY CASE bucket WHEN 'small' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

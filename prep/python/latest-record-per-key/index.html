@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,8 @@
     # your code here
     pass
 </textarea></div>
-<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run tests</button>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-ghost" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-run" id="prob-check">Submit</button>
 <span class="sql-keys" id="py-status">First run loads Python in your browser · Ctrl/Cmd + Enter</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Keep the best-so-far record per id and replace it when a record is newer-or-equal; the &gt;= is what makes later ties win.</p></div></details>
@@ -160,12 +162,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-013", "slug": "latest-record-per-key", "function_name": "solve", "tests": [{"args": [[{"id": "u1", "updated_at": "2026-01-01T10:00:00", "value": "old"}, {"id": "u2", "updated_at": "2026-01-01T09:00:00", "value": "x"}, {"id": "u1", "updated_at": "2026-01-02T10:00:00", "value": "new"}]], "expected": {"u1": {"id": "u1", "updated_at": "2026-01-02T10:00:00", "value": "new"}, "u2": {"id": "u2", "updated_at": "2026-01-01T09:00:00", "value": "x"}}, "hidden": false}, {"args": [[]], "expected": {}, "hidden": false}, {"args": [[{"id": "a", "updated_at": "2026-01-01T10:00:00", "value": 1}, {"id": "a", "updated_at": "2026-01-01T10:00:00", "value": 2}]], "expected": {"a": {"id": "a", "updated_at": "2026-01-01T10:00:00", "value": 2}}, "hidden": false}, {"args": [[{"id": "a", "updated_at": "2026-01-03T00:00:00", "value": "new"}, {"id": "a", "updated_at": "2026-01-01T00:00:00", "value": "old"}]], "expected": {"a": {"id": "a", "updated_at": "2026-01-03T00:00:00", "value": "new"}}, "hidden": false}, {"args": [[{"id": "a", "updated_at": "2026-01-01T00:00:00", "value": 1}, {"id": "b", "updated_at": "2026-01-01T00:00:00", "value": 2}, {"id": "c", "updated_at": "2026-01-01T00:00:00", "value": 3}, {"id": "b", "updated_at": "2026-01-05T00:00:00", "value": 20}]], "expected": {"a": {"id": "a", "updated_at": "2026-01-01T00:00:00", "value": 1}, "b": {"id": "b", "updated_at": "2026-01-05T00:00:00", "value": 20}, "c": {"id": "c", "updated_at": "2026-01-01T00:00:00", "value": 3}}, "hidden": true}]}</script>
+<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-013", "slug": "latest-record-per-key", "section": "Pipeline patterns", "function_name": "solve", "tests": [{"args": [[{"id": "u1", "updated_at": "2026-01-01T10:00:00", "value": "old"}, {"id": "u2", "updated_at": "2026-01-01T09:00:00", "value": "x"}, {"id": "u1", "updated_at": "2026-01-02T10:00:00", "value": "new"}]], "expected": {"u1": {"id": "u1", "updated_at": "2026-01-02T10:00:00", "value": "new"}, "u2": {"id": "u2", "updated_at": "2026-01-01T09:00:00", "value": "x"}}, "hidden": false}, {"args": [[]], "expected": {}, "hidden": false}, {"args": [[{"id": "a", "updated_at": "2026-01-01T10:00:00", "value": 1}, {"id": "a", "updated_at": "2026-01-01T10:00:00", "value": 2}]], "expected": {"a": {"id": "a", "updated_at": "2026-01-01T10:00:00", "value": 2}}, "hidden": false}, {"args": [[{"id": "a", "updated_at": "2026-01-03T00:00:00", "value": "new"}, {"id": "a", "updated_at": "2026-01-01T00:00:00", "value": "old"}]], "expected": {"a": {"id": "a", "updated_at": "2026-01-03T00:00:00", "value": "new"}}, "hidden": false}, {"args": [[{"id": "a", "updated_at": "2026-01-01T00:00:00", "value": 1}, {"id": "b", "updated_at": "2026-01-01T00:00:00", "value": 2}, {"id": "c", "updated_at": "2026-01-01T00:00:00", "value": 3}, {"id": "b", "updated_at": "2026-01-05T00:00:00", "value": 20}]], "expected": {"a": {"id": "a", "updated_at": "2026-01-01T00:00:00", "value": 1}, "b": {"id": "b", "updated_at": "2026-01-05T00:00:00", "value": 20}, "c": {"id": "c", "updated_at": "2026-01-01T00:00:00", "value": 3}}, "hidden": true}]}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

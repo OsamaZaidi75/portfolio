@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -134,7 +135,8 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="Python editor">def top_k(items, k):
     pass
 </textarea></div>
-<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run tests</button>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-ghost" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-run" id="prob-check">Submit</button>
 <span class="sql-keys" id="py-status">First run loads Python in your browser · Ctrl/Cmd + Enter</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Sort by two things: count descending, then name ascending.</p></div></details>
@@ -157,12 +159,13 @@ def top_k(items, k):
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-026", "slug": "top-k-frequent-items", "function_name": "top_k", "tests": [{"args": [["b", "a", "b", "c", "a", "b"], 2], "expected": ["b", "a"], "hidden": false}, {"args": [["z", "y", "x"], 2], "expected": ["x", "y"], "hidden": true}, {"args": [[], 3], "expected": [], "hidden": true}, {"args": [["a"], 5], "expected": ["a"], "hidden": true}]}</script>
+<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-026", "slug": "top-k-frequent-items", "section": "Grouping and counting", "function_name": "top_k", "tests": [{"args": [["b", "a", "b", "c", "a", "b"], 2], "expected": ["b", "a"], "hidden": false}, {"args": [["z", "y", "x"], 2], "expected": ["x", "y"], "hidden": true}, {"args": [[], 3], "expected": [], "hidden": true}, {"args": [["a"], 5], "expected": ["a"], "hidden": true}]}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

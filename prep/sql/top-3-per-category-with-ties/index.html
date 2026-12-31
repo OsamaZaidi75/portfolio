@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>RANK keeps ties; ROW_NUMBER would cut them off arbitrarily.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH ranked AS (SELECT category, product, revenue, RANK() OVER (PARTITION BY category ORDER BY revenue DESC) AS rnk FROM product_revenue)
@@ -153,12 +154,13 @@ SELECT category, product, revenue FROM ranked WHERE rnk &lt;= 3 ORDER BY categor
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-030", "slug": "top-3-per-category-with-ties", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE product_revenue (category TEXT, product TEXT, revenue INTEGER);\nINSERT INTO product_revenue VALUES ('Electronics','Laptop',50000),('Electronics','Phone',45000),('Electronics','Tablet',30000),('Electronics','Earbuds',30000),('Electronics','Charger',10000),('Fashion','Shoes',20000),('Fashion','Jacket',18000),('Fashion','Watch',15000),('Fashion','Cap',5000);", "extra": "", "solution": "WITH ranked AS (SELECT category, product, revenue, RANK() OVER (PARTITION BY category ORDER BY revenue DESC) AS rnk FROM product_revenue)\nSELECT category, product, revenue FROM ranked WHERE rnk <= 3 ORDER BY category ASC, revenue DESC, product ASC;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-030", "slug": "top-3-per-category-with-ties", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE product_revenue (category TEXT, product TEXT, revenue INTEGER);\nINSERT INTO product_revenue VALUES ('Electronics','Laptop',50000),('Electronics','Phone',45000),('Electronics','Tablet',30000),('Electronics','Earbuds',30000),('Electronics','Charger',10000),('Fashion','Shoes',20000),('Fashion','Jacket',18000),('Fashion','Watch',15000),('Fashion','Cap',5000);", "extra": "", "solution": "WITH ranked AS (SELECT category, product, revenue, RANK() OVER (PARTITION BY category ORDER BY revenue DESC) AS rnk FROM product_revenue)\nSELECT category, product, revenue FROM ranked WHERE rnk <= 3 ORDER BY category ASC, revenue DESC, product ASC;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

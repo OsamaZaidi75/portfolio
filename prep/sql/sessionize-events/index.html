@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Flag session starts with LAG, then cumulative-sum the flags.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH flagged AS (
@@ -160,12 +161,13 @@ FROM flagged ORDER BY user_id ASC, event_time ASC;</code></pre><p>Sessionization
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-028", "slug": "sessionize-events", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE events (id INTEGER, user_id INTEGER, event_time TEXT);\nINSERT INTO events VALUES (1,1,'2025-01-01 10:00'),(2,1,'2025-01-01 10:10'),(3,1,'2025-01-01 10:50'),(4,1,'2025-01-01 11:00'),(5,2,'2025-01-01 09:00'),(6,2,'2025-01-01 09:20'),(7,2,'2025-01-01 10:30');", "extra": "", "solution": "WITH flagged AS (\n  SELECT user_id, event_time,\n    CASE WHEN LAG(event_time) OVER (PARTITION BY user_id ORDER BY event_time) IS NULL\n           OR (julianday(event_time) - julianday(LAG(event_time) OVER (PARTITION BY user_id ORDER BY event_time))) * 24 * 60 > 30\n         THEN 1 ELSE 0 END AS is_new_session\n  FROM events)\nSELECT user_id, event_time,\n       SUM(is_new_session) OVER (PARTITION BY user_id ORDER BY event_time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS session_number\nFROM flagged ORDER BY user_id ASC, event_time ASC;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-028", "slug": "sessionize-events", "engine": "oracle", "section": "Gaps, sessions and retention", "ordered": true, "setup": "CREATE TABLE events (id INTEGER, user_id INTEGER, event_time TEXT);\nINSERT INTO events VALUES (1,1,'2025-01-01 10:00'),(2,1,'2025-01-01 10:10'),(3,1,'2025-01-01 10:50'),(4,1,'2025-01-01 11:00'),(5,2,'2025-01-01 09:00'),(6,2,'2025-01-01 09:20'),(7,2,'2025-01-01 10:30');", "extra": "", "solution": "WITH flagged AS (\n  SELECT user_id, event_time,\n    CASE WHEN LAG(event_time) OVER (PARTITION BY user_id ORDER BY event_time) IS NULL\n           OR (julianday(event_time) - julianday(LAG(event_time) OVER (PARTITION BY user_id ORDER BY event_time))) * 24 * 60 > 30\n         THEN 1 ELSE 0 END AS is_new_session\n  FROM events)\nSELECT user_id, event_time,\n       SUM(is_new_session) OVER (PARTITION BY user_id ORDER BY event_time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS session_number\nFROM flagged ORDER BY user_id ASC, event_time ASC;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

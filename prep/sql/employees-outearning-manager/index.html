@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Join employees to itself: one copy is the employee, the other the manager.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>SELECT e.name AS employee_name, e.salary AS employee_salary, m.name AS manager_name, m.salary AS manager_salary FROM employees e JOIN employees m ON m.id=e.manager_id WHERE e.salary&gt;m.salary ORDER BY employee_name;</code></pre><p>Aliases e and m let one table play two roles. An inner join naturally drops the top manager, who has no manager_id to match.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-040", "slug": "employees-outearning-manager", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao',180000,NULL),(2,'Rohan Mehta',120000,1),(3,'Priya Nair',190000,1),(4,'Karan Singh',90000,2),(5,'Meera Joshi',130000,2),(6,'Arjun Patel',80000,3);", "extra": "", "solution": "SELECT e.name AS employee_name, e.salary AS employee_salary, m.name AS manager_name, m.salary AS manager_salary FROM employees e JOIN employees m ON m.id=e.manager_id WHERE e.salary>m.salary ORDER BY employee_name;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-040", "slug": "employees-outearning-manager", "engine": "oracle", "section": "Joins and NULLs", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao',180000,NULL),(2,'Rohan Mehta',120000,1),(3,'Priya Nair',190000,1),(4,'Karan Singh',90000,2),(5,'Meera Joshi',130000,2),(6,'Arjun Patel',80000,3);", "extra": "", "solution": "SELECT e.name AS employee_name, e.salary AS employee_salary, m.name AS manager_name, m.salary AS manager_salary FROM employees e JOIN employees m ON m.id=e.manager_id WHERE e.salary>m.salary ORDER BY employee_name;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

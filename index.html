@@ -71,6 +71,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/video.css" />
 </head>
 <body>
 <nav class="nav"><div class="nav-inner"><a href="/" class="logo">OS<span>.</span></a><div class="nav-links">
@@ -113,6 +114,12 @@ LIMIT 1 OFFSET 1;</pre>
     <div class="opts"></div>
     <p class="say" role="status"><a href="/prep/sql/second-highest-salary/">Solve this problem</a></p>
   </div>
+</section>
+
+<!-- launch-video -->
+<section class="split lv" aria-labelledby="lv-title">
+  <div><h2 id="lv-title">See what's here in 46 seconds</h2><p class="sub">A quick look at the SQL practice, broken pipelines, company questions and daily plan.</p></div>
+  <div><button class="lv-play" type="button" aria-label="Play the 46 second video tour" data-wide="/assets/video/launch-wide.mp4" data-tall="/assets/video/launch-vertical.mp4"><picture><source media="(max-width: 640px)" srcset="/assets/video/launch-cover-vertical.jpg" width="720" height="1280"><img src="/assets/video/launch-cover-wide.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></picture><span class="lv-icon" aria-hidden="true"></span></button><details class="lv-text"><summary>Read the transcript</summary><p>What does this query return? None, null, or other? It's other. In SQL, nothing equals null. Not even null. Easy to miss in an interview. Here's a free place to practise for yours. Write real SQL and Python, right in your browser. Sixty-eight SQL problems to start with. Fix broken pipelines. This task ran for two hours. The rest took minutes. Why? Study questions that candidates reported, from companies like TCS, Amazon and Microsoft. Got a date? Enter it, and get a plan for each day. It's free to practise, with no sign-up. Start at osamazaidi.com.</p></details></div>
 </section>
 
 <section class="split" aria-labelledby="where">
@@ -208,5 +215,6 @@ WHERE salary &lt; (SELECT MAX(salary) FROM employees);</textarea>
 <script src="/js/search.js" defer></script>
 <script src="/js/easy.js" defer></script>
 <script src="/js/analytics.js" defer></script>
+<script src="/js/video.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,21 @@
+/* Launch video section (homepage + About). Loads nothing but the cover
+   image until play is pressed; js/video.js swaps in the <video>. */
+.lv-play,.lv-video{display:block;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--border,#1c3324);background:#050705;box-sizing:border-box}
+.lv-play{position:relative;padding:0;overflow:hidden;cursor:pointer}
+.lv-play picture{display:block;width:100%;height:100%}
+.lv-play img{display:block;width:100%;height:100%;object-fit:cover}
+.lv-play:focus-visible{outline:3px solid #33ff66;outline-offset:3px}
+.lv-icon{position:absolute;left:13%;top:74%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#33ff66;pointer-events:none}
+.lv-icon::after{content:"";position:absolute;left:30px;top:23px;border:15px solid transparent;border-left:23px solid #041007;border-right:0}
+.lv-text{margin-top:12px}
+.lv-text summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.lv-text summary:focus-visible{outline:3px solid #33ff66;outline-offset:3px}
+.lv-text p{margin-top:8px;color:var(--muted,#9aa0b8);max-width:65ch}
+/* About page: match .section heading rhythm, cap the player width */
+.lv-about .lv-wrap{max-width:860px}
+.lv-about h2{margin-bottom:12px}
+.lv-about .lv-sub{color:var(--muted);margin:0 0 28px;max-width:60ch}
+@media (max-width:640px){
+  .lv-icon{left:50%;top:84%}
+  .lv-play,.lv-video{aspect-ratio:9/16;max-width:360px;margin-inline:auto}
+}

@@ -59,7 +59,7 @@
 
 - [Mentorship](https://osamazaidi.com/prep/mentorship/): mock interviews, resume/project review and personalised prep plan; contact osamazaidi75@gmail.com
 
-- [Cheatsheets](https://osamazaidi.com/prep/cheatsheets/): printable SQL, Python, PySpark, Databricks, AWS one-pagers
+- [Cheatsheets](https://osamazaidi.com/prep/cheatsheets/): free downloadable PDF cheatsheets — SQL, Python, PySpark, Databricks, AWS (also one combined PDF at https://osamazaidi.com/prep/cheatsheets/data-engineer-cheatsheets-all.pdf)
 
 - [Kafka interview questions](https://osamazaidi.com/prep/kafka/) · [Airflow](https://osamazaidi.com/prep/airflow/) · [Data modeling](https://osamazaidi.com/prep/data-modeling/) · [ETL](https://osamazaidi.com/prep/etl/) · [AWS Glue](https://osamazaidi.com/prep/aws-glue/)
 

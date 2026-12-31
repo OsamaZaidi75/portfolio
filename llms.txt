@@ -65,6 +65,12 @@
 
 - [In-hand salary calculator](https://osamazaidi.com/prep/salary-calculator/): CTC to monthly take-home for India, new vs old tax regime (FY 2025-26)
 
+- [Debug challenges](https://osamazaidi.com/prep/debug/): broken-pipeline diagnosis practice with root cause/fix/prevention
+
+- [PySpark practice](https://osamazaidi.com/prep/pyspark-practice/): checked output/fix questions
+
+- [Tools](https://osamazaidi.com/prep/tools/): hike/notice/offer calculators, DE salary guide, parquet viewer, resume checker, SQL explainer, CSV-to-SQL, Spark sizing — all browser-only
+
 ## Profiles
 
 - [GitHub](https://github.com/OsamaZaidi75)

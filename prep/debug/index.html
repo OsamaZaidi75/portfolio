@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>Fix the Broken Pipeline: Data Engineering Debug Challenges | Osama Shahid</title>
+<meta name="description" content="14 broken-pipeline debugging challenges for data engineers — skew, small files, schema drift, CDC duplicates, OOM, silent data loss — with root cause, fix and prevention revealed." />
+<link rel="canonical" href="https://osamazaidi.com/prep/debug/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Fix the Broken Pipeline: Data Engineering Debug Challenges | Osama Shahid" />
+<meta property="og:description" content="14 broken-pipeline debugging challenges for data engineers — skew, small files, schema drift, CDC duplicates, OOM, silent data loss — with root cause, fix and prevention revealed." />
+<meta property="og:url" content="https://osamazaidi.com/prep/debug/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Fix the Broken Pipeline: Data Engineering Debug Challenges | Osama Shahid" />
+<meta name="twitter:description" content="14 broken-pipeline debugging challenges for data engineers — skew, small files, schema drift, CDC duplicates, OOM, silent data loss — with root cause, fix and prevention revealed." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Fix the Broken Pipeline: Data Engineering Debug Challenges | Osama Shahid",
+   "description": "14 broken-pipeline debugging challenges for data engineers \u2014 skew, small files, schema drift, CDC duplicates, OOM, silent data loss \u2014 with root cause, fix and prevention revealed.",
+   "url": "https://osamazaidi.com/prep/debug/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Prep",
+     "item": "https://osamazaidi.com/prep/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Debug challenges",
+     "item": "https://osamazaidi.com/prep/debug/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python practice (run code)</a>
+          <a role="menuitem" href="/prep/companies/">Company-wise questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenario questions</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/kafka/">Kafka</a>
+          <a role="menuitem" href="/prep/cheatsheets/">Cheatsheets</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" href="/prep/progress/">My progress</a>
+          <a role="menuitem" href="/prep/mentorship/">Mentorship</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/debug/">Debug challenges</a></p>
+<p class="kicker">Prep · Debug challenges</p>
+<h1>Fix the broken pipeline: data engineering debug challenges</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 14 challenges</p>
+<article class="article">
+<p class="lede">Real production failures, recreated: skewed joins, small files, schema drift, duplicate CDC, silent data loss. Read the code and logs, pick the diagnosis, then reveal root cause, fix and prevention. This is the senior-interview round, practised.</p>
+<style>
+.sal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:22px 0}
+.sal-grid label{display:block;font-size:14px;color:var(--muted)}
+.sal-grid input,.sal-grid select,.sal-grid textarea{width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--code-bg);color:var(--text);font:15px var(--font-body)}
+.sal-grid input,.sal-grid select{height:42px;padding:0 12px}
+.sal-headline{font-size:28px;font-weight:700;color:var(--accent);margin:18px 0 6px}
+.quiz-right{outline:2px solid var(--accent)} .quiz-wrong{outline:2px solid #ff9d7d}
+.quiz-opts{display:grid;gap:8px;margin:14px 0}.quiz-opts button{text-align:left;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);cursor:pointer;font:15px var(--font-body)}
+@media(max-width:700px){.sal-grid{grid-template-columns:1fr}}
+</style>
+<p class="filter-count" id="quiz-score">Score: 0 / 0 answered</p><details class="scn-item" data-quiz="0" open>
+<summary><span class="q-text">1. One task runs for 2 hours, the rest finish in minutes</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> A daily orders job usually takes 10 minutes. Today 199 of 200 tasks finished quickly and one task is still running.</p><pre><code>result = orders.groupBy(&#x27;customer_id&#x27;).agg(F.sum(&#x27;amount&#x27;).alias(&#x27;total&#x27;))
+result.write.mode(&#x27;overwrite&#x27;).parquet(&#x27;s3://lake/gold/customer_totals&#x27;)</code></pre><p class='section-label'>Logs</p><pre><code>Stage 12: 199/200 tasks complete in 3 min
+Task 87: input records=48,200,000 shuffle read=9.8 GB
+Top key check: customer_id=&#x27;UNKNOWN&#x27; count=48,200,000; next key count=12,400</code></pre><div class="quiz-opts"><button type="button" data-opt="0">The cluster has too few executors for any groupBy</button><button type="button" data-opt="1">One hot key (UNKNOWN) sends almost half the rows to a single task, causing data skew</button><button type="button" data-opt="2">Parquet cannot store summed amounts</button><button type="button" data-opt="3">The write mode overwrite is locking all tasks</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> Missing customer ids were filled with UNKNOWN, so one group contains 48.2 million rows. All rows for one groupBy key must go to one task, so that task does almost all the work.</p><p><strong>Fix:</strong> Handle missing ids separately, filter or split the hot key, and salt the hot key: add a random salt 0-19, aggregate by customer_id and salt, then aggregate again by customer_id. Also fix upstream so UNKNOWN is not used as a real key.</p><p><strong>Prevention:</strong> Monitor top-key counts and task duration skew. Add a data quality check for placeholder keys and alert when one key is far larger than the rest.</p></div></div></details><details class="scn-item" data-quiz="1">
+<summary><span class="q-text">2. Queries got slower after streaming writes every minute</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> A table has only 40 GB of data but a simple scan takes 25 minutes and the driver spends most time listing files.</p><pre><code>(stream.writeStream.format(&#x27;parquet&#x27;)
+ .trigger(processingTime=&#x27;1 minute&#x27;)
+ .option(&#x27;path&#x27;,&#x27;s3://lake/bronze/events&#x27;)
+ .start())</code></pre><p class='section-label'>Logs</p><pre><code>Files in table: 612,480 parquet files
+Average file size: 65 KB
+Planning time: 18 min; scan time: 4 min</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Parquet files are too large to scan</button><button type="button" data-opt="1">The trigger interval is too long</button><button type="button" data-opt="2">Too many tiny files create huge listing and task overhead: the small files problem</button><button type="button" data-opt="3">The table needs more columns</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> Writing every minute with many partitions created over 600k tiny files. Engines must list, open, and schedule work for each file before reading data.</p><p><strong>Fix:</strong> Compact the table into larger files, for example 128 MB to 1 GB each, using OPTIMIZE or a periodic repartition write. Reduce streaming partitions and increase trigger interval if latency allows.</p><p><strong>Prevention:</strong> Track file count and average file size. Run scheduled compaction and set a target file size for writes.</p></div></div></details><details class="scn-item" data-quiz="2">
+<summary><span class="q-text">3. Pipeline breaks after upstream adds a column</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> The nightly load fails even though upstream only added a new discount column.</p><pre><code>df = spark.read.parquet(&#x27;s3://lake/raw/orders&#x27;)
+df.write.mode(&#x27;append&#x27;).insertInto(&#x27;gold.orders&#x27;)  # table has 8 columns, df now has 9</code></pre><p class='section-label'>Logs</p><pre><code>AnalysisException: The column number of the existing table gold.orders(8) doesn&#x27;t match the data schema(9)
+New column in source: discount_amount double</code></pre><div class="quiz-opts"><button type="button" data-opt="0">insertInto by position breaks when the source schema changes; this is schema drift</button><button type="button" data-opt="1">The new column is double so it can never be stored</button><button type="button" data-opt="2">Append mode always fails with parquet</button><button type="button" data-opt="3">The table name is wrong</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> insertInto matches columns by position and count. When upstream added discount_amount, the source had 9 columns and the target had 8.</p><p><strong>Fix:</strong> Select columns by name explicitly, decide whether to add discount_amount to the target table with ALTER TABLE, and use a schema-aware write such as saveAsTable with mergeSchema where appropriate.</p><p><strong>Prevention:</strong> Use explicit column lists, schema contracts with upstream, and a schema change alert or test before production loads.</p></div></div></details><details class="scn-item" data-quiz="3">
+<summary><span class="q-text">4. Customer balances double after CDC replay</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> After a CDC connector restart, some account balances are exactly double the expected value.</p><pre><code>changes = spark.readStream.format(&#x27;kafka&#x27;).option(&#x27;subscribe&#x27;,&#x27;cdc.accounts&#x27;).load()
+# apply every event as an insert, no event id check
+changes.writeStream.foreachBatch(apply_inserts).start()</code></pre><p class='section-label'>Logs</p><pre><code>Connector restarted and replayed offsets 1000-5000
+Duplicate event_id values seen: 4,812
+No deduplication or merge key used in apply step</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Kafka always doubles numeric values on restart</button><button type="button" data-opt="1">Balances are wrong because of floating point rounding</button><button type="button" data-opt="2">The stream needs a larger trigger interval</button><button type="button" data-opt="3">Replayed CDC events were applied again because the apply step is not idempotent and does not deduplicate by event_id or primary key</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> The connector replayed already-processed events. The job inserted them again instead of merging by primary key or ignoring seen event ids.</p><p><strong>Fix:</strong> Apply CDC with a MERGE on the primary key and version or timestamp, keep only the latest event per key, and deduplicate by event_id. Make replay safe.</p><p><strong>Prevention:</strong> Design every CDC apply step to be idempotent. Test restart and replay in staging and monitor duplicate event ids.</p></div></div></details><details class="scn-item" data-quiz="4">
+<summary><span class="q-text">5. Yesterday&#x27;s report keeps changing for three days</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> Finance says Monday&#x27;s revenue changes on Tuesday and Wednesday, even though the job runs once a day.</p><pre><code>orders = spark.read.parquet(&#x27;s3://lake/raw/orders&#x27;)
+daily = orders.groupBy(F.to_date(&#x27;order_ts&#x27;).alias(&#x27;day&#x27;)).agg(F.sum(&#x27;amount&#x27;))
+# job overwrites the last 7 days every run, with no cutoff rule</code></pre><p class='section-label'>Logs</p><pre><code>Events for 2026-01-05 arriving on 2026-01-06: 18,000
+Events for 2026-01-05 arriving on 2026-01-07: 6,500
+order_ts is event time; ingest_ts is up to 3 days later</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Revenue sums are non-deterministic in Spark</button><button type="button" data-opt="1">Late-arriving events with old event time keep landing after the day was reported</button><button type="button" data-opt="2">The date function changes values randomly</button><button type="button" data-opt="3">Parquet rewrites old partitions by itself</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> Some events arrive up to 3 days after they happened. Because the job recomputes recent days, each late batch changes already-published numbers.</p><p><strong>Fix:</strong> Agree a lateness policy: for example, finalise a day after 48 hours, route later events to a corrections table, and label reports as provisional until the cutoff. Keep both event time and ingest time.</p><p><strong>Prevention:</strong> Measure lateness distribution, publish a data freshness and finalisation SLA, and alert when late volume spikes.</p></div></div></details><details class="scn-item" data-quiz="5">
+<summary><span class="q-text">6. Executor dies with out of memory on a join</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> A job fails with executor OOM after a change to a large-large join with no shuffle partition tuning.</p><pre><code>big = orders.join(customers, &#x27;customer_id&#x27;)  # 800 GB orders, 600 GB customers
+big.groupBy(&#x27;country&#x27;).agg(F.count(&#x27;*&#x27;)).write.parquet(&#x27;s3://lake/gold/by_country&#x27;)</code></pre><p class='section-label'>Logs</p><pre><code>ExecutorLostFailure: Container killed by YARN for exceeding memory limits
+Shuffle read per task: 14 GB; spill: 0; GC time: 92%
+spark.sql.shuffle.partitions=200 (default)</code></pre><div class="quiz-opts"><button type="button" data-opt="0">200 shuffle partitions make each task too large for executor memory on this data volume</button><button type="button" data-opt="1">groupBy country always causes OOM</button><button type="button" data-opt="2">Parquet write needs driver memory only</button><button type="button" data-opt="3">The join key name is too long</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> With only 200 shuffle partitions, each task must process about 14 GB of shuffle data, far more than executor memory can hold comfortably.</p><p><strong>Fix:</strong> Increase spark.sql.shuffle.partitions (or enable AQE coalescing/splitting), increase executor memory if justified, and reduce data before the join by filtering and selecting only needed columns.</p><p><strong>Prevention:</strong> Size shuffle partitions to data volume, enable AQE, and monitor per-task shuffle read, spill, and GC time.</p></div></div></details><details class="scn-item" data-quiz="6">
+<summary><span class="q-text">7. Job is slow and disks are full of spill files</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> A sort-heavy job runs but takes 5x longer and executor disks fill up.</p><pre><code>result = events.orderBy(&#x27;user_id&#x27;,&#x27;event_ts&#x27;).dropDuplicates([&#x27;user_id&#x27;])
+result.write.parquet(&#x27;s3://lake/gold/latest_user&#x27;)</code></pre><p class='section-label'>Logs</p><pre><code>Shuffle spill (memory): 2.1 TB; Shuffle spill (disk): 1.8 TB
+Executor memory: 4 GB; shuffle partitions: 200
+Input size: 900 GB</code></pre><div class="quiz-opts"><button type="button" data-opt="0">dropDuplicates never uses shuffle</button><button type="button" data-opt="1">The output path is on slow storage only</button><button type="button" data-opt="2">Tasks do not have enough memory for their shuffle data, so Spark spills to disk repeatedly</button><button type="button" data-opt="3">orderBy is free in Spark</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> Each task&#x27;s shuffle data is much larger than available execution memory, so Spark writes spill files to disk and reads them back, which is slow.</p><p><strong>Fix:</strong> Increase shuffle partitions so each task is smaller, give executors more memory, avoid a global orderBy when a window or groupBy max would do, and filter columns early.</p><p><strong>Prevention:</strong> Watch spill metrics in the Spark UI. Treat large spill as a sizing signal, not just slowness.</p></div></div></details><details class="scn-item" data-quiz="7">
+<summary><span class="q-text">8. Orders move to the previous day after migration</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> After moving to a new cluster, orders placed just after midnight IST appear in the previous day&#x27;s partition.</p><pre><code>df = df.withColumn(&#x27;day&#x27;, F.to_date(&#x27;order_ts&#x27;))  # order_ts stored as timestamp in UTC
+# new cluster session timezone was not set</code></pre><p class='section-label'>Logs</p><pre><code>Old cluster: spark.sql.session.timeZone=Asia/Kolkata
+New cluster: spark.sql.session.timeZone=UTC (default)
+Example: 2026-01-05 00:30 IST = 2026-01-04 19:00 UTC, partitioned as 2026-01-04</code></pre><div class="quiz-opts"><button type="button" data-opt="0">to_date is broken in Spark 3.5</button><button type="button" data-opt="1">The orders really were placed a day earlier</button><button type="button" data-opt="2">Parquet stores dates in IST</button><button type="button" data-opt="3">The session timezone changed to UTC, so to_date uses UTC midnight instead of IST midnight</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> Timestamps are instants. Converting them to a date depends on timezone. The new cluster used UTC, shifting early-morning IST orders to the previous date.</p><p><strong>Fix:</strong> Set spark.sql.session.timeZone=Asia/Kolkata for this job, or convert explicitly with from_utc_timestamp / convert_timezone before to_date. Store the business timezone rule in code.</p><p><strong>Prevention:</strong> Pin timezone config in job code, add a boundary test around midnight, and document whether partitions are UTC or local dates.</p></div></div></details><details class="scn-item" data-quiz="8">
+<summary><span class="q-text">9. Backfill for one day deleted the whole month</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> An engineer backfilled one date and all other dates in the table disappeared.</p><pre><code>df_day = df.filter(F.col(&#x27;day&#x27;)==&#x27;2026-01-05&#x27;)
+df_day.write.mode(&#x27;overwrite&#x27;).partitionBy(&#x27;day&#x27;).parquet(&#x27;s3://lake/gold/orders&#x27;)</code></pre><p class='section-label'>Logs</p><pre><code>Before: partitions day=2026-01-01 to 2026-01-31
+After: only day=2026-01-05 remains
+spark.sql.sources.partitionOverwriteMode=static (default)</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Static partition overwrite replaced the whole table with only the partitions in the DataFrame</button><button type="button" data-opt="1">Parquet cannot hold more than one day</button><button type="button" data-opt="2">The filter deleted files directly</button><button type="button" data-opt="3">Backfills always delete a month</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> Default static overwrite mode deletes all existing partitions, then writes only the new data. Writing one day therefore wiped the rest.</p><p><strong>Fix:</strong> Set spark.sql.sources.partitionOverwriteMode=dynamic so only partitions present in the DataFrame are replaced, or write to the specific partition path. Restore missing partitions from backup or rerun.</p><p><strong>Prevention:</strong> Use dynamic overwrite for partitioned backfills, test on a copy, and add a row-count check per partition after writes.</p></div></div></details><details class="scn-item" data-quiz="9">
+<summary><span class="q-text">10. Row count drops 30% with no error</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> A report job succeeds but output rows drop from 10 million to 7 million after adding a lookup join.</p><pre><code>enriched = orders.join(products, orders.product_id == products.id, &#x27;inner&#x27;)
+enriched.write.parquet(&#x27;s3://lake/gold/enriched_orders&#x27;)</code></pre><p class='section-label'>Logs</p><pre><code>Orders: 10,000,000; products: 50,000
+Orders with product_id not in products: 3,000,000
+Job status: SUCCESS, no warnings</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Parquet silently drops 30% of rows</button><button type="button" data-opt="1">An inner join silently drops orders whose product_id has no match in products</button><button type="button" data-opt="2">Spark sampling is on by default</button><button type="button" data-opt="3">The write path truncates data</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> Inner join keeps only matching rows. Three million orders reference products missing from the lookup, so they vanished without any error.</p><p><strong>Fix:</strong> Use a left join if orders must be kept, flag unmatched rows, and investigate why products are missing. Add a reconciliation check comparing input and output counts.</p><p><strong>Prevention:</strong> Add row-count reconciliation and unmatched-key monitoring to every join that should preserve rows.</p></div></div></details><details class="scn-item" data-quiz="10">
+<summary><span class="q-text">11. Streaming aggregation drops valid late events</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> A streaming hourly count is missing events that arrive 20 minutes late, even though the business allows 1 hour.</p><pre><code>agg = (events.withWatermark(&#x27;event_ts&#x27;,&#x27;5 minutes&#x27;)
+ .groupBy(F.window(&#x27;event_ts&#x27;,&#x27;1 hour&#x27;)).count())</code></pre><p class='section-label'>Logs</p><pre><code>Watermark advanced to 10:55; window 10:00-11:00 still open
+Event with event_ts=10:20 arrived at 11:10 and was dropped as late
+Business allowed lateness: 60 minutes</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Windows cannot be 1 hour long</button><button type="button" data-opt="1">Kafka dropped the events</button><button type="button" data-opt="2">The watermark of 5 minutes is too aggressive, so events later than that are dropped</button><button type="button" data-opt="3">count() ignores late data by design in batch too</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> The watermark tells Spark how late data may be. With 5 minutes, an event arriving 50 minutes after its event time is treated as too late and dropped.</p><p><strong>Fix:</strong> Set the watermark to match the business rule, for example 1 hour, accepting more state kept in memory. Route too-late events to a side output if needed.</p><p><strong>Prevention:</strong> Choose watermarks from measured lateness, monitor dropped late events, and document the trade-off with state size.</p></div></div></details><details class="scn-item" data-quiz="11">
+<summary><span class="q-text">12. Airflow retry doubles the rows in the target table</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> A task failed after writing, Airflow retried it, and the target table now has duplicate rows.</p><pre><code># Airflow task, retries=3
+def load():
+    df.write.mode(&#x27;append&#x27;).parquet(&#x27;s3://lake/gold/daily_orders&#x27;)  # no partition replace, no dedup key</code></pre><p class='section-label'>Logs</p><pre><code>Attempt 1: wrote 1,000,000 rows, then failed on a later step
+Attempt 2: wrote 1,000,000 rows again
+Target now has 2,000,000 rows for the same day</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Airflow retries always corrupt parquet</button><button type="button" data-opt="1">Append writes are not idempotent, so a retry after a partial success writes the same rows again</button><button type="button" data-opt="2">Parquet duplicates rows on read</button><button type="button" data-opt="3">The task needs more retries</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> The write succeeded but a later step failed. On retry, append mode added the same day&#x27;s rows a second time because nothing identifies or replaces the previous attempt.</p><p><strong>Fix:</strong> Make the load idempotent: overwrite the day&#x27;s partition, merge on a primary key, or write to a staging area and swap. A rerun should produce the same final state.</p><p><strong>Prevention:</strong> Assume every task will retry. Design writes to be safely rerunnable and add duplicate-key checks after loads.</p></div></div></details><details class="scn-item" data-quiz="12">
+<summary><span class="q-text">13. Driver crashes after forcing a broadcast join</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> A job that worked yesterday now kills the driver with OOM before executors start.</p><pre><code>from pyspark.sql.functions import broadcast
+result = orders.join(broadcast(customers), &#x27;customer_id&#x27;)  # customers grew to 12 GB</code></pre><p class='section-label'>Logs</p><pre><code>Broadcast exchange: collecting 12 GB to driver
+Driver OOM: Java heap space during broadcast
+spark.sql.autoBroadcastJoinThreshold=10MB (bypassed by explicit broadcast hint)</code></pre><div class="quiz-opts"><button type="button" data-opt="0">Broadcast joins never use driver memory</button><button type="button" data-opt="1">orders is too large to join at all</button><button type="button" data-opt="2">The customer_id column is missing</button><button type="button" data-opt="3">Forcing broadcast of a 12 GB table collects it to the driver and then to every executor, causing driver OOM</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> An explicit broadcast hint overrides the size threshold. Spark collected the 12 GB customers table on the driver, which ran out of heap.</p><p><strong>Fix:</strong> Remove the broadcast hint and let Spark choose a shuffle join, or broadcast only a truly small filtered dimension. Raise the threshold only with evidence the table fits in memory.</p><p><strong>Prevention:</strong> Monitor dimension table sizes, avoid hard-coded broadcast hints on growing tables, and alert when a broadcast table passes a size limit.</p></div></div></details><details class="scn-item" data-quiz="13">
+<summary><span class="q-text">14. Joined report misses customers with missing ids</span></summary>
+<div class="scn-body"><p><strong>Symptom:</strong> Orders with no customer_id never appear in the joined report, even with a left join check looking correct at first glance.</p><pre><code>report = orders.join(customers, orders.customer_id == customers.customer_id, &#x27;inner&#x27;)
+# 15% of orders have customer_id = NULL</code></pre><p class='section-label'>Logs</p><pre><code>Orders: 2,000,000; orders with NULL customer_id: 300,000
+In SQL/Spark, NULL = NULL is not true (it is NULL), so null keys never match</code></pre><div class="quiz-opts"><button type="button" data-opt="0">NULL join keys never match because NULL = NULL is not true, and the inner join drops those orders</button><button type="button" data-opt="1">Spark treats NULL as 0 in joins</button><button type="button" data-opt="2">The customers table is empty</button><button type="button" data-opt="3">Left join would also drop all null keys from the left side</button></div>
+<div class="quiz-reveal" hidden><p><strong>Root cause:</strong> Equality with NULL does not return true, so orders with NULL customer_id cannot match any customer row, not even a customer with NULL id. The inner join drops them.</p><p><strong>Fix:</strong> Use a left join to keep orders, handle NULL ids explicitly with a placeholder or an unknown-customer row, and use eqNullSafe only if null-to-null matching is truly intended.</p><p><strong>Prevention:</strong> Profile null rates on join keys and add tests with NULL keys before shipping joins.</p></div></div></details><script type="application/json" id="quiz-data">[{"correct_index": 1}, {"correct_index": 2}, {"correct_index": 0}, {"correct_index": 3}, {"correct_index": 1}, {"correct_index": 0}, {"correct_index": 2}, {"correct_index": 3}, {"correct_index": 0}, {"correct_index": 1}, {"correct_index": 2}, {"correct_index": 1}, {"correct_index": 3}, {"correct_index": 0}]</script>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section>
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/tools/">All calculators and tools</a> · <a href="/prep/salary-calculator/">CTC to in-hand calculator</a></li>
+<li><a href="/prep/companies/">Company-wise reported questions</a> · <a href="/prep/scenarios/">Scenario questions</a></li>
+<li><a href="/prep/mentorship/">Mentorship — mock interviews + prep plan</a></li></ul></div>
+</article>
+<script src="/js/prep-tools.js" defer></script>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+<script src="/js/search.js" defer></script>
+</body>
+</html>

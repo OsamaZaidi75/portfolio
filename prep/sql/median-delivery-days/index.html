@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Rank the values; the middle one or two rows are the median.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH ranked AS (SELECT delivery_days, ROW_NUMBER() OVER (ORDER BY delivery_days) AS rn, COUNT(*) OVER () AS cnt FROM deliveries) SELECT AVG(delivery_days) AS median_days FROM ranked WHERE rn IN ((cnt+1)/2, (cnt+2)/2);</code></pre><p>Integer division makes (cnt+1)/2 and (cnt+2)/2 pick the same row for odd counts and the two middle rows for even counts; AVG then handles both. Postgres has percentile_cont(0.5) built in, SQLite does not.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-054", "slug": "median-delivery-days", "engine": "oracle", "ordered": false, "setup": "CREATE TABLE deliveries (id INTEGER, delivery_days INTEGER);\nINSERT INTO deliveries VALUES (1,2),(2,3),(3,3),(4,5),(5,7),(6,9),(7,12),(8,20);", "extra": "", "solution": "WITH ranked AS (SELECT delivery_days, ROW_NUMBER() OVER (ORDER BY delivery_days) AS rn, COUNT(*) OVER () AS cnt FROM deliveries) SELECT AVG(delivery_days) AS median_days FROM ranked WHERE rn IN ((cnt+1)/2, (cnt+2)/2);"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-054", "slug": "median-delivery-days", "engine": "oracle", "section": "Aggregation", "ordered": false, "setup": "CREATE TABLE deliveries (id INTEGER, delivery_days INTEGER);\nINSERT INTO deliveries VALUES (1,2),(2,3),(3,3),(4,5),(5,7),(6,9),(7,12),(8,20);", "extra": "", "solution": "WITH ranked AS (SELECT delivery_days, ROW_NUMBER() OVER (ORDER BY delivery_days) AS rn, COUNT(*) OVER () AS cnt FROM deliveries) SELECT AVG(delivery_days) AS median_days FROM ranked WHERE rn IN ((cnt+1)/2, (cnt+2)/2);"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

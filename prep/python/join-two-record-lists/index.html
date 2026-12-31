@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,8 @@
     # your code here
     pass
 </textarea></div>
-<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run tests</button>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-ghost" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-run" id="prob-check">Submit</button>
 <span class="sql-keys" id="py-status">First run loads Python in your browser · Ctrl/Cmd + Enter</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Build a hash index on the right side once instead of scanning it for every left record; duplicate keys map to a list of matches.</p></div></details>
@@ -166,12 +168,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-016", "slug": "join-two-record-lists", "function_name": "solve", "tests": [{"args": [[{"id": 1, "name": "Asha"}, {"id": 2, "name": "Ravi"}, {"id": 3, "name": "Meera"}], [{"id": 2, "city": "Pune"}, {"id": 1, "city": "Goa"}, {"id": 4, "city": "Delhi"}], "id"], "expected": [{"id": 1, "name": "Asha", "city": "Goa"}, {"id": 2, "name": "Ravi", "city": "Pune"}], "hidden": false}, {"args": [[{"id": 1}], [{"id": 2}], "id"], "expected": [], "hidden": false}, {"args": [[{"id": 1, "name": "A"}], [{"id": 1, "tag": "x"}, {"id": 1, "tag": "y"}], "id"], "expected": [{"id": 1, "name": "A", "tag": "x"}, {"id": 1, "name": "A", "tag": "y"}], "hidden": false}, {"args": [[{"name": "NoId"}, {"id": 1, "name": "A"}], [{"city": "Nowhere"}, {"id": 1, "city": "Goa"}], "id"], "expected": [{"id": 1, "name": "A", "city": "Goa"}], "hidden": false}, {"args": [[{"id": 1, "status": "old"}], [{"id": 1, "status": "new"}], "id"], "expected": [{"id": 1, "status": "new"}], "hidden": true}]}</script>
+<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-016", "slug": "join-two-record-lists", "section": "Pipeline patterns", "function_name": "solve", "tests": [{"args": [[{"id": 1, "name": "Asha"}, {"id": 2, "name": "Ravi"}, {"id": 3, "name": "Meera"}], [{"id": 2, "city": "Pune"}, {"id": 1, "city": "Goa"}, {"id": 4, "city": "Delhi"}], "id"], "expected": [{"id": 1, "name": "Asha", "city": "Goa"}, {"id": 2, "name": "Ravi", "city": "Pune"}], "hidden": false}, {"args": [[{"id": 1}], [{"id": 2}], "id"], "expected": [], "hidden": false}, {"args": [[{"id": 1, "name": "A"}], [{"id": 1, "tag": "x"}, {"id": 1, "tag": "y"}], "id"], "expected": [{"id": 1, "name": "A", "tag": "x"}, {"id": 1, "name": "A", "tag": "y"}], "hidden": false}, {"args": [[{"name": "NoId"}, {"id": 1, "name": "A"}], [{"city": "Nowhere"}, {"id": 1, "city": "Goa"}], "id"], "expected": [{"id": 1, "name": "A", "city": "Goa"}], "hidden": false}, {"args": [[{"id": 1, "status": "old"}], [{"id": 1, "status": "new"}], "id"], "expected": [{"id": 1, "status": "new"}], "hidden": true}]}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

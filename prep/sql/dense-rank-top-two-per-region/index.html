@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>DENSE_RANK gives tied salaries the same rank with no gaps.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH ranked AS (SELECT region, name, salary, DENSE_RANK() OVER (PARTITION BY region ORDER BY salary DESC) AS rnk FROM employees) SELECT region, name, salary FROM ranked WHERE rnk&lt;=2 ORDER BY region, salary DESC, name;</code></pre><p>ROW_NUMBER would arbitrarily drop a tied employee and RANK would skip a rank after a tie; DENSE_RANK keeps everyone in the top 2 distinct salary values, which is what &#x27;top 2 salaries, ties included&#x27; means.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-045", "slug": "dense-rank-top-two-per-region", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, region TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','north',150000),(2,'Rohan Mehta','north',150000),(3,'Priya Nair','north',130000),(4,'Karan Singh','north',110000),(5,'Meera Joshi','south',140000),(6,'Arjun Patel','south',120000),(7,'Dev Shah','south',120000),(8,'Isha Kapoor','south',100000);", "extra": "", "solution": "WITH ranked AS (SELECT region, name, salary, DENSE_RANK() OVER (PARTITION BY region ORDER BY salary DESC) AS rnk FROM employees) SELECT region, name, salary FROM ranked WHERE rnk<=2 ORDER BY region, salary DESC, name;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-045", "slug": "dense-rank-top-two-per-region", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, region TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','north',150000),(2,'Rohan Mehta','north',150000),(3,'Priya Nair','north',130000),(4,'Karan Singh','north',110000),(5,'Meera Joshi','south',140000),(6,'Arjun Patel','south',120000),(7,'Dev Shah','south',120000),(8,'Isha Kapoor','south',100000);", "extra": "", "solution": "WITH ranked AS (SELECT region, name, salary, DENSE_RANK() OVER (PARTITION BY region ORDER BY salary DESC) AS rnk FROM employees) SELECT region, name, salary FROM ranked WHERE rnk<=2 ORDER BY region, salary DESC, name;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

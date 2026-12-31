@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Partition by the natural key (email) and keep rn = 1.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH ranked AS (SELECT id, email, updated_at, ROW_NUMBER() OVER (PARTITION BY email ORDER BY updated_at DESC, id DESC) AS rn FROM users_raw)
@@ -153,12 +154,13 @@ SELECT id, email, updated_at FROM ranked WHERE rn = 1 ORDER BY email ASC;</code>
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-018", "slug": "dedupe-users-keep-latest", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE users_raw (id INTEGER, email TEXT, updated_at TEXT);\nINSERT INTO users_raw VALUES (1,'asha@example.com','2025-01-01'),(2,'rohan@example.com','2025-01-05'),(3,'asha@example.com','2025-02-01'),(4,'priya@example.com','2025-01-10'),(5,'rohan@example.com','2025-01-05'),(6,'asha@example.com','2024-12-01');", "extra": "", "solution": "WITH ranked AS (SELECT id, email, updated_at, ROW_NUMBER() OVER (PARTITION BY email ORDER BY updated_at DESC, id DESC) AS rn FROM users_raw)\nSELECT id, email, updated_at FROM ranked WHERE rn = 1 ORDER BY email ASC;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-018", "slug": "dedupe-users-keep-latest", "engine": "oracle", "section": "Duplicates and latest row", "ordered": true, "setup": "CREATE TABLE users_raw (id INTEGER, email TEXT, updated_at TEXT);\nINSERT INTO users_raw VALUES (1,'asha@example.com','2025-01-01'),(2,'rohan@example.com','2025-01-05'),(3,'asha@example.com','2025-02-01'),(4,'priya@example.com','2025-01-10'),(5,'rohan@example.com','2025-01-05'),(6,'asha@example.com','2024-12-01');", "extra": "", "solution": "WITH ranked AS (SELECT id, email, updated_at, ROW_NUMBER() OVER (PARTITION BY email ORDER BY updated_at DESC, id DESC) AS rn FROM users_raw)\nSELECT id, email, updated_at FROM ranked WHERE rn = 1 ORDER BY email ASC;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

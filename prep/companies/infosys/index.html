@@ -6,22 +6,22 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
-<title>Infosys Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid</title>
-<meta name="description" content="12 candidate-reported Infosys data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<title>Infosys Data Engineer Interview Questions (28 Reported, With References) | Osama Shahid</title>
+<meta name="description" content="28 candidate-reported Infosys data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <link rel="canonical" href="https://osamazaidi.com/prep/companies/infosys/" />
 <meta name="author" content="Osama Shahid" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
-<meta property="og:title" content="Infosys Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid" />
-<meta property="og:description" content="12 candidate-reported Infosys data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta property="og:title" content="Infosys Data Engineer Interview Questions (28 Reported, With References) | Osama Shahid" />
+<meta property="og:description" content="28 candidate-reported Infosys data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta property="og:url" content="https://osamazaidi.com/prep/companies/infosys/" />
 <meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Infosys Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid" />
-<meta name="twitter:description" content="12 candidate-reported Infosys data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta name="twitter:title" content="Infosys Data Engineer Interview Questions (28 Reported, With References) | Osama Shahid" />
+<meta name="twitter:description" content="28 candidate-reported Infosys data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -37,8 +37,8 @@
  "@graph": [
   {
    "@type": "CollectionPage",
-   "name": "Infosys Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid",
-   "description": "12 candidate-reported Infosys data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
+   "name": "Infosys Data Engineer Interview Questions (28 Reported, With References) | Osama Shahid",
+   "description": "28 candidate-reported Infosys data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
    "url": "https://osamazaidi.com/prep/companies/infosys/",
    "author": {
     "@type": "Person",
@@ -136,7 +136,7 @@
 <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/companies/">Companies</a> <span class="sep">/</span> <a href="/prep/companies/infosys/">Infosys</a></p>
 <p class="kicker">Prep · Companies · Infosys</p>
 <h1>Infosys data engineer interview questions</h1>
-<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 12 reported questions</p>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 28 reported questions</p>
 <article class="article">
 <p class="lede">Candidate reports describe project-heavy technical rounds mixing SQL/Python coding, PySpark and cloud (AWS or Azure) questions, then managerial discussion (LinkedIn public posts and Grow Data Skills, 2026). Reports stress explaining your own project with volumes and failures; candidate-reported, not company-confirmed.</p>
 <div class="callout"><p class="callout-label">Honesty note</p><p>Candidate-reported from public sources (Reddit, AmbitionBox, GeeksforGeeks, LinkedIn, Medium and similar), paraphrased with references. Not confirmed by Infosys; your panel will ask its own questions — use these to learn the patterns.</p></div>
@@ -188,8 +188,72 @@
 <summary><span class="q-num">012</span><span class="q-text">A PySpark job fails with out-of-memory on one executor — where do you look first?</span>
 <span class="q-tags"><span class="tag">Spark troubleshooting</span><span class="tag diff-advanced">advanced</span><span class="tag reported">reported</span></span></summary>
 <div class="q-body"><p class="ans-label">How to answer</p><p>Check whether it is one executor or all: a single failure points to skew, so inspect task sizes and key distribution in the Spark UI. Common causes are a hot join key, collect or a huge broadcast, too few partitions, or caching too much. Fixes follow the cause — salt the key, increase partitions, broadcast correctly, spill-friendly settings — rather than blindly raising executor memory, which only delays the next failure.</p>
-<p class="queued-note">Reported by a candidate on <a href="https://www.linkedin.com/posts/preeti-surywanshi-b3a190383_infosys-data-engineer-interview-experience-activity-7520055587062325248-2vUe" rel="nofollow noopener" target="_blank">LinkedIn public post, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details>
-
+<p class="queued-note">Reported by a candidate on <a href="https://www.linkedin.com/posts/preeti-surywanshi-b3a190383_infosys-data-engineer-interview-experience-activity-7520055587062325248-2vUe" rel="nofollow noopener" target="_blank">LinkedIn public post, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="medium">
+<summary><span class="q-num">013</span><span class="q-text">Find the customers who have purchased every product in the catalogue.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>This is relational division. Group purchases by customer, count distinct products, and compare with the total product count in HAVING. Mention removing duplicate purchases through DISTINCT.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vvol0s/interview_experiences_4_yrs_exp/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="aws" data-difficulty="hard">
+<summary><span class="q-num">014</span><span class="q-text">A Hive or Glue table sits on S3. How do you delete one specific record?</span>
+<span class="q-tags"><span class="tag">AWS</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Plain Parquet on S3 is immutable, so you rewrite the affected partition without that row. With Iceberg, Hudi or Delta you can run a row-level DELETE. Mention old versions if the reason is privacy.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vvol0s/interview_experiences_4_yrs_exp/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/aws/">related prep</a>.</p></div></details><details class="q-item" data-track="aws" data-difficulty="medium">
+<summary><span class="q-num">015</span><span class="q-text">Why did your project use Glue rather than EMR?</span>
+<span class="q-tags"><span class="tag">AWS</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Glue is serverless with a catalog, bookmarks and little ops work, good for intermittent ETL. EMR gives more control, custom frameworks and can be cheaper for long steady workloads. Tie the choice to job pattern and team skills.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vvol0s/interview_experiences_4_yrs_exp/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/aws/">related prep</a>.</p></div></details><details class="q-item" data-track="aws" data-difficulty="medium">
+<summary><span class="q-num">016</span><span class="q-text">Why was Redshift chosen over Snowflake for your warehouse?</span>
+<span class="q-tags"><span class="tag">AWS</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Give the real drivers: existing AWS commitments, integration with S3 and IAM, steady workload and pricing. Then admit the trade-offs, such as Snowflake&#x27;s easier compute separation and lower admin effort.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vvol0s/interview_experiences_4_yrs_exp/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/aws/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="hard">
+<summary><span class="q-num">017</span><span class="q-text">In which situations does Adaptive Query Execution not help?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>AQE re-plans at shuffle boundaries, so jobs with no shuffle gain little. It cannot fix slow UDFs, bad file layout or skew in some join types and aggregations. It is also limited for some streaming queries, so check the final plan.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vvol0s/interview_experiences_4_yrs_exp/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="modeling" data-difficulty="easy">
+<summary><span class="q-num">018</span><span class="q-text">Describe a real use case where you needed SCD Type 2.</span>
+<span class="q-tags"><span class="tag">Data modeling</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Pick a dimension whose history changes reports, such as customer address or product price. Explain effective dates, current flag and surrogate key, and how facts join to the version valid at the time.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vvol0s/interview_experiences_4_yrs_exp/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/data-modeling/">related prep</a>.</p></div></details><details class="q-item" data-track="pipelines" data-difficulty="medium">
+<summary><span class="q-num">019</span><span class="q-text">How does source data reach Snowflake in your project?</span>
+<span class="q-tags"><span class="tag">Pipelines</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Describe landing files in cloud storage, an external stage, then COPY INTO for batch or Snowpipe for continuous loads. Cover file formats, error handling, and staging before merge.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineer/comments/1sgwd7u/infosys_snowflake_data_engineer_l1_done_what_to/" rel="nofollow noopener" target="_blank">Reddit r/dataengineer, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="easy">
+<summary><span class="q-num">020</span><span class="q-text">What table types does Snowflake offer and when do you use each?</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Permanent tables have Time Travel and Fail-safe. Transient tables skip Fail-safe and save cost for staging. Temporary tables last for the session, and external tables read files in place.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineer/comments/1sgwd7u/infosys_snowflake_data_engineer_l1_done_what_to/" rel="nofollow noopener" target="_blank">Reddit r/dataengineer, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="pipelines" data-difficulty="medium">
+<summary><span class="q-num">021</span><span class="q-text">What are Snowflake tasks and how have you used them?</span>
+<span class="q-tags"><span class="tag">Pipelines</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Tasks run SQL or procedures on a schedule or after another task, forming a graph. Pair them with streams so the task runs only when new changes exist. Mention monitoring through task history.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineer/comments/1sgwd7u/infosys_snowflake_data_engineer_l1_done_what_to/" rel="nofollow noopener" target="_blank">Reddit r/dataengineer, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="medium">
+<summary><span class="q-num">022</span><span class="q-text">Which Databricks optimisation methods have you applied in practice?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Cover OPTIMIZE and clustering, small-file control, Photon, AQE, broadcast joins and right-sized job clusters. Give one case with the symptom, the change and the measured result.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/infosys-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="modeling" data-difficulty="easy">
+<summary><span class="q-num">023</span><span class="q-text">List the types of slowly changing dimensions and where each fits.</span>
+<span class="q-tags"><span class="tag">Data modeling</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Type 0 never changes, Type 1 overwrites, Type 2 adds a row, Type 3 keeps a previous-value column. Match each to a need: correction, full history, or limited comparison.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/infosys-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/data-modeling/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="medium">
+<summary><span class="q-num">024</span><span class="q-text">Write a join plus window function in both PySpark and SQL.</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Show the same logic twice, for example the latest order per customer with ROW_NUMBER. Talk through join keys, null handling and what gets shuffled.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/infosys-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="easy">
+<summary><span class="q-num">025</span><span class="q-text">Show the change in sales between each day and the day before.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Aggregate to one row per day, then subtract LAG(sales) ordered by date. Handle the first day&#x27;s null and missing dates by joining a calendar table.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/infosys-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="easy">
+<summary><span class="q-num">026</span><span class="q-text">Explain the medallion architecture.</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Bronze stores raw data as received, silver holds cleaned and conformed data, gold holds business-ready tables. Stress what checks happen at each step and why raw data is kept for replay.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/infosys-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="medium">
+<summary><span class="q-num">027</span><span class="q-text">From sales across several regions and cities, find the city with the highest revenue.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Sum revenue by region and city, then rank within region if one winner per region is needed. Clarify the grain and how to treat ties before writing it.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/infosys-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="python" data-difficulty="easy">
+<summary><span class="q-num">028</span><span class="q-text">Write a program to check whether a string is a palindrome.</span>
+<span class="q-tags"><span class="tag">Python</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Normalise case and strip non-letters, then compare with its reverse or use two pointers. State O(n) time and why two pointers uses constant space.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/infosys-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by Infosys. Practise the pattern: <a href="/prep/python/">related prep</a>.</p></div></details>
+<p class="section-label">Scenario questions reported here</p><p><a href="/prep/scenarios/#infosys-a-hive-or-glue-table-sits-on-s3-how-do-you-delete-one-specific-record">A Hive or Glue table sits on S3. How do you delete one specific record?</a> — AWS</p><p><a href="/prep/scenarios/#infosys-describe-a-real-use-case-where-you-needed-scd-type-2">Describe a real use case where you needed SCD Type 2.</a> — Data modeling</p>
 <section class="mentor-card" aria-label="Mentorship">
 <p class="m-label">Mentorship · Mock interviews</p>
 <h3>Want help cracking your data engineer interview?</h3>

@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>A timestamp watermark alone would skip or re-read same-second rows.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>SELECT id, updated_at, payload FROM source_rows WHERE updated_at&gt;&#x27;2026-05-01 10:00:00&#x27; OR (updated_at=&#x27;2026-05-01 10:00:00&#x27; AND id&gt;3) ORDER BY updated_at, id;</code></pre><p>Pairing the timestamp with the id as a tie-breaker gives an exact resume point: rows at the watermark time with a higher id are new, lower ones are already loaded. This is how reliable incremental pipelines avoid gaps and duplicates.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-052", "slug": "incremental-watermark-filter", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE source_rows (id INTEGER, updated_at TEXT, payload TEXT);\nINSERT INTO source_rows VALUES (1,'2026-05-01 09:00:00','a'),(2,'2026-05-01 10:00:00','b'),(3,'2026-05-01 10:00:00','c'),(4,'2026-05-01 10:00:00','d'),(5,'2026-05-01 11:30:00','e'),(6,'2026-04-30 23:00:00','f');", "extra": "", "solution": "SELECT id, updated_at, payload FROM source_rows WHERE updated_at>'2026-05-01 10:00:00' OR (updated_at='2026-05-01 10:00:00' AND id>3) ORDER BY updated_at, id;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-052", "slug": "incremental-watermark-filter", "engine": "oracle", "section": "Pipeline SQL", "ordered": true, "setup": "CREATE TABLE source_rows (id INTEGER, updated_at TEXT, payload TEXT);\nINSERT INTO source_rows VALUES (1,'2026-05-01 09:00:00','a'),(2,'2026-05-01 10:00:00','b'),(3,'2026-05-01 10:00:00','c'),(4,'2026-05-01 10:00:00','d'),(5,'2026-05-01 11:30:00','e'),(6,'2026-04-30 23:00:00','f');", "extra": "", "solution": "SELECT id, updated_at, payload FROM source_rows WHERE updated_at>'2026-05-01 10:00:00' OR (updated_at='2026-05-01 10:00:00' AND id>3) ORDER BY updated_at, id;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Count distinct users per step first, then divide by the visit count.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH counts AS (SELECT step, COUNT(DISTINCT user_id) AS users FROM events GROUP BY step) SELECT step, users, ROUND(100.0*users/(SELECT users FROM counts WHERE step=&#x27;visit&#x27;),2) AS conversion_from_visit_pct FROM counts ORDER BY CASE step WHEN &#x27;visit&#x27; THEN 1 WHEN &#x27;signup&#x27; THEN 2 WHEN &#x27;verify&#x27; THEN 3 ELSE 4 END;</code></pre><p>A CTE computes step sizes once; the scalar subquery reuses the top-of-funnel count as the denominator. COUNT DISTINCT protects the funnel if a step event is logged twice for one user.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-044", "slug": "signup-funnel-conversion", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE events (user_id INTEGER, step TEXT);\nINSERT INTO events VALUES (1,'visit'),(1,'signup'),(1,'verify'),(1,'purchase'),(2,'visit'),(2,'signup'),(2,'verify'),(3,'visit'),(3,'signup'),(4,'visit'),(5,'visit'),(5,'signup'),(5,'verify'),(5,'purchase'),(6,'visit');", "extra": "", "solution": "WITH counts AS (SELECT step, COUNT(DISTINCT user_id) AS users FROM events GROUP BY step) SELECT step, users, ROUND(100.0*users/(SELECT users FROM counts WHERE step='visit'),2) AS conversion_from_visit_pct FROM counts ORDER BY CASE step WHEN 'visit' THEN 1 WHEN 'signup' THEN 2 WHEN 'verify' THEN 3 ELSE 4 END;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-044", "slug": "signup-funnel-conversion", "engine": "oracle", "section": "Gaps, sessions and retention", "ordered": true, "setup": "CREATE TABLE events (user_id INTEGER, step TEXT);\nINSERT INTO events VALUES (1,'visit'),(1,'signup'),(1,'verify'),(1,'purchase'),(2,'visit'),(2,'signup'),(2,'verify'),(3,'visit'),(3,'signup'),(4,'visit'),(5,'visit'),(5,'signup'),(5,'verify'),(5,'purchase'),(6,'visit');", "extra": "", "solution": "WITH counts AS (SELECT step, COUNT(DISTINCT user_id) AS users FROM events GROUP BY step) SELECT step, users, ROUND(100.0*users/(SELECT users FROM counts WHERE step='visit'),2) AS conversion_from_visit_pct FROM counts ORDER BY CASE step WHEN 'visit' THEN 1 WHEN 'signup' THEN 2 WHEN 'verify' THEN 3 ELSE 4 END;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

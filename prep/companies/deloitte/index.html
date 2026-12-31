@@ -6,22 +6,22 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
-<title>Deloitte Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid</title>
-<meta name="description" content="10 candidate-reported Deloitte data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<title>Deloitte Data Engineer Interview Questions (27 Reported, With References) | Osama Shahid</title>
+<meta name="description" content="27 candidate-reported Deloitte data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <link rel="canonical" href="https://osamazaidi.com/prep/companies/deloitte/" />
 <meta name="author" content="Osama Shahid" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
-<meta property="og:title" content="Deloitte Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid" />
-<meta property="og:description" content="10 candidate-reported Deloitte data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta property="og:title" content="Deloitte Data Engineer Interview Questions (27 Reported, With References) | Osama Shahid" />
+<meta property="og:description" content="27 candidate-reported Deloitte data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta property="og:url" content="https://osamazaidi.com/prep/companies/deloitte/" />
 <meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Deloitte Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid" />
-<meta name="twitter:description" content="10 candidate-reported Deloitte data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta name="twitter:title" content="Deloitte Data Engineer Interview Questions (27 Reported, With References) | Osama Shahid" />
+<meta name="twitter:description" content="27 candidate-reported Deloitte data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -37,8 +37,8 @@
  "@graph": [
   {
    "@type": "CollectionPage",
-   "name": "Deloitte Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid",
-   "description": "10 candidate-reported Deloitte data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
+   "name": "Deloitte Data Engineer Interview Questions (27 Reported, With References) | Osama Shahid",
+   "description": "27 candidate-reported Deloitte data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
    "url": "https://osamazaidi.com/prep/companies/deloitte/",
    "author": {
     "@type": "Person",
@@ -136,7 +136,7 @@
 <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/companies/">Companies</a> <span class="sep">/</span> <a href="/prep/companies/deloitte/">Deloitte</a></p>
 <p class="kicker">Prep · Companies · Deloitte</p>
 <h1>Deloitte data engineer interview questions</h1>
-<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 10 reported questions</p>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 27 reported questions</p>
 <article class="article">
 <p class="lede">A public LinkedIn candidate account of a Deloitte data-engineer process (published 2026, two technical rounds plus a director round) reports Snowflake, AWS, SQL and PySpark scenario questions. Public third-party report only; not confirmed by Deloitte.</p>
 <div class="callout"><p class="callout-label">Honesty note</p><p>Candidate-reported from public sources (Reddit, AmbitionBox, GeeksforGeeks, LinkedIn, Medium and similar), paraphrased with references. Not confirmed by Deloitte; your panel will ask its own questions — use these to learn the patterns.</p></div>
@@ -180,8 +180,76 @@
 <summary><span class="q-num">010</span><span class="q-text">Implement incremental loading with streams and tasks, and optimise a slow multi-table query.</span>
 <span class="q-tags"><span class="tag">incremental loading</span><span class="tag diff-advanced">advanced</span><span class="tag reported">reported</span></span></summary>
 <div class="q-body"><p class="ans-label">How to answer</p><p>Change streams capture inserts, updates and deletes since the last offset; scheduled tasks merge those changes into the target, advancing the offset only on success for exactly-once effect. For the slow query, check pruning and clustering, join order and fan-out, pre-aggregate before joining large tables, and inspect the query profile for the most expensive operator before changing anything. Mention monitoring and rollback so the design sounds production-ready, not just correct.</p>
-<p class="queued-note">Reported by a candidate on <a href="https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r" rel="nofollow noopener" target="_blank">LinkedIn candidate account, 2026</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/interview-questions/">related prep</a>.</p></div></details>
-
+<p class="queued-note">Reported by a candidate on <a href="https://www.linkedin.com/posts/souravkumardasishired_deloitte-interviewexperience-dataengineering-activity-7531772133774069761-MI4r" rel="nofollow noopener" target="_blank">LinkedIn candidate account, 2026</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/interview-questions/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="medium">
+<summary><span class="q-num">011</span><span class="q-text">What is data skew, how do you handle it, and how is salting really implemented?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>There is no salt keyword: you add a random number to the key and replicate the other table over the same range. Try AQE skew join or broadcast first. Confirm with task times in the UI.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1oqj1fz/my_interview_experience_with_deloitte/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2025</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="medium">
+<summary><span class="q-num">012</span><span class="q-text">Show the percentage change in a stock price from the previous day.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Use LAG for the prior price, then change over prior times 100. Partition by stock and protect against null or zero. Non-trading days are handled by row order.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1oqj1fz/my_interview_experience_with_deloitte/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2025</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="easy">
+<summary><span class="q-num">013</span><span class="q-text">Why use a job cluster, and how do you configure its driver and workers?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>It is isolated, cheaper and ends with the run. In the job&#x27;s compute settings pick runtime, driver type, worker type and autoscale range, or define it in code.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1oqj1fz/my_interview_experience_with_deloitte/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2025</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="scenario" data-difficulty="hard">
+<summary><span class="q-num">014</span><span class="q-text">Production is failing, yet there is no skew and the data looks fine. What do you do?</span>
+<span class="q-tags"><span class="tag">Scenario</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Look for what changed: code release, library, runtime, permissions, quotas, configuration or upstream schedule. Compare with the last good run, reproduce on a sample and roll back if needed.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1oqj1fz/my_interview_experience_with_deloitte/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2025</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="medium">
+<summary><span class="q-num">015</span><span class="q-text">How do you fix out-of-memory errors in Spark?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>First tell driver from executor. For the driver, avoid collect and huge broadcasts. For executors, add partitions, fix skew, lower cores per executor or raise overhead.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1oqj1fz/my_interview_experience_with_deloitte/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2025</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="medium">
+<summary><span class="q-num">016</span><span class="q-text">From employee and team ids, show each employee with the size of their team.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>COUNT(*) OVER (PARTITION BY team id) keeps one row per employee. A grouped subquery joined back also works.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vrfmfs/deloitte_gcp_data_engineer_interview_tomorrow/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="python" data-difficulty="easy">
+<summary><span class="q-num">017</span><span class="q-text">Compress a string into each letter with its consecutive count.</span>
+<span class="q-tags"><span class="tag">Python</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Walk through once, counting while the letter repeats and appending on change. Remember the last group. itertools.groupby is a neat alternative.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vrfmfs/deloitte_gcp_data_engineer_interview_tomorrow/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/python/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="medium">
+<summary><span class="q-num">018</span><span class="q-text">What are partitioning and clustering in BigQuery, and can you partition on a string?</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Partitioning works on date, timestamp or integer range, not strings. Cluster on the string, or hash it to an integer bucket and partition by that range.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vrfmfs/deloitte_gcp_data_engineer_interview_tomorrow/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="medium">
+<summary><span class="q-num">019</span><span class="q-text">What are the limits of materialized views, and what happens when the base table changes often?</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Only certain query shapes are supported. BigQuery refreshes them incrementally where it can, and frequent updates or deletes can force fuller recomputation and extra cost.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vrfmfs/deloitte_gcp_data_engineer_interview_tomorrow/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="scenario" data-difficulty="medium">
+<summary><span class="q-num">020</span><span class="q-text">A CSV in Cloud Storage must appear in Looker Studio with no transformation. How do you design it?</span>
+<span class="q-tags"><span class="tag">Scenario</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>A BigQuery external table over the file is simplest, but slower and tied to the file&#x27;s shape. Load into a native table when speed and reliability matter.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vrfmfs/deloitte_gcp_data_engineer_interview_tomorrow/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="pipelines" data-difficulty="medium">
+<summary><span class="q-num">021</span><span class="q-text">What are watermarks in Dataflow?</span>
+<span class="q-tags"><span class="tag">Pipelines</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>An estimate of how complete event time is, used to decide when a window can close. Later data is dropped or handled through allowed lateness and triggers.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vrfmfs/deloitte_gcp_data_engineer_interview_tomorrow/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="scenario" data-difficulty="hard">
+<summary><span class="q-num">022</span><span class="q-text">Some records in a streaming job do not match the schema. How do you handle them?</span>
+<span class="q-tags"><span class="tag">Scenario</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Validate in the parse step and send failures to a side output and dead-letter table with the error and raw payload. The main stream continues. Alert and replay after a fix.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vrfmfs/deloitte_gcp_data_engineer_interview_tomorrow/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="airflow" data-difficulty="medium">
+<summary><span class="q-num">023</span><span class="q-text">Write a sample DAG with dependencies and an email alert on failure.</span>
+<span class="q-tags"><span class="tag">Airflow</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Show default arguments with retries and an on-failure callback or email, then tasks linked with the shift operator. Mention cross-DAG dependencies through datasets or sensors.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1vrfmfs/deloitte_gcp_data_engineer_interview_tomorrow/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/airflow/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="easy">
+<summary><span class="q-num">024</span><span class="q-text">Read CSV files from object storage with Spark.</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>spark.read with header and explicit schema on the storage path. Mention credentials, bad-record mode and avoiding inference on large data.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1oqj1fz/my_interview_experience_with_deloitte/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2025</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="medium">
+<summary><span class="q-num">025</span><span class="q-text">Compare sort-merge and shuffle hash joins.</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Both shuffle by key. Sort-merge sorts both sides and is safe for big data; shuffle hash builds a hash table per partition and needs one side to fit in memory.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/deloitte-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2025</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="easy">
+<summary><span class="q-num">026</span><span class="q-text">What is Time Travel in Snowflake?</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Querying, cloning or restoring earlier data within a retention period using AT or BEFORE. Mention the storage cost and the edition limit on days.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/deloitte-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="easy">
+<summary><span class="q-num">027</span><span class="q-text">Do a word count in PySpark.</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Split lines, explode to words, clean case and blanks, then group and count. Mention the RDD version with reduceByKey.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/deloitte-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by Deloitte. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details>
+<p class="section-label">Scenario questions reported here</p><p><a href="/prep/scenarios/#deloitte-what-is-data-skew-how-do-you-handle-it-and-how-is-salting-really-implem">What is data skew, how do you handle it, and how is salting really implemented?</a> — PySpark</p><p><a href="/prep/scenarios/#deloitte-production-is-failing-yet-there-is-no-skew-and-the-data-looks-fine-what">Production is failing, yet there is no skew and the data looks fine. What do you do?</a> — Scenario</p><p><a href="/prep/scenarios/#deloitte-how-do-you-fix-out-of-memory-errors-in-spark">How do you fix out-of-memory errors in Spark?</a> — PySpark</p><p><a href="/prep/scenarios/#deloitte-a-csv-in-cloud-storage-must-appear-in-looker-studio-with-no-transformat">A CSV in Cloud Storage must appear in Looker Studio with no transformation. How do you des…</a> — Scenario</p><p><a href="/prep/scenarios/#deloitte-some-records-in-a-streaming-job-do-not-match-the-schema-how-do-you-hand">Some records in a streaming job do not match the schema. How do you handle them?</a> — Scenario</p><p><a href="/prep/scenarios/#deloitte-write-a-sample-dag-with-dependencies-and-an-email-alert-on-failure">Write a sample DAG with dependencies and an email alert on failure.</a> — Airflow</p>
 <section class="mentor-card" aria-label="Mentorship">
 <p class="m-label">Mentorship · Mock interviews</p>
 <h3>Want help cracking your data engineer interview?</h3>

@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -134,7 +135,8 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="Python editor">def validate(rows, required):
     pass
 </textarea></div>
-<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run tests</button>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-ghost" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-run" id="prob-check">Submit</button>
 <span class="sql-keys" id="py-status">First run loads Python in your browser · Ctrl/Cmd + Enter</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>0 and False are valid values, so don&#x27;t use a plain truthiness check.</p></div></details>
@@ -160,12 +162,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-027", "slug": "validate-records-quarantine", "function_name": "validate", "tests": [{"args": [[{"id": 1, "email": "a@example.com"}, {"id": 2, "email": ""}, {"email": null}], ["id", "email"]], "expected": [[{"id": 1, "email": "a@example.com"}], [{"id": 2, "email": "", "_missing": ["email"]}, {"email": null, "_missing": ["email", "id"]}]], "hidden": false}, {"args": [[{"id": 0}], ["id"]], "expected": [[{"id": 0}], []], "hidden": true}, {"args": [[], ["id"]], "expected": [[], []], "hidden": true}]}</script>
+<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-027", "slug": "validate-records-quarantine", "section": "Cleaning and validation", "function_name": "validate", "tests": [{"args": [[{"id": 1, "email": "a@example.com"}, {"id": 2, "email": ""}, {"email": null}], ["id", "email"]], "expected": [[{"id": 1, "email": "a@example.com"}], [{"id": 2, "email": "", "_missing": ["email"]}, {"email": null, "_missing": ["email", "id"]}]], "hidden": false}, {"args": [[{"id": 0}], ["id"]], "expected": [[{"id": 0}], []], "hidden": true}, {"args": [[], ["id"]], "expected": [[], []], "hidden": true}]}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

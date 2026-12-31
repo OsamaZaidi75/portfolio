@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>LEFT JOIN source to target; unmatched = insert, changed = update.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>SELECT s.customer_id, CASE WHEN t.customer_id IS NULL THEN &#x27;insert&#x27; ELSE &#x27;update&#x27; END AS action
@@ -155,12 +156,13 @@ ORDER BY s.customer_id ASC;</code></pre><p>This is the read side of a MERGE/upse
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-022", "slug": "rows-to-insert-or-update", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE target_customers (customer_id INTEGER, name TEXT, city TEXT);\nINSERT INTO target_customers VALUES (1,'Asha Rao','Pune'),(2,'Rohan Mehta','Delhi'),(3,'Priya Nair','Kochi'),(4,'Karan Singh','Jaipur'),(7,'Sana Khan','Lucknow');\nCREATE TABLE source_customers (customer_id INTEGER, name TEXT, city TEXT);\nINSERT INTO source_customers VALUES (1,'Asha Rao','Pune'),(2,'Rohan Mehta','Mumbai'),(3,'Priya Nair','Kochi'),(5,'Meera Joshi','Indore'),(6,'Arjun Patel','Surat'),(7,'Sana Khan','Lucknow');", "extra": "", "solution": "SELECT s.customer_id, CASE WHEN t.customer_id IS NULL THEN 'insert' ELSE 'update' END AS action\nFROM source_customers s LEFT JOIN target_customers t ON t.customer_id = s.customer_id\nWHERE t.customer_id IS NULL OR t.city <> s.city\nORDER BY s.customer_id ASC;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-022", "slug": "rows-to-insert-or-update", "engine": "oracle", "section": "Pipeline SQL", "ordered": true, "setup": "CREATE TABLE target_customers (customer_id INTEGER, name TEXT, city TEXT);\nINSERT INTO target_customers VALUES (1,'Asha Rao','Pune'),(2,'Rohan Mehta','Delhi'),(3,'Priya Nair','Kochi'),(4,'Karan Singh','Jaipur'),(7,'Sana Khan','Lucknow');\nCREATE TABLE source_customers (customer_id INTEGER, name TEXT, city TEXT);\nINSERT INTO source_customers VALUES (1,'Asha Rao','Pune'),(2,'Rohan Mehta','Mumbai'),(3,'Priya Nair','Kochi'),(5,'Meera Joshi','Indore'),(6,'Arjun Patel','Surat'),(7,'Sana Khan','Lucknow');", "extra": "", "solution": "SELECT s.customer_id, CASE WHEN t.customer_id IS NULL THEN 'insert' ELSE 'update' END AS action\nFROM source_customers s LEFT JOIN target_customers t ON t.customer_id = s.customer_id\nWHERE t.customer_id IS NULL OR t.city <> s.city\nORDER BY s.customer_id ASC;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

@@ -459,6 +459,13 @@
         if(!ordered){x.sort();y.sort();}
         return JSON.stringify(x)===JSON.stringify(y);
       }
+      function diffReason(got,exp,ordered,hidden){
+        if(got.fields.length!==exp.columns.length)return 'wrong number of columns: you returned '+got.fields.length+(hidden?'':' , expected '+exp.columns.length+' ('+exp.columns.join(', ')+')');
+        if(got.fields.map(function(f){return String(f).toLowerCase();}).join('|')!==exp.columns.map(function(f){return String(f).toLowerCase();}).join('|'))return 'column names differ: expected '+exp.columns.join(', ');
+        if(got.rows.length!==exp.rows.length)return 'wrong number of rows'+(hidden?'':': you returned '+got.rows.length+', expected '+exp.rows.length);
+        if(rowsEqual(got.rows,exp.rows,false)&&ordered)return 'right rows, wrong order — check your ORDER BY';
+        return 'different values from the expected output';
+      }
       function markSolved(){
         var key=cfg.kind==='python'?'prep-py-solved':'prep-sql-solved';
         var s=lsGet(key,{});s[cfg.id]=true;lsSet(key,s);
@@ -488,8 +495,8 @@
             var okHidden=rowsEqual(d.hidden.rows,d.hiddenExpected.rows,cfg.ordered);
             if(okShown&&okHidden){markSolved();
               done('<p class="sql-status ok">Correct ✓ — including hidden rows (ties, NULLs, new values).</p>'+tableHtml(d.shown.fields,d.shown.rows));}
-            else if(okShown){done('<p class="sql-status err">Matches the sample, but fails on hidden rows — think ties, NULLs and duplicates.</p>'+tableHtml(d.shown.fields,d.shown.rows));}
-            else{done('<p class="sql-status err">Not quite — compare with the expected output.</p>'+tableHtml(d.shown.fields,d.shown.rows));}
+            else if(okShown){done('<p class="sql-status err">Not quite — matches the sample, but fails on hidden test data ('+diffReason(d.hidden,d.hiddenExpected,cfg.ordered,true)+'). Think ties, NULLs and duplicates.</p>'+tableHtml(d.shown.fields,d.shown.rows));}
+            else{done('<p class="sql-status err">Not quite — '+diffReason(d.shown,d.expected,cfg.ordered,false)+'.</p>'+tableHtml(d.shown.fields,d.shown.rows));}
           };
           getSqlWorker().postMessage({id:id,setup:cfg.setup,extra:cfg.extra||'',sql:code,solution:check?cfg.solution:null});
           setTimeout(function(){if(sqlPending[id]){delete sqlPending[id];done('<p class="sql-status err">Timed out loading/running PostgreSQL in browser — reload and retry.</p>');}},30000);
@@ -502,7 +509,7 @@
           .then(function(d){
             if(d.error){done('<p class="sql-status err">'+esc(d.error)+'</p>');return;}
             var head='';
-            if(check){head=d.correct?'<p class="sql-status ok">Correct ✓</p>':'<p class="sql-status err">Not quite. '+esc(d.message||'')+'</p>';
+            if(check){head=d.correct?'<p class="sql-status ok">Correct ✓ — including hidden test data.</p>':'<p class="sql-status err">'+esc(d.message||'Not quite.')+'</p>';
               if(d.correct)markSolved();}
             else head='<p class="sql-status ok">'+d.row_count+' row(s)'+(d.duration_ms!=null?' · '+d.duration_ms+' ms':'')+'</p>';
             done(head+tableHtml(d.columns,d.rows));})

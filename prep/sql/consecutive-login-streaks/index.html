@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Subtracting row_number days from the date is constant within a consecutive run.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH numbered AS (
@@ -158,12 +159,13 @@ ORDER BY user_id ASC, streak_start ASC;</code></pre><p>This is the gaps-and-isla
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-026", "slug": "consecutive-login-streaks", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE logins (user_id INTEGER, login_date TEXT);\nINSERT INTO logins VALUES (1,'2025-01-01'),(1,'2025-01-02'),(1,'2025-01-03'),(1,'2025-01-05'),(1,'2025-01-06'),(2,'2025-01-01'),(2,'2025-01-03'),(2,'2025-01-04'),(2,'2025-01-05'),(2,'2025-01-06'),(3,'2025-02-01'),(3,'2025-02-02');", "extra": "", "solution": "WITH numbered AS (\n  SELECT user_id, login_date,\n         date(login_date, '-' || ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) || ' days') AS island_key\n  FROM logins)\nSELECT user_id, MIN(login_date) AS streak_start, COUNT(*) AS streak_length\nFROM numbered GROUP BY user_id, island_key HAVING COUNT(*) >= 3\nORDER BY user_id ASC, streak_start ASC;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-026", "slug": "consecutive-login-streaks", "engine": "oracle", "section": "Gaps, sessions and retention", "ordered": true, "setup": "CREATE TABLE logins (user_id INTEGER, login_date TEXT);\nINSERT INTO logins VALUES (1,'2025-01-01'),(1,'2025-01-02'),(1,'2025-01-03'),(1,'2025-01-05'),(1,'2025-01-06'),(2,'2025-01-01'),(2,'2025-01-03'),(2,'2025-01-04'),(2,'2025-01-05'),(2,'2025-01-06'),(3,'2025-02-01'),(3,'2025-02-02');", "extra": "", "solution": "WITH numbered AS (\n  SELECT user_id, login_date,\n         date(login_date, '-' || ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) || ' days') AS island_key\n  FROM logins)\nSELECT user_id, MIN(login_date) AS streak_start, COUNT(*) AS streak_length\nFROM numbered GROUP BY user_id, island_key HAVING COUNT(*) >= 3\nORDER BY user_id ASC, streak_start ASC;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

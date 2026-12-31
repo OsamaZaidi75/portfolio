@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>LAST_VALUE needs the frame extended to UNBOUNDED FOLLOWING.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>SELECT DISTINCT product_id, FIRST_VALUE(price) OVER w AS first_price, LAST_VALUE(price) OVER (PARTITION BY product_id ORDER BY changed_on, id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS last_price FROM price_history WINDOW w AS (PARTITION BY product_id ORDER BY changed_on, id) ORDER BY product_id;</code></pre><p>With the default frame ending at the current row, LAST_VALUE just returns each row&#x27;s own price - a classic trap. Extending the frame to the whole partition gives the true last value; DISTINCT collapses to one row per product.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-059", "slug": "first-and-last-price", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE price_history (id INTEGER, product_id INTEGER, price INTEGER, changed_on TEXT);\nINSERT INTO price_history VALUES (1,10,499,'2026-01-01'),(2,10,449,'2026-02-01'),(3,10,429,'2026-03-01'),(4,20,999,'2026-01-15'),(5,20,899,'2026-02-15');", "extra": "", "solution": "SELECT DISTINCT product_id, FIRST_VALUE(price) OVER w AS first_price, LAST_VALUE(price) OVER (PARTITION BY product_id ORDER BY changed_on, id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS last_price FROM price_history WINDOW w AS (PARTITION BY product_id ORDER BY changed_on, id) ORDER BY product_id;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-059", "slug": "first-and-last-price", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE price_history (id INTEGER, product_id INTEGER, price INTEGER, changed_on TEXT);\nINSERT INTO price_history VALUES (1,10,499,'2026-01-01'),(2,10,449,'2026-02-01'),(3,10,429,'2026-03-01'),(4,20,999,'2026-01-15'),(5,20,899,'2026-02-15');", "extra": "", "solution": "SELECT DISTINCT product_id, FIRST_VALUE(price) OVER w AS first_price, LAST_VALUE(price) OVER (PARTITION BY product_id ORDER BY changed_on, id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS last_price FROM price_history WINDOW w AS (PARTITION BY product_id ORDER BY changed_on, id) ORDER BY product_id;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Generate the calendar first, then LEFT JOIN the facts onto it.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH RECURSIVE days(day) AS (SELECT &#x27;2026-03-01&#x27; UNION ALL SELECT date(day,&#x27;+1 day&#x27;) FROM days WHERE day&lt;&#x27;2026-03-07&#x27;) SELECT d.day AS day, COALESCE(s.revenue,0) AS revenue FROM days d LEFT JOIN daily_sales s ON s.day=d.day ORDER BY d.day;</code></pre><p>A recursive CTE builds the date spine; LEFT JOIN plus COALESCE turns missing days into explicit zeros so charts and moving averages do not silently skip days. In production a shared calendar table usually replaces the recursion.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-041", "slug": "fill-missing-sales-days", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE daily_sales (day TEXT, revenue INTEGER);\nINSERT INTO daily_sales VALUES ('2026-03-01',1200),('2026-03-03',800),('2026-03-04',1500),('2026-03-07',2000);", "extra": "", "solution": "WITH RECURSIVE days(day) AS (SELECT '2026-03-01' UNION ALL SELECT date(day,'+1 day') FROM days WHERE day<'2026-03-07') SELECT d.day AS day, COALESCE(s.revenue,0) AS revenue FROM days d LEFT JOIN daily_sales s ON s.day=d.day ORDER BY d.day;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-041", "slug": "fill-missing-sales-days", "engine": "oracle", "section": "Gaps, sessions and retention", "ordered": true, "setup": "CREATE TABLE daily_sales (day TEXT, revenue INTEGER);\nINSERT INTO daily_sales VALUES ('2026-03-01',1200),('2026-03-03',800),('2026-03-04',1500),('2026-03-07',2000);", "extra": "", "solution": "WITH RECURSIVE days(day) AS (SELECT '2026-03-01' UNION ALL SELECT date(day,'+1 day') FROM days WHERE day<'2026-03-07') SELECT d.day AS day, COALESCE(s.revenue,0) AS revenue FROM days d LEFT JOIN daily_sales s ON s.day=d.day ORDER BY d.day;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

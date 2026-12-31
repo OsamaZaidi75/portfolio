@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>One group per status.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC, status ASC;</code></pre><p>COUNT(*) counts rows in each status group. Add a deterministic secondary sort on status so ties always display in the same order.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-008", "slug": "orders-per-status", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE orders (id INTEGER, customer_id INTEGER, status TEXT, amount INTEGER);\nINSERT INTO orders VALUES (1,1,'delivered',1200),(2,2,'pending',850),(3,3,'delivered',430),(4,1,'cancelled',2100),(5,4,'delivered',640),(6,5,'pending',300),(7,2,'delivered',980),(8,3,'shipped',1500);", "extra": "", "solution": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC, status ASC;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-008", "slug": "orders-per-status", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE orders (id INTEGER, customer_id INTEGER, status TEXT, amount INTEGER);\nINSERT INTO orders VALUES (1,1,'delivered',1200),(2,2,'pending',850),(3,3,'delivered',430),(4,1,'cancelled',2100),(5,4,'delivered',640),(6,5,'pending',300),(7,2,'delivered',980),(8,3,'shipped',1500);", "extra": "", "solution": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC, status ASC;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

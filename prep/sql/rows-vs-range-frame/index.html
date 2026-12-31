@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>ROWS counts physical rows; RANGE includes all peers with the same day.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>SELECT day, amount, SUM(amount) OVER (ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS rows_sum, SUM(amount) OVER (ORDER BY day RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS range_sum FROM ledger ORDER BY day, id;</code></pre><p>The two 2026-01-02 rows get different rows_sum values but identical range_sum, because RANGE treats peers as one step. This is also why a bare ORDER BY in a window defaults to RANGE and can surprise you on tied keys.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-057", "slug": "rows-vs-range-frame", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE ledger (id INTEGER, day TEXT, amount INTEGER);\nINSERT INTO ledger VALUES (1,'2026-01-01',100),(2,'2026-01-02',200),(3,'2026-01-02',300),(4,'2026-01-03',400);", "extra": "", "solution": "SELECT day, amount, SUM(amount) OVER (ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS rows_sum, SUM(amount) OVER (ORDER BY day RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS range_sum FROM ledger ORDER BY day, id;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-057", "slug": "rows-vs-range-frame", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE ledger (id INTEGER, day TEXT, amount INTEGER);\nINSERT INTO ledger VALUES (1,'2026-01-01',100),(2,'2026-01-02',200),(3,'2026-01-02',300),(4,'2026-01-03',400);", "extra": "", "solution": "SELECT day, amount, SUM(amount) OVER (ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS rows_sum, SUM(amount) OVER (ORDER BY day RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS range_sum FROM ledger ORDER BY day, id;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

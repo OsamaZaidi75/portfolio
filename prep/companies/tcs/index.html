@@ -6,22 +6,22 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
-<title>TCS Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid</title>
-<meta name="description" content="12 candidate-reported TCS data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<title>TCS Data Engineer Interview Questions (28 Reported, With References) | Osama Shahid</title>
+<meta name="description" content="28 candidate-reported TCS data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <link rel="canonical" href="https://osamazaidi.com/prep/companies/tcs/" />
 <meta name="author" content="Osama Shahid" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
-<meta property="og:title" content="TCS Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid" />
-<meta property="og:description" content="12 candidate-reported TCS data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta property="og:title" content="TCS Data Engineer Interview Questions (28 Reported, With References) | Osama Shahid" />
+<meta property="og:description" content="28 candidate-reported TCS data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta property="og:url" content="https://osamazaidi.com/prep/companies/tcs/" />
 <meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="TCS Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid" />
-<meta name="twitter:description" content="12 candidate-reported TCS data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta name="twitter:title" content="TCS Data Engineer Interview Questions (28 Reported, With References) | Osama Shahid" />
+<meta name="twitter:description" content="28 candidate-reported TCS data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -37,8 +37,8 @@
  "@graph": [
   {
    "@type": "CollectionPage",
-   "name": "TCS Data Engineer Interview Questions (12 Reported, With References) | Osama Shahid",
-   "description": "12 candidate-reported TCS data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
+   "name": "TCS Data Engineer Interview Questions (28 Reported, With References) | Osama Shahid",
+   "description": "28 candidate-reported TCS data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
    "url": "https://osamazaidi.com/prep/companies/tcs/",
    "author": {
     "@type": "Person",
@@ -136,7 +136,7 @@
 <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/companies/">Companies</a> <span class="sep">/</span> <a href="/prep/companies/tcs/">TCS</a></p>
 <p class="kicker">Prep · Companies · TCS</p>
 <h1>TCS data engineer interview questions</h1>
-<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 12 reported questions</p>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 28 reported questions</p>
 <article class="article">
 <p class="lede">Candidate reports describe technical rounds on SQL and PySpark fundamentals, then data modelling, Delta Lake and pipeline design, followed by managerial/HR rounds (LinkedIn public posts, 2026). AmbitionBox reports similarly emphasise SCD, CDC, Airflow and Spark topics; all candidate-reported, not company-confirmed.</p>
 <div class="callout"><p class="callout-label">Honesty note</p><p>Candidate-reported from public sources (Reddit, AmbitionBox, GeeksforGeeks, LinkedIn, Medium and similar), paraphrased with references. Not confirmed by TCS; your panel will ask its own questions — use these to learn the patterns.</p></div>
@@ -188,8 +188,72 @@
 <summary><span class="q-num">012</span><span class="q-text">How do you handle corrupt records in Spark?</span>
 <span class="q-tags"><span class="tag">Corrupt records</span><span class="tag diff-intermediate">intermediate</span><span class="tag reported">reported</span></span></summary>
 <div class="q-body"><p class="ans-label">How to answer</p><p>Decide the failure mode explicitly: fail fast for critical feeds, drop with counting, or permissive mode capturing bad rows into a corrupt-record column or bad-records path for inspection. Quarantining is usually best — good data flows, bad data is preserved with its source file for replay after a fix. Track corrupt rates per run; a rising rate is an upstream contract break, not noise to hide.</p>
-<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tcs-interview-questions/data-engineer?page=2" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details>
-
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tcs-interview-questions/data-engineer?page=2" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="medium">
+<summary><span class="q-num">013</span><span class="q-text">A column holds a run of integers with gaps. Write SQL that returns the missing numbers.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Generate the full range with a recursive CTE or sequence function and anti-join the table. Alternatively use LEAD to find rows where the next value jumps by more than one. Ask about start and end values first.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1tusbsk/weird_interview_question_in_tcs/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="easy">
+<summary><span class="q-num">014</span><span class="q-text">How do you handle a possible divide-by-zero in a SQL query?</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>NULLIF on the denominator returns NULL instead of failing, and COALESCE sets a default if the business wants one. If the interviewer wants an error raised, use procedural code with an explicit exception.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1tusbsk/weird_interview_question_in_tcs/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="scenario" data-difficulty="hard">
+<summary><span class="q-num">015</span><span class="q-text">You need to ingest about 1 TB of data. How do you keep the job from crawling?</span>
+<span class="q-tags"><span class="tag">Scenario</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Read splittable columnar files in parallel, size partitions around 128 to 256 MB, and set executors from the data volume. Avoid wide shuffles early, handle skew, and load incrementally after the first run.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1rtt2j5/tcs_interview/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="medium">
+<summary><span class="q-num">016</span><span class="q-text">How do you deal with bad or malformed records while reading data in Spark?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Compare PERMISSIVE, DROPMALFORMED and FAILFAST modes. Define the schema, capture the corrupt record column, write rejects to a quarantine table with a reason, and alert when the reject rate passes a threshold.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1rtt2j5/tcs_interview/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="azure" data-difficulty="medium">
+<summary><span class="q-num">017</span><span class="q-text">A pipeline failed halfway in ADF. How do you rerun it properly?</span>
+<span class="q-tags"><span class="tag">Azure</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Use rerun from failed activity in the monitoring view. Make activities idempotent, for example truncate-and-load staging or MERGE, so a rerun does not duplicate data. Mention retry policy for transient errors.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1rtt2j5/tcs_interview/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="azure" data-difficulty="medium">
+<summary><span class="q-num">018</span><span class="q-text">For moving data, when is ADF Copy activity the better choice and when is Databricks?</span>
+<span class="q-tags"><span class="tag">Azure</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Copy activity is cheaper and simpler for straight movement with many connectors. Databricks fits when you need transformations, complex parsing, merges or custom logic. Many projects use ADF to orchestrate both.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1rtt2j5/tcs_interview/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="easy">
+<summary><span class="q-num">019</span><span class="q-text">Where do you keep secrets and other confidential values used by your notebooks?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>In Azure Key Vault or a Databricks secret scope, read through dbutils.secrets so values are redacted. Never hardcode them. Prefer managed identities where possible.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1rtt2j5/tcs_interview/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="easy">
+<summary><span class="q-num">020</span><span class="q-text">How do Parquet and Avro differ, and when do you pick each?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Parquet is columnar, so it suits analytics with column pruning and predicate pushdown. Avro is row-based with strong schema evolution, so it suits streaming and row-wise writes such as Kafka messages.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1rtt2j5/tcs_interview/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="hard">
+<summary><span class="q-num">021</span><span class="q-text">A very large table has grown over years and reads are slow. What do you look at in Databricks?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Check file sizes and pruning first, then consider liquid clustering or Z-order on common filter columns. Run OPTIMIZE, confirm AQE is on, and salt or split keys if one partition dominates.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1ub1ura/tcs_interview_experience_senior_data_engineer/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="easy">
+<summary><span class="q-num">022</span><span class="q-text">Explain how RANK and DENSE_RANK behave when there are ties.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Both give tied rows the same number. RANK then skips numbers after the tie, DENSE_RANK does not. Add that ROW_NUMBER breaks ties arbitrarily unless the ordering is unique.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1ub1ura/tcs_interview_experience_senior_data_engineer/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="azure" data-difficulty="medium">
+<summary><span class="q-num">023</span><span class="q-text">How do Databricks workspaces get secure access to ADLS Gen2 in your project?</span>
+<span class="q-tags"><span class="tag">Azure</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Prefer Unity Catalog external locations with an access connector managed identity; older setups use a service principal with OAuth. For banking work, add private endpoints, VNet injection and least-privilege roles.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1ub1ura/tcs_interview_experience_senior_data_engineer/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="medium">
+<summary><span class="q-num">024</span><span class="q-text">How would you implement SCD Type 2 in Databricks?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Compare source with current rows by key and a hash of tracked columns. Use MERGE to close changed rows with an end date and flag, then insert new versions, commonly by unioning the source with null-key rows. Cover new and deleted keys.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tcs-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="medium">
+<summary><span class="q-num">025</span><span class="q-text">How does merge and upsert logic work, and what can go wrong?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>MERGE matches on a key, updates when matched and inserts when not. Duplicate keys in the source cause errors or wrong results, so dedupe first. Add a partition predicate to limit files rewritten.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tcs-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="airflow" data-difficulty="easy">
+<summary><span class="q-num">026</span><span class="q-text">Which Airflow operators have you used in your project?</span>
+<span class="q-tags"><span class="tag">Airflow</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Name the ones you really used, such as Python, Bash, Databricks or Glue operators and sensors, with the job each did. Mention deferrable operators or reschedule mode for long waits.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tcs-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/airflow/">related prep</a>.</p></div></details><details class="q-item" data-track="modeling" data-difficulty="easy">
+<summary><span class="q-num">027</span><span class="q-text">Explain SCD Type 1, SCD Type 2 and change data capture, and how they relate.</span>
+<span class="q-tags"><span class="tag">Data modeling</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>CDC detects what changed at the source; SCD decides how the dimension stores it. Type 1 overwrites, Type 2 keeps history with validity dates. A common flow is CDC feeding a Type 2 merge.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tcs-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/data-modeling/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="medium">
+<summary><span class="q-num">028</span><span class="q-text">How does Spark deal with corrupt records and what would you do with them?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Use read modes and the corrupt-record column, or badRecordsPath on Databricks. Keep rejects with source file name and reason, reconcile counts, and reprocess after a fix.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tcs-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by TCS. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details>
+<p class="section-label">Scenario questions reported here</p><p><a href="/prep/scenarios/#tcs-you-need-to-ingest-about-1-tb-of-data-how-do-you-keep-the-job-from-crawling">You need to ingest about 1 TB of data. How do you keep the job from crawling?</a> — Scenario</p><p><a href="/prep/scenarios/#tcs-how-do-you-deal-with-bad-or-malformed-records-while-reading-data-in-spark">How do you deal with bad or malformed records while reading data in Spark?</a> — PySpark</p><p><a href="/prep/scenarios/#tcs-a-pipeline-failed-halfway-in-adf-how-do-you-rerun-it-properly">A pipeline failed halfway in ADF. How do you rerun it properly?</a> — Azure</p><p><a href="/prep/scenarios/#tcs-a-very-large-table-has-grown-over-years-and-reads-are-slow-what-do-you-look-">A very large table has grown over years and reads are slow. What do you look at in Databri…</a> — Databricks</p><p><a href="/prep/scenarios/#tcs-how-would-you-implement-scd-type-2-in-databricks">How would you implement SCD Type 2 in Databricks?</a> — Databricks</p><p><a href="/prep/scenarios/#tcs-how-does-spark-deal-with-corrupt-records-and-what-would-you-do-with-them">How does Spark deal with corrupt records and what would you do with them?</a> — PySpark</p>
 <section class="mentor-card" aria-label="Mentorship">
 <p class="m-label">Mentorship · Mock interviews</p>
 <h3>Want help cracking your data engineer interview?</h3>

@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,8 @@
     # your code here
     pass
 </textarea></div>
-<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run tests</button>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-ghost" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-run" id="prob-check">Submit</button>
 <span class="sql-keys" id="py-status">First run loads Python in your browser · Ctrl/Cmd + Enter</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>One pass with both conditions in a single if; no need to build an intermediate filtered list.</p></div></details>
@@ -160,12 +162,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-006", "slug": "filter-and-aggregate-records", "function_name": "solve", "tests": [{"args": [[{"status": "completed", "amount": 100}, {"status": "pending", "amount": 500}, {"status": "completed", "amount": 50}, {"status": "completed", "amount": 200}], 100], "expected": {"count": 2, "total": 300}, "hidden": false}, {"args": [[], 100], "expected": {"count": 0, "total": 0}, "hidden": false}, {"args": [[{"status": "failed", "amount": 999}], 10], "expected": {"count": 0, "total": 0}, "hidden": false}, {"args": [[{"status": "completed", "amount": 100}], 100], "expected": {"count": 1, "total": 100}, "hidden": false}, {"args": [[{"status": "completed", "amount": -20}, {"status": "completed", "amount": 30}], -50], "expected": {"count": 2, "total": 10}, "hidden": true}]}</script>
+<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-006", "slug": "filter-and-aggregate-records", "section": "Grouping and counting", "function_name": "solve", "tests": [{"args": [[{"status": "completed", "amount": 100}, {"status": "pending", "amount": 500}, {"status": "completed", "amount": 50}, {"status": "completed", "amount": 200}], 100], "expected": {"count": 2, "total": 300}, "hidden": false}, {"args": [[], 100], "expected": {"count": 0, "total": 0}, "hidden": false}, {"args": [[{"status": "failed", "amount": 999}], 10], "expected": {"count": 0, "total": 0}, "hidden": false}, {"args": [[{"status": "completed", "amount": 100}], 100], "expected": {"count": 1, "total": 100}, "hidden": false}, {"args": [[{"status": "completed", "amount": -20}, {"status": "completed", "amount": 30}], -50], "expected": {"count": 2, "total": 10}, "hidden": true}]}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

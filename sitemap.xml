@@ -606,11 +606,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://osamazaidi.com/prep/sql/find-duplicate-emails/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://osamazaidi.com/prep/sql/best-selling-product-per-category/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
@@ -774,5 +769,75 @@
     <loc>https://osamazaidi.com/prep/python/validate-records-quarantine/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/hcltech/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/tech-mahindra/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/ltimindtree/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/persistent/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/nagarro/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/mu-sigma/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/zs-associates/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/pwc/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/kpmg/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/globant/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/thoughtworks/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/epam/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/companies/publicis-sapient/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamazaidi.com/prep/salary-calculator/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

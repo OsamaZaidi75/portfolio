@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Compute revenue per row, sum per product, then limit.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>SELECT product, SUM(quantity * price) AS revenue FROM order_items GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 3;</code></pre><p>Aggregate revenue per product before applying LIMIT, otherwise you only rank individual order lines. SQLite and Postgres use LIMIT; SQL Server uses TOP 3 with the same ORDER BY.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-007", "slug": "top-products-by-revenue", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE order_items (id INTEGER, product TEXT, quantity INTEGER, price INTEGER);\nINSERT INTO order_items VALUES (1,'Keyboard',2,1500),(2,'Mouse',5,600),(3,'Monitor',1,12000),(4,'Keyboard',1,1500),(5,'Headphones',3,2000),(6,'Mouse',2,600),(7,'Laptop Stand',4,900),(8,'Monitor',1,12000);", "extra": "", "solution": "SELECT product, SUM(quantity * price) AS revenue FROM order_items GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 3;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-007", "slug": "top-products-by-revenue", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE order_items (id INTEGER, product TEXT, quantity INTEGER, price INTEGER);\nINSERT INTO order_items VALUES (1,'Keyboard',2,1500),(2,'Mouse',5,600),(3,'Monitor',1,12000),(4,'Keyboard',1,1500),(5,'Headphones',3,2000),(6,'Mouse',2,600),(7,'Laptop Stand',4,900),(8,'Monitor',1,12000);", "extra": "", "solution": "SELECT product, SUM(quantity * price) AS revenue FROM order_items GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 3;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

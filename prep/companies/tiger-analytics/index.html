@@ -6,22 +6,22 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
-<title>Tiger Analytics Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid</title>
-<meta name="description" content="10 candidate-reported Tiger Analytics data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<title>Tiger Analytics Data Engineer Interview Questions (26 Reported, With References) | Osama Shahid</title>
+<meta name="description" content="26 candidate-reported Tiger Analytics data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <link rel="canonical" href="https://osamazaidi.com/prep/companies/tiger-analytics/" />
 <meta name="author" content="Osama Shahid" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
-<meta property="og:title" content="Tiger Analytics Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid" />
-<meta property="og:description" content="10 candidate-reported Tiger Analytics data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta property="og:title" content="Tiger Analytics Data Engineer Interview Questions (26 Reported, With References) | Osama Shahid" />
+<meta property="og:description" content="26 candidate-reported Tiger Analytics data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta property="og:url" content="https://osamazaidi.com/prep/companies/tiger-analytics/" />
 <meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Tiger Analytics Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid" />
-<meta name="twitter:description" content="10 candidate-reported Tiger Analytics data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
+<meta name="twitter:title" content="Tiger Analytics Data Engineer Interview Questions (26 Reported, With References) | Osama Shahid" />
+<meta name="twitter:description" content="26 candidate-reported Tiger Analytics data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns." />
 <meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -37,8 +37,8 @@
  "@graph": [
   {
    "@type": "CollectionPage",
-   "name": "Tiger Analytics Data Engineer Interview Questions (10 Reported, With References) | Osama Shahid",
-   "description": "10 candidate-reported Tiger Analytics data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
+   "name": "Tiger Analytics Data Engineer Interview Questions (26 Reported, With References) | Osama Shahid",
+   "description": "26 candidate-reported Tiger Analytics data engineer interview questions with source references, topic tags and original answer guidance. SQL, PySpark, Databricks, AWS patterns.",
    "url": "https://osamazaidi.com/prep/companies/tiger-analytics/",
    "author": {
     "@type": "Person",
@@ -136,7 +136,7 @@
 <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/companies/">Companies</a> <span class="sep">/</span> <a href="/prep/companies/tiger-analytics/">Tiger Analytics</a></p>
 <p class="kicker">Prep · Companies · Tiger Analytics</p>
 <h1>Tiger Analytics data engineer interview questions</h1>
-<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 10 reported questions</p>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · 26 reported questions</p>
 <article class="article">
 <p class="lede">A GeeksforGeeks candidate account (published December 2024) and a public LinkedIn account (2026) report Tiger Analytics rounds covering SQL, coding, Spark optimisation and pipeline scenarios. Candidate-reported only, not confirmed by Tiger Analytics.</p>
 <div class="callout"><p class="callout-label">Honesty note</p><p>Candidate-reported from public sources (Reddit, AmbitionBox, GeeksforGeeks, LinkedIn, Medium and similar), paraphrased with references. Not confirmed by Tiger Analytics; your panel will ask its own questions — use these to learn the patterns.</p></div>
@@ -180,8 +180,72 @@
 <summary><span class="q-num">010</span><span class="q-text">Calculate total sales per customer and per product category in PySpark.</span>
 <span class="q-tags"><span class="tag">pyspark aggregation</span><span class="tag diff-beginner">beginner</span><span class="tag reported">reported</span></span></summary>
 <div class="q-body"><p class="ans-label">How to answer</p><p>Group by customer and category with SUM of amount, or run two aggregations if separate totals are needed, using grouping sets or cube to get both in one pass. Clean null amounts and decide whether refunds count negative before aggregating. Show the result ordered for readability, and mention that the shuffle is by the grouping keys, so cardinality drives cost. Verify the result on a small sample before running it at full scale.</p>
-<p class="queued-note">Reported by a candidate on <a href="https://www.linkedin.com/posts/ajay026_dataengineer-collab-interviewexperience-activity-7416329275533869056-vjMA" rel="nofollow noopener" target="_blank">LinkedIn candidate account, 2026</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details>
-
+<p class="queued-note">Reported by a candidate on <a href="https://www.linkedin.com/posts/ajay026_dataengineer-collab-interviewexperience-activity-7416329275533869056-vjMA" rel="nofollow noopener" target="_blank">LinkedIn candidate account, 2026</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="medium">
+<summary><span class="q-num">011</span><span class="q-text">A table has first name, last name and designation but no timestamp or id. Delete the duplicates.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Without a unique id you cannot target one copy directly. Rebuild from SELECT DISTINCT or ROW_NUMBER, then swap tables. Mention doing it in a transaction.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1ss10r3/tiger_analytics_round_2_f2f/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="medium">
+<summary><span class="q-num">012</span><span class="q-text">Third highest salary when the table has only name and salary.</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>DENSE_RANK over salary descending and filter to 3. Return all employees tied at that rank.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1ss10r3/tiger_analytics_round_2_f2f/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="scenario" data-difficulty="medium">
+<summary><span class="q-num">013</span><span class="q-text">From a Snowflake usage table, find what consumes the most credits by date when several warehouses share a date.</span>
+<span class="q-tags"><span class="tag">Scenario</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Aggregate credits by date and warehouse, then rank within date. Join query history to attribute usage to tables, and note that attribution is an estimate.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1ss10r3/tiger_analytics_round_2_f2f/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="scenario" data-difficulty="medium">
+<summary><span class="q-num">014</span><span class="q-text">How do you spot and remove old unused tables in Snowflake?</span>
+<span class="q-tags"><span class="tag">Scenario</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Use access history and table metadata to find tables not read for a set period. Check dependencies, rename or move first, wait, then drop, relying on Time Travel for recovery.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1ss10r3/tiger_analytics_round_2_f2f/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="scenario" data-difficulty="medium">
+<summary><span class="q-num">015</span><span class="q-text">Some virtual warehouses are burning too many credits. How do you find and control them?</span>
+<span class="q-tags"><span class="tag">Scenario</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Read metering history and query load. Shorten auto-suspend, right-size, consolidate idle warehouses, set resource monitors and fix the heaviest queries.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1ss10r3/tiger_analytics_round_2_f2f/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="hard">
+<summary><span class="q-num">016</span><span class="q-text">If you clone a production database to dev in Snowflake, do streams, tasks and procedures come too?</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-hard">hard</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Database clones include child objects, but cloned tasks start suspended, and unread stream records in the clone are not available. Check that cloned objects do not still point at production names.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1ss10r3/tiger_analytics_round_2_f2f/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="pipelines" data-difficulty="easy">
+<summary><span class="q-num">017</span><span class="q-text">What are the main parts of a dbt project and which model types can you create?</span>
+<span class="q-tags"><span class="tag">Pipelines</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Models, sources, seeds, snapshots, tests, macros and the project and profile files. Models materialise as view, table, incremental or ephemeral.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1ss10r3/tiger_analytics_round_2_f2f/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2026</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/scenarios/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="easy">
+<summary><span class="q-num">018</span><span class="q-text">Given two tables, how many rows come from inner, left and right joins?</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Multiply matching duplicates per key, then add unmatched rows for the outer sides. NULL keys do not match.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.reddit.com/r/dataengineersindia/comments/1gi0jfi/interviewprep/" rel="nofollow noopener" target="_blank">Reddit r/dataengineersindia, 2024</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="medium">
+<summary><span class="q-num">019</span><span class="q-text">Write PySpark code that uses Auto Loader.</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>readStream with format cloudFiles, the file format, a schema location, then writeStream with a checkpoint. Use availableNow for scheduled batch-style runs.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tiger-analytics-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="easy">
+<summary><span class="q-num">020</span><span class="q-text">Explain the medallion approach and what belongs in each layer.</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Raw in bronze, cleaned and conformed in silver, business aggregates in gold. Say where you dedupe, apply quality checks and keep history.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tiger-analytics-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2026</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="databricks" data-difficulty="medium">
+<summary><span class="q-num">021</span><span class="q-text">What is Delta Live Tables, and when do you use batch instead of streaming with it?</span>
+<span class="q-tags"><span class="tag">Databricks</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>A declarative pipeline framework with managed dependencies and data expectations. Use streaming tables for append-style sources and materialised views for full recomputation. Mention its newer Lakeflow name.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tiger-analytics-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="modeling" data-difficulty="medium">
+<summary><span class="q-num">022</span><span class="q-text">How does a delta lake differ from a data warehouse?</span>
+<span class="q-tags"><span class="tag">Data modeling</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Delta Lake adds ACID tables on open files in object storage. A warehouse is a managed SQL engine with its own storage. The lakehouse idea combines them.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tiger-analytics-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/data-modeling/">related prep</a>.</p></div></details><details class="q-item" data-track="sql" data-difficulty="easy">
+<summary><span class="q-num">023</span><span class="q-text">What is indexing in SQL?</span>
+<span class="q-tags"><span class="tag">SQL</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>A structure that speeds lookups at the price of slower writes and more space. Mention composite index column order and when an index is ignored.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tiger-analytics-interview-questions/data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2024</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/sql/">related prep</a>.</p></div></details><details class="q-item" data-track="azure" data-difficulty="medium">
+<summary><span class="q-num">024</span><span class="q-text">How would you copy a hundred files between two ADLS paths in ADF?</span>
+<span class="q-tags"><span class="tag">Azure</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>A single Copy activity with a wildcard or file list handles most cases. Use Get Metadata plus ForEach only when each file needs separate handling.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tiger-analytics-interview-questions/senior-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2023</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="azure" data-difficulty="easy">
+<summary><span class="q-num">025</span><span class="q-text">What integration runtime types does ADF have?</span>
+<span class="q-tags"><span class="tag">Azure</span><span class="tag diff-easy">easy</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Azure, self-hosted and Azure-SSIS. Match each to cloud copies, private or on-premises sources, and running SSIS packages.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tiger-analytics-interview-questions/senior-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2023</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/databricks/">related prep</a>.</p></div></details><details class="q-item" data-track="pyspark" data-difficulty="medium">
+<summary><span class="q-num">026</span><span class="q-text">How is a DAG different from lineage, and what are narrow and wide transformations?</span>
+<span class="q-tags"><span class="tag">PySpark</span><span class="tag diff-medium">medium</span><span class="tag reported">reported</span></span></summary>
+<div class="q-body"><p class="ans-label">How to answer</p><p>Lineage is the dependency history used for recovery; the DAG is the execution graph of stages. Narrow needs no shuffle, wide does and starts a new stage.</p>
+<p class="queued-note">Reported by a candidate on <a href="https://www.ambitionbox.com/interviews/tiger-analytics-interview-questions/senior-data-engineer" rel="nofollow noopener" target="_blank">AmbitionBox, 2023</a>. Paraphrased; not verified by Tiger Analytics. Practise the pattern: <a href="/prep/pyspark/">related prep</a>.</p></div></details>
+<p class="section-label">Scenario questions reported here</p><p><a href="/prep/scenarios/#tiger-analytics-from-a-snowflake-usage-table-find-what-consumes-the-most-credits">From a Snowflake usage table, find what consumes the most credits by date when several war…</a> — Scenario</p><p><a href="/prep/scenarios/#tiger-analytics-how-do-you-spot-and-remove-old-unused-tables-in-snowflake">How do you spot and remove old unused tables in Snowflake?</a> — Scenario</p><p><a href="/prep/scenarios/#tiger-analytics-some-virtual-warehouses-are-burning-too-many-credits-how-do-you-">Some virtual warehouses are burning too many credits. How do you find and control them?</a> — Scenario</p><p><a href="/prep/scenarios/#tiger-analytics-what-is-delta-live-tables-and-when-do-you-use-batch-instead-of-s">What is Delta Live Tables, and when do you use batch instead of streaming with it?</a> — Databricks</p><p><a href="/prep/scenarios/#tiger-analytics-how-would-you-copy-a-hundred-files-between-two-adls-paths-in-adf">How would you copy a hundred files between two ADLS paths in ADF?</a> — Azure</p>
 <section class="mentor-card" aria-label="Mentorship">
 <p class="m-label">Mentorship · Mock interviews</p>
 <h3>Want help cracking your data engineer interview?</h3>

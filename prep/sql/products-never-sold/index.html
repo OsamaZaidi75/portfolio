@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>NOT EXISTS checks for absence of a matching row.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>SELECT p.id, p.name FROM products p WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.product_id = p.id) ORDER BY p.id;</code></pre><p>NOT EXISTS is a safe anti-join that behaves correctly even if product_id contains NULLs. NOT IN can return no rows at all when the subquery contains a NULL, which is a favourite interview trap.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-011", "slug": "products-never-sold", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE products (id INTEGER, name TEXT);\nINSERT INTO products VALUES (1,'Keyboard'),(2,'Mouse'),(3,'Monitor'),(4,'Webcam'),(5,'Headphones'),(6,'USB Hub');\nCREATE TABLE order_items (id INTEGER, product_id INTEGER, quantity INTEGER);\nINSERT INTO order_items VALUES (1,1,2),(2,3,1),(3,2,5),(4,1,1),(5,5,3);", "extra": "", "solution": "SELECT p.id, p.name FROM products p WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.product_id = p.id) ORDER BY p.id;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-011", "slug": "products-never-sold", "engine": "oracle", "section": "Joins and NULLs", "ordered": true, "setup": "CREATE TABLE products (id INTEGER, name TEXT);\nINSERT INTO products VALUES (1,'Keyboard'),(2,'Mouse'),(3,'Monitor'),(4,'Webcam'),(5,'Headphones'),(6,'USB Hub');\nCREATE TABLE order_items (id INTEGER, product_id INTEGER, quantity INTEGER);\nINSERT INTO order_items VALUES (1,1,2),(2,3,1),(3,2,5),(4,1,1),(5,5,3);", "extra": "", "solution": "SELECT p.id, p.name FROM products p WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.product_id = p.id) ORDER BY p.id;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

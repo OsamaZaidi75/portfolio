@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Nearest rank: take the value at position ceil(0.9 * count).</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH ranked AS (SELECT latency_ms, ROW_NUMBER() OVER (ORDER BY latency_ms) AS rn, COUNT(*) OVER () AS cnt FROM requests) SELECT latency_ms AS p90_ms FROM ranked WHERE rn=CAST(0.9*cnt+0.999999 AS INTEGER);</code></pre><p>Adding just under 1 before CAST emulates CEIL for positive numbers, giving rank 9 of 10. State your percentile method in interviews: nearest-rank and interpolated percentiles give different answers.</p></div></details>
@@ -152,12 +153,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-055", "slug": "p90-latency", "engine": "oracle", "ordered": false, "setup": "CREATE TABLE requests (id INTEGER, latency_ms INTEGER);\nINSERT INTO requests VALUES (1,40),(2,55),(3,60),(4,72),(5,80),(6,95),(7,110),(8,130),(9,180),(10,420);", "extra": "", "solution": "WITH ranked AS (SELECT latency_ms, ROW_NUMBER() OVER (ORDER BY latency_ms) AS rn, COUNT(*) OVER () AS cnt FROM requests) SELECT latency_ms AS p90_ms FROM ranked WHERE rn=CAST(0.9*cnt+0.999999 AS INTEGER);"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-055", "slug": "p90-latency", "engine": "oracle", "section": "Aggregation", "ordered": false, "setup": "CREATE TABLE requests (id INTEGER, latency_ms INTEGER);\nINSERT INTO requests VALUES (1,40),(2,55),(3,60),(4,72),(5,80),(6,95),(7,110),(8,130),(9,180),(10,420);", "extra": "", "solution": "WITH ranked AS (SELECT latency_ms, ROW_NUMBER() OVER (ORDER BY latency_ms) AS rn, COUNT(*) OVER () AS cnt FROM requests) SELECT latency_ms AS p90_ms FROM ranked WHERE rn=CAST(0.9*cnt+0.999999 AS INTEGER);"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

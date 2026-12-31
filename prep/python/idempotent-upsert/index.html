@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,8 @@
     # your code here
     pass
 </textarea></div>
-<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run tests</button>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-ghost" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-run" id="prob-check">Submit</button>
 <span class="sql-keys" id="py-status">First run loads Python in your browser · Ctrl/Cmd + Enter</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Index existing records by key value to their position, so updates replace in place and inserts append; update the index as you insert.</p></div></details>
@@ -168,12 +170,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-022", "slug": "idempotent-upsert", "function_name": "solve", "tests": [{"args": [[{"id": 1, "name": "Asha", "city": "Goa"}, {"id": 2, "name": "Ravi", "city": "Pune"}], [{"id": 2, "name": "Ravi", "city": "Mumbai"}, {"id": 3, "name": "Meera", "city": "Delhi"}], "id"], "expected": [{"id": 1, "name": "Asha", "city": "Goa"}, {"id": 2, "name": "Ravi", "city": "Mumbai"}, {"id": 3, "name": "Meera", "city": "Delhi"}], "hidden": false}, {"args": [[], [{"id": 1, "v": "a"}, {"id": 2, "v": "b"}], "id"], "expected": [{"id": 1, "v": "a"}, {"id": 2, "v": "b"}], "hidden": false}, {"args": [[{"id": 1, "v": "a"}], [], "id"], "expected": [{"id": 1, "v": "a"}], "hidden": false}, {"args": [[{"id": 1, "v": "a"}], [{"id": 2, "v": "x"}, {"id": 2, "v": "y"}, {"id": 1, "v": "b"}], "id"], "expected": [{"id": 1, "v": "b"}, {"id": 2, "v": "y"}], "hidden": false}, {"args": [[{"id": 1, "v": "a"}], [{"v": "no key"}, {"id": 2, "v": "x"}], "id"], "expected": [{"id": 1, "v": "a"}, {"id": 2, "v": "x"}], "hidden": true}, {"args": [[{"id": 1, "v": "a"}, {"id": 2, "v": "b"}], [{"id": 1, "v": "a"}, {"id": 2, "v": "b"}], "id"], "expected": [{"id": 1, "v": "a"}, {"id": 2, "v": "b"}], "hidden": true}]}</script>
+<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-022", "slug": "idempotent-upsert", "section": "Pipeline patterns", "function_name": "solve", "tests": [{"args": [[{"id": 1, "name": "Asha", "city": "Goa"}, {"id": 2, "name": "Ravi", "city": "Pune"}], [{"id": 2, "name": "Ravi", "city": "Mumbai"}, {"id": 3, "name": "Meera", "city": "Delhi"}], "id"], "expected": [{"id": 1, "name": "Asha", "city": "Goa"}, {"id": 2, "name": "Ravi", "city": "Mumbai"}, {"id": 3, "name": "Meera", "city": "Delhi"}], "hidden": false}, {"args": [[], [{"id": 1, "v": "a"}, {"id": 2, "v": "b"}], "id"], "expected": [{"id": 1, "v": "a"}, {"id": 2, "v": "b"}], "hidden": false}, {"args": [[{"id": 1, "v": "a"}], [], "id"], "expected": [{"id": 1, "v": "a"}], "hidden": false}, {"args": [[{"id": 1, "v": "a"}], [{"id": 2, "v": "x"}, {"id": 2, "v": "y"}, {"id": 1, "v": "b"}], "id"], "expected": [{"id": 1, "v": "b"}, {"id": 2, "v": "y"}], "hidden": false}, {"args": [[{"id": 1, "v": "a"}], [{"v": "no key"}, {"id": 2, "v": "x"}], "id"], "expected": [{"id": 1, "v": "a"}, {"id": 2, "v": "x"}], "hidden": true}, {"args": [[{"id": 1, "v": "a"}, {"id": 2, "v": "b"}], [{"id": 1, "v": "a"}, {"id": 2, "v": "b"}], "id"], "expected": [{"id": 1, "v": "a"}, {"id": 2, "v": "b"}], "hidden": true}]}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

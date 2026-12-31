@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,7 @@
 <textarea class="sql-editor" id="prob-editor" spellcheck="false" aria-label="SQL editor" placeholder="-- Write your SELECT query here"></textarea></div>
 <div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run</button>
 <button type="button" class="sql-btn sql-btn-ghost" id="prob-check">Submit / Check</button>
-<span class="sql-keys">Ctrl/Cmd + Enter to run.</span></div>
+<span class="sql-keys">Ctrl/Cmd + Enter to run. Submit also checks your query on hidden test data — a query that only fits the sample will fail.</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>Rank salaries in each department and average the middle one or two rows.</p></div></details>
 <details><summary>Show solution + explanation</summary><div class="detail-body"><pre><code>WITH ranked AS (
@@ -159,12 +160,13 @@ GROUP BY department ORDER BY department ASC;</code></pre><p>SQLite has no MEDIAN
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-027", "slug": "median-salary-per-department", "engine": "oracle", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering',80000),(2,'Rohan Mehta','Engineering',100000),(3,'Priya Nair','Engineering',120000),(4,'Karan Singh','Sales',70000),(5,'Meera Joshi','Sales',90000),(6,'Arjun Patel','Sales',110000),(7,'Sana Khan','Sales',130000),(8,'Vikram Das','HR',60000),(9,'Neha Gupta','HR',75000);", "extra": "", "solution": "WITH ranked AS (\n  SELECT department, salary,\n         ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary) AS rn,\n         COUNT(*) OVER (PARTITION BY department) AS cnt\n  FROM employees)\nSELECT department, AVG(salary) AS median_salary FROM ranked\nWHERE rn IN ((cnt + 1) / 2, (cnt + 2) / 2)\nGROUP BY department ORDER BY department ASC;"}</script>
+<script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-027", "slug": "median-salary-per-department", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering',80000),(2,'Rohan Mehta','Engineering',100000),(3,'Priya Nair','Engineering',120000),(4,'Karan Singh','Sales',70000),(5,'Meera Joshi','Sales',90000),(6,'Arjun Patel','Sales',110000),(7,'Sana Khan','Sales',130000),(8,'Vikram Das','HR',60000),(9,'Neha Gupta','HR',75000);", "extra": "", "solution": "WITH ranked AS (\n  SELECT department, salary,\n         ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary) AS rn,\n         COUNT(*) OVER (PARTITION BY department) AS cnt\n  FROM employees)\nSELECT department, AVG(salary) AS median_salary FROM ranked\nWHERE rn IN ((cnt + 1) / 2, (cnt + 2) / 2)\nGROUP BY department ORDER BY department ASC;"}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

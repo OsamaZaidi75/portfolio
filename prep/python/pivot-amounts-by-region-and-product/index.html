@@ -87,6 +87,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 <nav class="nav">
@@ -135,7 +136,8 @@
     # your code here
     pass
 </textarea></div>
-<div class="sql-actions"><button type="button" class="sql-btn sql-btn-run" id="prob-run">Run tests</button>
+<div class="sql-actions"><button type="button" class="sql-btn sql-btn-ghost" id="prob-run">Run</button>
+<button type="button" class="sql-btn sql-btn-run" id="prob-check">Submit</button>
 <span class="sql-keys" id="py-status">First run loads Python in your browser · Ctrl/Cmd + Enter</span></div>
 <div class="sql-result" id="prob-result" aria-live="polite"></div>
 <details><summary>Hint</summary><div class="detail-body"><p>setdefault creates the inner dict the first time a region appears, so the accumulation line stays one level deep.</p></div></details>
@@ -159,12 +161,13 @@
 <a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
 </section>
 </article>
-<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-014", "slug": "pivot-amounts-by-region-and-product", "function_name": "solve", "tests": [{"args": [[{"region": "west", "product": "pen", "amount": 10}, {"region": "west", "product": "book", "amount": 5}, {"region": "east", "product": "pen", "amount": 7}, {"region": "west", "product": "pen", "amount": 3}]], "expected": {"west": {"pen": 13, "book": 5}, "east": {"pen": 7}}, "hidden": false}, {"args": [[]], "expected": {}, "hidden": false}, {"args": [[{"region": "north", "product": "pen", "amount": 4}]], "expected": {"north": {"pen": 4}}, "hidden": false}, {"args": [[{"region": "west", "product": "pen", "amount": 10}, {"region": "west", "product": "pen", "amount": -4}]], "expected": {"west": {"pen": 6}}, "hidden": false}, {"args": [[{"region": "a", "product": "x", "amount": 1}, {"region": "a", "product": "y", "amount": 2}, {"region": "b", "product": "x", "amount": 3}, {"region": "b", "product": "y", "amount": 4}]], "expected": {"a": {"x": 1, "y": 2}, "b": {"x": 3, "y": 4}}, "hidden": true}]}</script>
+<script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-014", "slug": "pivot-amounts-by-region-and-product", "section": "Grouping and counting", "function_name": "solve", "tests": [{"args": [[{"region": "west", "product": "pen", "amount": 10}, {"region": "west", "product": "book", "amount": 5}, {"region": "east", "product": "pen", "amount": 7}, {"region": "west", "product": "pen", "amount": 3}]], "expected": {"west": {"pen": 13, "book": 5}, "east": {"pen": 7}}, "hidden": false}, {"args": [[]], "expected": {}, "hidden": false}, {"args": [[{"region": "north", "product": "pen", "amount": 4}]], "expected": {"north": {"pen": 4}}, "hidden": false}, {"args": [[{"region": "west", "product": "pen", "amount": 10}, {"region": "west", "product": "pen", "amount": -4}]], "expected": {"west": {"pen": 6}}, "hidden": false}, {"args": [[{"region": "a", "product": "x", "amount": 1}, {"region": "a", "product": "y", "amount": 2}, {"region": "b", "product": "x", "amount": 3}, {"region": "b", "product": "y", "amount": 4}]], "expected": {"a": {"x": 1, "y": 2}, "b": {"x": 3, "y": 4}}, "hidden": true}]}</script>
 </main>
 <footer class="footer">
   <p>© 2026 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
+<script src="/js/workspace.js"></script>
 <script src="/js/prep.js" defer></script>
 </body>
 </html>

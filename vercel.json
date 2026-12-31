@@ -104,6 +104,16 @@
       "source": "/prep/sql-interview-questions",
       "destination": "/prep/sql/",
       "permanent": true
+    },
+    {
+      "source": "/prep/sql/find-duplicate-emails/",
+      "destination": "/prep/sql/duplicate-emails/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/sql/find-duplicate-emails",
+      "destination": "/prep/sql/duplicate-emails/",
+      "permanent": true
     }
   ],
   "headers": [

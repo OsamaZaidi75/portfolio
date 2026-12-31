@@ -44,7 +44,7 @@
 
 - [Prep hub](https://osamazaidi.com/prep/): free data-engineer preparation — interview questions, runnable SQL practice, learn tracks and a 90-day beginner roadmap; new material daily
 - [Data engineer interview questions](https://osamazaidi.com/prep/interview-questions/): 218 most-asked questions across SQL, Python, PySpark, Databricks, AWS, data modelling and pipeline design; 100 with full worked answers, rest with hints
-- [SQL interview practice](https://osamazaidi.com/prep/sql/): 69 runnable SQL coding questions with in-browser editor, run/check validation, hints and solutions
+- [SQL interview practice](https://osamazaidi.com/prep/sql/): 68 runnable SQL coding questions with in-browser editor, run/check validation, hints and solutions
 - [Python for data engineers](https://osamazaidi.com/prep/python/): learn path and interview questions
 - [PySpark interview prep](https://osamazaidi.com/prep/pyspark/): Spark performance, shuffles, skew, joins and interview questions
 - [Databricks interview prep](https://osamazaidi.com/prep/databricks/): Delta Lake, Unity Catalog, Auto Loader, medallion architecture and interview questions
@@ -62,6 +62,8 @@
 - [Cheatsheets](https://osamazaidi.com/prep/cheatsheets/): printable SQL, Python, PySpark, Databricks, AWS one-pagers
 
 - [Kafka interview questions](https://osamazaidi.com/prep/kafka/) · [Airflow](https://osamazaidi.com/prep/airflow/) · [Data modeling](https://osamazaidi.com/prep/data-modeling/) · [ETL](https://osamazaidi.com/prep/etl/) · [AWS Glue](https://osamazaidi.com/prep/aws-glue/)
+
+- [In-hand salary calculator](https://osamazaidi.com/prep/salary-calculator/): CTC to monthly take-home for India, new vs old tax regime (FY 2025-26)
 
 ## Profiles
 

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEBFHDNSVX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEBFHDNSVX');</script>
+<title>SQL Window Functions Interview Questions: ROW_NUMBER, RANK, LAG, LEAD | Osama Shahid</title>
+<meta name="description" content="The five SQL window function patterns data engineer interviews test — latest record per group, RANK vs DENSE_RANK, LAG/LEAD, running totals, top-N per group — with worked examples and runnable practice." />
+<link rel="canonical" href="https://osamazaidi.com/blog/sql-window-functions-interview-questions/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="SQL Window Functions Interview Questions: ROW_NUMBER, RANK, LAG, LEAD | Osama Shahid" />
+<meta property="og:description" content="The five SQL window function patterns data engineer interviews test — latest record per group, RANK vs DENSE_RANK, LAG/LEAD, running totals, top-N per group — with worked examples and runnable practice." />
+<meta property="og:url" content="https://osamazaidi.com/blog/sql-window-functions-interview-questions/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SQL Window Functions Interview Questions: ROW_NUMBER, RANK, LAG, LEAD | Osama Shahid" />
+<meta name="twitter:description" content="The five SQL window function patterns data engineer interviews test — latest record per group, RANK vs DENSE_RANK, LAG/LEAD, running totals, top-N per group — with worked examples and runnable practice." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "SQL window functions interview questions: ROW_NUMBER, RANK, LAG and LEAD with worked examples",
+   "description": "The five SQL window function patterns data engineer interviews test \u2014 latest record per group, RANK vs DENSE_RANK, LAG/LEAD, running totals, top-N per group \u2014 with worked examples and runnable practice.",
+   "url": "https://osamazaidi.com/blog/sql-window-functions-interview-questions/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SQL window functions interview questions",
+     "item": "https://osamazaidi.com/blog/sql-window-functions-interview-questions/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ROW_NUMBER vs RANK vs DENSE_RANK \u2014 which one for nth highest?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "DENSE_RANK when nth means the nth distinct value (the usual interview intent); ROW_NUMBER when nth means the nth row regardless of ties. State your interpretation before writing SQL."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I filter on a window function in WHERE?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Window functions are evaluated after WHERE, GROUP BY and HAVING. Wrap the query in a CTE or subquery and filter in the outer query \u2014 or use QUALIFY where the dialect supports it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do window functions work the same in PySpark and Databricks SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes \u2014 same PARTITION BY / ORDER BY / frame semantics. The production difference is physical: partitioning by a skewed key creates a straggler task, so key choice matters at scale."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between ROWS and RANGE frames?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ROWS counts physical rows from the current row. RANGE includes all peer rows with the same ORDER BY value, so tied rows share the same aggregate. Explicit frames prevent running-total surprises with duplicate dates."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <span class="nav-sub">
+        <a href="/projects/">Projects</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Projects submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/projects/spark-event-log-viewer/">SparkLens</a>
+          <a role="menuitem" href="/projects/ragdrop/">RAGDrop</a>
+          <a role="menuitem" href="/projects/text-to-sql-rag/">sql-rag</a>
+          <a role="menuitem" href="/projects/pharma-rag/">pharma-rag</a>
+          <a role="menuitem" class="nav-sub-all" href="/projects/">All projects</a>
+        </span>
+      </span>
+      <span class="nav-sub">
+        <a href="/prep/">Prep</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Prep submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> <a href="/blog/sql-window-functions-interview-questions/">SQL window functions interview questions</a></p>
+<p class="kicker">SQL · Interview prep</p>
+<h1>SQL window functions interview questions: ROW_NUMBER, RANK, LAG and LEAD with worked examples</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+<article class="article">
+<p class="lede">SQL window functions are the most-tested SQL skill in data engineer interviews, because they solve the problems pipelines actually have: latest record per key, ranking within groups, running totals, and change-versus-previous-row. This guide covers the five patterns that come up again and again — ROW_NUMBER, RANK vs DENSE_RANK, LAG/LEAD, running aggregates, and top-N per group — with worked examples you can run yourself in the <a href="/prep/sql/">SQL practice environment</a>.</p>
+
+<h2>The mental model: PARTITION BY + ORDER BY</h2>
+<p>A window function computes across a set of rows related to the current row, without collapsing them the way GROUP BY does. <code>PARTITION BY</code> restarts the calculation per group; <code>ORDER BY</code> inside <code>OVER (...)</code> defines sequence within the group. If you can say that sentence and then write the query, you are ahead of most candidates — the common failure is reaching for GROUP BY when the question needs row-level output plus a group-level calculation.</p>
+<pre><code>SELECT
+  user_id,
+  event_ts,
+  ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY event_ts DESC) AS rn
+FROM events;</code></pre>
+
+<h2>Pattern 1: latest record per group (dedup)</h2>
+<p>"Keep only the most recent row per customer" is probably the single most-asked SQL interview question for data roles. The answer is ROW_NUMBER in a subquery or CTE, filtered to <code>rn = 1</code>:</p>
+<pre><code>WITH ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (
+           PARTITION BY customer_id
+           ORDER BY updated_at DESC, id DESC
+         ) AS rn
+  FROM customer_updates
+)
+SELECT * FROM ranked WHERE rn = 1;</code></pre>
+<p>Two details separate strong answers. First, the tie-breaker: if two rows share the max <code>updated_at</code>, ROW_NUMBER picks arbitrarily unless you add a deterministic second key like <code>id DESC</code>. Interviewers probe exactly this. Second, know the alternatives and their trade-offs: a self-join on <code>MAX(updated_at)</code> breaks on ties by returning both rows; <code>QUALIFY</code> (Snowflake, Databricks SQL, BigQuery) is cleaner but not portable to PostgreSQL or SQLite.</p>
+
+<h2>Pattern 2: RANK vs DENSE_RANK vs ROW_NUMBER</h2>
+<p>All three number rows within a partition; they differ only on ties. ROW_NUMBER always increments (1, 2, 3, 4). RANK gives ties the same rank and skips (1, 2, 2, 4). DENSE_RANK gives ties the same rank without skipping (1, 2, 2, 3).</p>
+<p>The classic question — "second-highest salary per department" — hinges on this. If two people tie for highest, is the second-highest the next distinct salary or the second row? Usually the next distinct value, which means DENSE_RANK = 2. Saying which interpretation you chose, out loud, is part of the answer:</p>
+<pre><code>WITH ranked AS (
+  SELECT dept_id, salary,
+         DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk
+  FROM employees
+)
+SELECT dept_id, salary FROM ranked WHERE rnk = 2;</code></pre>
+
+<h2>Pattern 3: LAG and LEAD for change detection</h2>
+<p>LAG reads a previous row's value; LEAD reads the next. They power day-over-day change, session gaps, and "time since last event" calculations:</p>
+<pre><code>SELECT
+  user_id,
+  event_ts,
+  LAG(event_ts) OVER (PARTITION BY user_id ORDER BY event_ts) AS prev_event_ts
+FROM events;</code></pre>
+<p>The trap: the first row per partition gets NULL from LAG. Decide explicitly what that means in your answer — exclude it, COALESCE it, or treat it as a session start. Silent NULLs flowing into a difference calculation is how production bugs (and lost interview points) happen. Both functions accept an offset and a default: <code>LAG(x, 1, 0)</code>.</p>
+
+<h2>Pattern 4: running totals and moving windows</h2>
+<p>Aggregate window functions with a frame give running totals:</p>
+<pre><code>SELECT
+  order_date,
+  revenue,
+  SUM(revenue) OVER (ORDER BY order_date
+                     ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_revenue
+FROM daily_revenue;</code></pre>
+<p>Know the frame distinction: <code>ROWS</code> counts physical rows; <code>RANGE</code> groups peers with equal ORDER BY values. With duplicate dates, the default frame (<code>RANGE UNBOUNDED PRECEDING</code>) gives tied rows the same running total — sometimes desired, often a surprise. Naming the frame explicitly is a senior signal. A 7-day moving average is the same shape with <code>ROWS BETWEEN 6 PRECEDING AND CURRENT ROW</code> — and the follow-up is whether partial windows at the start should count.</p>
+
+<h2>Pattern 5: top-N per group</h2>
+<p>"Top 3 products per category by revenue" is dedup generalised: rank within partition, filter <code>rn &lt;= 3</code>. The interview twist is ties at the boundary — ROW_NUMBER cuts ties arbitrarily, RANK keeps all tied rows and may return more than 3. Pick deliberately and say why.</p>
+
+<h2>How window functions fail in production</h2>
+<p>Three failure modes worth mentioning unprompted. <strong>Skewed partitions:</strong> in Spark/Databricks SQL, a window partitioned by a hot key sends most rows to one task — the same skew problem as a bad join, covered in <a href="/blog/data-skew-in-spark/">data skew in Spark</a>. <strong>Missing ORDER BY:</strong> ROW_NUMBER without ORDER BY is nondeterministic; in a pipeline it means different "latest" rows on reruns, breaking idempotency. <strong>Filtering in the same SELECT:</strong> window functions evaluate after WHERE, so you cannot filter on <code>rn</code> in the same query level — that is why the CTE/subquery wrapper exists, and forgetting it is the most common syntax stumble.</p>
+
+<h2>Practice these, don't just read them</h2>
+<p>Every pattern above is a runnable problem in the <a href="/prep/sql/">SQL practice environment</a> — write the query, run it against sample tables, and submit for validation. Then work through the <a href="/prep/interview-questions/">full interview question bank</a> and the <a href="/prep/roadmap/">90-day roadmap</a> if you are building up from beginner level. Window functions also return in PySpark with identical semantics — see the <a href="/prep/pyspark/">PySpark track</a>.</p>
+
+<div class="faq">
+<h2>FAQ</h2>
+<h3>ROW_NUMBER vs RANK vs DENSE_RANK — which one for "nth highest"?</h3>
+<p>DENSE_RANK when nth means the nth distinct value (the usual interview intent); ROW_NUMBER when nth means the nth row regardless of ties. State your interpretation before writing SQL.</p>
+<h3>Can I filter on a window function in WHERE?</h3>
+<p>No. Window functions are evaluated after WHERE, GROUP BY and HAVING. Wrap the query in a CTE or subquery and filter in the outer query — or use QUALIFY where the dialect supports it.</p>
+<h3>Do window functions work the same in PySpark and Databricks SQL?</h3>
+<p>Yes — same PARTITION BY / ORDER BY / frame semantics. The production difference is physical: partitioning by a skewed key creates a straggler task, so key choice matters at scale.</p>
+<h3>What is the difference between ROWS and RANGE frames?</h3>
+<p>ROWS counts physical rows from the current row. RANGE includes all peer rows with the same ORDER BY value, so tied rows share the same aggregate. Explicit frames prevent running-total surprises with duplicate dates.</p>
+</div>
+
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/sql/">SQL practice environment — run these patterns yourself</a></li>
+<li><a href="/prep/interview-questions/">All data engineer interview questions</a></li>
+<li><a href="/prep/roadmap/">90-day beginner roadmap</a></li></ul></div>
+</article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+</body>
+</html>

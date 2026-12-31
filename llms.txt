@@ -40,6 +40,19 @@
 - [AWS DMS CDC: change data capture without the silent data loss](https://osamazaidi.com/blog/aws-dms-cdc/)
 - [Natural language to SQL: what actually works in production](https://osamazaidi.com/blog/natural-language-to-sql/)
 
+## Data engineer prep
+
+- [Prep hub](https://osamazaidi.com/prep/): free data-engineer preparation — interview questions, runnable SQL practice, learn tracks and a 90-day beginner roadmap; new material daily
+- [Data engineer interview questions](https://osamazaidi.com/prep/interview-questions/): 218 most-asked questions across SQL, Python, PySpark, Databricks, AWS, data modelling and pipeline design; 58 with full worked answers, rest with hints
+- [SQL interview practice](https://osamazaidi.com/prep/sql/): 32 runnable SQL coding questions with in-browser editor, run/check validation, hints and solutions
+- [Python for data engineers](https://osamazaidi.com/prep/python/): learn path and interview questions
+- [PySpark interview prep](https://osamazaidi.com/prep/pyspark/): Spark performance, shuffles, skew, joins and interview questions
+- [Databricks interview prep](https://osamazaidi.com/prep/databricks/): Delta Lake, Unity Catalog, Auto Loader, medallion architecture and interview questions
+- [AWS data engineering prep](https://osamazaidi.com/prep/aws/): S3, Glue, Athena, Redshift, DMS and interview questions
+- [90-day data engineer roadmap](https://osamazaidi.com/prep/roadmap/): week-by-week beginner plan, SQL to cloud, with projects
+
+- [SQL window functions interview questions](https://osamazaidi.com/blog/sql-window-functions-interview-questions/): ROW_NUMBER, RANK vs DENSE_RANK, LAG/LEAD, running totals and top-N per group with worked examples
+
 ## Profiles
 
 - [GitHub](https://github.com/OsamaZaidi75)

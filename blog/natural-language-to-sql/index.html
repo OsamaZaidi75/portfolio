@@ -119,6 +119,19 @@
           <a role="menuitem" class="nav-sub-all" href="/projects/">All projects</a>
         </span>
       </span>
+      <span class="nav-sub">
+        <a href="/prep/">Prep</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Prep submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
       <a href="/blog/" aria-current="page">Writing</a>
       <a href="/#contact" class="nav-cta">Contact</a>
     </div>
@@ -173,7 +186,7 @@
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script>
-(function(){var s=document.querySelector('.nav-sub');if(!s)return;var b=s.querySelector('.nav-sub-toggle');function set(o){s.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(e){e.stopPropagation();set(!s.classList.contains('open'));});document.addEventListener('click',function(e){if(!s.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.focus();}});})();
+(function(){document.querySelectorAll('.nav-sub').forEach(function(s){var b=s.querySelector('.nav-sub-toggle');function set(o){s.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(e){e.stopPropagation();set(!s.classList.contains('open'));});document.addEventListener('click',function(e){if(!s.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.focus();}});});})();
 </script>
 </body>
 </html>

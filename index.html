@@ -138,6 +138,19 @@
         </span>
       </span>
       <a href="#skills">Skills</a>
+      <span class="nav-sub">
+        <a href="/prep/">Prep</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Prep submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/interview-questions/">Interview questions</a>
+          <a role="menuitem" href="/prep/sql/">SQL practice (run code)</a>
+          <a role="menuitem" href="/prep/python/">Python</a>
+          <a role="menuitem" href="/prep/pyspark/">PySpark</a>
+          <a role="menuitem" href="/prep/databricks/">Databricks</a>
+          <a role="menuitem" href="/prep/aws/">AWS</a>
+          <a role="menuitem" href="/prep/roadmap/">90-day roadmap</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
       <a href="/blog/">Writing</a>
       <a href="#faq">FAQ</a>
       <a href="#contact" class="nav-cta">Contact</a>
@@ -308,6 +321,21 @@
   </div>
 </section>
 
+
+<section class="section" id="prep">
+  <div class="container">
+    <p class="section-kicker" data-reveal>Prep</p>
+    <h2 data-reveal>Data engineer prep: questions, SQL practice, roadmap</h2>
+    <div class="writing-list">
+      <a class="writing-item" data-reveal href="/prep/sql/"><span class="writing-title">SQL interview practice — run queries in your browser</span><span class="writing-meta">32 runnable problems</span></a>
+      <a class="writing-item" data-reveal href="/prep/interview-questions/"><span class="writing-title">Data engineer interview questions: the most-asked 218</span><span class="writing-meta">SQL · Python · PySpark · Databricks · AWS</span></a>
+      <a class="writing-item" data-reveal href="/prep/roadmap/"><span class="writing-title">90-day data engineer roadmap for beginners</span><span class="writing-meta">Week by week, with projects</span></a>
+      <a class="writing-item" data-reveal href="/prep/databricks/"><span class="writing-title">Databricks interview prep: Delta Lake, Unity Catalog, Auto Loader</span><span class="writing-meta">Learn path + questions</span></a>
+    </div>
+    <p class="writing-more" data-reveal><a href="/prep/">All prep tracks</a></p>
+  </div>
+</section>
+
 <section class="section" id="faq">
   <div class="container">
     <p class="section-kicker" data-reveal>FAQ</p>
@@ -371,7 +399,8 @@
 <script type="module" src="js/hero3d.js"></script>
 <script src="js/main.js"></script>
 <script>
-(function(){var s=document.querySelector('.nav-sub');if(!s)return;var b=s.querySelector('.nav-sub-toggle');function set(o){s.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(e){e.stopPropagation();set(!s.classList.contains('open'));});document.addEventListener('click',function(e){if(!s.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.focus();}});})();
+(function(){document.querySelectorAll('.nav-sub').forEach(function(s){var b=s.querySelector('.nav-sub-toggle');function set(o){s.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(e){e.stopPropagation();set(!s.classList.contains('open'));});document.addEventListener('click',function(e){if(!s.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.focus();}});});})();
 </script>
+<script src="/js/prep.js" defer></script>
 </body>
 </html>

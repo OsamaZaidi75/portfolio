@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Natural Language to SQL with RAG — sql-rag | Osama Shahid</title>
+<meta name="description" content="sql-rag turns natural language into SQL using hybrid dense + BM25 retrieval, schema pruning with FK expansion, and a repair loop that fixes bad queries." />
+<link rel="canonical" href="https://osamazaidi.com/projects/text-to-sql-rag/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Natural Language to SQL with RAG — sql-rag | Osama Shahid" />
+<meta property="og:description" content="sql-rag turns natural language into SQL using hybrid dense + BM25 retrieval, schema pruning with FK expansion, and a repair loop that fixes bad queries." />
+<meta property="og:url" content="https://osamazaidi.com/projects/text-to-sql-rag/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Natural Language to SQL with RAG — sql-rag | Osama Shahid" />
+<meta name="twitter:description" content="sql-rag turns natural language into SQL using hybrid dense + BM25 retrieval, schema pruning with FK expansion, and a repair loop that fixes bad queries." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "sql-rag",
+   "description": "sql-rag turns natural language into SQL using hybrid dense + BM25 retrieval, schema pruning with FK expansion, and a repair loop that fixes bad queries.",
+   "url": "https://osamazaidi.com/projects/text-to-sql-rag/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Web",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://osamazaidi.com/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Natural language to SQL with RAG: schema pruning, hybrid retrieval, self-repair",
+     "item": "https://osamazaidi.com/projects/text-to-sql-rag/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/projects/">Projects</a> <span class="sep">/</span> Natural language to SQL with RAG: schema pruning, hybrid retrieval, self-repair</p>
+  <p class="kicker">Project · Text-to-SQL</p>
+  <h1>Natural language to SQL with RAG: schema pruning, hybrid retrieval, self-repair</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">sql-rag is a natural-language-to-SQL studio: ask a question in plain English and it retrieves the relevant schema, generates SQL, validates it, and repairs its own bad queries before returning results. It combines hybrid dense + BM25 retrieval with reciprocal rank fusion, foreign-key-aware schema pruning, and an execution-feedback repair loop.</p>
+<div class="meta-grid">
+<div class="meta-cell"><p class="k">Live demo</p><p class="v"><a href="https://sql-rag.osamazaidi.com/">sql-rag.osamazaidi.com</a></p></div>
+<div class="meta-cell"><p class="k">Stack</p><p class="v">Python · FastAPI · React · Qdrant</p></div>
+<div class="meta-cell"><p class="k">Retrieval</p><p class="v">Dense + BM25, reciprocal rank fusion</p></div>
+<div class="meta-cell"><p class="k">Safety</p><p class="v">Read-only, validated SQL only</p></div>
+</div>
+<div class="btn-row"><a class="btn btn-primary" href="https://sql-rag.osamazaidi.com/">Open sql-rag</a><a class="btn btn-ghost" href="https://github.com/OsamaZaidi75/sql-rag">GitHub repo</a></div>
+<h2>The actual hard problem in text-to-SQL</h2>
+<p>Generating SQL syntax is the easy part; modern LLMs do it well. The failures come from schema linking: picking the wrong table, missing a join path, or hallucinating a column that sounds plausible. On a real warehouse with hundreds of tables you cannot paste the whole schema into the prompt — it blows the context budget and, worse, distracts the model with irrelevant tables that share vocabulary with the question.</p>
+<p>sql-rag treats schema selection as a retrieval problem, the same way document RAG treats passages. Table and column descriptions are indexed, the question retrieves candidate schema elements, and only the pruned subset reaches the generator.</p>
+<h2>How the pipeline works</h2>
+<ol>
+<li><strong>Hybrid retrieval.</strong> Dense embeddings catch semantic matches ("revenue" → <code>net_sales_amount</code>); BM25 catches exact identifiers and codes. Reciprocal rank fusion merges both rankings without fragile score normalisation.</li>
+<li><strong>FK-expansion pruning.</strong> Retrieved tables are expanded along foreign keys so join paths stay intact, then pruned to the columns the question plausibly needs. Keeping keys while dropping noise is the difference between a query that joins correctly and one that cannot.</li>
+<li><strong>Generation with constraints.</strong> The model sees only the pruned schema, the dialect rules, and instructions to emit a single read-only query.</li>
+<li><strong>Validation and repair.</strong> The SQL is parsed and checked before execution. If execution fails, the error is fed back and the model repairs the query — a bounded loop, not an infinite retry.</li>
+</ol>
+<pre><code>question
+  -> hybrid retrieve (dense + BM25, RRF)
+  -> schema prune (+ FK expansion)
+  -> generate SQL
+  -> validate (parse, read-only, allowlist)
+  -> execute -> error? repair loop (bounded)</code></pre>
+<h2>Safety is not optional</h2>
+<p>A text-to-SQL tool with write access is an incident waiting for a prompt. sql-rag enforces read-only execution, rejects DDL/DML at parse time, caps result size, and shows the generated SQL alongside results so a human can audit exactly what ran. The repair loop only ever sees execution errors, never bypasses validation.</p>
+<h2>What I learned building it</h2>
+<p>Retrieval quality dominates everything downstream: most wrong answers traced back to a missing table in the pruned schema, not bad generation. FK expansion was the single highest-leverage fix. Second, evaluation matters more than vibes — a fixed question set with expected results turns "seems better" into a number you can defend. The same retrieval discipline shows up in my <a href="/projects/pharma-rag/">pharma-rag</a> project, and the data-platform side of my work is on the <a href="/">homepage</a>. Related reading: <a href="/blog/databricks-data-quality-framework/">data quality frameworks</a> and <a href="/blog/metadata-driven-ingestion-databricks/">metadata-driven ingestion</a>, because text-to-SQL is only as good as the governed data under it.</p>
+<h2>Evaluation, not vibes</h2>
+<p>Text-to-SQL demos are easy to make impressive and hard to make trustworthy. sql-rag is developed against a fixed evaluation set of questions with expected results, so changes to retrieval, pruning or prompts show up as score movements instead of anecdotes. The failure taxonomy from those evals is instructive: missing table in the pruned schema first, wrong join path second, aggregation semantics third, and plain syntax errors a distant last — which is why most engineering effort went into retrieval and FK expansion rather than prompt poetry.</p>
+<h2>Where this pattern applies</h2>
+<ul>
+<li><strong>Analytics copilots</strong> over governed warehouses, where schema metadata already exists in a catalog.</li>
+<li><strong>Support and ops tooling</strong> where engineers ask ad-hoc questions against operational databases.</li>
+<li><strong>Data discovery</strong> — even when users write final SQL themselves, retrieved schema context accelerates them.</li>
+</ul>
+<p>The prerequisites are unglamorous: table and column descriptions worth embedding, foreign keys declared, and a read-only role for execution. Teams that skip metadata get mediocre text-to-SQL no matter which model they rent. That is the same lesson as the <a href="/blog/databricks-data-quality-framework/">data quality framework</a>: governed metadata is the compounding asset.</p>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spark Memory Management and Shuffle Spill | Osama Shahid</title>
+<meta name="description" content="Spark memory management explained: executor memory fractions, unified memory, shuffle spill to disk, GC pressure and the fixes that actually work." />
+<link rel="canonical" href="https://osamazaidi.com/blog/spark-memory-and-spill/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Spark Memory Management and Shuffle Spill | Osama Shahid" />
+<meta property="og:description" content="Spark memory management explained: executor memory fractions, unified memory, shuffle spill to disk, GC pressure and the fixes that actually work." />
+<meta property="og:url" content="https://osamazaidi.com/blog/spark-memory-and-spill/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Spark Memory Management and Shuffle Spill | Osama Shahid" />
+<meta name="twitter:description" content="Spark memory management explained: executor memory fractions, unified memory, shuffle spill to disk, GC pressure and the fixes that actually work." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Spark memory management: executor fractions, spill and GC",
+   "description": "Spark memory management explained: executor memory fractions, unified memory, shuffle spill to disk, GC pressure and the fixes that actually work.",
+   "url": "https://osamazaidi.com/blog/spark-memory-and-spill/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "mainEntityOfPage": "https://osamazaidi.com/blog/spark-memory-and-spill/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Spark memory management: executor fractions, spill and GC",
+     "item": "https://osamazaidi.com/blog/spark-memory-and-spill/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> Spark memory management: executor fractions, spill and GC</p>
+  <p class="kicker">Apache Spark · Performance</p>
+  <h1>Spark memory management: executor fractions, spill and GC</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">Spark memory management splits each executor's heap between execution memory (shuffles, joins, aggregations), storage memory (cached data) and reserved overhead, under a unified model where execution can borrow from storage. When a task's working set exceeds its share, Spark spills intermediate data to disk — correct, but often 10x slower. Most spill problems are really partition-size or skew problems wearing a memory costume.</p>
+<h2>The executor memory layout</h2>
+<pre><code>spark.executor.memory            = 8g     # JVM heap
+spark.executor.memoryOverhead    = 2g     # off-heap: Python, shuffle buffers, native
+spark.memory.fraction            = 0.6    # share of heap for execution + storage
+spark.memory.storageFraction     = 0.5    # storage share within that, borrowable</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Region</th><th>Holds</th><th>Failure mode</th></tr>
+<tr><td>Execution memory</td><td>Shuffle buffers, sort, aggregation state</td><td>Spill to disk; OOM if a single record/partition is huge</td></tr>
+<tr><td>Storage memory</td><td>Cached RDD/DataFrame blocks, broadcast variables</td><td>Cache eviction; recompute cost</td></tr>
+<tr><td>Memory overhead (off-heap)</td><td>PySpark workers, native libraries, shuffle service</td><td>Container killed (exit 137) despite healthy heap</td></tr>
+<tr><td>Reserved / user memory</td><td>Your UDFs, collected objects, framework internals</td><td>GC pressure, driver OOM on collect</td></tr>
+</table></div>
+<p>The unified memory model means execution and storage share one pool with a soft boundary: execution can evict cached blocks, storage cannot evict execution. In practice: caching aggressively and then running heavy shuffles on the same executors causes eviction churn that looks like random slowness.</p>
+<h2>Reading spill in the UI</h2>
+<p>Stage detail shows <em>spill (memory)</em> and <em>spill (disk)</em> per task. Memory spill is the deserialized size of what could not stay in RAM; disk spill is what actually hit disk after compression. Disk spill above zero on a hot stage is worth fixing; disk spill concentrated in one task points at <a href="/blog/data-skew-in-spark/">data skew</a>, not fleet-wide memory shortage. My <a href="/projects/spark-event-log-viewer/">SparkLens event log visualizer</a> surfaces spilling stages from the log after the cluster is gone, and <a href="/blog/spark-ui-explained/">the Spark UI guide</a> shows where these metrics live live.</p>
+<h2>Fixes in order of leverage</h2>
+<ol>
+<li><strong>Right-size partitions.</strong> Target roughly 100–200 MB per shuffle partition. Too few partitions means each task holds too much; AQE coalescing (<code>spark.sql.adaptive.coalescePartitions.enabled</code>) handles the too-many side.</li>
+<li><strong>Fix skew first.</strong> One hot key spilling is not a memory tuning problem. AQE skew join or <a href="/blog/salting-in-spark/">salting</a> removes the spill by removing the imbalance.</li>
+<li><strong>Reduce aggregation state.</strong> High-cardinality groupBy with many distinct keys keeps huge hash maps. Pre-aggregate, or accept spill on that stage deliberately.</li>
+<li><strong>Stop caching what you do not reuse.</strong> Every cached block competes with execution memory. Cache only across multiple actions, and unpersist when done.</li>
+<li><strong>Raise overhead for PySpark.</strong> Python workers live off-heap. Container kills with healthy heap metrics mean <code>memoryOverhead</code> is too small.</li>
+<li><strong>Then, and only then, bigger executors.</strong> More heap per executor with fewer cores often beats many small executors for shuffle-heavy work — but it also means a lost executor loses more.</li>
+</ol>
+<h2>GC: the quiet tax</h2>
+<p>GC time above ~10% of task time signals heap pressure: too much cached data, oversized partitions, or object-heavy UDFs. Prefer built-in functions over Python UDFs, use <code>MEMORY_AND_DISK_SER</code> if you must cache large data, and watch the Executors tab GC column before reaching for JVM flags. G1GC is the sane default on modern JDKs; exotic tuning rarely survives contact with a changed workload.</p>
+<div class="callout"><p class="callout-label">Rule of thumb</p><p>Spill everywhere = partitions too big or executors too small. Spill in one task = skew. OOM with no spill = a single partition/record too large, or overhead too small for PySpark.</p></div>
+<h2>Sizing executors with intent</h2>
+<p>A practical starting point for shuffle-heavy batch work: fewer, larger executors with moderate core counts (for example 4–5 cores) so each task gets meaningful heap, rather than many tiny executors where every task is memory-starved. Then measure: if spill persists with uniform task durations, partitions are too large or aggregations too stateful; if GC dominates, cached data or UDF object churn is the suspect; if containers die at 137, overhead is the suspect. Each symptom has a different knob, and turning the heap knob for all of them is how clusters get expensive without getting faster.</p>
+<p>Record the reasoning next to the configuration. Executor sizing copied from a blog post — including this one — is a hypothesis; the stage metrics from your workload are the evidence. Revisit sizing when data volume or query shape changes materially, because yesterday's right answer decays.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Execution and storage share one unified pool; caching competes with shuffles.</li>
+<li>Spill everywhere means partition or executor sizing; spill in one task means skew.</li>
+<li>Exit 137 with a healthy heap means off-heap overhead, especially with PySpark.</li>
+<li>GC above roughly 10% of task time is heap pressure announcing itself.</li>
+</ul>
+<p>Memory tuning works when it follows evidence: stage metrics first, symptom classification second, knob-turning last. Most spill I have chased in production dissolved once partitions were right-sized or the hot key was dealt with — the heap was rarely the real problem.</p>
+<div class="faq"><h2>FAQ</h2>
+<h3>Is some spill acceptable?</h3>
+<p>Yes. Occasional spill on a non-critical stage is fine; Spark is designed to degrade gracefully. Chase spill when the stage is on the critical path.</p>
+<h3>Why did my executor get killed with exit code 137?</h3>
+<p>The container exceeded its total memory (heap + overhead). Usually PySpark overhead or native memory — raise memoryOverhead before heap.</p>
+<h3>Does increasing spark.memory.fraction help?</h3>
+<p>Marginally, and it steals from user memory. Partition sizing and skew fixes deliver far more.</p>
+</div>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

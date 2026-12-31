@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Data Skew in Spark: Detect and Fix It | Osama Shahid</title>
+<meta name="description" content="Data skew in Spark means a few tasks do most of the work. Detect it from task duration and shuffle read skew, then fix with AQE, salting or broadcast." />
+<link rel="canonical" href="https://osamazaidi.com/blog/data-skew-in-spark/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Data Skew in Spark: Detect and Fix It | Osama Shahid" />
+<meta property="og:description" content="Data skew in Spark means a few tasks do most of the work. Detect it from task duration and shuffle read skew, then fix with AQE, salting or broadcast." />
+<meta property="og:url" content="https://osamazaidi.com/blog/data-skew-in-spark/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Data Skew in Spark: Detect and Fix It | Osama Shahid" />
+<meta name="twitter:description" content="Data skew in Spark means a few tasks do most of the work. Detect it from task duration and shuffle read skew, then fix with AQE, salting or broadcast." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Data skew in Spark: how to detect it and fix it",
+   "description": "Data skew in Spark means a few tasks do most of the work. Detect it from task duration and shuffle read skew, then fix with AQE, salting or broadcast.",
+   "url": "https://osamazaidi.com/blog/data-skew-in-spark/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "mainEntityOfPage": "https://osamazaidi.com/blog/data-skew-in-spark/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Data skew in Spark: how to detect it and fix it",
+     "item": "https://osamazaidi.com/blog/data-skew-in-spark/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> Data skew in Spark: how to detect it and fix it</p>
+  <p class="kicker">Apache Spark · Performance</p>
+  <h1>Data skew in Spark: how to detect it and fix it</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">Data skew in Spark is what happens when one partition holds far more data than the rest, so a handful of tasks run for minutes while hundreds sit idle and the stage finishes at the speed of its slowest task. You detect it from the task duration distribution and shuffle read sizes in the Spark UI or event log, and you fix it with AQE skew joins, salting, repartitioning, or broadcasting the small side of the join.</p>
+<h2>What skew looks like</h2>
+<p>A skewed stage has a signature shape: median task duration of a few seconds, max task duration of many minutes. The executor timeline shows one or two executors busy long after the rest finish. Shuffle read per task tells the same story — most tasks read megabytes, one reads gigabytes. That one task is processing a hot key: a null customer id, a default country code, one giant merchant, a sentinel value like <code>-1</code> that half the table shares.</p>
+<p>Skew hides in three places: joins on uneven keys, <code>groupBy</code> aggregations on uneven keys, and window functions partitioned by uneven keys. All three shuffle by key, and the shuffle is where the imbalance becomes a straggler.</p>
+<h2>Detecting skew from the event log</h2>
+<p>In the Spark UI, open the slow stage and sort tasks by duration; then check shuffle read size per task. If the longest task also read the most shuffle data, it is skew, not a slow node. If the cluster is already gone, the event log still has everything — that is exactly what my <a href="/projects/spark-event-log-viewer/">SparkLens event log visualizer</a> reconstructs, flagging stages where task durations are extreme outliers against the median. The <a href="/blog/spark-ui-explained/">Spark UI guide</a> covers where each of these numbers lives.</p>
+<p>You can also profile key distribution before joining:</p>
+<pre><code>from pyspark.sql import functions as F
+
+(df.groupBy("customer_id").count()
+   .orderBy(F.desc("count"))
+   .show(20))  # one key with 100x the median count = your straggler</code></pre>
+<h2>Fixes, in the order I try them</h2>
+<div class="table-wrap"><table>
+<tr><th>Fix</th><th>When it works</th><th>Cost</th></tr>
+<tr><td>AQE skew join</td><td>Spark 3+, join skew, AQE enabled</td><td>Config only; splits skewed partitions automatically</td></tr>
+<tr><td>Broadcast join</td><td>One side fits in executor memory</td><td>No shuffle at all; watch driver/executor memory</td></tr>
+<tr><td>Salting</td><td>Aggregation or join on a few hot keys</td><td>Code complexity; two-phase aggregation</td></tr>
+<tr><td>Repartition by more keys</td><td>Skew from a low-cardinality partition key</td><td>Extra shuffle; only helps if key space allows</td></tr>
+<tr><td>Filter/handle nulls &amp; sentinels</td><td>Hot key is null, -1, 'UNKNOWN'</td><td>Business logic decision; often the real fix</td></tr>
+</table></div>
+<h3>1. Turn on AQE first</h3>
+<pre><code>spark.sql.adaptive.enabled=true
+spark.sql.adaptive.skewJoin.enabled=true
+spark.sql.adaptive.skewJoin.skewedPartitionFactor=5
+spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes=256MB</code></pre>
+<p>Adaptive Query Execution detects skewed partitions at runtime and splits them. For join skew this solves the majority of cases with zero code change. It does not help skewed aggregations without a join, which is where salting comes in.</p>
+<h3>2. Broadcast when one side is small</h3>
+<p>If the dimension side fits comfortably in memory, a broadcast hash join removes the shuffle entirely and skew becomes irrelevant. Check the actual size after filters, not the table size on disk, and be honest about executor memory headroom.</p>
+<h3>3. Salt the hot keys</h3>
+<p>Salting spreads one hot key across many synthetic sub-keys, aggregates partially, then combines. It is the reliable fix for skewed <code>groupBy</code> and for joins AQE cannot save. I wrote up the pattern with full code in <a href="/blog/salting-in-spark/">salting in Spark</a>.</p>
+<h3>4. Question the key itself</h3>
+<p>Half the skew I have debugged in production was a data-quality smell wearing a performance costume: nulls bucketed into one partition, a default tenant id, test traffic with one id. Fixing the key upstream — or handling the sentinel separately and unioning it back — beats any amount of clever partitioning. That upstream discipline is the same thinking behind a <a href="/blog/databricks-data-quality-framework/">data quality framework</a>.</p>
+<h2>What does not fix skew</h2>
+<ul>
+<li><strong>More executors.</strong> The straggler task still runs on one core; you just pay for more idle ones.</li>
+<li><strong>More partitions alone.</strong> <code>repartition(2000)</code> on the same skewed key still sends the hot key to one partition.</li>
+<li><strong>Bigger executors.</strong> Helps spill, not imbalance. If the long task is also spilling, see <a href="/blog/spark-memory-and-spill/">Spark memory and spill</a>.</li>
+</ul>
+<h2>A worked example</h2>
+<p>Consider a fact table of orders joined to customers, where guest checkouts all carry <code>customer_id = -1</code> and make up a third of rows. The join stage shows 200 tasks: median duration 8 seconds, max 11 minutes, and the long task's shuffle read is 40x the median. That is not a cluster problem; it is one key. AQE skew join splits the skewed partition and the stage drops to under a minute. If the same key then feeds a <code>groupBy</code> revenue rollup, AQE cannot help — salting the -1 key across 32 buckets brings the aggregation stage back in line. Same root cause, two different fixes, chosen by operation type.</p>
+<p>The diagnostic habit to build: whenever a stage is slow, look at the distribution before the totals. Totals tell you the stage is expensive; distributions tell you whether it is uniformly expensive (scale problem) or lopsided (skew problem), and those have opposite remedies.</p>
+<div class="faq"><h2>FAQ</h2>
+<h3>How do I know it is skew and not a slow executor?</h3>
+<p>Compare task duration against shuffle read size. Skewed tasks read far more data; a sick node is slow on ordinary-sized tasks, and the slowness follows the executor across stages.</p>
+<h3>Does AQE fix aggregation skew?</h3>
+<p>No. AQE skew handling targets joins. For a skewed groupBy, use salting or pre-aggregation.</p>
+<h3>What skew ratio is worth fixing?</h3>
+<p>If max task duration is roughly 5x the median or worse and the stage is on the critical path, fix it. Below that, other bottlenecks usually matter more.</p>
+</div>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

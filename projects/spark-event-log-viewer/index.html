@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spark Event Log Visualizer — SparkLens | Osama Shahid</title>
+<meta name="description" content="SparkLens is a free in-browser Spark event log visualizer: drop in an event log to see the stage DAG, skew, spill and shuffle findings. No upload." />
+<link rel="canonical" href="https://osamazaidi.com/projects/spark-event-log-viewer/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Spark Event Log Visualizer — SparkLens | Osama Shahid" />
+<meta property="og:description" content="SparkLens is a free in-browser Spark event log visualizer: drop in an event log to see the stage DAG, skew, spill and shuffle findings. No upload." />
+<meta property="og:url" content="https://osamazaidi.com/projects/spark-event-log-viewer/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Spark Event Log Visualizer — SparkLens | Osama Shahid" />
+<meta name="twitter:description" content="SparkLens is a free in-browser Spark event log visualizer: drop in an event log to see the stage DAG, skew, spill and shuffle findings. No upload." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "SparkLens",
+   "description": "SparkLens is a free in-browser Spark event log visualizer: drop in an event log to see the stage DAG, skew, spill and shuffle findings. No upload.",
+   "url": "https://osamazaidi.com/projects/spark-event-log-viewer/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Web",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://osamazaidi.com/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SparkLens: a Spark event log visualizer that runs in your browser",
+     "item": "https://osamazaidi.com/projects/spark-event-log-viewer/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/projects/">Projects</a> <span class="sep">/</span> SparkLens: a Spark event log visualizer that runs in your browser</p>
+  <p class="kicker">Project · Apache Spark tooling</p>
+  <h1>SparkLens: a Spark event log visualizer that runs in your browser</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">SparkLens is a free Spark event log visualizer that runs entirely in your browser. Drop in a Spark event log file and it reconstructs the job: stage DAG, per-stage task metrics, and plain-language findings for data skew, memory spill and shuffle-heavy stages — with no upload and no cluster required.</p>
+<div class="meta-grid">
+<div class="meta-cell"><p class="k">Live tool</p><p class="v"><a href="https://sparklens.osamazaidi.com/">sparklens.osamazaidi.com</a></p></div>
+<div class="meta-cell"><p class="k">Stack</p><p class="v">React · TypeScript · Vite</p></div>
+<div class="meta-cell"><p class="k">Input</p><p class="v">Spark event log (.json / .json.gz)</p></div>
+<div class="meta-cell"><p class="k">Privacy</p><p class="v">Parsed locally, never uploaded</p></div>
+</div>
+<div class="btn-row"><a class="btn btn-primary" href="https://sparklens.osamazaidi.com/">Open SparkLens</a><a class="btn btn-ghost" href="https://github.com/OsamaZaidi75/spark-lens">GitHub repo</a></div>
+<h2>Why I built a Spark event log viewer</h2>
+<p>Every Spark engineer knows the ritual: a job runs long, someone asks why, and the honest answer requires the Spark UI — which is gone the moment the cluster terminates. The event log survives, but reading raw event-log JSON by hand is miserable, and standing up a Spark History Server just to answer one question is overkill. I kept hitting this while debugging PySpark pipelines, so I built the tool I wanted: paste-or-drop the log, get the story of the job in seconds.</p>
+<p>The design constraint that shaped everything was privacy. Event logs contain table names, query plans and sometimes literal values from production systems. SparkLens parses the file locally in the browser tab; nothing is sent to a server, because there is no server. That makes it safe to use on logs from systems you would never paste into a third-party website.</p>
+<h2>What it shows you</h2>
+<ul>
+<li><strong>Stage DAG</strong> — how stages depend on each other and where the critical path sits.</li>
+<li><strong>Per-stage metrics</strong> — task count, duration distribution, shuffle read/write, spill to disk and memory.</li>
+<li><strong>Skew detection</strong> — stages where a few tasks run far longer than the median, the classic signature of <a href="/blog/data-skew-in-spark/">data skew in Spark</a>.</li>
+<li><strong>Spill and shuffle findings</strong> — stages spilling to disk or moving disproportionate shuffle data, with the numbers attached.</li>
+<li><strong>Plain-language summary</strong> — findings written as sentences an on-call engineer can act on, not just charts.</li>
+</ul>
+<h2>How to get a Spark event log</h2>
+<p>Enable event logging in your Spark configuration, run the job, then download the file it writes:</p>
+<pre><code>spark.eventLog.enabled=true
+spark.eventLog.dir=/path/to/event-logs   # local dir, S3, GCS or ADLS</code></pre>
+<p>On Databricks, event logs land under the cluster log destination in an <code>eventlog/</code> folder. On AWS Glue, enabling the Spark UI writes logs to the S3 path you configure. On EMR and Kubernetes the same two config keys apply. SparkLens also ships with a synthetic sample log — two jobs, six stages, one skewed, one spilling, one shuffle-heavy — so you can see the output before finding a real log.</p>
+<h2>How it works</h2>
+<p>The parser streams the JSON-lines event stream and folds it into jobs, stages and tasks, aggregating task metrics per stage: duration percentiles, shuffle bytes, spill bytes, GC time. Findings are rule-based and deliberately conservative — a stage is flagged for skew when its slowest tasks are extreme outliers against the stage median, not merely above average. The whole thing is a static React app; the analysis engine is plain TypeScript with no backend.</p>
+<div class="callout"><p class="callout-label">Related reading</p><p>Start with <a href="/blog/spark-ui-explained/">the Spark UI explained</a> for what to look at first, then <a href="/blog/data-skew-in-spark/">data skew in Spark</a> and <a href="/blog/spark-memory-and-spill/">Spark memory and spill</a> for the fixes behind the findings SparkLens surfaces.</p></div>
+<h2>What it is not</h2>
+<p>SparkLens is a post-mortem tool, not a replacement for the live Spark UI or a History Server fleet. It answers "what did this job do and where did it hurt" for one application at a time. For fleet-wide history, retention and multi-user access, run the real History Server — and use SparkLens when you just need the answer fast. More of my work is on the <a href="/">homepage</a> and the <a href="/projects/">projects index</a>.</p>
+<h2>Who this is for</h2>
+<p>SparkLens is built for the engineer holding an event log and a question: a data engineer post-morteming a failed overnight pipeline, a platform team member triaging a support ticket without cluster access, or a candidate preparing to explain how they debug Spark in an interview. Because it runs client-side, it also works in locked-down environments where installing a History Server or uploading logs to a SaaS tool would need approvals nobody wants to chase during an incident.</p>
+<p>The findings are deliberately explainable. Every flag — skewed stage, spilling stage, shuffle-heavy stage — shows the underlying numbers: task count, median and max duration, shuffle bytes, spill bytes. You can disagree with a threshold, but you can always see why the tool said what it said. That transparency matters when the output goes into an incident report other engineers will challenge.</p>
+<h2>Roadmap thinking</h2>
+<ul>
+<li>Executor timeline view to spot idle capacity and straggler executors at a glance.</li>
+<li>SQL plan rendering from the event log, with exchange (shuffle) nodes highlighted.</li>
+<li>Comparison mode: diff two event logs to prove a tuning change actually helped.</li>
+</ul>
+<p>Until then, the current version covers the questions I get asked most: which stage hurt, was it skew or spill, and how much data moved. Feedback and issues are welcome on the <a href="https://github.com/OsamaZaidi75/spark-lens">GitHub repo</a>.</p>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Databricks Data Quality Framework That Scales | Osama Shahid</title>
+<meta name="description" content="A Databricks data quality framework: expectations, quarantine tables and quality metrics, adopted across 80+ pipelines with schema incidents down ~90%." />
+<link rel="canonical" href="https://osamazaidi.com/blog/databricks-data-quality-framework/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Databricks Data Quality Framework That Scales | Osama Shahid" />
+<meta property="og:description" content="A Databricks data quality framework: expectations, quarantine tables and quality metrics, adopted across 80+ pipelines with schema incidents down ~90%." />
+<meta property="og:url" content="https://osamazaidi.com/blog/databricks-data-quality-framework/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Databricks Data Quality Framework That Scales | Osama Shahid" />
+<meta name="twitter:description" content="A Databricks data quality framework: expectations, quarantine tables and quality metrics, adopted across 80+ pipelines with schema incidents down ~90%." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Building a Databricks data quality framework: expectations, quarantine, metrics",
+   "description": "A Databricks data quality framework: expectations, quarantine tables and quality metrics, adopted across 80+ pipelines with schema incidents down ~90%.",
+   "url": "https://osamazaidi.com/blog/databricks-data-quality-framework/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "mainEntityOfPage": "https://osamazaidi.com/blog/databricks-data-quality-framework/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Building a Databricks data quality framework: expectations, quarantine, metrics",
+     "item": "https://osamazaidi.com/blog/databricks-data-quality-framework/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> Building a Databricks data quality framework: expectations, quarantine, metrics</p>
+  <p class="kicker">Databricks · Data quality</p>
+  <h1>Building a Databricks data quality framework: expectations, quarantine, metrics</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">A Databricks data quality framework is a repeatable system of checks — schema contracts, row-level expectations, quarantine tables and quality metrics — applied uniformly across pipelines instead of hand-coded per job. The framework I built was adopted across 80+ pipelines and, together with metadata-driven ingestion, cut schema-related incidents by roughly 90%.</p>
+<h2>Why per-pipeline checks fail</h2>
+<p>When every pipeline invents its own validation, quality becomes folklore: one job checks nulls, another checks row counts, a third checks nothing and feeds the executive dashboard. Incidents get discovered by dashboard consumers, and fixes do not propagate. A framework inverts this: checks are declared as configuration, executed by one engine, and reported in one place.</p>
+<h2>The four components</h2>
+<h3>1. Schema contracts at the door</h3>
+<p>Before row-level quality, structural quality: does the data match the declared contract — columns, types, nullability? Breaking changes quarantine the batch with a diff for the owner. This is the ingestion layer described in <a href="/blog/metadata-driven-ingestion-databricks/">metadata-driven ingestion</a>, with mechanics in <a href="/blog/databricks-schema-evolution/">schema evolution</a>.</p>
+<h3>2. Expectations on rows</h3>
+<pre><code>-- Declarative rules, stored as config, executed by the engine
+rule_id: orders_amount_positive
+table:   silver.orders
+check:   amount > 0
+action:  quarantine        -- quarantine | drop | warn | fail
+owner:   payments-data</code></pre>
+<p>Rules cover completeness (not-null rates), validity (ranges, enums, regex), uniqueness (key duplicates), consistency (referential checks across tables) and freshness (data arrived within SLA). Each rule has an action and an owner — a check without an owner is a log line nobody reads.</p>
+<h3>3. Quarantine tables</h3>
+<p>Violating rows are written to quarantine with the raw payload, rule id, batch id and timestamp. Good rows proceed; the pipeline does not die because 0.1% of data is dirty, and dirty data never silently reaches gold tables. After the source is fixed, quarantined rows replay through the same pipeline — which requires the idempotent-write discipline from <a href="/blog/airflow-backfill/">Airflow backfills</a>.</p>
+<h3>4. Quality metrics as data</h3>
+<p>Every run emits per-rule pass rates, quarantine counts and freshness into a metrics table. That table powers dashboards, SLA alerts and trend analysis: a rule whose pass rate slides from 99.9% to 97% over two weeks is an upstream change announcing itself early.</p>
+<div class="table-wrap"><table>
+<tr><th>Check type</th><th>Example</th><th>Default action</th></tr>
+<tr><td>Schema contract</td><td>Column renamed/dropped</td><td>Quarantine batch, alert owner</td></tr>
+<tr><td>Completeness</td><td>order_id null rate &gt; 0.1%</td><td>Quarantine rows</td></tr>
+<tr><td>Validity</td><td>amount &lt;= 0</td><td>Quarantine rows</td></tr>
+<tr><td>Uniqueness</td><td>Duplicate primary keys</td><td>Fail run (keys are sacred)</td></tr>
+<tr><td>Freshness</td><td>No data within SLA window</td><td>Alert before downstream wakes</td></tr>
+<tr><td>Volume anomaly</td><td>Row count 5x or 0.2x baseline</td><td>Warn, then investigate</td></tr>
+</table></div>
+<h2>Where checks run in the medallion flow</h2>
+<ul>
+<li><strong>Bronze:</strong> land everything, contract-validate structure, quarantine structural breaks.</li>
+<li><strong>Silver:</strong> row-level expectations, dedupe, conformance; quarantine dirt.</li>
+<li><strong>Gold:</strong> aggregate sanity — totals reconcile to silver, freshness within SLA before dashboards refresh.</li>
+</ul>
+<p>Unity Catalog ties it together: rules, metrics and quarantine tables are catalogued assets with lineage, so an analyst can trace a suspicious gold number back to the rule that flagged its inputs. If you use <a href="/blog/delta-live-tables-lakeflow/">Lakeflow Declarative Pipelines</a>, expectations there feed the same metrics model.</p>
+<h2>Adoption lessons from 80+ pipelines</h2>
+<ol>
+<li>Make the default path the easy path: new pipelines inherit checks from config templates.</li>
+<li>Alert owners, not a shared channel. Accountability is a routing decision.</li>
+<li>Publish pass-rate dashboards per domain; teams fix what is visibly theirs.</li>
+<li>Start with schema contracts and freshness — highest incident reduction per effort.</li>
+</ol>
+<h2>What good looks like after a year</h2>
+<p>A mature framework changes team behaviour, not just pipeline behaviour. Producers check contract compatibility before shipping schema changes because quarantine alerts name their team. Analysts trust gold tables because pass rates are published next to them. Incident reviews start from the metrics table — which rule fired, when, on whose data — instead of from screenshots and recollection. And new pipelines inherit quality gates by default, so coverage grows with the estate instead of diluting.</p>
+<p>None of that requires exotic tooling: Delta tables for quarantine and metrics, Unity Catalog for governance and lineage, config-driven rules, and alert routing with owners. The hard part is organisational — agreeing that data quality is a property of the platform, not a favour each pipeline does when time permits.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Contracts at ingestion, expectations on rows, quarantine for violators, metrics for everything.</li>
+<li>Every rule needs an action and an owner, or it is decoration.</li>
+<li>Quarantine row-level dirt; fail on structural breaks and key violations.</li>
+<li>Publish pass rates per domain; visible ownership drives fixes.</li>
+</ul>
+<p>Adopted across 80+ pipelines, this framework turned data quality from per-pipeline folklore into a platform property — and schema incidents fell by roughly 90%. The components are ordinary Delta tables and configuration; the discipline of applying them uniformly is the achievement.</p>
+<div class="faq"><h2>FAQ</h2>
+<h3>Quarantine or fail the pipeline?</h3>
+<p>Quarantine row-level dirt so good data flows; fail on structural breaks and key violations where proceeding corrupts downstream state.</p>
+<h3>How do I avoid alert fatigue?</h3>
+<p>Thresholds on rates, not single rows; route to owners; review noisy rules monthly and fix the source or the rule.</p>
+<h3>Build or buy?</h3>
+<p>The framework above is mostly config, Delta tables and metrics — buildable in weeks. Buy when you need cross-platform coverage and vendor-maintained anomaly detection.</p>
+</div>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Airflow Backfill vs Catchup, Done Safely | Osama Shahid</title>
+<meta name="description" content="Airflow backfill vs catchup explained: idempotent tasks, max_active_runs, reprocessing behaviour and how we cut failures 40% across 30+ DAGs." />
+<link rel="canonical" href="https://osamazaidi.com/blog/airflow-backfill/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Airflow Backfill vs Catchup, Done Safely | Osama Shahid" />
+<meta property="og:description" content="Airflow backfill vs catchup explained: idempotent tasks, max_active_runs, reprocessing behaviour and how we cut failures 40% across 30+ DAGs." />
+<meta property="og:url" content="https://osamazaidi.com/blog/airflow-backfill/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Airflow Backfill vs Catchup, Done Safely | Osama Shahid" />
+<meta name="twitter:description" content="Airflow backfill vs catchup explained: idempotent tasks, max_active_runs, reprocessing behaviour and how we cut failures 40% across 30+ DAGs." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Airflow backfill vs catchup: reprocessing without breaking production",
+   "description": "Airflow backfill vs catchup explained: idempotent tasks, max_active_runs, reprocessing behaviour and how we cut failures 40% across 30+ DAGs.",
+   "url": "https://osamazaidi.com/blog/airflow-backfill/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "mainEntityOfPage": "https://osamazaidi.com/blog/airflow-backfill/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Airflow backfill vs catchup: reprocessing without breaking production",
+     "item": "https://osamazaidi.com/blog/airflow-backfill/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> Airflow backfill vs catchup: reprocessing without breaking production</p>
+  <p class="kicker">Airflow · Orchestration</p>
+  <h1>Airflow backfill vs catchup: reprocessing without breaking production</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">An Airflow backfill re-runs a DAG for a range of past logical dates on demand; catchup is the scheduler automatically creating runs for every missed interval when a DAG is unpaused or first deployed. Backfills are safe only when tasks are idempotent — re-running a date must produce the same result as running it once. Across 30+ production DAGs, idempotency plus disciplined backfill settings were central to cutting pipeline failures by 40%.</p>
+<h2>Backfill vs catchup</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>Backfill</th><th>Catchup</th></tr>
+<tr><td>Trigger</td><td>Manual: CLI/UI for a chosen date range</td><td>Automatic: scheduler fills missed intervals</td></tr>
+<tr><td>Control</td><td>You pick range, order, concurrency</td><td>All missed intervals, potentially hundreds</td></tr>
+<tr><td>Typical surprise</td><td>Overloading downstream with parallel re-runs</td><td>Unpausing a DAG unleashes a run storm</td></tr>
+<tr><td>Setting</td><td><code>airflow dags backfill</code></td><td><code>catchup=False</code> on the DAG</td></tr>
+</table></div>
+<p>Default to <code>catchup=False</code> unless every historical interval genuinely must run. Most pipelines want "start from now, backfill deliberately when needed".</p>
+<h2>Idempotency is the whole game</h2>
+<p>A task is idempotent when running it twice for the same logical date leaves the system in the same state as running it once. Patterns that achieve it:</p>
+<ul>
+<li><strong>Partition overwrite:</strong> write to the date partition, replacing it atomically (Delta <code>replaceWhere</code>, partition overwrite mode).</li>
+<li><strong>MERGE/upsert by key:</strong> reprocessing updates the same rows instead of appending duplicates.</li>
+<li><strong>Delete-then-insert per partition</strong> inside one transaction where MERGE is unavailable.</li>
+<li><strong>Deterministic inputs:</strong> read source data as of the logical date, not "latest", or a backfill produces today's numbers in yesterday's partition.</li>
+</ul>
+<pre><code># Idempotent write: replace exactly one date partition
+(df.write.format("delta").mode("overwrite")
+   .option("replaceWhere", f"event_date = '{ds}'")
+   .saveAsTable("catalog.silver.orders"))</code></pre>
+<p>Anti-patterns: bare appends, <code>now()</code> timestamps inside business logic, and tasks that send emails or call external APIs without deduplication keys. Side effects need the same treatment as data.</p>
+<h2>Controlling the blast radius</h2>
+<ul>
+<li><code>max_active_runs</code> — cap concurrent DAG runs so a 90-day backfill does not stampede the warehouse.</li>
+<li><code>max_active_tasks</code> / pools — protect scarce resources (a small database, an API rate limit) across all DAGs.</li>
+<li><strong>depends_on_past</strong> — only when runs truly must serialise; it makes backfills slow and failure recovery painful.</li>
+<li><strong>Reprocessing behaviour</strong> — in the UI, choose whether cleared tasks rerun only failed, or also downstream; know which you clicked.</li>
+</ul>
+<h2>How this cut failures 40%</h2>
+<p>The failure reduction across our 30+ DAGs did not come from one setting. It came from retries with exponential backoff for transient faults, SLA alerting that fired before downstream teams noticed, idempotent tasks that made retries and backfills safe instead of scary, and runbooks attached to alerts. Backfill discipline matters because the most dangerous moment in a pipeline's life is the recovery from an incident — exactly when someone runs a wide backfill under pressure. If that backfill is idempotent and concurrency-capped, recovery is boring. Boring is the goal. The data-side equivalent — contracts and quarantine — is in <a href="/blog/metadata-driven-ingestion-databricks/">metadata-driven ingestion</a> and the <a href="/blog/databricks-data-quality-framework/">data quality framework</a>.</p>
+<h2>Backfill checklist</h2>
+<ol>
+<li>Confirm tasks are idempotent for the affected dates.</li>
+<li>Check downstream consumers: will reprocessed partitions trigger their DAGs?</li>
+<li>Cap concurrency; estimate warehouse load.</li>
+<li>Backfill a single date first; validate row counts and checksums.</li>
+<li>Widen the range; monitor SLA and quarantine metrics while it runs.</li>
+</ol>
+<h2>Recovery is a designed path, not an improvisation</h2>
+<p>The teams that recover calmly from pipeline incidents are the ones who rehearsed recovery before the incident. That means backfill runbooks per critical DAG: which dates are safe to reprocess, what concurrency the warehouse tolerates, which downstream consumers need warning, and how to validate the result. It also means testing idempotency deliberately — re-run yesterday's partition in a sandbox and diff the output — rather than discovering during an outage that a task appends duplicates.</p>
+<p>Airflow gives you the mechanisms; reliability comes from treating reprocessing as a first-class operation with the same engineering care as the happy path. Retries, SLA alerts and safe backfills are one system: retries handle transient faults, alerts buy you time, and idempotent backfills make the fix boring.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Backfill is deliberate reprocessing; catchup is automatic and should usually be off.</li>
+<li>Idempotent tasks — partition overwrite, MERGE, deterministic inputs — make both safe.</li>
+<li>Cap concurrency with max_active_runs and pools before wide reprocessing.</li>
+<li>Rehearse recovery with runbooks; incidents are the wrong time to improvise.</li>
+</ul>
+<p>Reliability across 30+ DAGs came from boring mechanisms applied consistently: retries with backoff, SLA alerts, idempotent writes and disciplined backfills. None is glamorous; together they cut failures 40% and made recovery a procedure instead of an adventure.</p>
+<div class="faq"><h2>FAQ</h2>
+<h3>Backfill or clear-and-rerun?</h3>
+<p>Clear-and-rerun for runs that exist in the UI; backfill for date ranges with no runs, or when you need controlled concurrency over a long range.</p>
+<h3>Why did unpausing my DAG create hundreds of runs?</h3>
+<p>catchup=True with a start_date far in the past. Set catchup=False and backfill deliberately.</p>
+<h3>Can I backfill only part of a DAG?</h3>
+<p>Yes — backfill with task selection, or clear specific task instances. Verify downstream tasks that consumed the old output also rerun.</p>
+</div>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

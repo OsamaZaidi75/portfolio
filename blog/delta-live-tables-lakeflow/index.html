@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Delta Live Tables Is Now Lakeflow Declarative Pipelines | Osama Shahid</title>
+<meta name="description" content="Delta Live Tables was renamed Lakeflow Declarative Pipelines. What changed, what stayed: expectations, CDC/SCD handling and migration notes." />
+<link rel="canonical" href="https://osamazaidi.com/blog/delta-live-tables-lakeflow/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Delta Live Tables Is Now Lakeflow Declarative Pipelines | Osama Shahid" />
+<meta property="og:description" content="Delta Live Tables was renamed Lakeflow Declarative Pipelines. What changed, what stayed: expectations, CDC/SCD handling and migration notes." />
+<meta property="og:url" content="https://osamazaidi.com/blog/delta-live-tables-lakeflow/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Delta Live Tables Is Now Lakeflow Declarative Pipelines | Osama Shahid" />
+<meta name="twitter:description" content="Delta Live Tables was renamed Lakeflow Declarative Pipelines. What changed, what stayed: expectations, CDC/SCD handling and migration notes." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Delta Live Tables renamed: Lakeflow Declarative Pipelines explained",
+   "description": "Delta Live Tables was renamed Lakeflow Declarative Pipelines. What changed, what stayed: expectations, CDC/SCD handling and migration notes.",
+   "url": "https://osamazaidi.com/blog/delta-live-tables-lakeflow/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "mainEntityOfPage": "https://osamazaidi.com/blog/delta-live-tables-lakeflow/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Delta Live Tables renamed: Lakeflow Declarative Pipelines explained",
+     "item": "https://osamazaidi.com/blog/delta-live-tables-lakeflow/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> Delta Live Tables renamed: Lakeflow Declarative Pipelines explained</p>
+  <p class="kicker">Databricks · Lakehouse</p>
+  <h1>Delta Live Tables renamed: Lakeflow Declarative Pipelines explained</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">Delta Live Tables (DLT) is now Lakeflow Declarative Pipelines — Databricks renamed the product as part of its Lakeflow data-engineering family, alongside Lakeflow Connect for ingestion and Lakeflow Jobs for orchestration. The core model is unchanged: you declare tables and data-quality expectations in Python or SQL, and the framework manages dependencies, incremental processing, retries and lineage. Existing DLT pipelines keep running; the rename is about product organisation, not a rewrite.</p>
+<h2>What actually changed</h2>
+<div class="table-wrap"><table>
+<tr><th>Before</th><th>Now</th><th>Impact</th></tr>
+<tr><td>Delta Live Tables (DLT)</td><td>Lakeflow Declarative Pipelines</td><td>Name in UI/docs; pipeline definitions carry over</td></tr>
+<tr><td><code>import dlt</code> / <code>@dlt.table</code></td><td>Same APIs, gradually rebranded docs</td><td>No immediate code change required</td></tr>
+<tr><td>Workflows</td><td>Lakeflow Jobs</td><td>Orchestration naming; jobs unchanged</td></tr>
+<tr><td>Partner/managed ingestion</td><td>Lakeflow Connect</td><td>Managed connectors incl. CDC into Delta</td></tr>
+</table></div>
+<p>The practical risk is documentation drift: blog posts, runbooks and interview answers referencing DLT now point at a renamed product. If you maintain internal docs, alias both names for a while — search behaviour lags renames by a year or more.</p>
+<h2>The declarative model, briefly</h2>
+<pre><code>import dlt
+from pyspark.sql import functions as F
+
+@dlt.table(comment="Cleaned orders, contract-validated")
+@dlt.expect_or_drop("valid_amount", "amount > 0")
+@dlt.expect_or_fail("has_order_id", "order_id IS NOT NULL")
+def silver_orders():
+    return (dlt.read_stream("bronze_orders")
+            .withColumn("amount", F.col("amount").cast("decimal(18,2)")))</code></pre>
+<p>You declare the target tables and their quality expectations; the framework builds the DAG, decides incremental vs full refresh, manages checkpoints and surfaces data-quality metrics per expectation. That is the same philosophy as my <a href="/blog/metadata-driven-ingestion-databricks/">metadata-driven ingestion framework</a> — declare intent, let a tested engine execute — with the engine maintained by Databricks.</p>
+<h2>Expectations: quality as code</h2>
+<ul>
+<li><code>expect</code> — record violations, keep the row.</li>
+<li><code>expect_or_drop</code> — quarantine-by-deletion: violating rows are dropped and counted.</li>
+<li><code>expect_or_fail</code> — stop the pipeline; for contract-breaking data that must not flow.</li>
+</ul>
+<p>Expectation metrics land in the pipeline event log, which is where a <a href="/blog/databricks-data-quality-framework/">data quality framework</a> reads its pass rates. My rule: drop for row-level dirt, fail for schema/contract breaks, warn for business-rule drift you are still calibrating.</p>
+<h2>CDC and SCD handling</h2>
+<p><code>apply_changes</code> (the AUTO CDC API) consumes a change feed and maintains SCD Type 1 or Type 2 tables declaratively — sequencing by timestamp, handling deletes, tracking history columns for Type 2. If you have hand-written Delta MERGE logic for slowly changing dimensions, this is the piece most worth adopting even if you keep the rest of your pipeline imperative.</p>
+<h2>When declarative pipelines fit — and when they do not</h2>
+<ul>
+<li><strong>Fit:</strong> medallion ingestion/transformation with clear table contracts, CDC targets, quality gates, teams that want managed retries and lineage.</li>
+<li><strong>Awkward:</strong> heavily procedural logic, external side effects mid-pipeline, fine-grained cluster control, or logic that needs arbitrary Python control flow between steps.</li>
+<li><strong>Cost note:</strong> managed compute and continuous mode need watching; triggered mode on a schedule is the economical default for most batch estates.</li>
+</ul>
+<p>Schema behaviour inside these pipelines follows the same rules as everywhere on Databricks — see <a href="/blog/databricks-schema-evolution/">schema evolution</a> for Auto Loader modes and rescued data.</p>
+<h2>Adoption advice for existing estates</h2>
+<p>You do not need to rewrite a working estate to benefit. The pragmatic path is incremental: new medallion pipelines start declarative, CDC/SCD targets move to apply_changes when next touched, and hand-written jobs that work stay hand-written until they hurt. What you should standardise immediately is the vocabulary — expectations, quarantine behaviour, quality metrics — so declarative and imperative pipelines report quality the same way. That consistency is what makes a mixed estate operable, and it mirrors how my <a href="/blog/databricks-data-quality-framework/">data quality framework</a> treats checks as configuration regardless of execution engine.</p>
+<p>Also update runbooks and onboarding docs for the rename now, while both names are recognised. The cost of stale terminology is paid by the next engineer searching docs at 2 AM.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Delta Live Tables is now Lakeflow Declarative Pipelines; existing pipelines keep running.</li>
+<li>Expectations encode quality as code: warn, drop, or fail per rule.</li>
+<li>apply_changes handles CDC and SCD Type 1/2 declaratively.</li>
+<li>Adopt incrementally: new pipelines declarative, working jobs untouched until they hurt.</li>
+</ul>
+<p>The rename matters less than the model: declare tables and quality rules, let the framework manage execution. Whether the engine is Databricks-managed or your own metadata-driven framework, that declarative discipline is what scales a lakehouse estate without scaling headcount.</p>
+<p>One more consideration is team skill: declarative pipelines lower the floor for new engineers, who declare tables and expectations instead of hand-managing checkpoints, retries and incremental logic. Senior engineers still own the contracts and the exceptions — the framework removes toil, not judgement. That division is exactly why the model scales across a growing estate.</p>
+<div class="faq"><h2>FAQ</h2>
+<h3>Do I need to migrate my DLT pipelines?</h3>
+<p>No forced migration: pipelines continue under the new name. Update docs and naming conventions at your own pace.</p>
+<h3>Is Lakeflow Declarative Pipelines the same as dbt?</h3>
+<p>Overlapping, not identical. dbt is SQL-first transformation with its own project model; Lakeflow pipelines are Databricks-native, streaming-aware and include managed execution and CDC.</p>
+<h3>Python or SQL for pipeline definitions?</h3>
+<p>SQL for straightforward transformations, Python when you need programmatic generation — for example, generating tables from a config registry.</p>
+</div>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

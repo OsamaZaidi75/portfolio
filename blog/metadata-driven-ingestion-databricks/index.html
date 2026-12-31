@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Metadata-Driven Ingestion on Databricks | Osama Shahid</title>
+<meta name="description" content="A metadata-driven ingestion framework on Databricks: config tables, schema contracts and quarantine. How it cut schema incidents ~90% across 80+ pipelines." />
+<link rel="canonical" href="https://osamazaidi.com/blog/metadata-driven-ingestion-databricks/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Metadata-Driven Ingestion on Databricks | Osama Shahid" />
+<meta property="og:description" content="A metadata-driven ingestion framework on Databricks: config tables, schema contracts and quarantine. How it cut schema incidents ~90% across 80+ pipelines." />
+<meta property="og:url" content="https://osamazaidi.com/blog/metadata-driven-ingestion-databricks/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Metadata-Driven Ingestion on Databricks | Osama Shahid" />
+<meta name="twitter:description" content="A metadata-driven ingestion framework on Databricks: config tables, schema contracts and quarantine. How it cut schema incidents ~90% across 80+ pipelines." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Metadata-driven ingestion on Databricks: config, contracts, quarantine",
+   "description": "A metadata-driven ingestion framework on Databricks: config tables, schema contracts and quarantine. How it cut schema incidents ~90% across 80+ pipelines.",
+   "url": "https://osamazaidi.com/blog/metadata-driven-ingestion-databricks/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "mainEntityOfPage": "https://osamazaidi.com/blog/metadata-driven-ingestion-databricks/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Metadata-driven ingestion on Databricks: config, contracts, quarantine",
+     "item": "https://osamazaidi.com/blog/metadata-driven-ingestion-databricks/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> Metadata-driven ingestion on Databricks: config, contracts, quarantine</p>
+  <p class="kicker">Databricks · Data platforms</p>
+  <h1>Metadata-driven ingestion on Databricks: config, contracts, quarantine</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">Metadata-driven ingestion means pipelines are generated from configuration — source, format, schema contract, quality rules, target — stored in tables, instead of hand-written per source. On Azure Databricks, the framework I built this way cut schema-related incidents by roughly 90% across 80+ pipelines, because schema changes stopped being surprises discovered by failing jobs and became contract violations caught at the door.</p>
+<h2>The failure mode it replaces</h2>
+<p>Hand-written ingestion pipelines fail in a predictable way: an upstream team renames a column, widens a type, or starts sending a new field, and the first person to know is whoever gets paged when the job breaks — or worse, nobody, because the job succeeded with silently wrong data. With dozens of sources, every pipeline encoding its own assumptions means every schema change is a bespoke incident.</p>
+<p>Metadata-driven design moves those assumptions into one governed place. A pipeline becomes an interpreter: read the config row, enforce the contract, land the data, quarantine what violates the contract, emit metrics.</p>
+<h2>The config table is the product</h2>
+<pre><code>CREATE TABLE platform.ingestion_config (
+  source_name      STRING,
+  source_path      STRING,
+  format           STRING,        -- json | csv | parquet | avro
+  schema_contract  STRING,        -- versioned contract id
+  load_type        STRING,        -- full | incremental | cdc
+  watermark_col    STRING,
+  target_table     STRING,
+  quality_rules    STRING,        -- JSON rule set
+  owner            STRING,
+  sla_minutes      INT
+);</code></pre>
+<p>Onboarding a source becomes inserting a row and writing a contract, not cloning a notebook and editing cell 14. Code review shifts to reviewing config and contracts, which is where the actual decisions live.</p>
+<h2>Schema contracts: the incident killer</h2>
+<p>Each source declares its expected schema — columns, types, nullability — versioned in a contract registry. Ingestion validates incoming data against the contract before anything reaches silver tables:</p>
+<ul>
+<li><strong>Additive change</strong> (new nullable column): accepted, contract version bumped, downstream notified via lineage — no page.</li>
+<li><strong>Breaking change</strong> (renamed/dropped column, type narrowing): data quarantined, alert fired with the diff, last good data keeps serving.</li>
+<li><strong>Type drift</strong> (ints arriving as strings): coerced where the contract allows, quarantined where it does not.</li>
+</ul>
+<p>This is where the ~90% incident reduction came from. Most schema incidents were not exotic; they were routine upstream changes hitting pipelines that had no explicit expectation to check against. The contract made the expectation explicit and the response automatic. How Auto Loader and Delta handle the mechanics is covered in <a href="/blog/databricks-schema-evolution/">Databricks schema evolution</a>.</p>
+<h2>Quarantine, don't crash</h2>
+<p>Bad records go to a quarantine table with the raw payload, the violated rule and the batch id — never silently dropped, never allowed to poison silver. Good records in the same batch proceed. The owning team gets an alert with counts and examples, fixes the source or the contract, and quarantined data replays through the same pipeline. This pairs directly with the <a href="/blog/databricks-data-quality-framework/">data quality framework</a> patterns: expectations, quarantine, metrics.</p>
+<div class="table-wrap"><table>
+<tr><th>Layer</th><th>Responsibility</th><th>Failure behaviour</th></tr>
+<tr><td>Bronze (raw)</td><td>Land as-is with ingestion metadata</td><td>Never reject; replayable forever</td></tr>
+<tr><td>Contract validation</td><td>Schema + type + nullability checks</td><td>Quarantine violators, alert owner</td></tr>
+<tr><td>Silver</td><td>Cleaned, deduped, conformed</td><td>Only contract-passing data</td></tr>
+<tr><td>Gold</td><td>Business-ready aggregates</td><td>Serves last good data during incidents</td></tr>
+</table></div>
+<h2>Metrics make it operable</h2>
+<p>Every run emits rows in, rows quarantined, contract version, watermark and duration into a run-metrics table. That table powers SLA alerting, freshness dashboards and the conversation with upstream teams — "your change quarantined 40k rows at 02:10" beats "the pipeline feels broken". Governance sits in Unity Catalog: config and contracts are catalogued, lineage shows which gold tables depend on which contracts.</p>
+<h2>What I would tell a team starting this</h2>
+<ol>
+<li>Start with the contract registry and quarantine; they deliver most of the incident reduction.</li>
+<li>Keep the interpreter boring. Clever per-source hooks recreate the problem you are removing.</li>
+<li>Version contracts and treat breaking changes as API changes, with owners.</li>
+<li>Measure incidents before and after, per source, or nobody will believe the framework works.</li>
+</ol>
+<p>This framework runs the ingestion side of a medallion lakehouse processing 50M+ records a day for a Fortune 500 pharmaceutical client. More on my background on the <a href="/">homepage</a>; related: <a href="/blog/delta-live-tables-lakeflow/">Delta Live Tables / Lakeflow pipelines</a> for the declarative version of these ideas.</p>
+<h2>An onboarding, end to end</h2>
+<p>Concretely, adding a new source looks like this: the producer lands files in a Unity Catalog volume; the owning engineer inserts a config row (path, format, load type, watermark, target, SLA), registers a schema contract with column types and nullability, and declares quality rules. The framework's next run picks the source up — Auto Loader ingests incrementally, contract validation quarantines violations, silver tables materialise, metrics flow to the run table, and lineage appears in Unity Catalog. No new notebook, no copy-pasted job, no bespoke alerting.</p>
+<p>Contrast that with the hand-written world, where the same onboarding meant cloning a pipeline, editing paths and schemas in code, wiring alerts, and hoping the clone's assumptions matched the new source. Multiply by 80+ pipelines and the maintenance difference is the whole story: the framework turns pipeline count from a liability into a config table.</p>
+<div class="faq"><h2>FAQ</h2>
+<h3>Is metadata-driven ingestion just config files?</h3>
+<p>No — the point is a governed registry with contracts, quarantine and metrics, interpreted by one tested engine. Scattered YAML per pipeline is the old problem with new syntax.</p>
+<h3>Does it slow down onboarding?</h3>
+<p>First source is slower; the tenth is a config row. The crossover arrives quickly past a handful of sources.</p>
+<h3>Where do transformations live?</h3>
+<p>Ingestion stays thin: land, validate, conform. Business transformations belong in silver-to-gold models, versioned as code.</p>
+</div>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RAGDrop — Ephemeral Chat-with-CSV RAG | Osama Shahid</title>
+<meta name="description" content="RAGDrop is ephemeral bring-your-own-data RAG: upload a CSV, chat with it through retrieval, and everything self-deletes after 7 days. No accounts." />
+<link rel="canonical" href="https://osamazaidi.com/projects/ragdrop/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="RAGDrop — Ephemeral Chat-with-CSV RAG | Osama Shahid" />
+<meta property="og:description" content="RAGDrop is ephemeral bring-your-own-data RAG: upload a CSV, chat with it through retrieval, and everything self-deletes after 7 days. No accounts." />
+<meta property="og:url" content="https://osamazaidi.com/projects/ragdrop/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="RAGDrop — Ephemeral Chat-with-CSV RAG | Osama Shahid" />
+<meta name="twitter:description" content="RAGDrop is ephemeral bring-your-own-data RAG: upload a CSV, chat with it through retrieval, and everything self-deletes after 7 days. No accounts." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "RAGDrop",
+   "description": "RAGDrop is ephemeral bring-your-own-data RAG: upload a CSV, chat with it through retrieval, and everything self-deletes after 7 days. No accounts.",
+   "url": "https://osamazaidi.com/projects/ragdrop/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Web",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://osamazaidi.com/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "RAGDrop: ephemeral chat-with-your-CSV RAG that deletes itself",
+     "item": "https://osamazaidi.com/projects/ragdrop/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/projects/">Projects</a> <span class="sep">/</span> RAGDrop: ephemeral chat-with-your-CSV RAG that deletes itself</p>
+  <p class="kicker">Project · RAG tooling</p>
+  <h1>RAGDrop: ephemeral chat-with-your-CSV RAG that deletes itself</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">RAGDrop is an ephemeral bring-your-own-data RAG tool: upload a CSV, chat with it through retrieval-augmented generation, and the whole workspace self-deletes after 7 days. No accounts, no permanent storage, no data kept — built for the many questions that only need an answer this week.</p>
+<div class="meta-grid">
+<div class="meta-cell"><p class="k">Live demo</p><p class="v"><a href="https://ragdrop.osamazaidi.com/">ragdrop.osamazaidi.com</a></p></div>
+<div class="meta-cell"><p class="k">Stack</p><p class="v">Python · React · Qdrant</p></div>
+<div class="meta-cell"><p class="k">Input</p><p class="v">CSV upload</p></div>
+<div class="meta-cell"><p class="k">Retention</p><p class="v">Self-deletes after 7 days</p></div>
+</div>
+<div class="btn-row"><a class="btn btn-primary" href="https://ragdrop.osamazaidi.com/">Open RAGDrop</a><a class="btn btn-ghost" href="https://github.com/OsamaZaidi75/rag-drop">GitHub repo</a></div>
+<h2>The problem with permanent RAG demos</h2>
+<p>Most "chat with your data" tools ask you to create an account and upload files into storage you do not control, forever, to answer a question you have today. That is a bad trade for anything sensitive and an unnecessary one for anything temporary. RAGDrop inverts the default: the workspace is born with an expiry date, and deletion is a feature, not a settings page.</p>
+<h2>How it works</h2>
+<ol>
+<li><strong>Upload a CSV.</strong> Rows are profiled and chunked into retrievable documents with column context preserved, so a retrieved row still knows what its fields mean.</li>
+<li><strong>Index ephemerally.</strong> Embeddings go into a per-workspace Qdrant collection keyed by an unguessable workspace id — the link is the credential, so there is no account to create or leak.</li>
+<li><strong>Chat with citations.</strong> Questions retrieve the most relevant rows and the answer is grounded in them, showing which records it used.</li>
+<li><strong>Self-delete.</strong> After 7 days the collection and files are dropped automatically. Nothing to remember to clean up.</li>
+</ol>
+<pre><code>CSV -> profile + chunk (column-aware)
+    -> embed -> ephemeral Qdrant collection
+    -> chat (retrieval + cited rows)
+    -> TTL 7 days -> deleted</code></pre>
+<h2>Engineering notes</h2>
+<p>CSV chunking is the subtle part. Splitting raw text lines destroys column semantics; embedding a bare row of values retrieves poorly. RAGDrop renders each chunk with its headers so the embedding carries field meaning, and keeps row identity so answers can cite records. The TTL design also forces honesty about scope: this is for exploration and one-off questions, not a governed analytics layer — for that you want the kind of platform described in my <a href="/blog/metadata-driven-ingestion-databricks/">metadata-driven ingestion</a> and <a href="/blog/databricks-data-quality-framework/">data quality framework</a> articles.</p>
+<h2>Siblings</h2>
+<p>RAGDrop is the lightweight end of a small family: <a href="/projects/text-to-sql-rag/">sql-rag</a> for natural-language querying of structured databases, <a href="/projects/pharma-rag/">pharma-rag</a> for cited answers over DailyMed drug labels, and <a href="/projects/spark-event-log-viewer/">SparkLens</a> for Spark debugging. The full list is on the <a href="/projects/">projects index</a>, and my background is on the <a href="/">homepage</a>.</p>
+<h2>Why ephemerality is the feature</h2>
+<p>Most data questions are temporary: a one-off export to sanity-check, a vendor file to explore before a meeting, a dataset you need answers from this week and should not retain next month. Permanent tools force permanent decisions — accounts, retention policies, access reviews — before the first question. RAGDrop removes that friction by making deletion automatic and total: when the 7 days expire, the embeddings, the uploaded file and the workspace are gone, not archived, not soft-deleted.</p>
+<p>That constraint also keeps the product honest. There is no growth-hacking reason to hoard uploads, no account database to breach, and no ambiguity about what happens to your data. The link-as-credential model matches the threat model of a temporary workspace: share the link with exactly the people who should see it, and let expiry close the door.</p>
+<h2>Good fits and bad fits</h2>
+<ul>
+<li><strong>Good:</strong> exploring a new dataset, answering stakeholder questions over an export, prototyping whether RAG over a corpus is even useful before building the real thing.</li>
+<li><strong>Bad:</strong> regulated records needing audit trails, anything requiring row-level access control, and analytics that must reconcile exactly — retrieval answers questions, it does not replace governed BI.</li>
+</ul>
+<p>For the permanent, governed version of this idea, see <a href="/projects/pharma-rag/">pharma-rag</a> for cited retrieval over a fixed corpus and <a href="/projects/text-to-sql-rag/">sql-rag</a> for structured querying. RAGDrop is the sketch; those are the buildings.</p>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

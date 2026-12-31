@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salting in Spark and PySpark, With Code | Osama Shahid</title>
+<meta name="description" content="Salting in Spark spreads a hot key across synthetic sub-keys to fix data skew. Full PySpark example for aggregation and joins, plus when not to salt." />
+<link rel="canonical" href="https://osamazaidi.com/blog/salting-in-spark/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Salting in Spark and PySpark, With Code | Osama Shahid" />
+<meta property="og:description" content="Salting in Spark spreads a hot key across synthetic sub-keys to fix data skew. Full PySpark example for aggregation and joins, plus when not to salt." />
+<meta property="og:url" content="https://osamazaidi.com/blog/salting-in-spark/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Salting in Spark and PySpark, With Code | Osama Shahid" />
+<meta name="twitter:description" content="Salting in Spark spreads a hot key across synthetic sub-keys to fix data skew. Full PySpark example for aggregation and joins, plus when not to salt." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Salting in Spark: the PySpark pattern for hot keys",
+   "description": "Salting in Spark spreads a hot key across synthetic sub-keys to fix data skew. Full PySpark example for aggregation and joins, plus when not to salt.",
+   "url": "https://osamazaidi.com/blog/salting-in-spark/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "mainEntityOfPage": "https://osamazaidi.com/blog/salting-in-spark/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Salting in Spark: the PySpark pattern for hot keys",
+     "item": "https://osamazaidi.com/blog/salting-in-spark/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> Salting in Spark: the PySpark pattern for hot keys</p>
+  <p class="kicker">Apache Spark · Performance</p>
+  <h1>Salting in Spark: the PySpark pattern for hot keys</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">Salting in Spark means appending a random bucket number to a skewed key so one hot key is spread across many partitions, processing those sub-keys in parallel, then combining the partial results. It is the standard fix for <a href="/blog/data-skew-in-spark/">data skew in Spark</a> when AQE and broadcast joins cannot help — mainly skewed aggregations and joins on a few extreme keys.</p>
+<h2>The idea in one picture</h2>
+<p>Suppose <code>customer_id = -1</code> (unknown) holds 40% of your fact table. A <code>groupBy("customer_id")</code> sends all of it to one task. Salting rewrites the key as <code>(customer_id, salt)</code> where salt is a random integer 0–N, so the hot key becomes N sub-keys that hash to N different partitions. You aggregate per sub-key, then aggregate again per real key to combine.</p>
+<h2>Salting an aggregation in PySpark</h2>
+<pre><code>from pyspark.sql import functions as F
+
+SALT_BUCKETS = 32
+
+salted = df.withColumn("salt", (F.rand() * SALT_BUCKETS).cast("int"))
+
+partial = (salted.groupBy("customer_id", "salt")
+    .agg(F.sum("amount").alias("partial_sum"),
+         F.count("*").alias("partial_count")))
+
+result = (partial.groupBy("customer_id")
+    .agg(F.sum("partial_sum").alias("total_amount"),
+         F.sum("partial_count").alias("txn_count")))</code></pre>
+<p>Two rules make this correct. First, only decomposable aggregates survive salting directly: sum, count, min, max combine cleanly; average must travel as sum + count; exact distinct count and percentiles need sketches or a different approach. Second, the second aggregation is tiny — one row per sub-key — so it is cheap.</p>
+<h2>Salting a join</h2>
+<p>For joins, salt the large side and replicate the small side across every salt value:</p>
+<pre><code>SALT_BUCKETS = 16
+
+big_salted = big.withColumn(
+    "salt", (F.rand() * SALT_BUCKETS).cast("int"))
+
+small_replicated = (small
+    .withColumn("salt", F.explode(F.array(
+        *[F.lit(i) for i in range(SALT_BUCKETS)]))))
+
+joined = big_salted.join(
+    small_replicated, on=["customer_id", "salt"], how="inner")</code></pre>
+<p>The replication multiplies the small side by the bucket count, so this only makes sense when the small side is genuinely small — at which point you should first ask why a broadcast join is not already solving it.</p>
+<h2>Salt only the hot keys</h2>
+<p>Salting every key adds shuffle and complexity for keys that were never a problem. In production I profile first, keep a short list of hot keys, and salt only those:</p>
+<pre><code>hot_keys = [-1, 0]  # from key-distribution profiling
+
+salted = df.withColumn("salt",
+    F.when(F.col("customer_id").isin(hot_keys),
+           (F.rand() * 32).cast("int"))
+     .otherwise(F.lit(0)))</code></pre>
+<p>Non-hot keys keep salt 0 and flow through unchanged; the hot keys spread across 32 partitions. This keeps the common case fast and the fix surgical.</p>
+<div class="table-wrap"><table>
+<tr><th>Decision</th><th>Guidance</th></tr>
+<tr><td>Bucket count</td><td>Roughly hot-key rows / target rows per partition; start 16–64 and measure task durations</td></tr>
+<tr><td>Which keys</td><td>Profile first; salt hot keys only</td></tr>
+<tr><td>Aggregates</td><td>Sum/count/min/max direct; average as sum+count; distinct via approx or redesign</td></tr>
+<tr><td>Join salting</td><td>Only when broadcast is impossible and small side tolerates replication</td></tr>
+</table></div>
+<h2>When not to salt</h2>
+<ul>
+<li><strong>AQE already handles it.</strong> For join skew on Spark 3+, enable <code>spark.sql.adaptive.skewJoin.enabled</code> before writing salting code.</li>
+<li><strong>The small side broadcasts.</strong> No shuffle, no skew, no salt.</li>
+<li><strong>The hot key is garbage data.</strong> Nulls and sentinel ids often deserve filtering or separate handling, not parallel processing.</li>
+<li><strong>Skew is mild.</strong> Max task under ~5x median is usually not your bottleneck.</li>
+</ul>
+<p>To confirm salting worked, compare stage task-duration distributions before and after — the event log has both. My <a href="/projects/spark-event-log-viewer/">SparkLens visualizer</a> flags skewed stages from the log, and <a href="/blog/spark-ui-explained/">the Spark UI guide</a> shows where to verify live. If the long tasks were also spilling, read <a href="/blog/spark-memory-and-spill/">Spark memory and spill</a> next.</p>
+<h2>Verifying the fix</h2>
+<p>Salting is easy to apply and easy to apply wrong — a subtly wrong combine step produces plausible, incorrect totals. Verify on three levels. First, correctness: run the salted and unsalted versions over a sample and compare results exactly. Second, performance: compare stage task-duration distributions; the max should collapse toward the median. Third, cost: total shuffle volume grows with replication and extra aggregation, so confirm wall-clock actually improved rather than assuming it.</p>
+<pre><code># correctness check on a sample before shipping
+assert salted_result.orderBy("customer_id").collect() ==        plain_result.orderBy("customer_id").collect()</code></pre>
+<p>Also re-profile periodically. Hot keys change as data changes — a key that needed 32 buckets last quarter may need 4 now, or a new sentinel may have appeared. Salting configuration belongs in code review like any other performance assumption, with the profiling evidence attached.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Profile key distribution first; salt hot keys only, not the whole table.</li>
+<li>Only decomposable aggregates salt cleanly — carry average as sum plus count.</li>
+<li>Join salting replicates the small side; check broadcast before reaching for it.</li>
+<li>Verify correctness against the unsalted result on a sample, every time.</li>
+<li>Re-profile as data changes; yesterday's hot key list decays.</li>
+</ul>
+<p>Salting is a targeted surgical tool. Used after profiling, with correctness checks, it turns an unbounded straggler into parallel work. Used blindly, it adds shuffle, complexity and new ways to be wrong. The difference is entirely in the discipline around it.</p>
+<div class="faq"><h2>FAQ</h2>
+<h3>How many salt buckets should I use?</h3>
+<p>Enough that each sub-key partition is comparable to a normal partition. If the hot key has 100M rows and a healthy task handles ~2M, start near 50 buckets, then tune from task durations.</p>
+<h3>Does salting work for window functions?</h3>
+<p>Carefully. Partitioning a window by a salted key changes semantics — ordering and frame boundaries break. Salt aggregations and joins; redesign skewed windows instead.</p>
+<h3>Is salting still needed with AQE?</h3>
+<p>For joins, often not. For skewed aggregations, yes — AQE does not split groupBy partitions.</p>
+</div>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

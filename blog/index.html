@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Writing — Spark, Databricks, AWS &amp; RAG | Osama Shahid</title>
+<meta name="description" content="Technical writing by Osama Shahid on Apache Spark performance, Databricks lakehouses, AWS migrations, Airflow reliability and production RAG systems." />
+<link rel="canonical" href="https://osamazaidi.com/blog/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Writing — Spark, Databricks, AWS &amp; RAG | Osama Shahid" />
+<meta property="og:description" content="Technical writing by Osama Shahid on Apache Spark performance, Databricks lakehouses, AWS migrations, Airflow reliability and production RAG systems." />
+<meta property="og:url" content="https://osamazaidi.com/blog/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Writing — Spark, Databricks, AWS &amp; RAG | Osama Shahid" />
+<meta name="twitter:description" content="Technical writing by Osama Shahid on Apache Spark performance, Databricks lakehouses, AWS migrations, Airflow reliability and production RAG systems." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "name": "Writing: Spark, Databricks, AWS and production data platforms",
+   "description": "Technical writing by Osama Shahid on Apache Spark performance, Databricks lakehouses, AWS migrations, Airflow reliability and production RAG systems.",
+   "url": "https://osamazaidi.com/blog/",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing: Spark, Databricks, AWS and production data platforms",
+     "item": "https://osamazaidi.com/blog/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap wrap-wide">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> Writing: Spark, Databricks, AWS and production data platforms</p>
+  <p class="kicker">Writing</p>
+  <h1>Writing: Spark, Databricks, AWS and production data platforms</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">Notes from production data engineering: debugging Spark jobs, running Databricks lakehouses at 50M+ records a day, migrating 15+ TB with CDC, and keeping 80+ pipelines honest with contracts and quality gates. Every article is written from systems I have actually operated.</p>
+<ul class="listing">
+<li><p class="date">31 Dec 2026 · Apache Spark · Performance</p><h2><a href="/blog/data-skew-in-spark/">Data skew in Spark: how to detect it and fix it</a></h2><p>Task duration distributions, shuffle read skew, AQE skew joins, salting, broadcast — and what does not fix skew.</p></li>
+<li><p class="date">31 Dec 2026 · Apache Spark · Performance</p><h2><a href="/blog/salting-in-spark/">Salting in Spark: the PySpark pattern for hot keys</a></h2><p>Spread a hot key across synthetic sub-keys: aggregation and join examples, hot-key-only salting, and when not to salt.</p></li>
+<li><p class="date">31 Dec 2026 · Databricks · Data platforms</p><h2><a href="/blog/metadata-driven-ingestion-databricks/">Metadata-driven ingestion on Databricks: config, contracts, quarantine</a></h2><p>Config tables, schema contracts and quarantine — the framework that cut schema incidents ~90% across 80+ pipelines.</p></li>
+<li><p class="date">31 Dec 2026 · Apache Spark · Debugging</p><h2><a href="/blog/spark-ui-explained/">Spark UI explained: jobs, stages, tasks and the DAG</a></h2><p>What to check first when a job is slow, reading the SQL tab, and History Server vs an event log viewer.</p></li>
+<li><p class="date">31 Dec 2026 · AWS · Database migration</p><h2><a href="/blog/sql-server-to-aurora-postgresql/">SQL Server to Aurora PostgreSQL: a 15+ TB DMS CDC migration</a></h2><p>Full load plus CDC, 120+ stored procedures converted, validation and a rehearsed under-5-minute cutover.</p></li>
+<li><p class="date">31 Dec 2026 · Databricks · Lakehouse</p><h2><a href="/blog/databricks-schema-evolution/">Databricks schema evolution: Auto Loader, Delta and contracts</a></h2><p>Schema hints, evolution modes, rescued data, mergeSchema — and the contract policy that decides what is allowed.</p></li>
+<li><p class="date">31 Dec 2026 · Apache Spark · Performance</p><h2><a href="/blog/spark-memory-and-spill/">Spark memory management: executor fractions, spill and GC</a></h2><p>Unified memory, shuffle spill, container kills and the fixes in order of leverage.</p></li>
+<li><p class="date">31 Dec 2026 · Databricks · Lakehouse</p><h2><a href="/blog/delta-live-tables-lakeflow/">Delta Live Tables renamed: Lakeflow Declarative Pipelines explained</a></h2><p>What changed in the rename, expectations, CDC/SCD with apply_changes, and when declarative pipelines fit.</p></li>
+<li><p class="date">31 Dec 2026 · Airflow · Orchestration</p><h2><a href="/blog/airflow-backfill/">Airflow backfill vs catchup: reprocessing without breaking production</a></h2><p>Idempotent tasks, max_active_runs, blast-radius control — and how failures dropped 40% across 30+ DAGs.</p></li>
+<li><p class="date">31 Dec 2026 · Databricks · Data quality</p><h2><a href="/blog/databricks-data-quality-framework/">Building a Databricks data quality framework: expectations, quarantine, metrics</a></h2><p>The four-component framework adopted across 80+ pipelines: contracts, expectations, quarantine, metrics.</p></li>
+<li><p class="date">31 Dec 2026 · Databricks · Delta Lake</p><h2><a href="/blog/liquid-clustering-databricks/">Liquid clustering on Databricks: partitioning and Z-order, replaced</a></h2><p>Choosing clustering keys, incremental OPTIMIZE, and migrating off Hive partitioning safely.</p></li>
+</ul>
+<p class="section-label">Projects</p>
+<p>Several articles pair with live tools: <a href="/projects/spark-event-log-viewer/">SparkLens</a> for event-log debugging, <a href="/projects/text-to-sql-rag/">sql-rag</a> for natural-language querying, <a href="/projects/pharma-rag/">pharma-rag</a> and <a href="/projects/ragdrop/">RAGDrop</a> for retrieval systems. Full list on the <a href="/projects/">projects index</a>; background on the <a href="/">homepage</a>.</p>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

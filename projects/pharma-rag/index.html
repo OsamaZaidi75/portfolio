@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pharma RAG over DailyMed Drug Labels | Osama Shahid</title>
+<meta name="description" content="pharma-rag answers questions over DailyMed drug labels with hybrid retrieval, conversational follow-ups, a ReAct agent mode and fully cited answers." />
+<link rel="canonical" href="https://osamazaidi.com/projects/pharma-rag/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Pharma RAG over DailyMed Drug Labels | Osama Shahid" />
+<meta property="og:description" content="pharma-rag answers questions over DailyMed drug labels with hybrid retrieval, conversational follow-ups, a ReAct agent mode and fully cited answers." />
+<meta property="og:url" content="https://osamazaidi.com/projects/pharma-rag/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Pharma RAG over DailyMed Drug Labels | Osama Shahid" />
+<meta name="twitter:description" content="pharma-rag answers questions over DailyMed drug labels with hybrid retrieval, conversational follow-ups, a ReAct agent mode and fully cited answers." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "pharma-rag",
+   "description": "pharma-rag answers questions over DailyMed drug labels with hybrid retrieval, conversational follow-ups, a ReAct agent mode and fully cited answers.",
+   "url": "https://osamazaidi.com/projects/pharma-rag/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Web",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://osamazaidi.com/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Pharma RAG: cited question answering over DailyMed drug labels",
+     "item": "https://osamazaidi.com/projects/pharma-rag/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/blog/">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/projects/">Projects</a> <span class="sep">/</span> Pharma RAG: cited question answering over DailyMed drug labels</p>
+  <p class="kicker">Project · Healthcare RAG</p>
+  <h1>Pharma RAG: cited question answering over DailyMed drug labels</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">pharma-rag is a retrieval-augmented question-answering system over DailyMed drug labels: ask about indications, warnings, interactions or dosing and every answer is grounded in retrieved label sections with citations. It uses hybrid retrieval, supports conversational follow-ups, and includes a ReAct agent mode for multi-step questions.</p>
+<div class="meta-grid">
+<div class="meta-cell"><p class="k">Live demo</p><p class="v"><a href="https://pharma-rag.osamazaidi.com/">pharma-rag.osamazaidi.com</a></p></div>
+<div class="meta-cell"><p class="k">Stack</p><p class="v">Python · FastAPI · React · Qdrant</p></div>
+<div class="meta-cell"><p class="k">Corpus</p><p class="v">DailyMed structured product labels</p></div>
+<div class="meta-cell"><p class="k">Grounding</p><p class="v">Cited label sections per answer</p></div>
+</div>
+<div class="btn-row"><a class="btn btn-primary" href="https://pharma-rag.osamazaidi.com/">Open pharma-rag</a><a class="btn btn-ghost" href="https://github.com/OsamaZaidi75/pharma-rag">GitHub repo</a></div>
+<h2>Why drug labels are a hard RAG corpus</h2>
+<p>Drug labels are long, sectioned regulatory documents where the same drug name appears in indications, contraindications, warnings, interactions and adverse reactions — sections with opposite implications. Naive chunking mixes them, and a fluent answer assembled from the wrong section is worse than no answer. In a healthcare-adjacent domain, grounding and citation are not polish; they are the product.</p>
+<p>pharma-rag indexes label content section-aware, so retrieval knows whether a passage came from CONTRAINDICATIONS or DOSAGE AND ADMINISTRATION, and the answer cites the exact label and section it relied on. If retrieval finds nothing relevant, the system says so instead of improvising from model memory.</p>
+<h2>Architecture</h2>
+<ul>
+<li><strong>Ingestion:</strong> DailyMed labels parsed into section-level chunks with drug and section metadata.</li>
+<li><strong>Hybrid retrieval:</strong> dense embeddings for paraphrased questions plus BM25 for exact drug names, strengths and terminology, fused into one ranking.</li>
+<li><strong>Conversational mode:</strong> follow-up questions are rewritten against conversation context before retrieval, so "what about in pregnancy?" resolves to the drug under discussion.</li>
+<li><strong>ReAct agent mode:</strong> for questions needing multiple lookups — compare two drugs, chase an interaction across labels — the agent plans searches, reads results, and composes a cited answer.</li>
+<li><strong>Citation enforcement:</strong> claims must map to retrieved passages; the UI shows sources next to the answer.</li>
+</ul>
+<pre><code>question -> rewrite (with history) -> hybrid retrieve
+         -> rerank -> generate with citations
+         -> answer + label/section sources</code></pre>
+<h2>Design decisions that mattered</h2>
+<p>Section metadata in every chunk was the biggest quality lever: it lets retrieval prefer the right part of the label and lets citations be precise. Hybrid search mattered because drug names are exact-match tokens that embeddings blur, while patient-style questions are paraphrases that BM25 misses. And refusal behaviour — answering "the labels I searched do not cover this" — is what makes the cited answers trustworthy.</p>
+<div class="callout"><p class="callout-label">Scope note</p><p>This is an engineering demonstration over public DailyMed data, not medical advice and not a clinical tool. Always check the official label and a qualified professional for medical decisions.</p></div>
+<h2>Where it fits</h2>
+<p>I build data platforms for a Fortune 500 pharmaceutical client by day; pharma-rag is where I explore what trustworthy retrieval over regulated text requires. Its sibling project <a href="/projects/text-to-sql-rag/">sql-rag</a> applies the same hybrid-retrieval discipline to structured data, and <a href="/projects/ragdrop/">RAGDrop</a> makes RAG ephemeral for arbitrary CSVs. More context on the <a href="/">homepage</a>; related writing: <a href="/blog/databricks-data-quality-framework/">data quality frameworks</a> and <a href="/blog/metadata-driven-ingestion-databricks/">metadata-driven ingestion</a>.</p>
+<h2>Evaluation and failure modes</h2>
+<p>The failure modes that matter here are specific: retrieving the right drug but the wrong section, blending two drugs' labels in one answer, and answering confidently when the corpus does not cover the question. pharma-rag is evaluated against questions with known label sections, checking both answer grounding and citation correctness — a right answer citing the wrong section still counts as a failure, because in this domain the citation is part of the answer.</p>
+<h2>Why hybrid retrieval, concretely</h2>
+<ul>
+<li>Drug names, strengths and codes are exact-match tokens; BM25 finds them reliably where embeddings blur neighbours.</li>
+<li>Patient-style questions paraphrase label language; dense retrieval bridges that vocabulary gap.</li>
+<li>Section metadata filters and boosts, so a contraindications question prefers CONTRAINDICATIONS passages over marketing-adjacent text.</li>
+</ul>
+<p>None of this is exotic — it is the standard hybrid pattern from my <a href="/projects/text-to-sql-rag/">sql-rag</a> work, applied where the cost of a fluent wrong answer is highest. The engineering is in the discipline: section-aware chunking, citation enforcement, and refusal when evidence is thin.</p>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

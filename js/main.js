@@ -96,7 +96,7 @@
     var target = parseFloat(el.getAttribute('data-count'));
     var suffix = el.getAttribute('data-suffix') || '';
     var dur = 1600, start = null;
-    if (reduceMotion) { el.textContent = target + suffix; return; }
+    el.textContent = target + suffix; return; // final number straight away (screenshots/slow phones)
     function step(ts) {
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);

@@ -1,0 +1,15 @@
+/* Site menu on phones, for every page that uses article.css. /about/ keeps its own drawer. */
+.menu-btn{display:none;height:44px;padding:0 14px;border:1px solid var(--border);border-radius:8px;background:none;color:var(--text);font:600 15px var(--font-body);cursor:pointer}
+@media (max-width:900px){
+  .menu-ready .menu-btn{display:block}
+  .menu-ready .nav-inner{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .menu-ready .nav-links{display:none;flex-basis:100%;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:6px 0 10px;max-height:calc(100dvh - 70px);overflow:auto}
+  .menu-ready .nav-links.open{display:flex}
+  .menu-ready .nav-links>a,.menu-ready .nav-sub>a{padding:12px 0;font-size:17px;color:var(--text)}
+  .menu-ready .nav-sub{display:block}
+  .menu-ready .nav-sub-toggle{display:none}
+  .menu-ready .nav-submenu{position:static;transform:none!important;opacity:1;visibility:visible;min-width:0;max-width:none;padding:0 0 8px 14px;border:0;border-radius:0;background:none;box-shadow:none}
+  .menu-ready .nav-submenu::before{content:none}
+  .menu-ready .nav-links .nav-submenu a{padding:10px 0;font-size:16px;white-space:normal}
+  .menu-ready .search-btn{height:44px;margin-top:8px;justify-content:center}
+}

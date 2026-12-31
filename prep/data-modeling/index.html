@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Analytics: GTM GTM-K42S3K3X loads via /js/analytics.js (GA4 G-NEBFHDNSVX inside GTM). Do NOT add a direct gtag.js snippet: pageviews would double. -->
 <title>Data Modeling Interview Questions: Star Schema, Grain and SCDs</title>
 <meta name="description" content="Data modeling interview questions with simple answers: grain, fact and dimension tables, star vs snowflake, slowly changing dimensions and surrogate keys." />
 <link rel="canonical" href="https://osamazaidi.com/prep/data-modeling/" />
@@ -172,7 +173,7 @@
 </section>
 <p class="section-label">FAQ</p><div class="faq"><h3>What is the first question to ask in a modeling interview?</h3><p>Ask what questions the model must answer and what one row should represent. Grain and reporting needs come before table names, columns or tools.</p><h3>Should dimension tables be normalised?</h3><p>Usually not in a warehouse star schema. Flat, denormalised dimensions keep joins simple, and the small storage cost is acceptable.</p><h3>Fact table or dimension table for a status field?</h3><p>A status used for filtering, like order status, is descriptive context, so it belongs in a dimension or a junk dimension. Only measurable numeric events belong in the fact as measures.</p></div>
 <div class="related"><p class="section-label">Keep prepping</p><ul>
-<li><a href="/prep/interview-questions/">All 218 interview questions</a></li>
+<li><a href="/prep/interview-questions/">All 254 interview questions</a></li>
 <li><a href="/prep/scenarios/">Scenario-based questions</a></li>
 <li><a href="/prep/sql/">SQL practice</a> · <a href="/prep/python/">Python practice</a></li></ul></div>
 </article>

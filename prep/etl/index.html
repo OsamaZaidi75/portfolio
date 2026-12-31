@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Analytics: GTM GTM-K42S3K3X loads via /js/analytics.js (GA4 G-NEBFHDNSVX inside GTM). Do NOT add a direct gtag.js snippet: pageviews would double. -->
 <title>ETL and Data Warehouse Interview Questions, With Simple Answers</title>
 <meta name="description" content="ETL interview questions in plain English: ETL vs ELT, incremental loads, CDC, idempotency, data quality checks, late data and warehouse loading patterns." />
 <link rel="canonical" href="https://osamazaidi.com/prep/etl/" />
@@ -172,7 +173,7 @@
 </section>
 <p class="section-label">FAQ</p><div class="faq"><h3>Is ETL dead now that ELT exists?</h3><p>No. ELT is common with cloud warehouses, but ETL still fits regulated data, strict target schemas and sources that need heavy cleaning before landing. The interview answer is choosing based on constraints, not declaring a winner.</p><h3>What is a staging table for?</h3><p>It lands raw or lightly cleaned data before transformation, so loads can be validated, restarted and audited without touching published tables. Readers never query staging directly.</p><h3>How do you test an ETL pipeline?</h3><p>Test transformations on small known inputs with expected outputs, run quality checks on every load, and reconcile counts and totals against the source. A pipeline with no reconciliation step cannot prove its numbers are right.</p></div>
 <div class="related"><p class="section-label">Keep prepping</p><ul>
-<li><a href="/prep/interview-questions/">All 218 interview questions</a></li>
+<li><a href="/prep/interview-questions/">All 250 interview questions</a></li>
 <li><a href="/prep/scenarios/">Scenario-based questions</a></li>
 <li><a href="/prep/sql/">SQL practice</a> · <a href="/prep/python/">Python practice</a></li></ul></div>
 </article>

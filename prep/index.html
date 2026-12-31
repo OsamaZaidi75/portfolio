@@ -3,22 +3,23 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Data Engineer Prep: Interview Questions, SQL Practice, Python, Databricks, AWS | Osama Shahid</title>
-<meta name="description" content="Free data engineer prep hub: 218 interview questions, 68 runnable SQL practice problems, beginner-to-advanced tracks for Python, PySpark, Databricks and AWS, and a 90-day roadmap. New content daily." />
+<!-- Analytics: GTM GTM-K42S3K3X loads via /js/analytics.js (GA4 G-NEBFHDNSVX inside GTM). Do NOT add a direct gtag.js snippet: pageviews would double. -->
+<title>Data Engineer Prep: Interview Questions, SQL Practice, Tracks | Osama Shahid</title>
+<meta name="description" content="Free data engineer prep: 250 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap." />
 <link rel="canonical" href="https://osamazaidi.com/prep/" />
 <meta name="author" content="Osama Shahid" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
-<meta property="og:title" content="Data Engineer Prep: Interview Questions, SQL Practice, Python, Databricks, AWS | Osama Shahid" />
-<meta property="og:description" content="Free data engineer prep hub: 218 interview questions, 68 runnable SQL practice problems, beginner-to-advanced tracks for Python, PySpark, Databricks and AWS, and a 90-day roadmap. New content daily." />
+<meta property="og:title" content="Data Engineer Prep: Interview Questions, SQL Practice, Tracks | Osama Shahid" />
+<meta property="og:description" content="Free data engineer prep: 250 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap." />
 <meta property="og:url" content="https://osamazaidi.com/prep/" />
 <meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Data Engineer Prep: Interview Questions, SQL Practice, Python, Databricks, AWS | Osama Shahid" />
-<meta name="twitter:description" content="Free data engineer prep hub: 218 interview questions, 68 runnable SQL practice problems, beginner-to-advanced tracks for Python, PySpark, Databricks and AWS, and a 90-day roadmap. New content daily." />
+<meta name="twitter:title" content="Data Engineer Prep: Interview Questions, SQL Practice, Tracks | Osama Shahid" />
+<meta name="twitter:description" content="Free data engineer prep: 250 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap." />
 <meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -36,7 +37,7 @@
   {
    "@type": "CollectionPage",
    "name": "Data engineer prep hub",
-   "description": "Free data engineer prep hub: 218 interview questions, 68 runnable SQL practice problems, beginner-to-advanced tracks for Python, PySpark, Databricks and AWS, and a 90-day roadmap. New content daily.",
+   "description": "Free data engineer prep: 250 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap.",
    "url": "https://osamazaidi.com/prep/",
    "author": {
     "@type": "Person",
@@ -128,12 +129,18 @@
     {
      "@type": "ListItem",
      "position": 6,
+     "name": "Azure",
+     "url": "https://osamazaidi.com/prep/azure/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
      "name": "Interview questions",
      "url": "https://osamazaidi.com/prep/interview-questions/"
     },
     {
      "@type": "ListItem",
-     "position": 7,
+     "position": 8,
      "name": "90-day roadmap",
      "url": "https://osamazaidi.com/prep/roadmap/"
     }
@@ -177,7 +184,7 @@
 <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026 · new material daily</p>
 <article class="article">
 <p class="lede">Everything I wish existed when I was preparing: the most-asked interview questions with honest answers, SQL problems you can run in the browser, and learn paths that go beginner → advanced without filler. Built from production work on Spark, Databricks and AWS — and expanded every day.</p>
-<div class="prep-hero-stats"><span class="stat-chip"><strong>218</strong> interview questions</span><span class="stat-chip"><strong>218</strong> fully answered</span><span class="stat-chip"><strong>68</strong> runnable SQL problems</span><span class="stat-chip"><strong>5</strong> tracks + roadmap</span><span class="stat-chip">free · no signup</span></div>
+<div class="prep-hero-stats"><span class="stat-chip"><strong>250</strong> interview questions</span><span class="stat-chip"><strong>250</strong> fully answered</span><span class="stat-chip"><strong>68</strong> runnable SQL problems</span><span class="stat-chip"><strong>6</strong> tracks + roadmap</span><span class="stat-chip">free · no signup</span></div>
 <section class="easy-poll" id="easy-poll" aria-label="Interview timing">
 <p class="poll-q">Interview kab hai?</p>
 <div class="poll-btns"><button type="button" data-v="week" aria-pressed="false">This week</button><button type="button" data-v="month" aria-pressed="false">This month</button><button type="button" data-v="learning" aria-pressed="false">Just learning</button></div>
@@ -186,13 +193,13 @@
 <p class="easy-streak" id="easy-streak" role="status"></p>
 <section class="daily-card" id="daily-question" aria-label="Question of the day">
 <p class="d-label">Question of the day</p>
-<p class="d-q">What do __init__ and __repr__ do, and why define __repr__?</p>
-<p class="d-meta">python · Classes · intermediate</p>
-<details><summary>Show answer</summary><p class="d-answer">__init__ initialises a new instance, and __repr__ returns a clear text representation of an object for debugging. When you write Order(7, 250.0), Python first creates the empty object, then calls __init__(self, order_id, amount) so you can store attributes like self.order_id = order_id. Note that __init__ does not create or return the object; it only sets it up. Without __repr__, printing an object shows something useless like &lt;Order object at 0x7f...&gt;, which tells you nothing in logs or a failing test. Defining __repr__ to return f&#x27;Order(order_id={self.order_id!r}, amount={self.amount!r})&#x27; makes every log line and test failure readable at a glance. Ideally the repr looks like the code that would recreate the object. Dataclasses generate a good __repr__ for you, which is one reason they are popular for record-like classes.</p></details>
-<p class="d-meta d-source" style="margin-top:14px">New question every day (IST) · <a href="/prep/interview-questions/">browse all 218</a></p>
+<p class="d-q">How do nulls behave in Spark joins and aggregations?</p>
+<p class="d-meta">pyspark · Null handling · beginner</p>
+<details><summary>Show answer</summary><p class="d-answer">Nulls never match each other in a regular join, because null means unknown, so rows with a null join key are dropped by an inner join and left unmatched by an outer join, even when both sides have nulls. When null should match null, use the null-safe equality operator &lt;=&gt;, or IS NOT DISTINCT FROM in SQL. In aggregations, sum, avg, min and max ignore null values; count(*) counts all rows while count(column) counts only non-null values, and sum over only nulls returns null, not zero. Grouping treats all nulls as one group, so a groupBy key can produce a null group that is easy to overlook. For example, an average order value silently excludes rows with null amounts, which can flatter the metric if nulls mean missing data. Trap: assuming null behaves like zero or an empty string; count nulls explicitly with count_if(col.isNull()) when checking data quality, and decide per column whether nulls should be filtered, filled or kept.</p></details>
+<p class="d-meta d-source" style="margin-top:14px">New question every day (IST) · <a href="/prep/interview-questions/">browse all 250</a></p>
 </section>
 <p class="section-label">Tracks</p>
-<div class="track-grid"><a class="track-card" href="/prep/sql/"><p class="t-kicker">Start here · Runnable</p><h3>SQL practice environment</h3><p>68 coding questions with editor, Run and Submit/Check — joins, window functions, dedup, gaps and islands. Progress saved in your browser.</p><p class="t-meta">68 questions · easy → hard</p></a><a class="track-card" href="/prep/interview-questions/"><p class="t-kicker">Interview bank</p><h3>Interview questions</h3><p>218 most-asked questions across SQL, Python, PySpark, Databricks, AWS, modelling and pipeline design. 218 fully answered, expanding daily.</p><p class="t-meta">218 questions · filterable</p></a><a class="track-card" href="/prep/python/"><p class="t-kicker">Track</p><h3>Python for data engineers</h3><p>Generators, large files, APIs, idempotent ingestion, pandas vs Spark — the Python interviews actually test.</p><p class="t-meta">34 questions · learn path</p></a><a class="track-card" href="/prep/pyspark/"><p class="t-kicker">Track</p><h3>PySpark &amp; Spark performance</h3><p>Shuffles, joins, skew, AQE and Spark UI debugging — scenario prep, not syntax.</p><p class="t-meta">36 questions · learn path</p></a><a class="track-card" href="/prep/databricks/"><p class="t-kicker">Track</p><h3>Databricks &amp; Delta Lake</h3><p>Delta log, medallion, Unity Catalog, Auto Loader, MERGE, liquid clustering, cost.</p><p class="t-meta">36 questions · learn path</p></a><a class="track-card" href="/prep/aws/"><p class="t-kicker">Track</p><h3>AWS data engineering</h3><p>S3, Glue, Athena, Redshift, DMS CDC, streaming and cost judgement.</p><p class="t-meta">32 questions · learn path</p></a><a class="track-card" href="/prep/roadmap/"><p class="t-kicker">Beginners</p><h3>90-day roadmap</h3><p>Week-by-week from zero to interview-ready: SQL → Python → modelling → Spark → cloud → projects → mock prep.</p><p class="t-meta">12 weeks · projects included</p></a><a class="track-card" href="/prep/companies/"><p class="t-kicker">Real questions · reported by candidates</p><h3>Accenture, TCS, Amazon + 85 more</h3><p>1154 real questions reported by candidates, with source links.</p><p class="t-meta">88 companies</p></a>
+<div class="track-grid"><a class="track-card" href="/prep/sql/"><p class="t-kicker">Start here · Runnable</p><h3>SQL practice environment</h3><p>68 coding questions with editor, Run and Submit/Check — joins, window functions, dedup, gaps and islands. Progress saved in your browser.</p><p class="t-meta">68 questions · easy → hard</p></a><a class="track-card" href="/prep/interview-questions/"><p class="t-kicker">Interview bank</p><h3>Interview questions</h3><p>250 most-asked questions across SQL, Python, PySpark, Databricks, AWS, modelling and pipeline design. 250 fully answered, expanding daily.</p><p class="t-meta">250 questions · filterable</p></a><a class="track-card" href="/prep/python/"><p class="t-kicker">Track</p><h3>Python for data engineers</h3><p>Generators, large files, APIs, idempotent ingestion, pandas vs Spark — the Python interviews actually test.</p><p class="t-meta">34 questions · learn path</p></a><a class="track-card" href="/prep/pyspark/"><p class="t-kicker">Track</p><h3>PySpark &amp; Spark performance</h3><p>Shuffles, joins, skew, AQE and Spark UI debugging — scenario prep, not syntax.</p><p class="t-meta">36 questions · learn path</p></a><a class="track-card" href="/prep/databricks/"><p class="t-kicker">Track</p><h3>Databricks &amp; Delta Lake</h3><p>Delta log, medallion, Unity Catalog, Auto Loader, MERGE, liquid clustering, cost.</p><p class="t-meta">36 questions · learn path</p></a><a class="track-card" href="/prep/aws/"><p class="t-kicker">Track</p><h3>AWS data engineering</h3><p>S3, Glue, Athena, Redshift, DMS CDC, streaming and cost judgement.</p><p class="t-meta">32 questions · learn path</p></a><a class="track-card" href="/prep/azure/"><p class="t-kicker">Track</p><h3>Azure data engineering</h3><p>ADF, Synapse, ADLS Gen2, Event Hubs, Databricks on Azure, Purview and security.</p><p class="t-meta">32 questions · learn path</p></a><a class="track-card" href="/prep/roadmap/"><p class="t-kicker">Beginners</p><h3>90-day roadmap</h3><p>Week-by-week from zero to interview-ready: SQL → Python → modelling → Spark → cloud → projects → mock prep.</p><p class="t-meta">12 weeks · projects included</p></a><a class="track-card" href="/prep/companies/"><p class="t-kicker">Real questions · reported by candidates</p><h3>Accenture, TCS, Amazon + 85 more</h3><p>1154 real questions reported by candidates, with source links.</p><p class="t-meta">88 companies</p></a>
 <a class="track-card" href="/prep/scenarios/"><p class="t-kicker">Scenarios</p><h3>Scenario-based questions</h3><p>Pipeline failures, skew, schema drift — with answer frameworks. 335 reported, rest practice.</p><p class="t-meta">350 scenarios</p></a>
 <a class="track-card" href="/prep/python/#practice"><p class="t-kicker">Runnable</p><h3>Python practice environment</h3><p>27 coding problems, Python runs in your browser with tests.</p><p class="t-meta">27 problems · easy → hard</p></a>
 <a class="track-card" href="/prep/cheatsheets/"><p class="t-kicker">Revision</p><h3>Cheatsheets</h3><p>Printable one-pagers: SQL, Python, PySpark, Databricks, AWS.</p><p class="t-meta">5 sheets</p></a>

@@ -222,7 +222,7 @@
       var hours = num('plan-hours') || 2, level = $('plan-level').value;
       var tracks = level === 'beginner'
         ? [['SQL basics + easy problems','/prep/sql/'],['Python for DE','/prep/python/'],['SQL joins + aggregation','/prep/sql/'],['Data modeling','/prep/data-modeling/'],['PySpark basics','/prep/pyspark/'],['Databricks / AWS track','/prep/databricks/'],['Scenarios + mock test','/prep/scenarios/']]
-        : [['SQL window functions + dedup','/prep/sql/'],['PySpark performance + skew','/prep/pyspark/'],['Databricks Delta + Unity Catalog','/prep/databricks/'],['Kafka + streaming','/prep/kafka/'],['Company-wise questions','/prep/companies/'],['Scenarios out loud','/prep/scenarios/'],['Mock test + revision','/prep/sql/']];
+        : [['SQL window functions + dedup','/prep/sql/'],['PySpark performance + skew','/prep/pyspark/'],['Databricks Delta + Unity Catalog','/prep/databricks/'],['Kafka + streaming','/prep/kafka/'],['Real questions by company','/prep/companies/'],['Scenarios out loud','/prep/scenarios/'],['Mock test + revision','/prep/sql/']];
       var html = '<p><strong>' + days + ' days</strong> to your interview · ' + hours + ' h/day · ' + level + ' plan. Tick days off — saved in your browser.</p><ol>';
       var saved = {};
       try { saved = JSON.parse(localStorage.getItem('prep-plan-done') || '{}'); } catch (e) {}

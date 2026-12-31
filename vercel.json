@@ -2,27 +2,91 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.osamazaidi.com" }],
-      "destination": "https://osamazaidi.com/:path*",
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.osamazaidi.com"
+        }
+      ],
+      "destination": "https://osamazaidi.com/",
       "permanent": true
     },
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "osamazaidi.vercel.app" }],
-      "destination": "https://osamazaidi.com/:path*",
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.osamazaidi.com"
+        }
+      ],
+      "destination": "https://osamazaidi.com/:path+",
       "permanent": true
     },
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "osama-shahid-portfolio-zaidi6.vercel.app" }],
-      "destination": "https://osamazaidi.com/:path*",
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "osamazaidi.vercel.app"
+        }
+      ],
+      "destination": "https://osamazaidi.com/",
       "permanent": true
     },
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "osama-shahid-portfolio-seven.vercel.app" }],
-      "destination": "https://osamazaidi.com/:path*",
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "osamazaidi.vercel.app"
+        }
+      ],
+      "destination": "https://osamazaidi.com/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "osama-shahid-portfolio-zaidi6.vercel.app"
+        }
+      ],
+      "destination": "https://osamazaidi.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "osama-shahid-portfolio-zaidi6.vercel.app"
+        }
+      ],
+      "destination": "https://osamazaidi.com/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "osama-shahid-portfolio-seven.vercel.app"
+        }
+      ],
+      "destination": "https://osamazaidi.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "osama-shahid-portfolio-seven.vercel.app"
+        }
+      ],
+      "destination": "https://osamazaidi.com/:path+",
       "permanent": true
     }
   ],
@@ -30,8 +94,14 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ]

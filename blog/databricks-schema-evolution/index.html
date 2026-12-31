@@ -63,6 +63,35 @@
      "item": "https://osamazaidi.com/blog/databricks-schema-evolution/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Auto Loader added a column but my stream restarted — is that normal?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. With addNewColumns, the stream stops so the new schema is registered, then restarts and processes the files. Design triggers and checkpoints to tolerate it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "mergeSchema vs overwriteSchema?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "mergeSchema evolves the table by adding columns; overwriteSchema replaces the schema entirely and can break readers. Prefer merge; reserve overwrite for deliberate rebuilds."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I handle a renamed column?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "As a contract migration: accept both names during transition, update consumers, then retire the old name. Tooling alone will treat it as drop-plus-add."
+     }
+    }
+   ]
   }
  ]
 }

@@ -63,6 +63,35 @@
      "item": "https://osamazaidi.com/blog/salting-in-spark/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How many salt buckets should I use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Enough that each sub-key partition is comparable to a normal partition. If the hot key has 100M rows and a healthy task handles ~2M, start near 50 buckets, then tune from task durations."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does salting work for window functions?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Carefully. Partitioning a window by a salted key changes semantics — ordering and frame boundaries break. Salt aggregations and joins; redesign skewed windows instead."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is salting still needed with AQE?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For joins, often not. For skewed aggregations, yes — AQE does not split groupBy partitions."
+     }
+    }
+   ]
   }
  ]
 }

@@ -63,6 +63,35 @@
      "item": "https://osamazaidi.com/blog/delta-live-tables-lakeflow/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do I need to migrate my DLT pipelines?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No forced migration: pipelines continue under the new name. Update docs and naming conventions at your own pace."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Lakeflow Declarative Pipelines the same as dbt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Overlapping, not identical. dbt is SQL-first transformation with its own project model; Lakeflow pipelines are Databricks-native, streaming-aware and include managed execution and CDC."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Python or SQL for pipeline definitions?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SQL for straightforward transformations, Python when you need programmatic generation — for example, generating tables from a config registry."
+     }
+    }
+   ]
   }
  ]
 }

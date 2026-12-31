@@ -63,6 +63,35 @@
      "item": "https://osamazaidi.com/blog/metadata-driven-ingestion-databricks/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is metadata-driven ingestion just config files?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No — the point is a governed registry with contracts, quarantine and metrics, interpreted by one tested engine. Scattered YAML per pipeline is the old problem with new syntax."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it slow down onboarding?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "First source is slower; the tenth is a config row. The crossover arrives quickly past a handful of sources."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do transformations live?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ingestion stays thin: land, validate, conform. Business transformations belong in silver-to-gold models, versioned as code."
+     }
+    }
+   ]
   }
  ]
 }

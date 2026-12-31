@@ -63,6 +63,35 @@
      "item": "https://osamazaidi.com/blog/spark-ui-explained/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why is my stage stuck at 199/200 tasks?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Classic skew: one task holds a hot key. Check its shuffle read size against siblings to confirm."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a skipped stage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A stage whose output was already materialised by an earlier job in the same application — Spark reuses it instead of recomputing. Normal, usually good."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need the History Server if I have event logs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only for fleet-wide browsing and retention. For one application, an event log viewer answers faster."
+     }
+    }
+   ]
   }
  ]
 }

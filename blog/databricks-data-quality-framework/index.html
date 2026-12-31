@@ -63,6 +63,35 @@
      "item": "https://osamazaidi.com/blog/databricks-data-quality-framework/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quarantine or fail the pipeline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Quarantine row-level dirt so good data flows; fail on structural breaks and key violations where proceeding corrupts downstream state."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I avoid alert fatigue?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Thresholds on rates, not single rows; route to owners; review noisy rules monthly and fix the source or the rule."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Build or buy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The framework above is mostly config, Delta tables and metrics — buildable in weeks. Buy when you need cross-platform coverage and vendor-maintained anomaly detection."
+     }
+    }
+   ]
   }
  ]
 }

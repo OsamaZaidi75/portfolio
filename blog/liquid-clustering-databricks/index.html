@@ -63,6 +63,35 @@
      "item": "https://osamazaidi.com/blog/liquid-clustering-databricks/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Should I still partition by date?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For new Unity Catalog tables, generally no — cluster by date (plus your entity key) instead. Keep partitioning only where a downstream tool depends on directory layout."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How often should OPTIMIZE run?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "After significant writes, or continuously via predictive optimization. Incremental OPTIMIZE makes frequent runs cheap."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I cluster a table that is already partitioned?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, with conversion considerations: validate that jobs relying on partition pruning still perform, and plan the transition rather than flipping blindly."
+     }
+    }
+   ]
   }
  ]
 }

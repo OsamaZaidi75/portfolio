@@ -63,6 +63,35 @@
      "item": "https://osamazaidi.com/blog/sql-server-to-aurora-postgresql/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much downtime does DMS CDC migration need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only the cutover window: stop writes, drain CDC, validate, flip endpoints. With rehearsal, single-digit minutes even at multi-TB scale."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does DMS convert stored procedures?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "AWS SCT converts much of the code, but complex T-SQL needs manual rewriting and output-level testing. Plan for it as the critical path."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What breaks CDC most often?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Missing primary keys, transaction-log purging during lag, and schema changes on the source mid-migration. Freeze schema, monitor lag."
+     }
+    }
+   ]
   }
  ]
 }

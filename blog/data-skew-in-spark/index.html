@@ -63,6 +63,35 @@
      "item": "https://osamazaidi.com/blog/data-skew-in-spark/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I know it is skew and not a slow executor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Compare task duration against shuffle read size. Skewed tasks read far more data; a sick node is slow on ordinary-sized tasks, and the slowness follows the executor across stages."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does AQE fix aggregation skew?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. AQE skew handling targets joins. For a skewed groupBy, use salting or pre-aggregation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What skew ratio is worth fixing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If max task duration is roughly 5x the median or worse and the stage is on the critical path, fix it. Below that, other bottlenecks usually matter more."
+     }
+    }
+   ]
   }
  ]
 }

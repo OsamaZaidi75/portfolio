@@ -63,6 +63,35 @@
      "item": "https://osamazaidi.com/blog/spark-memory-and-spill/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is some spill acceptable?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Occasional spill on a non-critical stage is fine; Spark is designed to degrade gracefully. Chase spill when the stage is on the critical path."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why did my executor get killed with exit code 137?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The container exceeded its total memory (heap + overhead). Usually PySpark overhead or native memory — raise memoryOverhead before heap."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does increasing spark.memory.fraction help?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Marginally, and it steals from user memory. Partition sizing and skew fixes deliver far more."
+     }
+    }
+   ]
   }
  ]
 }

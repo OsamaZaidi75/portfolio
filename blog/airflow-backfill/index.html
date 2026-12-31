@@ -63,6 +63,35 @@
      "item": "https://osamazaidi.com/blog/airflow-backfill/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Backfill or clear-and-rerun?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Clear-and-rerun for runs that exist in the UI; backfill for date ranges with no runs, or when you need controlled concurrency over a long range."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why did unpausing my DAG create hundreds of runs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "catchup=True with a start_date far in the past. Set catchup=False and backfill deliberately."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I backfill only part of a DAG?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes — backfill with task selection, or clear specific task instances. Verify downstream tasks that consumed the old output also rerun."
+     }
+    }
+   ]
   }
  ]
 }

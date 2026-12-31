@@ -99,12 +99,26 @@ LIMIT 1 OFFSET 1;</pre>
   </ul>
 </section>
 
+
+<section class="split" aria-labelledby="try">
+  <div><h2 id="try">Try one problem</h2><p class="sub">Second highest salary. Edit the SQL, run it here — no sign-up.</p></div>
+  <div class="try-problem" id="try-problem">
+    <p class="fine">employees: 90000, 80000, 90000, 70000. Return one column, <code>second_highest</code>.</p>
+    <textarea aria-label="Your SQL" spellcheck="false">SELECT MAX(salary) AS second_highest
+FROM employees
+WHERE salary &lt; (SELECT MAX(salary) FROM employees);</textarea>
+    <div class="tp-actions"><button type="button" class="btn btn-ghost" data-a="run">Run</button><button type="button" class="btn btn-primary" data-a="check">Check answer</button><a class="btn btn-ghost" href="/prep/sql/">All 68 SQL problems</a></div>
+    <div class="tp-result" role="status"></div>
+  </div>
+</section>
+
 <section class="split" aria-labelledby="companies">
   <div><h2 id="companies">Real questions asked at these companies</h2><p class="sub">Reported by candidates who interviewed there, with a link to each source.</p></div>
   <div>
     <ul class="names">
       <li><a href="/prep/companies/tcs/">TCS</a></li><li><a href="/prep/companies/accenture/">Accenture</a></li><li><a href="/prep/companies/infosys/">Infosys</a></li><li><a href="/prep/companies/deloitte/">Deloitte</a></li><li><a href="/prep/companies/amazon/">Amazon</a></li><li><a href="/prep/companies/wipro/">Wipro</a></li><li><a href="/prep/companies/capgemini/">Capgemini</a></li><li><a href="/prep/companies/microsoft/">Microsoft</a></li><li><a href="/prep/companies/walmart-global-tech/">Walmart Global Tech</a></li><li><a href="/prep/companies/ey/">EY</a></li><li><a href="/prep/companies/kpmg/">KPMG</a></li><li><a href="/prep/companies/tiger-analytics/">Tiger Analytics</a></li>
     </ul>
+    <div class="company-samples" id="company-samples" hidden></div>
     <p class="fine"><a href="/prep/companies/">See real questions from all 26 companies</a>. These are candidate reports, not confirmed by the companies.</p>
   </div>
 </section>
@@ -117,6 +131,7 @@ LIMIT 1 OFFSET 1;</pre>
       <label>New CTC, in lakhs<input name="next" type="number" inputmode="decimal" min="0" step="0.1" value="12" /></label>
       <output>50% hike<small>₹4 lakh more CTC a year, before tax.</small></output>
     </form>
+    <div class="salary-slider" id="salary-slider"><label>Drag your CTC<input type="range" min="3" max="60" step="0.5" value="12" aria-label="CTC in lakhs per year" /></label><output role="status"></output></div>
     <p class="toolline"><a href="/prep/salary-calculator/">In-hand salary</a><a href="/prep/tools/data-engineer-salary-guide/">Data engineer pay</a><a href="/prep/tools/notice-period-calculator/">Notice period</a><a href="/prep/tools/parquet-viewer/">Parquet viewer</a><a href="/prep/tools/">All 10 tools</a></p>
   </div>
 </section>
@@ -153,5 +168,6 @@ LIMIT 1 OFFSET 1;</pre>
 <script src="/js/home.js" defer></script>
 <script src="/js/prep.js" defer></script>
 <script src="/js/search.js" defer></script>
+<script src="/js/easy.js" defer></script>
 </body>
 </html>

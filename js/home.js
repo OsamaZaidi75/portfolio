@@ -2609,7 +2609,7 @@
     var store = {};
     try { store = JSON.parse(localStorage.getItem('home-quiz') || '{}'); } catch (e) { store = {}; }
     store.seen = store.seen || {}; store.correct = store.correct || 0; store.answered = store.answered || 0;
-    store.streak = store.streak || 0; store.best = store.best || 0;
+    store.streak = store.streak || 0; store.best = store.best || 0; store.days = store.days || [];
     function save() { try { localStorage.setItem('home-quiz', JSON.stringify(store)); } catch (e) {} }
     function key(q) { return q.sql.slice(0, 80); }
 
@@ -2650,6 +2650,8 @@
           store.seen[key(q)] = i; store.answered++;
           if (i === q.right) { store.correct++; store.streak++; store.best = Math.max(store.best, store.streak); }
           else store.streak = 0;
+          var today = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+          if (store.days.indexOf(today) < 0) store.days.push(today);
           save(); render();
           if (window.gtag) window.gtag('event', 'home_quiz', { correct: i === q.right });
         });

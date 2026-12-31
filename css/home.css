@@ -85,3 +85,17 @@
 .quiz.qfade .opts,.quiz.qfade pre,.quiz.qfade table{animation:qfade .18s ease}
 @keyframes qfade{from{opacity:.25}to{opacity:1}}
 @media(max-width:640px){.quiz-bar{padding:0 16px 16px;flex-wrap:wrap}.quiz-bar .qprog{order:-1;width:100%}}
+
+/* easy interactions */
+.try-problem textarea{width:100%;box-sizing:border-box;background:#0a0f0a;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:12px;font-family:'JetBrains Mono',monospace;font-size:14px;min-height:96px}
+.tp-actions{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
+.tp-result table{border-collapse:collapse;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:14px}
+.tp-result th,.tp-result td{border:1px solid var(--border);padding:6px 12px;text-align:left}
+.tp-ok{color:#7dffab}.tp-err{color:#ffb59d}
+.salary-slider input[type=range]{width:100%;accent-color:#39ff7a;min-height:44px}
+.salary-slider output{display:block;font-size:20px;margin-top:6px}
+.salary-slider output small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.names a.on{color:#7dffab;text-decoration:underline}
+.company-samples{border-top:1px solid var(--border);margin-top:16px;padding-top:14px}
+.company-samples ol{margin:10px 0;padding-left:22px;display:grid;gap:10px}
+.cs-head span{color:var(--muted);font-size:14px}

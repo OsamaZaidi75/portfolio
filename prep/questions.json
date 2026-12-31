@@ -1,7 +1,7 @@
 {
  "meta": {
-  "total": 218,
-  "answered": 218,
+  "total": 250,
+  "answered": 250,
   "updated": "2026-12-31"
  },
  "questions": [
@@ -2401,6 +2401,358 @@
    "question": "How do you reconcile pipeline output against the source?",
    "hint": "Compare row counts, key totals and checksums per period, and investigate differences beyond an agreed tolerance. Reconciliation catches silent drops that job success status never will.",
    "answer": "Reconcile by comparing pipeline output against the source on counts, totals, and checksums for each period, and investigating differences beyond an agreed tolerance. Row counts per day catch dropped or duplicated records. Sums of key measures, like total order amount, catch value corruption that counts miss. Checksums or hash totals over key columns catch subtler changes. For example, if the source shows 100,000 orders totalling 4.2 million for Tuesday and the warehouse shows 99,850, reconciliation flags it the same morning instead of finance finding it at month-end. Some differences are legitimate \u2014 late records, timezone boundaries, filtered test data \u2014 so define tolerance and timing rules upfront. The point is that a green job status only proves the pipeline ran; reconciliation proves the numbers match, catching silent drops no scheduler will ever report.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-001",
+   "track": "azure",
+   "topic": "ADF basics",
+   "difficulty": "beginner",
+   "type": "theory",
+   "question": "What is Azure Data Factory, and what are its main building blocks?",
+   "hint": "Linked services, datasets, pipelines, activities, triggers, integration runtime \u2014 say what each does.",
+   "answer": "Azure Data Factory is Azure's managed data integration and orchestration service: it moves and transforms data between stores on a schedule or event. The building blocks are linked services (connection definitions to a source or sink), datasets (a typed view of data inside a linked service, such as a table or file path), pipelines (a logical grouping of activities), activities (one step \u2014 Copy, Data Flow, Stored Procedure, Web, Notebook and so on), triggers (schedule, tumbling window, or event-based starts), and the integration runtime (the compute that actually runs activities, Azure-managed or self-hosted inside your network). Interviewers want to hear that ADF orchestrates; heavy transformation usually happens in the sink engine \u2014 Synapse, Databricks, or a mapping data flow.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-002",
+   "track": "azure",
+   "topic": "ADF vs Synapse",
+   "difficulty": "beginner",
+   "type": "theory",
+   "question": "ADF vs Azure Synapse Analytics \u2014 when do you use which?",
+   "hint": "ADF orchestrates movement; Synapse is an analytics platform with SQL pools and Spark. Mention Synapse pipelines reuse ADF concepts.",
+   "answer": "ADF is a standalone integration service: pipelines, copy, data flows and orchestration across many sources. Azure Synapse Analytics is a broader analytics workspace that bundles dedicated and serverless SQL pools, Spark pools, and its own pipelines that reuse the ADF authoring model. Use ADF when you only need ingestion and orchestration into a lake or Databricks and want it decoupled from the query engine. Use Synapse when the team wants SQL warehousing, Spark and pipelines in one governed workspace. A strong answer names the overlap honestly \u2014 Synapse pipelines and ADF pipelines are near-identical \u2014 and decides on the surrounding platform, not the pipeline canvas.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-003",
+   "track": "azure",
+   "topic": "ADLS Gen2",
+   "difficulty": "beginner",
+   "type": "theory",
+   "question": "What makes ADLS Gen2 different from plain Blob Storage?",
+   "hint": "Hierarchical namespace: real directories, atomic rename, POSIX-style ACLs. Built on Blob.",
+   "answer": "ADLS Gen2 is Blob Storage with a hierarchical namespace enabled. That gives real directories instead of simulated prefixes, atomic directory rename and delete, and POSIX-style access control lists alongside Azure RBAC. For data engineering this matters because Spark and Hadoop-style engines expect a filesystem: partition directories, rename-based commit patterns and per-folder permissions all behave properly. The storage tiers, redundancy options and pricing model are still Blob's underneath. The one-line answer: same object storage, filesystem semantics on top.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-004",
+   "track": "azure",
+   "topic": "Copy activity",
+   "difficulty": "beginner",
+   "type": "theory",
+   "question": "How does the ADF Copy activity work, and how do you make a copy fast?",
+   "hint": "Source/sink, staging, parallelism, DIU, partition discovery. Mention format conversion cost.",
+   "answer": "Copy activity reads from a source dataset and writes to a sink dataset, with optional staging through Blob/ADLS when the sink benefits from bulk loading (for example into Synapse dedicated SQL pool via PolyBase/COPY). Speed comes from parallelism (parallelCopies), data integration units (DIU) for Azure IR throughput, partitioning the source so ranges copy concurrently, and avoiding row-by-row conversions. File format matters: copying Parquet to Parquet is mostly byte movement, while CSV to a SQL table pays parsing and type conversion. Also mention fault tolerance settings \u2014 skip incompatible rows with logging instead of failing the whole load when the business allows it.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-005",
+   "track": "azure",
+   "topic": "Mapping data flows",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "Mapping data flows vs Copy activity vs a Databricks notebook in ADF \u2014 how do you choose?",
+   "hint": "Copy moves, data flow transforms code-free on Spark, notebook gives full code control. Cost and team skills.",
+   "answer": "Copy activity only moves data (with light column mapping). Mapping data flows are code-free transformations \u2014 joins, aggregates, derived columns, slowly changing dimensions \u2014 that ADF compiles to Spark under the hood; good when the team prefers visual ETL and transformations are standard. A Databricks notebook activity gives full PySpark/SQL control, libraries, unit tests and Git-based code review, which suits complex logic and engineering-heavy teams. Choose on transformation complexity, testability and cost: data flows spin up Spark clusters per run, so many small data flows can cost more than one consolidated notebook job.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-006",
+   "track": "azure",
+   "topic": "Integration runtime",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "Self-hosted vs Azure integration runtime \u2014 when is each required?",
+   "hint": "Private network/on-prem sources need self-hosted IR; Azure IR is managed and scales. Mention managed VNet IR.",
+   "answer": "The integration runtime is the compute that executes ADF activities. The Azure IR is Microsoft-managed, auto-scales, and reaches public endpoints. A self-hosted IR is an agent you install inside your own network \u2014 required when sources are on-premises or behind a firewall/private endpoints with no public access; it only makes outbound connections to ADF. The middle option is the Azure IR with a managed virtual network, which can reach private endpoints in Azure without you running VMs. Interview trap: data flows and some activities have IR constraints, and a self-hosted IR becomes a capacity and patching responsibility \u2014 size it like production infrastructure.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-007",
+   "track": "azure",
+   "topic": "ADF triggers",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "Schedule trigger vs tumbling window trigger vs event trigger in ADF?",
+   "hint": "Tumbling window: fixed intervals, dependency between windows, backfill-friendly. Event: blob created/deleted, custom events.",
+   "answer": "A schedule trigger fires a pipeline on a clock (every day at 2 AM) with no memory of previous runs. A tumbling window trigger fires for fixed, non-overlapping time windows, passes window start/end as parameters, supports dependencies between windows and retries per window \u2014 the right choice for incremental loads that must process each hour exactly once and backfill cleanly. Event triggers react to storage events (blob created/deleted) or custom Event Grid events for near-real-time starts. Strong answers connect trigger choice to idempotency: tumbling windows plus watermark parameters make reruns safe.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-008",
+   "track": "azure",
+   "topic": "Incremental load",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "How do you build an incremental load in ADF from a SQL source?",
+   "hint": "Watermark table, Lookup activity for last value, Copy with WHERE clause, update watermark after success. Deletes need CDC or soft-delete flags.",
+   "answer": "Keep a watermark control table storing the last successfully loaded value (a modified timestamp or identity). The pipeline starts with a Lookup activity reading the watermark, then a Copy activity with a query filtering source rows greater than the watermark and up to a captured upper bound, landing into staging. After the merge into the target succeeds, update the watermark to the upper bound \u2014 never before, or a failure loses data. Handle deletes separately: watermark loads miss hard deletes, so use soft-delete flags, periodic reconciliation, or change data capture. Mention partitioning the copy by key ranges for large tables.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-009",
+   "track": "azure",
+   "topic": "Synapse SQL pools",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "Dedicated vs serverless SQL pool in Synapse \u2014 differences that matter?",
+   "hint": "Dedicated: provisioned DWU, stored tables, distribution. Serverless: pay per TB scanned over lake files, external tables/views.",
+   "answer": "A dedicated SQL pool is a provisioned MPP warehouse: you pay for DWUs while it runs, data is stored in distributed tables, and you design distribution (hash, round-robin, replicated) and indexes for query performance. Serverless SQL pool is a query layer over files in ADLS \u2014 no provisioned compute, billed per terabyte scanned, using OPENROWSET or external tables/views; great for ad-hoc exploration and serving lake data to BI without loading it. Choose dedicated for predictable heavy BI concurrency with modelled tables; serverless for flexible, intermittent querying over the lake. Pause dedicated pools when idle \u2014 a classic cost answer.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-010",
+   "track": "azure",
+   "topic": "Synapse distribution",
+   "difficulty": "advanced",
+   "type": "theory",
+   "question": "Hash, round-robin and replicated distribution in Synapse dedicated SQL pool \u2014 how do you choose?",
+   "hint": "Hash on join/filter key for big facts, replicated for small dimensions, round-robin for staging. Data movement is the enemy.",
+   "answer": "Distribution decides how table rows spread across the 60 distributions. Hash distribution places rows by a column's hash \u2014 pick a high-cardinality column used in joins and filters so matching rows co-locate and queries avoid data movement; a bad key creates skew. Replicated tables keep a full copy on every compute node \u2014 ideal for small dimensions joined constantly. Round-robin spreads rows evenly with no key logic \u2014 fine for staging loads before a CTAS into the final distribution. The interview-ready framing: every distribution choice is about minimising shuffle/data movement on your biggest joins.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-011",
+   "track": "azure",
+   "topic": "Azure SQL vs Synapse",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "Azure SQL Database vs Synapse dedicated SQL pool for reporting?",
+   "hint": "Azure SQL: OLTP/HTAP, rowstore, elastic pools. Synapse: MPP analytics at TB scale. Mention Hyperscale as middle ground.",
+   "answer": "Azure SQL Database is a managed relational database optimised for transactional and mixed workloads: rowstore, strong consistency, per-database scaling, elastic pools for many small databases. Synapse dedicated SQL pool is an MPP warehouse built for scanning and joining very large fact tables with distribution design. For reporting over a few hundred GB with moderate concurrency, Azure SQL (possibly Hyperscale, which scales storage independently) is simpler and cheaper. At multi-terabyte scans with heavy parallel BI, Synapse earns its complexity. Deciding factors: data volume, query pattern (point lookups vs scans), concurrency and how much distribution design the team will maintain.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-012",
+   "track": "azure",
+   "topic": "Event Hubs",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "Azure Event Hubs vs Kafka vs Service Bus \u2014 how do you explain the choice?",
+   "hint": "Event Hubs: high-throughput event streaming, partitions, consumer groups, capture to lake. Service Bus: message broker with queues/topics, ordering, transactions.",
+   "answer": "Event Hubs is a partitioned event-streaming platform for telemetry-scale ingestion: producers append to partitions, consumer groups read independently with offsets, and Capture can land events directly into ADLS/Blob as Avro for batch processing. It also exposes a Kafka-compatible endpoint, so Kafka clients can produce/consume without code changes. Service Bus is an enterprise message broker \u2014 queues and topics with per-message features like sessions, dead-lettering, scheduled delivery and transactions; right for command/order-style messaging, wrong for millions of telemetry events. Kafka itself (or Event Hubs' Kafka surface) fits when the ecosystem and stream-processing libraries matter. Throughput units/processing units and partition count are the scaling levers to name.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-013",
+   "track": "azure",
+   "topic": "Stream Analytics",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "Where does Azure Stream Analytics fit, and what are its limits?",
+   "hint": "SQL-like streaming queries, windowing, reference data joins, outputs to Power BI/SQL/lake. Limits: complex stateful logic, UDFs.",
+   "answer": "Stream Analytics is a managed stream-processing service where you write SQL-like queries over Event Hubs, IoT Hub or Blob inputs, with tumbling/hopping/sliding/session windows, late-arrival policies and reference-data joins, outputting to SQL, Power BI, ADLS or Event Hubs. It fits alerting, real-time dashboards and simple aggregations with almost no infrastructure. Limits appear with complex stateful logic, custom code beyond limited UDFs, and very high cardinality state \u2014 then Spark Structured Streaming on Databricks or Fabric gives full control. Mention streaming units as the cost/scale knob and exactly-once caveats per output sink.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-014",
+   "track": "azure",
+   "topic": "Databricks on Azure",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "Azure Databricks vs Synapse Spark pools \u2014 why do teams pick Databricks?",
+   "hint": "Delta Lake, Unity Catalog, Photon, job clusters, MLflow; Synapse integrates SQL+pipelines in one workspace. Governance and ecosystem.",
+   "answer": "Both run Spark, but Databricks brings Delta Lake as the default table format, Unity Catalog governance across workspaces, Photon acceleration, mature job scheduling, Git folders and the MLflow ecosystem. Synapse Spark pools integrate with Synapse SQL and pipelines in one workspace, which some Microsoft-standardised teams prefer, but Delta/governance features lag. In interviews, answer with workload fit: lakehouse engineering and ML lean Databricks; a SQL-warehouse-centric shop already on Synapse may stay. Also note Azure Databricks runs in your subscription (data plane in your VNet with VNet injection) \u2014 a common security question.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-015",
+   "track": "azure",
+   "topic": "Delta on Azure",
+   "difficulty": "beginner",
+   "type": "theory",
+   "question": "What is Delta Lake on ADLS, and why not plain Parquet files?",
+   "hint": "Parquet + transaction log: ACID, time travel, schema enforcement, MERGE. Same idea as Databricks track but storage is ADLS Gen2.",
+   "answer": "Delta Lake stores data as Parquet files in ADLS Gen2 plus a transaction log (the _delta_log folder) recording every commit. That log gives ACID transactions across concurrent writers, time travel to earlier versions, schema enforcement and evolution, and MERGE/upsert support \u2014 none of which plain Parquet folders can guarantee. Readers use the log to know exactly which files are current, so a half-written load is never visible. It is an open format: Databricks, Synapse Spark, Fabric and open-source Spark can all read the same tables, which is why it anchors Azure lakehouse designs.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-016",
+   "track": "azure",
+   "topic": "Purview",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "What does Microsoft Purview do in a data platform?",
+   "hint": "Catalog, lineage, classification, sensitivity labels, data estate insights. Scanning ADF/Synapse/ADLS/SQL sources.",
+   "answer": "Microsoft Purview is the governance layer: it scans data sources (ADLS, Azure SQL, Synapse, Power BI and more) into a catalog, auto-classifies sensitive data (credit cards, national IDs), captures lineage from ADF/Synapse pipelines, and applies sensitivity labels and access policies. For data engineers the practical value is discoverability \u2014 analysts find the certified table instead of a copy \u2014 and audit answers: where did this column come from, who can see PII, what breaks if this table changes. Mention that lineage quality depends on using supported pipeline activities; custom code paths may need manual lineage via APIs.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-017",
+   "track": "azure",
+   "topic": "Managed identity",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "Managed identity vs connection strings/secrets for ADF and Databricks accessing ADLS?",
+   "hint": "Managed identity: no secrets, Azure AD auth, RBAC roles like Storage Blob Data Contributor. Key Vault for what cannot use MI.",
+   "answer": "A managed identity gives an Azure resource its own Azure AD identity, so ADF, Synapse or a VM can authenticate to ADLS with RBAC roles (for example Storage Blob Data Contributor) and no stored secret at all. Connection strings and account keys are long-lived secrets that leak, cannot be scoped per-folder, and hurt audit trails. Where a source cannot use managed identity (many SaaS/on-prem systems), store the secret in Azure Key Vault and reference it from the linked service so it never sits in pipeline JSON. Databricks access to ADLS typically uses Unity Catalog external locations with a managed identity/access connector rather than cluster-level keys.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-018",
+   "track": "azure",
+   "topic": "RBAC vs ACLs",
+   "difficulty": "advanced",
+   "type": "theory",
+   "question": "Azure RBAC vs ADLS Gen2 ACLs \u2014 how do permissions actually combine?",
+   "hint": "RBAC at container level for coarse access; ACLs for folder/file granularity. Access check: RBAC first, then ACL. Mention execute permission on path traversal.",
+   "answer": "RBAC assigns roles at subscription, resource-group, storage-account or container scope \u2014 coarse, identity-based, and the first check Azure performs. ADLS Gen2 ACLs add POSIX-style read/write/execute permissions on individual directories and files for finer control, including default ACLs inherited by new children. Effective access requires passing the relevant check: a data-action RBAC role can grant access without ACLs, while ACLs let you restrict one folder inside a container someone can otherwise reach \u2014 and execute permission on every parent directory is needed to traverse a path, the classic 'I have read but get 403' trap. Design guidance: RBAC for team-level boundaries, ACLs sparingly for sensitive subtrees, groups over individual users.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-019",
+   "track": "azure",
+   "topic": "Private endpoints",
+   "difficulty": "advanced",
+   "type": "theory",
+   "question": "How do you keep ADF, Synapse and ADLS traffic off the public internet?",
+   "hint": "Private endpoints + Private DNS zones, managed VNet IR, firewall rules, disable public network access. Exfiltration protection in Synapse.",
+   "answer": "Use private endpoints so each service gets a private IP inside your VNet, with Azure Private DNS zones resolving service hostnames to those IPs. ADF then needs a managed virtual network integration runtime (or self-hosted IR inside the VNet) to reach private sources; Synapse managed VNet workspaces get managed private endpoints to ADLS/SQL. Turn off public network access on storage and databases, and keep firewall rules as a second layer. In Synapse, data exfiltration protection restricts which storage accounts pipelines may write to. The interview point: private endpoints without correct DNS silently fall back or fail \u2014 always test name resolution from inside the VNet.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-020",
+   "track": "azure",
+   "topic": "CDC Azure",
+   "difficulty": "advanced",
+   "type": "theory",
+   "question": "How do you capture changes (CDC) from Azure SQL / SQL Server into a lake?",
+   "hint": "Native CDC or Change Tracking, ADF CDC resource, Debezium/Event Hubs, Synapse Link. Deletes and schema changes are the hard parts.",
+   "answer": "Options in increasing freshness: Change Tracking or native CDC in SQL Server/Azure SQL read periodically by ADF into bronze; ADF's CDC capability streaming changes to ADLS/Delta with late-arriving handling; Debezium publishing row changes to Event Hubs/Kafka for near-real-time; or Synapse Link / Fabric mirroring for managed replication into analytics stores. Whichever route, the design must answer: how deletes propagate (tombstones into a MERGE), how schema changes are detected, what ordering guarantees exist, and how you backfill/reconcile. Watermark-only incremental loads are not CDC \u2014 they miss deletes and updates to old rows, and saying so scores marks.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-021",
+   "track": "azure",
+   "topic": "Medallion Azure",
+   "difficulty": "beginner",
+   "type": "theory",
+   "question": "Explain bronze/silver/gold (medallion) on Azure with ADF and Databricks.",
+   "hint": "Bronze raw append-only, silver cleaned/conformed with quality checks, gold business aggregates. Delta tables in ADLS containers/zones.",
+   "answer": "Bronze lands raw data exactly as received \u2014 append-only Delta tables in ADLS, partitioned by ingestion date, so you can always replay. Silver cleans, deduplicates, conforms types and keys, and applies data-quality rules with quarantine for bad rows; this is the trustworthy entity layer analysts and data scientists share. Gold holds business-ready aggregates and dimensional models for BI. On Azure, ADF typically lands bronze, Databricks (or Synapse Spark/Fabric) builds silver and gold, and Purview catalogues all three. The key interview point: medallion is a data-quality and replay strategy, not three copies for their own sake \u2014 each layer has an owner, a contract and a reason.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-022",
+   "track": "azure",
+   "topic": "Fabric vs Synapse",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "Microsoft Fabric vs Synapse + ADF \u2014 what changes for a data engineer?",
+   "hint": "Fabric: SaaS, OneLake, lakehouse + warehouse + Power BI unified, Direct Lake. Migration is gradual; skills transfer.",
+   "answer": "Fabric is Microsoft's SaaS analytics platform: OneLake as the single storage layer, lakehouses and warehouses over Delta/Parquet, Data Factory pipelines, Spark notebooks and Power BI with Direct Lake mode, all under capacity-based pricing. Compared with assembling ADF + Synapse + ADLS yourself, Fabric removes infrastructure management and data copies between engines, at the cost of less low-level control and a newer, evolving feature set. For interviews: pipeline, Spark and SQL skills transfer directly; the judgement call is governance, capacity cost modelling and how much platform control the organisation needs. Many estates run both during migration.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-023",
+   "track": "azure",
+   "topic": "ADF CI/CD",
+   "difficulty": "advanced",
+   "type": "theory",
+   "question": "How do you do CI/CD and environment promotion for ADF?",
+   "hint": "Git integration (Azure DevOps/GitHub), ARM/Bicep export, parameterised linked services, separate dev/test/prod factories, Key Vault per env.",
+   "answer": "Connect ADF to Git (Azure DevOps or GitHub) so pipelines, datasets and linked services are JSON in source control with pull-request review. The collaboration branch publishes an ARM template (or use Bicep/Terraform with the ADF provider) that CI/CD deploys to test and prod factories, overriding environment-specific parameters \u2014 linked-service endpoints, Key Vault URLs, trigger states. Each environment gets its own factory and Key Vault; secrets never travel in templates. Triggers are stopped during deployment and restarted after, and a common pattern deploys with triggers disabled in non-prod. Mention pre/post-deployment scripts for trigger handling \u2014 the detail that shows real experience.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-024",
+   "track": "azure",
+   "topic": "ADF monitoring",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "ADF pipeline failed at 2 AM. Walk through your debugging.",
+   "hint": "Monitor tab, activity run details, error codes, input/output JSON, rerun from failed activity, alerts via Azure Monitor/Log Analytics.",
+   "answer": "Start in ADF Monitor: find the failed pipeline run, open the activity runs, and read the actual error code and message \u2014 most failures are source connectivity, schema drift, or permission errors with specific codes. Check the activity input/output JSON to see the exact query, file path or row counts involved, and compare with the last successful run. Fix the cause, then rerun \u2014 from the failed activity if earlier steps are safely idempotent, or the whole pipeline if not. Prevention: Azure Monitor alerts on pipeline failure and duration, diagnostic logs to Log Analytics for querying history, and data-quality checks that fail loudly before bad data reaches gold. The senior signal is distinguishing transient (retry) from deterministic (fix code/config) failures.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-025",
+   "track": "azure",
+   "topic": "Cost Azure",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "An Azure data platform bill doubled. Where do you look first?",
+   "hint": "Synapse DWU left running, Databricks cluster sizing/autotermination, ADF data-flow cluster time, storage tiering, egress. Cost Management by resource/tag.",
+   "answer": "Start in Cost Management grouped by resource and tag to find which service actually grew. Usual suspects: a dedicated Synapse pool left running 24x7 instead of paused or scaled; Databricks all-purpose clusters without autotermination or oversized job clusters; ADF mapping data flows spinning Spark for many small transformations; hot storage tier holding cold data that lifecycle rules should tier to cool/archive; and cross-region egress. Then check workload change \u2014 data volume, new pipelines, a retry loop burning compute. Fixes follow the evidence: pause/scale schedules, job clusters with spot where safe, consolidating data flows, lifecycle policies, and budget alerts per environment so the next doubling is caught in days, not at invoice time.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-026",
+   "track": "azure",
+   "topic": "Azure SQL performance",
+   "difficulty": "advanced",
+   "type": "theory",
+   "question": "A reporting query on Azure SQL is slow. Your checklist?",
+   "hint": "Execution plan, missing indexes, parameter sniffing, stats, DTU/vCore saturation, Query Store. Columnstore for analytics scans.",
+   "answer": "Open Query Store to see the plan history \u2014 did the plan change, or did data volume? Check the actual execution plan for scans where seeks belong, missing-index suggestions, and spills. Verify statistics are current and watch for parameter sniffing, where one cached plan serves skewed parameter values badly. Confirm the service tier is not saturated on CPU/IO (DTU or vCore metrics) before tuning SQL. For analytical scans over large tables, a clustered columnstore index changes the game versus rowstore. The structured answer \u2014 measure, plan, indexes/stats, resources, then schema \u2014 beats guessing.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-027",
+   "track": "azure",
+   "topic": "Data Factory vs Logic Apps",
+   "difficulty": "beginner",
+   "type": "theory",
+   "question": "ADF vs Logic Apps vs Azure Functions for moving data?",
+   "hint": "ADF for data movement/ETL at scale; Logic Apps for app integration/workflows; Functions for event-driven code snippets.",
+   "answer": "ADF is built for data movement and transformation at scale \u2014 copy throughput, partitioning, data flows, pipeline monitoring. Logic Apps is workflow/integration glue between SaaS apps and APIs with connectors and approvals; it can move small payloads but is not an ETL engine. Azure Functions runs event-driven code \u2014 great for a small transformation, file-arrival handler or API shim inside a pipeline, with timeout and memory limits that rule out heavy ETL. Typical architecture: ADF orchestrates, a Function handles a custom step, Logic Apps sends the notification or approval. Choosing by payload size and transformation weight is the crisp answer.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-028",
+   "track": "azure",
+   "topic": "Synapse serverless cost",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "How do you keep serverless SQL pool queries cheap?",
+   "hint": "Pay per TB scanned: Parquet/Delta over CSV, partition pruning via filepath, column pruning, CETAS to materialise. Wildcard filepath functions.",
+   "answer": "Serverless SQL bills by data scanned, so cost control is scan control. Store data as Parquet or Delta instead of CSV/JSON so only needed columns are read; partition folders by date and filter with filepath() predicates so whole partitions are skipped; select explicit columns, never SELECT * over wide files; and use CETAS to materialise frequently queried results into optimised Parquet. Small-files sprawl hurts too \u2014 compact files so metadata overhead stays sane. Mention that failed queries still scan (and bill) partially, so test predicates on a subset first.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-029",
+   "track": "azure",
+   "topic": "Event Hubs partitions",
+   "difficulty": "advanced",
+   "type": "theory",
+   "question": "How do you choose Event Hubs partition count and consumer design?",
+   "hint": "Partitions = parallelism ceiling, key-based ordering within partition, consumer groups for independent readers, checkpointing offsets.",
+   "answer": "Partition count caps consumer parallelism: at most one active consumer per partition within a consumer group, so size partitions for peak throughput and future growth \u2014 you cannot decrease later, and increasing changes key-to-partition mapping. Producers can send with a partition key to keep related events ordered within a partition; ordering is only guaranteed inside a partition. Each downstream system gets its own consumer group so readers progress independently, checkpointing offsets to storage so restarts resume without reprocessing everything. Pair with Capture to ADLS for replay, and design consumers to be idempotent because delivery is at-least-once.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-030",
+   "track": "azure",
+   "topic": "ADF parameters",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "Parameters, variables and expressions in ADF \u2014 how do you make pipelines reusable?",
+   "hint": "Pipeline/dataset/linked-service parameters, ForEach over metadata, Lookup-driven config table, dynamic content expressions.",
+   "answer": "Parameterise what changes: dataset folder/file, table names, watermark values, environment endpoints. A metadata-driven pattern stores source definitions in a config table; a Lookup activity reads active rows and a ForEach loop runs a generic copy pipeline per source, so onboarding a table is a config row, not a new pipeline. Expressions (dynamic content) build paths and queries from parameters and trigger values, and variables hold runtime state within a run. Guardrails: keep expressions readable, validate config, and cap ForEach parallelism so fifty sources do not stampede the source system.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-031",
+   "track": "azure",
+   "topic": "Azure certifications path",
+   "difficulty": "beginner",
+   "type": "theory",
+   "question": "Which Azure data certifications map to data engineer roles?",
+   "hint": "DP-900 fundamentals, DP-203 Azure Data Engineer Associate (core), DP-600 Fabric Analytics Engineer, DP-700 Fabric Data Engineer. Experience still decides.",
+   "answer": "DP-900 (Azure Data Fundamentals) is the entry signal. DP-203, Azure Data Engineer Associate, is the core role certification covering ADF, Synapse, Databricks, ADLS, streaming and security \u2014 the syllabus mirrors this track. Newer Fabric certifications (DP-600 Fabric Analytics Engineer, DP-700 Fabric Data Engineer) suit Fabric-standardised shops. In interviews, certifications open doors but scenario answers decide: be ready to design an incremental ADF load, defend a Synapse distribution choice, and explain your identity/permission model without notes.",
+   "status": "answered"
+  },
+  {
+   "id": "azure-032",
+   "track": "azure",
+   "topic": "Scenario design Azure",
+   "difficulty": "advanced",
+   "type": "theory",
+   "question": "Design an Azure lakehouse for daily files from 50 source systems plus streaming events.",
+   "hint": "ADF metadata-driven ingestion to bronze ADLS, Databricks silver/gold Delta, Event Hubs + Structured Streaming, Unity Catalog/Purview, Key Vault + managed identity, monitoring and cost controls.",
+   "answer": "Ingestion: ADF metadata-driven pipelines land files into bronze Delta tables on ADLS Gen2, partitioned by source and ingestion date, with watermark/config tables and quarantine for schema failures. Streaming events flow through Event Hubs into Structured Streaming writing bronze Delta with checkpointing. Databricks jobs build silver (cleaned, deduplicated, conformed) and gold (dimensional/aggregate) layers, orchestrated by Workflows or ADF, with data-quality expectations gating promotion. Governance: Unity Catalog for table access, Purview for catalog/lineage/classification, managed identities and Key Vault for secrets, private endpoints for network isolation. Operations: Azure Monitor alerts on freshness and failures, cost tags per domain, lifecycle tiering for old bronze. State trade-offs explicitly \u2014 batch vs streaming freshness, ADF vs Databricks orchestration ownership, and where PII is masked.",
    "status": "answered"
   }
  ]

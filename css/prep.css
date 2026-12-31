@@ -123,3 +123,12 @@
   .sheet-sec h3{color:#000}.sheet-sec dt{color:#000}.sheet-sec dd{color:#222}
   a{color:#000;text-decoration:none}
 }
+
+/* easy interactions */
+.easy-poll{border:1px solid var(--border,#263026);border-radius:12px;padding:16px;margin:18px 0}
+.easy-poll .poll-q{font-weight:600;margin:0 0 12px}
+.easy-poll .poll-btns{display:flex;gap:10px;flex-wrap:wrap}
+.easy-poll button{background:transparent;color:inherit;border:1px solid var(--border,#263026);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;font:inherit}
+.easy-poll button.on{border-color:#39ff7a;color:#7dffab}
+.easy-poll .poll-out{margin:12px 0 0}.easy-poll .poll-change{color:var(--muted,#9aa79a);font-size:14px}
+.easy-streak{margin:0 0 18px}.easy-streak span{color:var(--muted,#9aa79a)}

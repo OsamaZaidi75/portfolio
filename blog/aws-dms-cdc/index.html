@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AWS DMS CDC: Change Data Capture Guide | Osama Shahid</title>
+<meta name="description" content="AWS DMS CDC replicates ongoing changes after the full load. How CDC works, LOB and DDL handling, validation, latency, and the silent failure modes to design around." />
+<link rel="canonical" href="https://osamazaidi.com/blog/aws-dms-cdc/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="AWS DMS CDC: Change Data Capture Guide | Osama Shahid" />
+<meta property="og:description" content="AWS DMS CDC replicates ongoing changes after the full load. How CDC works, LOB and DDL handling, validation, latency, and the silent failure modes to design around." />
+<meta property="og:url" content="https://osamazaidi.com/blog/aws-dms-cdc/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AWS DMS CDC: Change Data Capture Guide | Osama Shahid" />
+<meta name="twitter:description" content="AWS DMS CDC replicates ongoing changes after the full load. How CDC works, LOB and DDL handling, validation, latency, and the silent failure modes to design around." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "AWS DMS CDC: change data capture without the silent data loss",
+   "description": "AWS DMS CDC replicates ongoing changes after the full load. How CDC works, LOB and DDL handling, validation, latency, and the silent failure modes to design around.",
+   "url": "https://osamazaidi.com/blog/aws-dms-cdc/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "mainEntityOfPage": "https://osamazaidi.com/blog/aws-dms-cdc/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AWS DMS CDC: change data capture without the silent data loss",
+     "item": "https://osamazaidi.com/blog/aws-dms-cdc/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the difference between full load and CDC in AWS DMS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Full load copies existing data once. CDC then reads the source transaction log and applies ongoing inserts, updates and deletes, keeping the target in sync until cutover."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does CDC need primary keys?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Updates and deletes are applied to the target by key. Without a primary key, DMS must scan to find rows, which makes apply slow and can make changes ambiguous."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I know CDC data actually matches?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Run DMS data validation during CDC and reconcile row counts and checksums on critical tables before cutover. A running task only proves replication is happening, not that it is correct."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> AWS DMS CDC: change data capture without the silent data loss</p>
+  <p class="kicker">AWS · Database migration</p>
+  <h1>AWS DMS CDC: change data capture without the silent data loss</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">AWS DMS CDC — change data capture in AWS Database Migration Service — is the phase after the full load where DMS reads the source database's transaction log and continuously applies inserts, updates and deletes to the target, keeping it in sync until you cut over. Done well, it turns a multi-terabyte migration into minutes of downtime. Done casually, it fails silently: rows missing, updates dropped, and a target that looks healthy until someone reconciles it.</p>
+<h2>Full load plus CDC, in one task</h2>
+<p>A typical DMS migration task runs in two phases. First the full load copies existing table data. Then CDC takes over: DMS reads changes from the source's native log — SQL Server transaction log or MS-CDC tables, Oracle redo, PostgreSQL WAL via logical replication — and applies them to the target in commit order. The migration I ran moving 15+ TB from SQL Server to Aurora PostgreSQL used exactly this shape; the full story, including the under-5-minute cutover, is in <a href="/blog/sql-server-to-aurora-postgresql/">SQL Server to Aurora PostgreSQL with AWS DMS CDC</a>. This article is about the CDC phase itself, because that is where migrations quietly rot.</p>
+<h2>What CDC needs from the source</h2>
+<ul>
+<li><strong>Log access and retention.</strong> DMS must read changes before the source purges them. If log retention is shorter than your longest DMS outage, changes are gone and the task needs a reload. Set retention deliberately; do not inherit defaults.</li>
+<li><strong>Primary keys.</strong> Updates and deletes are applied by key. Tables without primary keys force DMS into full-table scans per change on the target, or worse, ambiguous applies. Add keys before migrating, or accept the cost knowingly.</li>
+<li><strong>Supplemental logging / MS-CDC enabled</strong> on the tables in scope, with the right columns captured. Missing supplemental logging shows up as updates that cannot be applied correctly.</li>
+<li><strong>DDL discipline.</strong> DMS handles some DDL during CDC and ignores or breaks on others depending on engine and settings. A schema change mid-migration is a planned event, not a surprise you want. Freeze DDL during the CDC window where you can.</li>
+</ul>
+<h2>LOBs, the classic CDC trap</h2>
+<p>Large objects — <code>varchar(max)</code>, <code>nvarchar(max)</code>, XML, JSON blobs — are where CDC configurations go to die. Full LOB mode reads entire LOB values and is safe but slow. Limited LOB mode truncates at a size you set, which is fast and silently lossy if real values exceed it. Inline LOB mode is the middle path where supported. The only honest way to choose is to measure actual LOB sizes in the source first. Truncated data that nobody notices until after cutover is the worst migration outcome there is, because by then the source may be gone.</p>
+<h2>Latency and apply behaviour</h2>
+<p>CDC latency has two halves: source latency (how far behind DMS is reading the log) and target latency (how far behind it is applying). Watch both in CloudWatch; a growing target latency usually means apply is the bottleneck — missing indexes on the target, oversized transactions, or a replication instance that is too small. Batch apply mode groups changes for throughput; transactional apply preserves commit order strictly. For a cutover you care about the moment both latencies hit zero and stay there, which is why cutover rehearsals measure drain time under real load, not on a quiet Sunday.</p>
+<pre><code># the numbers to watch before any cutover decision
+CDCLatencySource   # seconds DMS is behind reading the source log
+CDCLatencyTarget   # seconds DMS is behind applying to the target
+# cutover only when both are ~0 and stable under production load</code></pre>
+<h2>Validation is not optional</h2>
+<p>DMS data validation compares source and target rows and reports mismatches, and it should run during CDC, not after cutover. Validation has its own cost and its own quirks with LOBs and data types, but it is the difference between "the task is running" and "the data matches". Pair it with your own row-count and checksum checks on the tables that matter, and reconcile again immediately before cutover. Silent divergence — a dropped update here, a truncated LOB there — is exactly what validation exists to catch while you can still fix it.</p>
+<h2>Failure modes worth designing around</h2>
+<div class="table-wrap"><table>
+<tr><th>Failure</th><th>Symptom</th><th>Design response</th></tr>
+<tr><td>Log purged before DMS reads it</td><td>Task error, changes lost</td><td>Retention longer than worst-case DMS downtime; alerting on task stops</td></tr>
+<tr><td>No primary key on source table</td><td>Apply crawls, target latency grows</td><td>Add keys pre-migration; index the target for apply</td></tr>
+<tr><td>Limited LOB truncation</td><td>Values silently cut</td><td>Measure LOB sizes; full/inline mode where needed</td></tr>
+<tr><td>DDL during CDC</td><td>Task errors or ignored changes</td><td>DDL freeze window; test the changes you must allow</td></tr>
+<tr><td>Identity/sequence drift</td><td>Insert failures after cutover</td><td>Reseed sequences as an explicit cutover step</td></tr>
+</table></div>
+<p>CDC is also not a one-way door you walk through once. The same mechanism feeds ongoing replication into a lakehouse — DMS into S3 or Kinesis, then into Delta via <a href="/blog/databricks-auto-loader/">Auto Loader</a> — and every lesson above applies double when it runs forever instead of for a migration weekend. Treat the replication instance, log retention and validation as production infrastructure, because they are.</p>
+<div class="faq"><h2>FAQ</h2>
+<h3>What is the difference between full load and CDC in AWS DMS?</h3>
+<p>Full load copies existing data once. CDC then reads the source transaction log and applies ongoing inserts, updates and deletes, keeping the target in sync until cutover.</p>
+<h3>Why does CDC need primary keys?</h3>
+<p>Updates and deletes are applied to the target by key. Without a primary key, DMS must scan to find rows, which makes apply slow and can make changes ambiguous.</p>
+<h3>How do I know CDC data actually matches?</h3>
+<p>Run DMS data validation during CDC and reconcile row counts and checksums on critical tables before cutover. A running task only proves replication is happening, not that it is correct.</p>
+</div>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

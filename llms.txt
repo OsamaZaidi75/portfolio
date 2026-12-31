@@ -1,0 +1,46 @@
+# Osama Shahid (Osama Zaidi)
+
+> Osama Shahid, also known as Osama Zaidi, is an AI Data Engineer based in Noida, India, with 4 years of experience building data platforms on Apache Spark, Databricks and AWS, and production RAG systems. He is an AWS Certified Data Engineer – Associate. His production work includes Databricks lakehouses processing 50M+ records a day across 80+ pipelines, a 15+ TB SQL Server to Aurora PostgreSQL migration using AWS DMS CDC with under 5 minutes of downtime, and metadata-driven ingestion with schema contracts. Client work is described only as being for a Fortune 500 pharmaceutical client.
+
+## Main pages
+
+- [Homepage](https://osamazaidi.com/): profile, experience, projects and contact
+- [Projects](https://osamazaidi.com/projects/): case studies of live tools he built
+- [Writing](https://osamazaidi.com/blog/): technical articles on Spark, Databricks, AWS and RAG
+
+## Project case studies
+
+- [SparkLens — Spark event log visualizer](https://osamazaidi.com/projects/spark-event-log-viewer/): drop a Spark event log in the browser, get stage DAG plus skew, spill and shuffle findings; logs never leave the browser
+- [sql-rag — natural language to SQL with RAG](https://osamazaidi.com/projects/text-to-sql-rag/): schema-aware text-to-SQL with foreign-key expansion pruning and hardened query safety
+- [pharma-rag — RAG over DailyMed drug labels](https://osamazaidi.com/projects/pharma-rag/): hybrid retrieval with reciprocal rank fusion over FDA DailyMed labels, chat plus ReAct agent
+- [RAGDrop — ephemeral chat-with-your-data RAG](https://osamazaidi.com/projects/ragdrop/): bring-your-own-data RAG with 7-day expiry
+
+## Live tools
+
+- [SparkLens](https://sparklens.osamazaidi.com/)
+- [sql-rag](https://sql-rag.osamazaidi.com/)
+- [pharma-rag](https://pharma-rag.osamazaidi.com/)
+- [RAGDrop](https://ragdrop.osamazaidi.com/)
+
+## Writing
+
+- [Data skew in Spark: how to detect it and fix it](https://osamazaidi.com/blog/data-skew-in-spark/)
+- [Salting in Spark: the PySpark pattern for hot keys](https://osamazaidi.com/blog/salting-in-spark/)
+- [Metadata-driven ingestion on Databricks: config, contracts, quarantine](https://osamazaidi.com/blog/metadata-driven-ingestion-databricks/)
+- [Spark UI explained: jobs, stages, tasks and the DAG](https://osamazaidi.com/blog/spark-ui-explained/)
+- [SQL Server to Aurora PostgreSQL: a 15+ TB DMS CDC migration](https://osamazaidi.com/blog/sql-server-to-aurora-postgresql/)
+- [Databricks schema evolution: Auto Loader, Delta and contracts](https://osamazaidi.com/blog/databricks-schema-evolution/)
+- [Spark memory management: executor fractions, spill and GC](https://osamazaidi.com/blog/spark-memory-and-spill/)
+- [Delta Live Tables renamed: Lakeflow Declarative Pipelines explained](https://osamazaidi.com/blog/delta-live-tables-lakeflow/)
+- [Airflow backfill vs catchup: reprocessing without breaking production](https://osamazaidi.com/blog/airflow-backfill/)
+- [Building a Databricks data quality framework: expectations, quarantine, metrics](https://osamazaidi.com/blog/databricks-data-quality-framework/)
+- [Liquid clustering on Databricks: partitioning and Z-order, replaced](https://osamazaidi.com/blog/liquid-clustering-databricks/)
+- [Databricks Auto Loader: incremental file ingestion that survives schema drift](https://osamazaidi.com/blog/databricks-auto-loader/)
+- [Spark history server: setup, sizing and when an event log viewer is enough](https://osamazaidi.com/blog/spark-history-server/)
+- [AWS DMS CDC: change data capture without the silent data loss](https://osamazaidi.com/blog/aws-dms-cdc/)
+- [Natural language to SQL: what actually works in production](https://osamazaidi.com/blog/natural-language-to-sql/)
+
+## Profiles
+
+- [GitHub](https://github.com/OsamaZaidi75)
+- [LinkedIn](https://www.linkedin.com/in/osama-shahid-391b84aa/)

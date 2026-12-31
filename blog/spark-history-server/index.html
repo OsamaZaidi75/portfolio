@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spark History Server: Setup and Sizing | Osama Shahid</title>
+<meta name="description" content="The Spark history server replays event logs so you can inspect finished jobs. Setup, event log config, sizing, retention — and when a browser event log viewer is enough." />
+<link rel="canonical" href="https://osamazaidi.com/blog/spark-history-server/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Spark History Server: Setup and Sizing | Osama Shahid" />
+<meta property="og:description" content="The Spark history server replays event logs so you can inspect finished jobs. Setup, event log config, sizing, retention — and when a browser event log viewer is enough." />
+<meta property="og:url" content="https://osamazaidi.com/blog/spark-history-server/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Spark History Server: Setup and Sizing | Osama Shahid" />
+<meta name="twitter:description" content="The Spark history server replays event logs so you can inspect finished jobs. Setup, event log config, sizing, retention — and when a browser event log viewer is enough." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Spark history server: setup, sizing and when an event log viewer is enough",
+   "description": "The Spark history server replays event logs so you can inspect finished jobs. Setup, event log config, sizing, retention — and when a browser event log viewer is enough.",
+   "url": "https://osamazaidi.com/blog/spark-history-server/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "mainEntityOfPage": "https://osamazaidi.com/blog/spark-history-server/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Spark history server: setup, sizing and when an event log viewer is enough",
+     "item": "https://osamazaidi.com/blog/spark-history-server/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does the Spark history server need the cluster to be running?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It replays persisted event logs from storage, so it works after the cluster terminates — that is the point. But event logging must have been enabled while the job ran."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my history server slow to list applications?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually too many log files in one directory, especially on object storage. Enable the cleaner with a maxAge, compress logs, and split prefixes by date or team."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "History server or an event log viewer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "History server for fleet-wide retention and multi-user access. A viewer like SparkLens for one log and one question, with no server and no upload."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> Spark history server: setup, sizing and when an event log viewer is enough</p>
+  <p class="kicker">Apache Spark · Debugging</p>
+  <h1>Spark history server: setup, sizing and when an event log viewer is enough</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">The Spark history server is a standalone web UI that reconstructs the Spark UI for finished applications by replaying their event logs from a directory — local disk, S3, ADLS or GCS. You enable event logging on your jobs, point the history server at that log directory, and it serves the same jobs, stages, tasks and SQL tabs you had while the cluster was alive. It is the right tool for fleet-wide post-mortems, and overkill when you are holding one event log and one question.</p>
+<h2>How it works</h2>
+<p>While a Spark application runs, the driver can write an event log: a JSON-lines stream of everything that happened — jobs, stages, tasks, executor adds and removes, SQL executions. The live Spark UI reads that stream in memory and dies with the driver. The history server reads the persisted logs afterwards and rebuilds the same views on demand. No event log, no history — which is why the first step is always turning logging on before you need it.</p>
+<pre><code># on every job you may ever want to debug
+spark.eventLog.enabled=true
+spark.eventLog.dir=s3://your-bucket/spark-event-logs/
+spark.eventLog.compress=true
+
+# history server side
+spark.history.fs.logDirectory=s3://your-bucket/spark-event-logs/
+spark.history.fs.cleaner.enabled=true
+spark.history.fs.cleaner.maxAge=30d
+spark.history.ui.port=18080</code></pre>
+<p>On Databricks, event logs land under the cluster log destination in an <code>eventlog/</code> folder. On AWS Glue, enabling the Spark UI writes logs to the S3 path you configure. On EMR and Kubernetes the same two config keys apply, with the log directory on S3 or a persistent volume.</p>
+<h2>Sizing and retention, honestly</h2>
+<p>The history server is a single JVM that parses event logs when you open an application. Two things decide whether it feels fast or miserable: how many log files sit in the directory, and how big the largest logs are. Listing tens of thousands of files from S3 on every refresh is the classic slowdown; the cleaner with a <code>maxAge</code> is not optional housekeeping, it is what keeps the UI usable. For large fleets, partition logs by date or team prefix and run one history server per prefix rather than one heroic server for everything.</p>
+<p>Memory matters for big applications: replaying a log with hundreds of thousands of tasks builds the whole UI model in heap. Give the history server a few GB, watch GC when opening your largest jobs, and accept that the very biggest logs will always be slow to open. Compression (<code>spark.eventLog.compress=true</code>, or <code>.json.gz</code> files) cuts storage and listing cost with no downside worth mentioning.</p>
+<h2>What you actually look at</h2>
+<p>The workflow is the same as live debugging, which I wrote up in <a href="/blog/spark-ui-explained/">Spark UI explained</a>: find the slow stage, check the task duration distribution for <a href="/blog/data-skew-in-spark/">data skew</a>, check spill and GC for <a href="/blog/spark-memory-and-spill/">memory problems</a>, and read the SQL tab for the physical plan. The history server's value is that this works days later, for jobs nobody watched live — the overnight pipeline that finished slowly, the backfill that quietly took 4x longer than usual.</p>
+<h2>When you do not need one</h2>
+<p>Standing up a history server means a long-running service, storage retention policy, and access control over logs that contain table names, query plans and sometimes literal values from production. That is justified for a platform team serving many engineers. It is not justified for the single incident where someone sends you one event log file and asks why the job was slow.</p>
+<p>That gap is why I built <a href="/projects/spark-event-log-viewer/">SparkLens</a>, a browser-only event log visualizer: drop the log in, get the stage DAG and plain-language skew, spill and shuffle findings, with nothing uploaded anywhere. One application at a time, no server to run. The history server remains the answer for retention and fleet-wide access; the viewer is the answer for the log already in your hand.</p>
+<div class="table-wrap"><table>
+<tr><th></th><th>History server</th><th>Event log viewer</th></tr>
+<tr><td>Scope</td><td>Every application in the log directory</td><td>One log file at a time</td></tr>
+<tr><td>Setup</td><td>Service, storage, retention, access control</td><td>Open a web page</td></tr>
+<tr><td>Privacy</td><td>Logs centralised; govern who can read them</td><td>Parsed locally, never uploaded</td></tr>
+<tr><td>Best for</td><td>Platform teams, audits, trend debugging</td><td>Single post-mortem, support tickets, interviews</td></tr>
+</table></div>
+<h2>Checklist before you rely on it</h2>
+<ul>
+<li>Event logging enabled on every production job, compressed, to durable object storage.</li>
+<li>Cleaner enabled with a retention window someone actually chose — 30 days is a sane start.</li>
+<li>Log directory partitioned before file count makes listing painful.</li>
+<li>Access restricted: event logs are production data, treat them that way.</li>
+<li>One known-good large log tested end to end, so the first real incident is not the first time you open the UI.</li>
+</ul>
+<div class="faq"><h2>FAQ</h2>
+<h3>Does the Spark history server need the cluster to be running?</h3>
+<p>No. It replays persisted event logs from storage, so it works after the cluster terminates — that is the point. But event logging must have been enabled while the job ran.</p>
+<h3>Why is my history server slow to list applications?</h3>
+<p>Usually too many log files in one directory, especially on object storage. Enable the cleaner with a maxAge, compress logs, and split prefixes by date or team.</p>
+<h3>History server or an event log viewer?</h3>
+<p>History server for fleet-wide retention and multi-user access. A viewer like SparkLens for one log and one question, with no server and no upload.</p>
+</div>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Databricks Auto Loader: Incremental Ingestion Guide | Osama Shahid</title>
+<meta name="description" content="Databricks Auto Loader incrementally ingests new files from cloud storage into Delta Lake. Directory listing vs file notification, schema evolution, checkpoints and the failure modes that bite." />
+<link rel="canonical" href="https://osamazaidi.com/blog/databricks-auto-loader/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Databricks Auto Loader: Incremental Ingestion Guide | Osama Shahid" />
+<meta property="og:description" content="Databricks Auto Loader incrementally ingests new files from cloud storage into Delta Lake. Directory listing vs file notification, schema evolution, checkpoints and the failure modes that bite." />
+<meta property="og:url" content="https://osamazaidi.com/blog/databricks-auto-loader/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Databricks Auto Loader: Incremental Ingestion Guide | Osama Shahid" />
+<meta name="twitter:description" content="Databricks Auto Loader incrementally ingests new files from cloud storage into Delta Lake. Directory listing vs file notification, schema evolution, checkpoints and the failure modes that bite." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Databricks Auto Loader: incremental file ingestion that survives schema drift",
+   "description": "Databricks Auto Loader incrementally ingests new files from cloud storage into Delta Lake. Directory listing vs file notification, schema evolution, checkpoints and the failure modes that bite.",
+   "url": "https://osamazaidi.com/blog/databricks-auto-loader/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "mainEntityOfPage": "https://osamazaidi.com/blog/databricks-auto-loader/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Databricks Auto Loader: incremental file ingestion that survives schema drift",
+     "item": "https://osamazaidi.com/blog/databricks-auto-loader/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does Databricks Auto Loader guarantee exactly-once ingestion?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Into the target Delta table, yes, as long as the checkpoint location is durable and never shared or reset. It tracks processed files in checkpoint state. Downstream merges still need to be idempotent for end-to-end exactly-once."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Directory listing or file notification mode?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Directory listing until listing time hurts — roughly hundreds of thousands of files in the prefix — then file notifications, which need cloud permissions to create queues and event subscriptions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Auto Loader run as a batch instead of streaming?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. trigger(availableNow=True) drains all currently available files and stops, which suits scheduled bronze ingestion and costs less than an always-on stream."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> Databricks Auto Loader: incremental file ingestion that survives schema drift</p>
+  <p class="kicker">Databricks · Ingestion</p>
+  <h1>Databricks Auto Loader: incremental file ingestion that survives schema drift</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">Databricks Auto Loader is the structured streaming source that incrementally ingests new files landing in cloud storage — S3, ADLS, GCS — into Delta Lake, tracking which files it has already processed so each file is read exactly once. You point it at a directory, give it a checkpoint and a schema location, and it handles file discovery, schema inference and evolution, and exactly-once delivery into your bronze table. It is the default answer for file-based ingestion on Databricks, and the details below are where production setups usually go wrong.</p>
+<h2>How Auto Loader finds new files</h2>
+<p>Auto Loader has two file-discovery modes. Directory listing mode periodically lists the directory and diffs it against the checkpoint state. It needs no extra cloud permissions and works fine up to roughly hundreds of thousands of files, but listing a huge prefix gets slow and expensive. File notification mode sets up cloud event notifications — S3 events into SQS, ADLS into Event Grid and a queue — so new files are pushed to Auto Loader instead of polled. It scales to millions of files, but someone has to grant the permissions to create those notification resources, and in locked-down accounts that approval is often the real project.</p>
+<p>My rule of thumb: start with directory listing, and switch to file notifications when listing time shows up in your stream metrics or the prefix passes a few hundred thousand files. The switch is a config change, not a rewrite, as long as the checkpoint stays put.</p>
+<h2>The minimal production shape</h2>
+<pre><code>(spark.readStream.format("cloudFiles")
+  .option("cloudFiles.format", "json")
+  .option("cloudFiles.schemaLocation", "/Volumes/main/bronze/_schemas/orders")
+  .option("cloudFiles.schemaEvolutionMode", "addNewColumns")
+  .load("/Volumes/main/landing/orders/")
+  .writeStream
+  .option("checkpointLocation", "/Volumes/main/bronze/_checkpoints/orders")
+  .trigger(availableNow=True)
+  .toTable("main.bronze.orders"))</code></pre>
+<p>Three things in that snippet carry the whole design. The <code>schemaLocation</code> is where Auto Loader persists the inferred schema and its evolution history — lose it and you lose the schema contract. The <code>checkpointLocation</code> is the exactly-once state: which files were processed, at what offsets. Delete or move it carelessly and files get reprocessed or skipped. And <code>trigger(availableNow=True)</code> runs the stream as a batch that drains everything currently available and stops, which is how most bronze ingestion actually wants to run — scheduled, not 24/7 streaming. Pair it with a Databricks Workflow on a schedule and you get incremental ingestion with batch economics.</p>
+<h2>Schema evolution is a policy decision</h2>
+<p>Auto Loader infers the schema from the first files it sees, then applies your evolution mode when new files disagree. <code>addNewColumns</code> adds new columns to the Delta table and keeps going. <code>rescue</code> puts anything that does not fit into a <code>_rescued_data</code> column instead of failing. <code>failOnNewColumns</code> stops the stream so a human looks. <code>none</code> ignores new columns entirely.</p>
+<p>Which one is right depends on who owns the producer. For internal producers with a contract, fail loudly — a surprise column is a bug you want to know about. For third-party drops you do not control, rescue plus alerting on rescued-data volume keeps the pipeline alive without silently swallowing drift. The worst option is the default nobody chose. I covered the contract side of this in <a href="/blog/databricks-schema-evolution/">Databricks schema evolution</a>, and how it plugs into config-driven pipelines in the <a href="/blog/metadata-driven-ingestion-databricks/">metadata-driven ingestion framework</a> article.</p>
+<h2>Failure modes I have actually hit</h2>
+<ul>
+<li><strong>Checkpoint and schema location on ephemeral storage.</strong> If either lives somewhere that gets wiped with the cluster, exactly-once is gone. Put both on durable volume or cloud storage paths, per table, never shared between streams.</li>
+<li><strong>Backfill by dropping files into the same prefix.</strong> Auto Loader will happily ingest them, which is sometimes what you want and sometimes a duplicate-data incident. For reprocessing, prefer a separate backfill path or a fresh checkpoint with a clear cutover, and make the bronze write idempotent downstream.</li>
+<li><strong>Small-file explosion.</strong> Thousands of tiny files per hour make every downstream read slower. Auto Loader ingests faithfully; compaction is your job — Delta <code>OPTIMIZE</code>, or liquid clustering so layout maintenance is incremental. See <a href="/blog/liquid-clustering-databricks/">liquid clustering on Databricks</a>.</li>
+<li><strong>Schema inference from an unrepresentative first file.</strong> If the first file has nulls where later files have values, inferred types can be wrong. Schema hints (<code>cloudFiles.schemaHints</code>) pin the columns you care about.</li>
+<li><strong>Exactly-once ends at the bronze table.</strong> Auto Loader guarantees each file is processed once into Delta. If your silver merge is not idempotent, a retry downstream still duplicates. Exactly-once is a chain, and Auto Loader is only the first link.</li>
+</ul>
+<h2>Auto Loader vs COPY INTO vs Lakeflow</h2>
+<div class="table-wrap"><table>
+<tr><th>Option</th><th>Best for</th><th>Watch out</th></tr>
+<tr><td>Auto Loader</td><td>Continuous or scheduled incremental file ingestion</td><td>Checkpoint/schema state to manage</td></tr>
+<tr><td>COPY INTO</td><td>Simple, SQL-only, idempotent loads from a known path</td><td>Less schema-evolution control; file tracking in Delta log</td></tr>
+<tr><td>Lakeflow Declarative Pipelines</td><td>Managed bronze-to-gold with expectations built in</td><td>Less low-level control; see the <a href="/blog/delta-live-tables-lakeflow/">Lakeflow article</a></td></tr>
+</table></div>
+<p>For most file drops I still reach for Auto Loader with <code>availableNow</code>: it is boring, observable, and the failure modes are all in state locations you control. Quality gates belong right after it — expectations and quarantine, as in the <a href="/blog/databricks-data-quality-framework/">data quality framework</a> piece — because Auto Loader's job is to land files faithfully, not to judge them.</p>
+<div class="faq"><h2>FAQ</h2>
+<h3>Does Databricks Auto Loader guarantee exactly-once ingestion?</h3>
+<p>Into the target Delta table, yes, as long as the checkpoint location is durable and never shared or reset. It tracks processed files in checkpoint state. Downstream merges still need to be idempotent for end-to-end exactly-once.</p>
+<h3>Directory listing or file notification mode?</h3>
+<p>Directory listing until listing time hurts — roughly hundreds of thousands of files in the prefix — then file notifications, which need cloud permissions to create queues and event subscriptions.</p>
+<h3>Can Auto Loader run as a batch instead of streaming?</h3>
+<p>Yes. trigger(availableNow=True) drains all currently available files and stops, which suits scheduled bronze ingestion and costs less than an always-on stream.</p>
+</div>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

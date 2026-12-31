@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Natural Language to SQL in Production | Osama Shahid</title>
+<meta name="description" content="Natural language to SQL works when schema retrieval, join awareness and query safety are engineered, not prompted and hoped. Architecture, failure modes and evaluation from building sql-rag." />
+<link rel="canonical" href="https://osamazaidi.com/blog/natural-language-to-sql/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Natural Language to SQL in Production | Osama Shahid" />
+<meta property="og:description" content="Natural language to SQL works when schema retrieval, join awareness and query safety are engineered, not prompted and hoped. Architecture, failure modes and evaluation from building sql-rag." />
+<meta property="og:url" content="https://osamazaidi.com/blog/natural-language-to-sql/" />
+<meta property="og:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Natural Language to SQL in Production | Osama Shahid" />
+<meta name="twitter:description" content="Natural language to SQL works when schema retrieval, join awareness and query safety are engineered, not prompted and hoped. Architecture, failure modes and evaluation from building sql-rag." />
+<meta name="twitter:image" content="https://osamazaidi.com/assets/photo.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EOS%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/article.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Natural language to SQL: what actually works in production",
+   "description": "Natural language to SQL works when schema retrieval, join awareness and query safety are engineered, not prompted and hoped. Architecture, failure modes and evaluation from building sql-rag.",
+   "url": "https://osamazaidi.com/blog/natural-language-to-sql/",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/",
+    "jobTitle": "AI Data Engineer"
+   },
+   "image": "https://osamazaidi.com/assets/photo.jpg",
+   "mainEntityOfPage": "https://osamazaidi.com/blog/natural-language-to-sql/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Natural language to SQL: what actually works in production",
+     "item": "https://osamazaidi.com/blog/natural-language-to-sql/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How accurate is natural language to SQL in production?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends entirely on schema retrieval, grounding and evaluation. With FK-aware schema pruning, value grounding and an execution-accuracy eval set, narrow-domain systems answer reliably; whole-schema prompting does not."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you stop generated SQL from modifying data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Parse and reject anything that is not a single SELECT, allowlist tables to the retrieved schema slice, cap rows and runtime, and execute under a read-only least-privilege role."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need RAG for text-to-SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For any schema beyond a handful of tables, yes — retrieval over schema documentation plus foreign-key expansion is what keeps the prompt small and the joins real."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/projects/">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> Natural language to SQL: what actually works in production</p>
+  <p class="kicker">AI · RAG systems</p>
+  <h1>Natural language to SQL: what actually works in production</h1>
+  <p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 31 Dec 2026</p>
+  <article class="article">
+<p class="lede">Natural language to SQL — letting people ask questions in English and getting a correct SQL query back — works in production when three things are engineered properly: the model sees only the relevant slice of the schema, joins are grounded in real foreign keys instead of guessed, and every generated query passes a safety layer before it touches the database. Prompting a general model with your whole schema and hoping is a demo. The system around the model is the product.</p>
+<h2>Why the naive version breaks</h2>
+<p>Real schemas are too big and too ambiguous for the naive approach. Hundreds of tables will not fit in a prompt, and even when they do, the model drowns in irrelevant columns and invents joins that look plausible and return wrong numbers. Column names lie by omission: <code>status</code> means different things in different tables, dates hide in integer year/month/day columns, and the same business concept exists under three names. A wrong answer that looks right is worse than an error, because someone will put it in a deck.</p>
+<h2>Schema retrieval: show the model less, but the right less</h2>
+<p>The fix is retrieval over the schema itself. Embed table and column descriptions, retrieve the tables relevant to the question, then expand along foreign keys so the join paths the model needs are present even if the question never named those tables. That FK-expansion pruning is the core of <a href="/projects/text-to-sql-rag/">sql-rag</a>, the text-to-SQL system I built: retrieve candidate tables, walk the foreign-key graph to include the connecting tables, and hand the model a small, joinable schema slice with real relationships spelled out.</p>
+<pre><code>question
+  -> embed + retrieve candidate tables (vector search over schema docs)
+  -> expand along foreign keys (join paths the question implies)
+  -> prune to a compact schema slice with types + relationships
+  -> LLM generates SQL against that slice only
+  -> safety layer: parse, allowlist, read-only, row limits
+  -> execute, return rows + the SQL that produced them</code></pre>
+<p>Descriptions matter as much as structure. A column called <code>amt</code> tells the model nothing; "order amount in INR, excluding tax" tells it everything. Schema documentation is unglamorous and it is the highest-leverage input to the whole system. If your warehouse has no column descriptions, generating and curating them is step one, before any model choice.</p>
+<h2>Grounding joins and values</h2>
+<p>Two grounding tricks separate systems that demo well from systems that answer well. First, give the model the foreign-key graph explicitly, so joins follow declared relationships instead of name similarity. Second, ground literal values: when a question says "failed payments", the model needs to know the status column actually contains <code>'FAILED'</code> and not <code>'failure'</code> or <code>3</code>. Sampling distinct values for low-cardinality columns and including them in the schema slice fixes a whole class of silently-empty results.</p>
+<p>Date handling deserves its own warning. If year, month and day are stored as integers — common in partitioned lakehouse tables — models love wrapping them in date functions that fail or, worse, coerce wrongly. State the types plainly in the schema slice and add eval cases for it. Which brings us to evaluation.</p>
+<h2>Evaluation is the feature</h2>
+<p>You cannot improve what you do not measure, and text-to-SQL has a clean metric: execution accuracy. Build a set of real questions with known-correct SQL or known-correct results, run the system against them on every change, and track how many return the right rows. sql-rag's eval set covers joins, aggregations, date filters and the integer-date trap, and it runs before anything ships. Fifty honest questions beat any amount of vibes about model quality, and they make model swaps a measurement instead of an argument.</p>
+<h2>Safety: assume the model will try something</h2>
+<ul>
+<li><strong>Parse before executing.</strong> Reject anything that is not a single read-only SELECT. No DDL, no DML, no stacked statements.</li>
+<li><strong>Allowlist tables and columns</strong> to the schema slice the model was shown. A query reaching outside it is a bug or an attack.</li>
+<li><strong>Enforce limits</strong> — row caps, timeouts, and a read-only database role with least privilege. The role is the real boundary; the parser is defence in depth.</li>
+<li><strong>Show the SQL.</strong> Returning the generated query alongside results lets users verify, learn, and catch the plausible-but-wrong answers. Transparency is a correctness feature.</li>
+</ul>
+<h2>Where RAG fits, and where it does not</h2>
+<p>Retrieval earns its place twice: schema retrieval, as above, and example retrieval — pulling similar past questions with their verified SQL into the prompt. Both are the same pattern I use in <a href="/projects/pharma-rag/">pharma-rag</a> for document retrieval: hybrid search, then rerank, then generate with citations. What RAG does not fix is a schema nobody understands. If your analysts cannot agree on what "active customer" means, the model will pick a definition silently. Encode those definitions as curated views or a semantic layer, and let natural language query the definitions instead of raw tables.</p>
+<p>Start narrow: one domain, twenty tables, fifty eval questions, read-only role, SQL shown with every answer. That system earns trust. Then widen it.</p>
+<div class="faq"><h2>FAQ</h2>
+<h3>How accurate is natural language to SQL in production?</h3>
+<p>It depends entirely on schema retrieval, grounding and evaluation. With FK-aware schema pruning, value grounding and an execution-accuracy eval set, narrow-domain systems answer reliably; whole-schema prompting does not.</p>
+<h3>How do you stop generated SQL from modifying data?</h3>
+<p>Parse and reject anything that is not a single SELECT, allowlist tables to the retrieved schema slice, cap rows and runtime, and execute under a read-only least-privilege role.</p>
+<h3>Do I need RAG for text-to-SQL?</h3>
+<p>For any schema beyond a handful of tables, yes — retrieval over schema documentation plus foreign-key expansion is what keeps the prompt small and the joins real.</p>
+</div>
+  </article>
+</main>
+<footer class="footer">
+  <p>© 2026 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+</body>
+</html>

@@ -173,7 +173,7 @@
 </section>
 <p class="section-label">FAQ</p><div class="faq"><h3>Is AWS Glue just managed Spark?</h3><p>Mostly, with extras: Glue jobs run Apache Spark serverlessly, and Glue adds the Data Catalog, crawlers, DynamicFrames and job bookmarks around it. Spark skills transfer directly.</p><h3>Can Athena query Glue catalog tables?</h3><p>Yes. Athena uses the Glue Data Catalog for table and partition metadata, which is why partitioning output well in Glue also makes Athena queries faster and cheaper.</p><h3>Do job bookmarks guarantee no duplicates?</h3><p>No. Bookmarks track which input was processed, but a failure after writing and before `job.commit()` replays data. The sink still needs idempotent writes such as partition overwrite or merge.</p></div>
 <div class="related"><p class="section-label">Keep prepping</p><ul>
-<li><a href="/prep/interview-questions/">All 250 interview questions</a></li>
+<li><a href="/prep/interview-questions/">All 254 interview questions</a></li>
 <li><a href="/prep/scenarios/">Scenario-based questions</a></li>
 <li><a href="/prep/sql/">SQL practice</a> · <a href="/prep/python/">Python practice</a></li></ul></div>
 </article>

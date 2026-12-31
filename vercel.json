@@ -129,6 +129,26 @@
       "source": "/ats-score-checker/",
       "destination": "/prep/tools/resume-checker/",
       "permanent": true
+    },
+    {
+      "source": "/prep/azure-data-engineer-interview-questions/",
+      "destination": "/prep/azure/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/azure-data-engineer-interview-questions",
+      "destination": "/prep/azure/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/azure-interview-questions/",
+      "destination": "/prep/azure/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/azure-interview-questions",
+      "destination": "/prep/azure/",
+      "permanent": true
     }
   ],
   "headers": [

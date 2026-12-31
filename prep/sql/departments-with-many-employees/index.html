@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-002", "slug": "departments-with-many-employees", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering'),(2,'Rohan Mehta','Engineering'),(3,'Priya Nair','Engineering'),(4,'Karan Singh','Sales'),(5,'Meera Joshi','Sales'),(6,'Arjun Patel','HR'),(7,'Sana Khan','Engineering'),(8,'Vikram Das','Sales'),(9,'Neha Gupta','HR');", "extra": "", "solution": "SELECT department, COUNT(*) AS headcount FROM employees GROUP BY department HAVING COUNT(*) > 2 ORDER BY headcount DESC, department ASC;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

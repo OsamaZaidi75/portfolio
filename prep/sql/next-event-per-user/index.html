@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-024", "slug": "next-event-per-user", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE events (id INTEGER, user_id INTEGER, event_date TEXT);\nINSERT INTO events VALUES (1,1,'2025-01-01'),(2,1,'2025-01-03'),(3,2,'2025-01-02'),(4,1,'2025-01-10'),(5,2,'2025-01-09'),(6,3,'2025-01-05');", "extra": "", "solution": "SELECT user_id, event_date, LEAD(event_date) OVER (PARTITION BY user_id ORDER BY event_date) AS next_event_date FROM events ORDER BY user_id ASC, event_date ASC;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

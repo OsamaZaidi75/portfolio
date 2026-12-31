@@ -174,7 +174,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-050", "slug": "three-day-moving-average", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE daily_signups (day TEXT, signups INTEGER);\nINSERT INTO daily_signups VALUES ('2026-04-01',10),('2026-04-02',20),('2026-04-03',30),('2026-04-04',15),('2026-04-05',25),('2026-04-06',40);", "extra": "", "solution": "SELECT day, signups, ROUND(AVG(signups) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW),2) AS moving_avg_3d FROM daily_signups ORDER BY day;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

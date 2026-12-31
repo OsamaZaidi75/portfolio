@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-046", "slug": "pivot-revenue-by-channel", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE sales (id INTEGER, sold_on TEXT, channel TEXT, amount INTEGER);\nINSERT INTO sales VALUES (1,'2026-01-05','online',1200),(2,'2026-01-12','store',800),(3,'2026-01-20','online',600),(4,'2026-02-03','store',1500),(5,'2026-02-14','online',900),(6,'2026-02-21','online',300);", "extra": "", "solution": "SELECT strftime('%Y-%m',sold_on) AS month, SUM(CASE WHEN channel='online' THEN amount ELSE 0 END) AS online_revenue, SUM(CASE WHEN channel='store' THEN amount ELSE 0 END) AS store_revenue FROM sales GROUP BY month ORDER BY month;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

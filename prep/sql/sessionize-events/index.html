@@ -182,7 +182,7 @@ FROM flagged ORDER BY user_id ASC, event_time ASC;</code></pre><p>Sessionization
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-028", "slug": "sessionize-events", "engine": "oracle", "section": "Gaps, sessions and retention", "ordered": true, "setup": "CREATE TABLE events (id INTEGER, user_id INTEGER, event_time TEXT);\nINSERT INTO events VALUES (1,1,'2025-01-01 10:00'),(2,1,'2025-01-01 10:10'),(3,1,'2025-01-01 10:50'),(4,1,'2025-01-01 11:00'),(5,2,'2025-01-01 09:00'),(6,2,'2025-01-01 09:20'),(7,2,'2025-01-01 10:30');", "extra": "", "solution": "WITH flagged AS (\n  SELECT user_id, event_time,\n    CASE WHEN LAG(event_time) OVER (PARTITION BY user_id ORDER BY event_time) IS NULL\n           OR (julianday(event_time) - julianday(LAG(event_time) OVER (PARTITION BY user_id ORDER BY event_time))) * 24 * 60 > 30\n         THEN 1 ELSE 0 END AS is_new_session\n  FROM events)\nSELECT user_id, event_time,\n       SUM(is_new_session) OVER (PARTITION BY user_id ORDER BY event_time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS session_number\nFROM flagged ORDER BY user_id ASC, event_time ASC;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

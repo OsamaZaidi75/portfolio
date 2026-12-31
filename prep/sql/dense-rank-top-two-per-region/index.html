@@ -174,7 +174,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-045", "slug": "dense-rank-top-two-per-region", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, region TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','north',150000),(2,'Rohan Mehta','north',150000),(3,'Priya Nair','north',130000),(4,'Karan Singh','north',110000),(5,'Meera Joshi','south',140000),(6,'Arjun Patel','south',120000),(7,'Dev Shah','south',120000),(8,'Isha Kapoor','south',100000);", "extra": "", "solution": "WITH ranked AS (SELECT region, name, salary, DENSE_RANK() OVER (PARTITION BY region ORDER BY salary DESC) AS rnk FROM employees) SELECT region, name, salary FROM ranked WHERE rnk<=2 ORDER BY region, salary DESC, name;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

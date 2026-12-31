@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-057", "slug": "rows-vs-range-frame", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE ledger (id INTEGER, day TEXT, amount INTEGER);\nINSERT INTO ledger VALUES (1,'2026-01-01',100),(2,'2026-01-02',200),(3,'2026-01-02',300),(4,'2026-01-03',400);", "extra": "", "solution": "SELECT day, amount, SUM(amount) OVER (ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS rows_sum, SUM(amount) OVER (ORDER BY day RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS range_sum FROM ledger ORDER BY day, id;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

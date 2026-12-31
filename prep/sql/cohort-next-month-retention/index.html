@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-043", "slug": "cohort-next-month-retention", "engine": "oracle", "section": "Gaps, sessions and retention", "ordered": true, "setup": "CREATE TABLE users (user_id INTEGER, signup_month TEXT);\nINSERT INTO users VALUES (1,'2026-01'),(2,'2026-01'),(3,'2026-01'),(4,'2026-01'),(5,'2026-02'),(6,'2026-02'),(7,'2026-02');\nCREATE TABLE activity (user_id INTEGER, active_month TEXT);\nINSERT INTO activity VALUES (1,'2026-01'),(1,'2026-02'),(2,'2026-02'),(3,'2026-03'),(4,'2026-01'),(5,'2026-03'),(6,'2026-02'),(7,'2026-03');", "extra": "", "solution": "SELECT u.signup_month AS cohort_month, COUNT(DISTINCT u.user_id) AS cohort_size, COUNT(DISTINCT CASE WHEN a.active_month=strftime('%Y-%m', u.signup_month||'-01','+1 month') THEN u.user_id END) AS retained_next_month, ROUND(100.0*COUNT(DISTINCT CASE WHEN a.active_month=strftime('%Y-%m', u.signup_month||'-01','+1 month') THEN u.user_id END)/COUNT(DISTINCT u.user_id),2) AS retention_pct FROM users u LEFT JOIN activity a ON a.user_id=u.user_id GROUP BY u.signup_month ORDER BY cohort_month;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

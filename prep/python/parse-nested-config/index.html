@@ -204,7 +204,7 @@ def solve(text):
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-018", "slug": "parse-nested-config", "section": "JSON, files and logs", "function_name": "solve", "tests": [{"args": ["host = localhost\nport = 5432\n[cache]\nenabled = true\nttl = 300\n[logging]\nlevel = debug"], "expected": {"host": "localhost", "port": 5432, "cache": {"enabled": true, "ttl": 300}, "logging": {"level": "debug"}}, "hidden": false}, {"args": [""], "expected": {}, "hidden": false}, {"args": ["# comment\n; another\n\n[app]\nname = prep\n# trailing"], "expected": {"app": {"name": "prep"}}, "hidden": false}, {"args": ["[db]\nretries = 3\nretries = 5\nssl = false\ntimeout = -1"], "expected": {"db": {"retries": 5, "ssl": false, "timeout": -1}}, "hidden": false}, {"args": ["not a config line\n[app]\nurl = a=b\nempty ="], "expected": {"app": {"url": "a=b", "empty": ""}}, "hidden": true}]}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

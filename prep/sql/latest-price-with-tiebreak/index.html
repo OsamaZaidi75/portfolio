@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-049", "slug": "latest-price-with-tiebreak", "engine": "oracle", "section": "Duplicates and latest row", "ordered": true, "setup": "CREATE TABLE price_history (id INTEGER, product_id INTEGER, price INTEGER, changed_on TEXT);\nINSERT INTO price_history VALUES (1,10,499,'2026-01-01'),(2,10,449,'2026-02-01'),(3,10,429,'2026-02-01'),(4,20,999,'2026-01-15'),(5,20,899,'2026-03-01'),(6,30,250,'2026-02-10');", "extra": "", "solution": "WITH ranked AS (SELECT product_id, price, changed_on, ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY changed_on DESC, id DESC) AS rn FROM price_history) SELECT product_id, price, changed_on FROM ranked WHERE rn=1 ORDER BY product_id;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

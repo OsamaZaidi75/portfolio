@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-055", "slug": "p90-latency", "engine": "oracle", "section": "Aggregation", "ordered": false, "setup": "CREATE TABLE requests (id INTEGER, latency_ms INTEGER);\nINSERT INTO requests VALUES (1,40),(2,55),(3,60),(4,72),(5,80),(6,95),(7,110),(8,130),(9,180),(10,420);", "extra": "", "solution": "WITH ranked AS (SELECT latency_ms, ROW_NUMBER() OVER (ORDER BY latency_ms) AS rn, COUNT(*) OVER () AS cnt FROM requests) SELECT latency_ms AS p90_ms FROM ranked WHERE rn=CAST(0.9*cnt+0.999999 AS INTEGER);"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

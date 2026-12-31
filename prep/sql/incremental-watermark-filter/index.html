@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-052", "slug": "incremental-watermark-filter", "engine": "oracle", "section": "Pipeline SQL", "ordered": true, "setup": "CREATE TABLE source_rows (id INTEGER, updated_at TEXT, payload TEXT);\nINSERT INTO source_rows VALUES (1,'2026-05-01 09:00:00','a'),(2,'2026-05-01 10:00:00','b'),(3,'2026-05-01 10:00:00','c'),(4,'2026-05-01 10:00:00','d'),(5,'2026-05-01 11:30:00','e'),(6,'2026-04-30 23:00:00','f');", "extra": "", "solution": "SELECT id, updated_at, payload FROM source_rows WHERE updated_at>'2026-05-01 10:00:00' OR (updated_at='2026-05-01 10:00:00' AND id>3) ORDER BY updated_at, id;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

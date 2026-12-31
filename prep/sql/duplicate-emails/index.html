@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-005", "slug": "duplicate-emails", "engine": "oracle", "section": "Duplicates and latest row", "ordered": true, "setup": "CREATE TABLE users (id INTEGER, name TEXT, email TEXT);\nINSERT INTO users VALUES (1,'Asha Rao','asha@example.com'),(2,'Rohan Mehta','rohan@example.com'),(3,'Asha R','asha@example.com'),(4,'Priya Nair','priya@example.com'),(5,'Rohan M','rohan@example.com'),(6,'R Mehta','rohan@example.com'),(7,'Karan Singh','karan@example.com');", "extra": "", "solution": "SELECT email, COUNT(*) AS occurrences FROM users GROUP BY email HAVING COUNT(*) > 1 ORDER BY occurrences DESC, email ASC;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

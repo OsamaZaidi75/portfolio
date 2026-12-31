@@ -167,7 +167,7 @@ SELECT department, name, salary FROM ranked WHERE dr = 2 ORDER BY department ASC
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-029", "slug": "second-highest-per-department", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering',120000),(2,'Rohan Mehta','Engineering',110000),(3,'Priya Nair','Engineering',110000),(4,'Karan Singh','Sales',90000),(5,'Meera Joshi','Sales',95000),(6,'Arjun Patel','HR',80000),(7,'Sana Khan','HR',80000),(8,'Vikram Das','Sales',85000);", "extra": "", "solution": "WITH ranked AS (SELECT department, name, salary, DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dr FROM employees)\nSELECT department, name, salary FROM ranked WHERE dr = 2 ORDER BY department ASC, name ASC;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

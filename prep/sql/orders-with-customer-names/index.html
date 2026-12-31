@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-004", "slug": "orders-with-customer-names", "engine": "oracle", "section": "Joins and NULLs", "ordered": true, "setup": "CREATE TABLE customers (id INTEGER, name TEXT);\nINSERT INTO customers VALUES (1,'Asha Rao'),(2,'Rohan Mehta'),(3,'Priya Nair'),(4,'Karan Singh'),(5,'Meera Joshi');\nCREATE TABLE orders (id INTEGER, customer_id INTEGER, amount INTEGER);\nINSERT INTO orders VALUES (101,2,1200),(102,1,850),(103,4,430),(104,2,2100),(105,3,640),(106,99,300);", "extra": "", "solution": "SELECT o.id AS order_id, c.name AS customer_name, o.amount FROM orders o INNER JOIN customers c ON c.id = o.customer_id ORDER BY o.id;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

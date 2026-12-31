@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-015", "slug": "month-over-month-revenue", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE monthly_revenue (month TEXT, revenue INTEGER);\nINSERT INTO monthly_revenue VALUES ('2025-01',100000),('2025-02',120000),('2025-03',90000),('2025-04',150000),('2025-05',150000),('2025-06',180000);", "extra": "", "solution": "SELECT month, revenue, revenue - LAG(revenue) OVER (ORDER BY month) AS revenue_change FROM monthly_revenue ORDER BY month ASC;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

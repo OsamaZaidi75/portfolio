@@ -174,7 +174,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-016", "slug": "running-total-of-payments", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE payments (id INTEGER, payment_date TEXT, amount INTEGER);\nINSERT INTO payments VALUES (1,'2025-01-03',5000),(2,'2025-01-05',3000),(3,'2025-01-05',2000),(4,'2025-01-10',7000),(5,'2025-01-15',1000),(6,'2025-01-20',4000);", "extra": "", "solution": "SELECT id, payment_date, amount, SUM(amount) OVER (ORDER BY payment_date ASC, id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total FROM payments ORDER BY payment_date ASC, id ASC;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

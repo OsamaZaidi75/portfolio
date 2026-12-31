@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-039", "slug": "duplicate-payment-references", "engine": "oracle", "section": "Duplicates and latest row", "ordered": true, "setup": "CREATE TABLE payments (id INTEGER, payment_ref TEXT, amount INTEGER);\nINSERT INTO payments VALUES (1,'PAY-100',500),(2,'PAY-101',750),(3,'PAY-100',500),(4,'PAY-102',300),(5,'PAY-101',750),(6,'PAY-101',750),(7,'PAY-103',999);", "extra": "", "solution": "SELECT payment_ref, COUNT(*) AS duplicate_count, SUM(amount) AS total_amount FROM payments GROUP BY payment_ref HAVING COUNT(*)>1 ORDER BY duplicate_count DESC, payment_ref;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

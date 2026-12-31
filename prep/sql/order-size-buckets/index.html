@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-035", "slug": "order-size-buckets", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE orders (id INTEGER, amount INTEGER);\nINSERT INTO orders VALUES (1,250),(2,499),(3,500),(4,1200),(5,1999),(6,2000),(7,5400),(8,750);", "extra": "", "solution": "SELECT CASE WHEN amount<500 THEN 'small' WHEN amount<2000 THEN 'medium' ELSE 'large' END AS bucket, COUNT(*) AS order_count FROM orders GROUP BY bucket ORDER BY CASE bucket WHEN 'small' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

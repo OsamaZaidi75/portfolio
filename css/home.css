@@ -75,3 +75,13 @@
   .quiz .opts{padding:16px}.quiz .say{padding:0 16px 18px}
   .home-foot>div{grid-template-columns:1fr 1fr;padding:36px 20px 44px}
 }
+/* quiz navigation: one tap, next */
+.quiz-bar{display:flex;align-items:center;gap:10px;padding:0 22px 18px}
+.quiz-bar .qb{min-height:40px;padding:0 14px;font:500 14px var(--font-sans,inherit)}
+.quiz-bar .qb:disabled{opacity:.35}
+.quiz-bar .qb.on{border-color:var(--accent);color:#7dffab}
+.quiz-bar .qnext{margin-left:auto;border-color:var(--accent);color:#7dffab;font-weight:600}
+.quiz-bar .qprog{color:var(--muted);font-size:14px;white-space:nowrap}
+.quiz.qfade .opts,.quiz.qfade pre,.quiz.qfade table{animation:qfade .18s ease}
+@keyframes qfade{from{opacity:.25}to{opacity:1}}
+@media(max-width:640px){.quiz-bar{padding:0 16px 16px;flex-wrap:wrap}.quiz-bar .qprog{order:-1;width:100%}}

@@ -689,6 +689,7 @@
 
         var allBtn = document.createElement('button');
         allBtn.type = 'button';
+        allBtn.className = 'btn btn-primary';
         allBtn.textContent = 'Download all ' + pages.length + ' pages as ZIP';
         allBtn.addEventListener('click', async function () {
           allBtn.disabled = true;

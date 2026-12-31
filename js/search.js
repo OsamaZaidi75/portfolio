@@ -76,9 +76,11 @@
   }
   function close() { if (overlay) overlay.hidden = true; document.body.style.overflow = ''; }
   function build() {
-    var style = el('style', { text:
-      '.search-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--border,#2a2f2a);border-radius:8px;background:none;color:var(--muted,#9aa79c);font:500 14px var(--font-body,sans-serif);cursor:pointer}' +
-      '.search-btn:hover{color:var(--text,#e8f2e9)}' +
+    var style = el('style', { id: 'search-style', text:
+      '.search-btn{display:inline-flex;align-items:center;gap:8px;height:43px;padding:0 14px;border:1px solid var(--accent,#33ff66);border-radius:8px;background:rgba(51,255,102,.06);color:var(--accent,#33ff66);font:500 13.5px var(--font-mono,ui-monospace,monospace);letter-spacing:.02em;cursor:pointer;white-space:nowrap}' +
+      '.search-btn kbd{font:600 11px var(--font-mono,ui-monospace,monospace);border:1px solid var(--border,rgba(51,255,102,.35));border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--muted,#9aa79c)}' +
+      '@media(max-width:700px){.search-btn{height:34px;padding:0 10px}.search-btn kbd{display:none}}' +
+      '.search-btn:hover{background:rgba(51,255,102,.14);color:var(--text,#e8f2e9)}' +
       '.search-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.65);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px}' +
       '.search-overlay[hidden]{display:none}' +
       '.search-box{width:min(640px,100%);max-height:75vh;display:flex;flex-direction:column;background:var(--panel,#101410);border:1px solid var(--border,#2a2f2a);border-radius:12px;overflow:hidden}' +
@@ -106,9 +108,10 @@
     document.body.appendChild(overlay);
   }
   function addButton() {
+    if (!document.getElementById('search-style')) build(); /* styles must exist before button renders */
     if (document.querySelector('.search-btn, .ws-top .ws-search-btn')) return;
     var btn = el('button', { type: 'button', 'class': 'search-btn', 'aria-label': 'Search (Ctrl+K)', on: { click: open } },
-      [document.createTextNode('⌕ Search')]);
+      [document.createTextNode('⌕ Search'), el('kbd', { text: '⌘K' })]);
     var navLinks = document.querySelector('.nav-links');
     if (navLinks) navLinks.appendChild(btn);
     var wsTop = document.querySelector('.ws-top');

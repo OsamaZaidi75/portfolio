@@ -129,3 +129,10 @@ button.btn{appearance:none;-webkit-appearance:none}
   .nav-submenu{left:auto;right:-12px;transform:translate(0,4px)}
   .nav-sub:hover .nav-submenu,.nav-sub:focus-within .nav-submenu,.nav-sub.open .nav-submenu{transform:translate(0,0)}
 }
+
+/* dark scrollbars for code boxes and panels (complements color-scheme:dark above) */
+*{scrollbar-color:#2a3d2c var(--code-bg);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--code-bg)}
+::-webkit-scrollbar-thumb{background:#2a3d2c;border-radius:6px;border:2px solid var(--code-bg)}
+::-webkit-scrollbar-thumb:hover{background:#3a5a3e}

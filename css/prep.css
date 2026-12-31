@@ -132,3 +132,10 @@
 .easy-poll button.on{border-color:#39ff7a;color:#7dffab}
 .easy-poll .poll-out{margin:12px 0 0}.easy-poll .poll-change{color:var(--muted,#9aa79a);font-size:14px}
 .easy-streak{margin:0 0 18px}.easy-streak span{color:var(--muted,#9aa79a)}
+
+/* video-kit part 1: narrow screens — question full width, tags on own line below */
+@media (max-width:640px){
+  .q-item summary{flex-wrap:wrap}
+  .q-text{flex:1 1 calc(100% - 46px);min-width:0}
+  .q-tags{flex:1 1 100%;padding-left:46px}
+}

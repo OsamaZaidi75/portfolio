@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Analytics: GTM GTM-K42S3K3X loads via /js/analytics.js (GA4 G-NEBFHDNSVX inside GTM). Do NOT add a direct gtag.js snippet: pageviews would double. -->
 <title>Airflow Interview Questions for Data Engineers, With Simple Answers</title>
 <meta name="description" content="Airflow interview questions in plain English: DAGs, scheduling, data intervals, catchup, backfill, XCom, sensors, retries and idempotent pipeline design." />
 <link rel="canonical" href="https://osamazaidi.com/prep/airflow/" />
@@ -172,7 +173,7 @@
 </section>
 <p class="section-label">FAQ</p><div class="faq"><h3>Is Airflow an ETL tool?</h3><p>Airflow is an orchestrator, not a data processing engine. It schedules and monitors ETL steps, while tools like Spark, SQL warehouses or dbt move and transform the actual data.</p><h3>Airflow or cron: which should a beginner learn?</h3><p>Cron runs a command on a schedule but knows nothing about dependencies, retries, backfills or run history. Learn Airflow concepts once a pipeline has more than a couple of dependent steps, because that is where cron scripts become fragile.</p><h3>What is the difference between a DAG run and a task instance?</h3><p>A DAG run is one execution of the whole pipeline for a data interval. A task instance is one task inside that run, with its own state, logs, retries and duration.</p></div>
 <div class="related"><p class="section-label">Keep prepping</p><ul>
-<li><a href="/prep/interview-questions/">All 218 interview questions</a></li>
+<li><a href="/prep/interview-questions/">All 250 interview questions</a></li>
 <li><a href="/prep/scenarios/">Scenario-based questions</a></li>
 <li><a href="/prep/sql/">SQL practice</a> · <a href="/prep/python/">Python practice</a></li></ul></div>
 </article>

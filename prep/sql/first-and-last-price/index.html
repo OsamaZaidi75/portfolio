@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-059", "slug": "first-and-last-price", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE price_history (id INTEGER, product_id INTEGER, price INTEGER, changed_on TEXT);\nINSERT INTO price_history VALUES (1,10,499,'2026-01-01'),(2,10,449,'2026-02-01'),(3,10,429,'2026-03-01'),(4,20,999,'2026-01-15'),(5,20,899,'2026-02-15');", "extra": "", "solution": "SELECT DISTINCT product_id, FIRST_VALUE(price) OVER w AS first_price, LAST_VALUE(price) OVER (PARTITION BY product_id ORDER BY changed_on, id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS last_price FROM price_history WINDOW w AS (PARTITION BY product_id ORDER BY changed_on, id) ORDER BY product_id;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

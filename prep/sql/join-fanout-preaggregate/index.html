@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-047", "slug": "join-fanout-preaggregate", "engine": "oracle", "section": "Joins and NULLs", "ordered": true, "setup": "CREATE TABLE orders (id INTEGER, customer_id INTEGER, amount INTEGER);\nINSERT INTO orders VALUES (1,1,1000),(2,1,2000),(3,2,500),(4,3,700);\nCREATE TABLE payments (id INTEGER, customer_id INTEGER, amount INTEGER);\nINSERT INTO payments VALUES (1,1,1500),(2,1,1000),(3,1,500),(4,2,500);", "extra": "", "solution": "WITH o AS (SELECT customer_id, SUM(amount) AS order_total FROM orders GROUP BY customer_id), p AS (SELECT customer_id, SUM(amount) AS payment_total FROM payments GROUP BY customer_id) SELECT o.customer_id AS customer_id, o.order_total AS order_total, COALESCE(p.payment_total,0) AS payment_total FROM o LEFT JOIN p ON p.customer_id=o.customer_id ORDER BY o.customer_id;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

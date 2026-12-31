@@ -194,7 +194,7 @@
 <script type="application/json" id="problem-config">{"kind": "python", "id": "pyc-015", "slug": "validate-records-against-schema", "section": "Cleaning and validation", "function_name": "solve", "tests": [{"args": [[{"name": "Asha", "age": 30}, {"name": "Ravi"}, {"name": 42, "age": "old"}], {"name": "str", "age": "int"}], "expected": ["record 1: missing age", "record 2: name expected str", "record 2: age expected int"], "hidden": false}, {"args": [[{"name": "Asha", "age": 30, "extra": true}], {"name": "str", "age": "int"}], "expected": [], "hidden": false}, {"args": [[{"age": true}], {"age": "int"}], "expected": ["record 0: age expected int"], "hidden": false}, {"args": [[{"score": 5}, {"score": 2.5}], {"score": "float"}], "expected": [], "hidden": false}, {"args": [[{}], {"a": "str", "b": "bool"}], "expected": ["record 0: missing a", "record 0: missing b"], "hidden": true}, {"args": [[{"age": 2.5}], {"age": "int"}], "expected": ["record 0: age expected int"], "hidden": true}]}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

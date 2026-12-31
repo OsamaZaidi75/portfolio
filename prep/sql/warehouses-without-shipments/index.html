@@ -174,7 +174,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-038", "slug": "warehouses-without-shipments", "engine": "oracle", "section": "Joins and NULLs", "ordered": true, "setup": "CREATE TABLE warehouses (id INTEGER, city TEXT);\nINSERT INTO warehouses VALUES (1,'Delhi'),(2,'Pune'),(3,'Jaipur'),(4,'Surat');\nCREATE TABLE shipments (id INTEGER, warehouse_id INTEGER);\nINSERT INTO shipments VALUES (101,1),(102,1),(103,3);", "extra": "", "solution": "SELECT w.id, w.city FROM warehouses w LEFT JOIN shipments s ON s.warehouse_id=w.id WHERE s.id IS NULL ORDER BY w.id;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

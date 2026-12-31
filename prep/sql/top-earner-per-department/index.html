@@ -167,7 +167,7 @@ SELECT department, name, salary FROM ranked WHERE rn = 1 ORDER BY department ASC
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-013", "slug": "top-earner-per-department", "engine": "oracle", "section": "Window functions and ranking", "ordered": true, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao','Engineering',120000),(2,'Rohan Mehta','Engineering',110000),(3,'Priya Nair','Sales',90000),(4,'Karan Singh','Sales',95000),(5,'Meera Joshi','HR',80000),(6,'Arjun Patel','Engineering',120000),(7,'Sana Khan','HR',75000),(8,'Vikram Das','Sales',95000);", "extra": "", "solution": "WITH ranked AS (SELECT department, name, salary, ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC, id ASC) AS rn FROM employees)\nSELECT department, name, salary FROM ranked WHERE rn = 1 ORDER BY department ASC;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

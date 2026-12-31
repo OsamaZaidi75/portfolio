@@ -166,7 +166,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-033", "slug": "email-domain-counts", "engine": "oracle", "section": "Dates and strings", "ordered": true, "setup": "CREATE TABLE signups (id INTEGER, email TEXT);\nINSERT INTO signups VALUES (1,' Asha@Gmail.com '),(2,'rohan@gmail.com'),(3,'priya@Yahoo.in'),(4,'karan@outlook.com'),(5,'meera@GMAIL.COM'),(6,'arjun@yahoo.in'),(7,'dev@outlook.com');", "extra": "", "solution": "SELECT LOWER(TRIM(SUBSTR(email, INSTR(email,'@')+1))) AS domain, COUNT(*) AS signup_count FROM signups GROUP BY domain ORDER BY signup_count DESC, domain;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

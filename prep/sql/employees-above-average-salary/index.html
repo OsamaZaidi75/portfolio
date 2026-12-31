@@ -176,7 +176,7 @@ WHERE salary &gt; (SELECT AVG(salary) FROM employees);</code></pre><p>The scalar
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-061", "slug": "employees-above-average-salary", "engine": "pglite", "section": "CTEs, subqueries and sets", "ordered": false, "setup": "CREATE TABLE departments (id int PRIMARY KEY, name text);\nINSERT INTO departments VALUES (1,'Engineering'),(2,'Sales'),(3,'Finance'),(4,'Legal');\nCREATE TABLE employees (id int PRIMARY KEY, name text, department_id int, manager_id int, salary int, hire_date date);\nINSERT INTO employees VALUES\n(1,'Asha',1,NULL,220000,'2018-03-12'),(2,'Rohan',1,1,180000,'2019-07-01'),\n(3,'Meera',1,1,180000,'2020-01-15'),(4,'Kabir',1,2,140000,'2021-09-20'),\n(5,'Divya',2,1,160000,'2019-02-11'),(6,'Sameer',2,5,95000,'2022-05-30'),\n(7,'Nisha',2,5,110000,'2021-11-08'),(8,'Farah',3,1,150000,'2020-06-17'),\n(9,'Arjun',3,8,155000,'2022-08-01'),(10,'Leela',NULL,1,90000,'2023-04-03');", "extra": "INSERT INTO departments VALUES (5,'Support');\nINSERT INTO employees VALUES (11,'Vikram',3,8,230000,'2023-10-10'),(12,'Tara',4,1,230000,'2024-01-08');", "solution": "SELECT name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

@@ -178,7 +178,7 @@ FROM orders GROUP BY customer_id ORDER BY customer_id ASC;</code></pre><p>Condit
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-019", "slug": "order-status-pivot", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE orders (id INTEGER, customer_id INTEGER, status TEXT);\nINSERT INTO orders VALUES (1,1,'delivered'),(2,1,'pending'),(3,1,'delivered'),(4,2,'cancelled'),(5,2,'delivered'),(6,3,'pending'),(7,3,'pending'),(8,3,'delivered'),(9,2,'cancelled');", "extra": "", "solution": "SELECT customer_id,\nSUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END) AS delivered_count,\nSUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending_count,\nSUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled_count\nFROM orders GROUP BY customer_id ORDER BY customer_id ASC;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

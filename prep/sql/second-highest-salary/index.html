@@ -174,7 +174,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-001", "slug": "second-highest-salary", "engine": "oracle", "section": "Aggregation", "ordered": false, "setup": "CREATE TABLE employees (id INTEGER, name TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha Rao',90000),(2,'Rohan Mehta',80000),(3,'Priya Nair',90000),(4,'Karan Singh',70000),(5,'Meera Joshi',60000),(6,'Arjun Patel',80000);", "extra": "", "solution": "SELECT (SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1) AS second_highest;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

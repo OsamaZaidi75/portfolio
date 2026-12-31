@@ -174,7 +174,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-003", "slug": "customers-with-no-orders", "engine": "oracle", "section": "Joins and NULLs", "ordered": true, "setup": "CREATE TABLE customers (id INTEGER, name TEXT);\nINSERT INTO customers VALUES (1,'Asha Rao'),(2,'Rohan Mehta'),(3,'Priya Nair'),(4,'Karan Singh'),(5,'Meera Joshi'),(6,'Arjun Patel');\nCREATE TABLE orders (id INTEGER, customer_id INTEGER, amount INTEGER);\nINSERT INTO orders VALUES (101,1,1200),(102,3,850),(103,1,430),(104,5,2100),(105,3,640);", "extra": "", "solution": "SELECT c.id, c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL ORDER BY c.id;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

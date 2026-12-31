@@ -174,7 +174,7 @@
 <script type="application/json" id="problem-config">{"kind": "sql", "id": "sqlc-037", "slug": "categories-high-average-price", "engine": "oracle", "section": "Aggregation", "ordered": true, "setup": "CREATE TABLE products (id INTEGER, category TEXT, price INTEGER);\nINSERT INTO products VALUES (1,'phones',12000),(2,'phones',15000),(3,'phones',9000),(4,'cables',300),(5,'cables',450),(6,'cables',600),(7,'laptops',55000),(8,'laptops',62000),(9,'audio',2500),(10,'audio',1800),(11,'audio',3200);", "extra": "", "solution": "SELECT category, COUNT(*) AS product_count, ROUND(AVG(price),2) AS avg_price FROM products GROUP BY category HAVING COUNT(*)>=3 AND AVG(price)>1000 ORDER BY avg_price DESC;"}</script>
 </main>
 <footer class="footer">
-  <p>© 2026 Osama Shahid</p>
+  <p>© 2027 Osama Shahid</p>
   <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 </footer>
 <script src="/js/workspace.js"></script>

@@ -2661,9 +2661,8 @@
         say.textContent = (seen === q.right ? 'Correct. ' : 'Not quite. ') + q.say + ' ';
         var a = document.createElement('a'); a.href = q.url; a.textContent = q.link; say.appendChild(a);
       }
-      prog.textContent = (pos + 1) + ' / ' + QS.length +
-        (store.answered ? ' · score ' + store.correct + '/' + store.answered : '') +
-        (store.streak > 1 ? ' · streak ' + store.streak : '');
+      prog.textContent = (store.answered ? 'score ' + store.correct + '/' + store.answered : '') +
+        (store.streak > 1 ? (store.answered ? ' · ' : '') + 'streak ' + store.streak : '');
       bar.querySelector('[data-a=prev]').disabled = pos === 0;
       bar.querySelector('[data-a=shuffle]').className = 'qb' + (shuffled ? ' on' : '');
     }

@@ -114,6 +114,21 @@
       "source": "/prep/sql/find-duplicate-emails",
       "destination": "/prep/sql/duplicate-emails/",
       "permanent": true
+    },
+    {
+      "source": "/tools/ats-score-checker/",
+      "destination": "/prep/tools/resume-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/prep/tools/ats-score-checker/",
+      "destination": "/prep/tools/resume-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/ats-score-checker/",
+      "destination": "/prep/tools/resume-checker/",
+      "permanent": true
     }
   ],
   "headers": [

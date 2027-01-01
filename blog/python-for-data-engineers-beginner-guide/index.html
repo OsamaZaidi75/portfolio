@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Analytics: GTM GTM-K42S3K3X loads via /js/analytics.js (GA4 G-NEBFHDNSVX inside GTM). Do NOT add a direct gtag.js snippet: pageviews would double. -->
+<title>Python for Data Engineers: Beginner Guide to the 20% You Use Daily | Osama Shahid</title>
+<meta name="description" content="Python for data engineers, beginner scope: files, dicts, comprehensions, functions, errors and APIs — with a runnable messy-CSV pipeline and a 7-day starter plan." />
+<link rel="canonical" href="https://osamazaidi.com/blog/python-for-data-engineers-beginner-guide/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Python for Data Engineers: Beginner Guide to the 20% You Use Daily | Osama Shahid" />
+<meta property="og:description" content="Python for data engineers, beginner scope: files, dicts, comprehensions, functions, errors and APIs — with a runnable messy-CSV pipeline and a 7-day starter plan." />
+<meta property="og:url" content="https://osamazaidi.com/blog/python-for-data-engineers-beginner-guide/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Python for Data Engineers: Beginner Guide to the 20% You Use Daily | Osama Shahid" />
+<meta name="twitter:description" content="Python for data engineers, beginner scope: files, dicts, comprehensions, functions, errors and APIs — with a runnable messy-CSV pipeline and a 7-day starter plan." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/nav.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Python for data engineers: a beginner guide to the 20% you use every day",
+   "description": "Python for data engineers, beginner scope: files, dicts, comprehensions, functions, errors and APIs \u2014 with a runnable messy-CSV pipeline and a 7-day starter plan.",
+   "url": "https://osamazaidi.com/blog/python-for-data-engineers-beginner-guide/",
+   "datePublished": "2027-01-01",
+   "dateModified": "2027-01-01",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Python for data engineers beginner guide",
+     "item": "https://osamazaidi.com/blog/python-for-data-engineers-beginner-guide/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much Python does a beginner data engineer need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You need functions, loops, dicts, sets, file handling, exceptions and virtual environments first. That core covers reading files, cleaning records, calling APIs and writing small pipeline scripts; frameworks such as PySpark and Airflow assume it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I learn Python or SQL first for data engineering?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Learn them together, SQL slightly ahead. SQL answers questions inside a database, while Python moves data between systems and automates everything around the database. Interviews test both, so alternate days rather than finishing one completely first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need pandas before PySpark?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, briefly. Pandas teaches table thinking on one machine \u2014 filtering, grouping, joining \u2014 with fast feedback. Move to PySpark when data no longer fits comfortably in memory or the job must run distributed; the concepts transfer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a good first Python project for a data engineer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A script that reads a messy CSV, deduplicates by id, converts types, rejects bad rows with counts, and writes clean JSON or CSV. It exercises files, dicts, sets, functions and error handling in one small, finishable project."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <span class="nav-sub">
+        <a href="/prep/">Practice</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Practice submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/sql/">SQL</a>
+          <a role="menuitem" href="/prep/python/">Python</a>
+          <a role="menuitem" href="/prep/pyspark-practice/">PySpark</a>
+          <a role="menuitem" href="/prep/debug/">Broken pipelines</a>
+          <a role="menuitem" href="/prep/spark-ui-challenges/">Spark UI</a>
+          <a role="menuitem" href="/prep/interview-questions/">Theory questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenarios</a>
+          <a role="menuitem" href="/prep/daily-plan/">Daily plan</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/prep/companies/" title="Real interview questions reported by candidates, company by company">Company questions</a>
+      <a href="/prep/tools/">Tools</a>
+      <a href="/prep/mentorship/">Mentorship</a>
+      <a href="/blog/">Writing</a>
+      <a href="/about/">About</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> <a href="/blog/python-for-data-engineers-beginner-guide/">Python for data engineers beginner guide</a></p>
+<p class="kicker">Python · Beginner guide</p>
+<h1>Python for data engineers: a beginner guide to the 20% you use every day</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 01 Jan 2027</p>
+<article class="article">
+<p><strong>Python for data engineers means learning the small part of Python that moves data between systems: files, dictionaries, lists, functions, errors and APIs.</strong> You do not need web development, advanced algorithms or every library first — you need to read messy input, clean it safely, write a predictable output, and prove the row counts still make sense.</p>
+<p>That is the honest beginner scope. SQL works inside a database. Python is the glue around it: it fetches a file, calls an API, checks a schema, starts a Spark or warehouse job, and logs what happened when something fails at 3am. This guide follows that order, and every idea is tied to pipeline work rather than generic programming exercises.</p>
+
+<h2>What Python actually does in a data pipeline</h2>
+<p>Picture a daily orders file landing in a folder. Someone has to notice it arrived, check the columns did not change, remove duplicate order ids, convert amounts that arrived as text, reject rows with missing dates, and load the clean rows somewhere a dashboard can read. None of that is glamorous, and all of it is the job.</p>
+<p>Python also writes the definitions other tools run. An Airflow DAG is a Python file. A PySpark job is Python driving Spark's engine. A test that checks your transformation is Python. So the language is not a side skill next to the “real” tools — it is how you talk to most of them. Start practising the patterns below in the <a href="/prep/python/">Python practice environment</a> while you read, because typing them beats rereading them.</p>
+
+<h2>The 20% to learn first, in order</h2>
+<h3>1. Values, strings and f-strings</h3>
+<p>Most pipeline bugs are type bugs: an amount arrives as <code>"1,299.00"</code>, a date as <code>"01/02/2027"</code>, a missing value as an empty string instead of a proper null. Learn <code>int()</code>, <code>float()</code>, <code>str.strip()</code>, <code>str.lower()</code> and f-strings early, because cleaning code is mostly converting text into values you can trust:</p>
+<pre><code>raw = " 1,299.00 "
+amount = float(raw.replace(",", "").strip())
+print(f"amount={amount:.2f}")   # amount=1299.00</code></pre>
+<p>Notice the order: strip and remove the comma first, convert second. Converting first would crash. That small sequencing instinct — inspect, normalise, then convert — prevents a large share of beginner pipeline failures.</p>
+
+<h3>2. Lists, dicts, sets and tuples</h3>
+<p>These four structures carry almost all beginner data work. A <strong>list</strong> is an ordered batch of rows. A <strong>dict</strong> is one record, or a lookup from id to value. A <strong>set</strong> answers “have I seen this id before?” and removes duplicates. A <strong>tuple</strong> is a fixed pair or key that should not change, such as <code>(customer_id, order_date)</code>.</p>
+<pre><code>seen = set()
+unique_rows = []
+for row in rows:
+    if row["order_id"] in seen:
+        continue          # duplicate: skip it, do not crash
+    seen.add(row["order_id"])
+    unique_rows.append(row)</code></pre>
+<p>Two dict habits matter daily. Use <code>row.get("city")</code> when a field may be missing, because <code>row["city"]</code> raises <code>KeyError</code> and kills the whole batch for one bad record. And use a dict to count or group: <code>counts[city] = counts.get(city, 0) + 1</code> is the beginner version of a SQL <code>GROUP BY</code>.</p>
+
+<h3>3. Loops, conditions and comprehensions</h3>
+<p>A list comprehension is a compact loop that builds a new list. It is worth learning because cleaning code reads well this way:</p>
+<pre><code>clean = [r for r in rows if r["amount"] is not None and r["amount"] &gt; 0]
+cities = {r["city"].strip().lower() for r in rows if r.get("city")}</code></pre>
+<p>Keep comprehensions to one condition you can read aloud. The moment you need three nested conditions and a calculation, write a normal loop or a function — the next person debugging the job, often you, will thank you.</p>
+
+<h3>4. Functions with one job each</h3>
+<p>Split a pipeline into small functions: read, clean, validate, write. Each takes input, returns output, and can be tested alone. A function that reads a file <em>and</em> cleans <em>and</em> loads is hard to test and harder to rerun safely after a failure halfway through.</p>
+<pre><code>def clean_amount(raw):
+    """Return a float, or None when the value cannot be trusted."""
+    if raw is None or str(raw).strip() == "":
+        return None
+    try:
+        return float(str(raw).replace(",", "").strip())
+    except ValueError:
+        return None</code></pre>
+<p>Returning <code>None</code> for a bad value, instead of crashing, lets the caller decide: skip the row, quarantine it, or fail the batch if too many rows are bad. That decision belongs in one visible place, not hidden inside a conversion.</p>
+
+<h3>5. Files: CSV, JSON and pathlib</h3>
+<p>Use the standard library first. The <a href="https://docs.python.org/release/3.14.9/library/csv.html">official csv module documentation</a> shows <code>csv.DictReader</code>, which turns each CSV row into a dict keyed by the header — exactly the shape cleaning code wants. Open files with <code>newline=""</code> and an explicit encoding, and use <code>pathlib.Path</code> instead of gluing path strings together by hand.</p>
+<p>JSON is the other daily format, usually from APIs. The pattern to remember is that JSON objects become dicts, JSON arrays become lists, and JSON <code>null</code> becomes Python <code>None</code>. Nested JSON means you will walk dicts inside lists, so <code>.get()</code> with a default becomes your safety net again.</p>
+
+<h3>6. Errors, logging and row counts</h3>
+<p>Beginners catch every exception and print “error”. Production code does the opposite: it expects specific failures (a missing file, a bad number, a timeout), logs them with context, and lets unexpected failures stop the job loudly. Add three counts to every run — rows read, rows written, rows rejected — and log them. When a dashboard number looks wrong next week, those counts are the first evidence you will reach for.</p>
+
+<h2>A complete beginner pipeline you can run</h2>
+<p>Here is the whole guide in one script. It reads a messy orders CSV, deduplicates by order id, converts amounts, rejects rows it cannot trust, writes clean JSON, and prints counts. Save it as <code>clean_orders.py</code>, create the sample <code>orders.csv</code> below it, and run <code>python3 clean_orders.py</code>.</p>
+<pre><code>import csv, json
+from pathlib import Path
+
+def clean_amount(raw):
+    if raw is None or str(raw).strip() == "":
+        return None
+    try:
+        return float(str(raw).replace(",", "").strip())
+    except ValueError:
+        return None
+
+def main():
+    source = Path("orders.csv")
+    seen, clean, rejected = set(), [], 0
+    with source.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            order_id = (row.get("order_id") or "").strip()
+            amount = clean_amount(row.get("amount"))
+            if not order_id or amount is None or order_id in seen:
+                rejected += 1
+                continue
+            seen.add(order_id)
+            clean.append({
+                "order_id": order_id,
+                "city": (row.get("city") or "").strip().lower(),
+                "amount": amount,
+            })
+    Path("orders_clean.json").write_text(json.dumps(clean, indent=2))
+    print(f"written={len(clean)} rejected={rejected}")
+
+if __name__ == "__main__":
+    main()</code></pre>
+<pre><code>order_id,city,amount
+A1, Delhi ,"1,299.00"
+A2,Mumbai,499
+A1,Delhi,1299
+A3,,not-a-number
+,Chennai,250</code></pre>
+<p>Run it and you should see <code>written=2 rejected=3</code>: the duplicate A1, the unparseable amount and the missing order id are rejected, while Delhi's amount survives its spaces and comma. That rejection behaviour is the real failure mode most beginner guides skip — real files always contain a few rows like these, and a pipeline that crashes on the first one, or silently loads it, is not finished. Try changing one value at a time and predict the counts before you run it; that prediction habit is interview gold.</p>
+
+<h2>APIs: the second source you will meet</h2>
+<p>After files come APIs: you send an HTTP request, get JSON back, and usually page through results. Three habits separate a reliable API pull from a fragile one. Set a timeout on every request so a hung server cannot hang your job forever. Check the status code before trusting the body. And make the pull safe to rerun — if the job dies on page 7 of 10, rerunning should not duplicate pages 1 to 6 in the destination. Idempotency, the property that running twice gives the same result as running once, is a word interviewers love because production jobs need it daily.</p>
+
+<h2>What to skip for now</h2>
+<p>You can safely postpone classes beyond the basics, decorators in depth, async programming, metaclasses and algorithm puzzles. They are real Python, but they rarely decide whether a beginner gets a data role. What does decide it: clean functions, dict and set fluency, file handling, error handling, and one small project that reads, cleans and writes data end to end. The <a href="/prep/roadmap/">90-day beginner roadmap</a> sequences Python next to SQL so the two grow together instead of competing.</p>
+<p>When the basics feel steady, the next layer is pandas for in-memory tables, then PySpark when data outgrows one machine, and an orchestrator such as Airflow to schedule it all. Each of those assumes the 20% above — which is why learning it properly first is faster than jumping straight to a framework and copying code you cannot debug.</p>
+
+<h2>How this shows up in interviews</h2>
+<p>Python rounds for data roles usually mix three things: a small coding task (deduplicate, count, group), a concept question (generators, mutable defaults, <code>is</code> versus <code>==</code>), and a scenario (“this file is too large for memory — what changes?”). Practise answering out loud from the <a href="/prep/interview-questions/">data engineer interview questions</a> bank, then check yourself against the <a href="/prep/scenarios/">scenario questions</a> and the <a href="/prep/companies/">real questions reported by candidates at specific companies</a>. If you want a person to review your answers and project, the <a href="/prep/mentorship/">mentorship page</a> explains how that works.</p>
+<p>A good seven-day starter plan: day 1 values and strings, day 2 lists and dicts, day 3 comprehensions and sets, day 4 functions, day 5 CSV and JSON files, day 6 errors and logging, day 7 rebuild the pipeline above from memory with your own messy sample. One hour a day of typing beats a weekend of watching.</p>
+
+<p class="section-label">FAQ</p><div class="faq"><h3>How much Python does a beginner data engineer need?</h3><p>You need functions, loops, dicts, sets, file handling, exceptions and virtual environments first. That core covers reading files, cleaning records, calling APIs and writing small pipeline scripts; frameworks such as PySpark and Airflow assume it.</p><h3>Should I learn Python or SQL first for data engineering?</h3><p>Learn them together, SQL slightly ahead. SQL answers questions inside a database, while Python moves data between systems and automates everything around the database. Interviews test both, so alternate days rather than finishing one completely first.</p><h3>Do I need pandas before PySpark?</h3><p>Yes, briefly. Pandas teaches table thinking on one machine — filtering, grouping, joining — with fast feedback. Move to PySpark when data no longer fits comfortably in memory or the job must run distributed; the concepts transfer.</p><h3>What is a good first Python project for a data engineer?</h3><p>A script that reads a messy CSV, deduplicates by id, converts types, rejects bad rows with counts, and writes clean JSON or CSV. It exercises files, dicts, sets, functions and error handling in one small, finishable project.</p></div>
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/python/">Python practice — run problems in your browser</a></li>
+<li><a href="/prep/roadmap/">90-day beginner roadmap</a></li>
+<li><a href="/prep/interview-questions/">All data engineer interview questions</a></li>
+<li><a href="/blog/sql-window-functions-interview-questions/">SQL window functions interview questions</a></li>
+<li><a href="/prep/mentorship/">Mentorship — mock interviews and prep plan</a></li></ul></div>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section></article>
+</main>
+<footer class="footer">
+  <p>© 2027 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+<script src="/js/search.js" defer></script>
+<script src="/js/nav.js"></script>
+<script src="/js/analytics.js" defer></script>
+</body>
+</html>

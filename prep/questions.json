@@ -1,7 +1,7 @@
 {
  "meta": {
-  "total": 254,
-  "answered": 254,
+  "total": 259,
+  "answered": 259,
   "updated": "2026-12-31"
  },
  "questions": [
@@ -2797,6 +2797,61 @@
    "question": "A pipeline succeeded, but the target table is empty. How do you investigate?",
    "hint": "Open the Copy activity output and compare rows read with rows written.",
    "answer": "Open the Copy activity output and compare rows read with rows written. If rows read is zero, check the filter, the watermark and the file path. If rows were written, check the environment and table name. Then add a row-count check, so an empty load fails instead of passing quietly.",
+   "status": "answered"
+  },
+  {
+   "id": "python-035",
+   "track": "python",
+   "topic": "Dict access",
+   "difficulty": "beginner",
+   "type": "theory",
+   "question": "When should you use dict.get() instead of square brackets in pipeline code?",
+   "hint": "Square brackets raise KeyError for a missing key; .get() returns a default so one bad record does not kill the batch.",
+   "answer": "Use row['city'] when the field is guaranteed by a checked schema and a missing key should fail loudly. Use row.get('city') or row.get('city', '') when input comes from files or APIs where fields may be absent, because one malformed record should be rejected or defaulted, not crash the whole load. The trap is hiding real schema drift: if a required column disappears for every row, .get() with a default can silently load empty values, so validate required columns once at the start and use .get() only for genuinely optional fields.",
+   "status": "answered"
+  },
+  {
+   "id": "python-036",
+   "track": "python",
+   "topic": "CSV handling",
+   "difficulty": "beginner",
+   "type": "theory",
+   "question": "Why open a CSV file with newline='' and an explicit encoding in Python?",
+   "hint": "The csv module wants to handle line endings itself; explicit encoding stops platform defaults corrupting non-ASCII text.",
+   "answer": "The official csv documentation recommends opening CSV files with newline='' so the csv module, not the text layer, interprets line endings inside quoted fields correctly. An explicit encoding such as utf-8 (or utf-8-sig for files with a byte-order mark from spreadsheet tools) makes behaviour identical on every machine instead of depending on the operating system default. Together they prevent two classic silent corruptions: split rows where a quoted field contains a newline, and mojibake in names or cities with non-ASCII characters.",
+   "status": "answered"
+  },
+  {
+   "id": "python-037",
+   "track": "python",
+   "topic": "Deduplication",
+   "difficulty": "beginner",
+   "type": "theory",
+   "question": "How do you deduplicate records by id in Python while keeping the first occurrence?",
+   "hint": "Track seen ids in a set; append a row only when its id is not already in the set.",
+   "answer": "Keep a set of ids you have already emitted. For each row in order, skip it if its id is in the set, otherwise add the id and keep the row. A set membership check is average O(1), so the whole pass is linear and streaming-friendly \u2014 you never hold all rows in memory, only the ids. Decide deliberately whether first or last occurrence wins: keeping the last needs overwriting a dict keyed by id, which changes ordering and memory use, and interviews often probe exactly that choice.",
+   "status": "answered"
+  },
+  {
+   "id": "python-038",
+   "track": "python",
+   "topic": "Data validation",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "What should a beginner data pipeline log on every run, and why?",
+   "hint": "Rows read, written and rejected, plus source, run id and duration \u2014 counts are the first debugging evidence.",
+   "answer": "Log the source name, a run identifier, start and end time, and three counts: rows read, rows written and rows rejected with reasons grouped. Those counts turn 'the dashboard looks wrong' into a checkable claim: if read equals written plus rejected, nothing vanished silently. Use the logging module rather than print so levels, timestamps and destinations are configurable in a scheduler. Never log secrets, full connection strings or raw personal data; log identifiers and counts instead.",
+   "status": "answered"
+  },
+  {
+   "id": "python-039",
+   "track": "python",
+   "topic": "API ingestion",
+   "difficulty": "intermediate",
+   "type": "theory",
+   "question": "How do you make an API pull safe to rerun after it fails halfway?",
+   "hint": "Timeouts, status checks, pagination state, and an idempotent write keyed by a stable id.",
+   "answer": "Set a timeout on every request, check the status code before parsing the body, and retry only transient failures with backoff. For rerun safety, write with an idempotent key \u2014 upsert by the source record id, or replace a whole dated partition \u2014 so reprocessing pages already loaded changes nothing. Record which page or cursor you reached only if the destination cannot dedupe. The interview trap is retrying a non-idempotent POST or append load, which turns one failure into duplicated data.",
    "status": "answered"
   }
  ]

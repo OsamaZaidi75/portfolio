@@ -43,9 +43,15 @@
     "/prep/python/",
     "/prep/roadmap/"
    ],
-   "expands_question_ids": [],
-   "status": "queued",
-   "notes": "Files, dicts, comprehensions and APIs - scoped to pipeline work, not web dev.",
+   "expands_question_ids": [
+    "python-035",
+    "python-036",
+    "python-037",
+    "python-038",
+    "python-039"
+   ],
+   "status": "pending-push",
+   "notes": "Files, dicts, comprehensions and APIs - scoped to pipeline work, not web dev. Written 2027-01-01 (1,540 words, runnable messy-CSV pipeline verified written=2 rejected=3); full generator chain run, audit passed; GitHub push-files service restarted on write approval 4x, remote HEAD unchanged 157cb570, live URL still 404 \u2014 PUSH PENDING, do not rewrite, push staged files then verify live and mark published.",
    "original_day": 9,
    "original_date": "2027-01-09",
    "keyword_volume": 5400,

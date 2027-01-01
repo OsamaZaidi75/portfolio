@@ -140,7 +140,7 @@
 <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a> <span class="sep">/</span> <a href="/prep/python/">Python practice</a> <span class="sep">/</span> <a href="/prep/python/retry-with-exponential-backoff/">Retry with exponential backoff</a></p>
 <p class="kicker">Prep · Python practice · retry and backoff · hard</p>
 <h1>Retry with exponential backoff: Python interview problem</h1>
-<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 31 Dec 2026 · Python runs in your browser (Pyodide)</p>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · Updated 01 Jan 2027 · Python runs in your browser (Pyodide)</p>
 <article class="article">
 <p class="lede">Write `def solve(max_retries, base_delay, max_delay, failures_before_success):` as a pure function (no sleeping) that simulates a retry policy. The first attempt happens immediately. Each time an attempt fails and retries remain, wait min(max_delay, base_delay * 2**retry_index) seconds before the next attempt, where retry_index starts at 0 for the first retry. failures_before_success is how many attempts fail before one would succeed. Return {&quot;attempts&quot;: total attempts made, &quot;delays&quot;: list of waits between attempts, &quot;succeeded&quot;: whether an attempt eventually succeeded within the retry budget}. All inputs are non-negative integers.</p>
 <p class="sql-keys"><span data-solve-count="python:pyc-020"></span></p>

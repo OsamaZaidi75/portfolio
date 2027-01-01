@@ -43,7 +43,7 @@
 ## Data engineer prep
 
 - [Prep hub](https://osamazaidi.com/prep/): free data-engineer preparation — interview questions, runnable SQL practice, learn tracks and a 90-day beginner roadmap; new material daily
-- [Data engineer interview questions](https://osamazaidi.com/prep/interview-questions/): 254 most-asked questions across SQL, Python, PySpark, Databricks, AWS, data modelling and pipeline design; 254 with full worked answers, rest with hints
+- [Data engineer interview questions](https://osamazaidi.com/prep/interview-questions/): 259 most-asked questions across SQL, Python, PySpark, Databricks, AWS, data modelling and pipeline design; 259 with full worked answers, rest with hints
 - [SQL interview practice](https://osamazaidi.com/prep/sql/): 68 runnable SQL coding questions with in-browser editor, run/check validation, hints and solutions
 - [Python for data engineers](https://osamazaidi.com/prep/python/): learn path and interview questions
 - [PySpark interview prep](https://osamazaidi.com/prep/pyspark/): Spark performance, shuffles, skew, joins and interview questions
@@ -104,6 +104,8 @@
 - [About Osama Shahid (Osama Zaidi)](https://osamazaidi.com/about/): AI Data Engineer portfolio — experience, projects, resume and contact
 
 - [Azure data engineer interview questions](https://osamazaidi.com/prep/azure/): ADF, Synapse, ADLS Gen2, Event Hubs, Databricks on Azure, Purview — learn path and 32 questions with full answers
+
+- [Python for data engineers beginner guide](https://osamazaidi.com/blog/python-for-data-engineers-beginner-guide/): the 20% of Python used daily in pipelines — files, dicts, comprehensions, functions, errors, APIs, with a runnable messy-CSV example
 
 ## Profiles
 

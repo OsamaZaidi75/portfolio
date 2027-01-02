@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- Analytics: GTM GTM-K42S3K3X loads via /js/analytics.js (GA4 G-NEBFHDNSVX inside GTM). Do NOT add a direct gtag.js snippet: pageviews would double. -->
 <title>Data Engineer Prep: Interview Questions, SQL Practice, Tracks | Osama Shahid</title>
-<meta name="description" content="Free data engineer prep: 259 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap." />
+<meta name="description" content="Free data engineer prep: 264 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap." />
 <link rel="canonical" href="https://osamazaidi.com/prep/" />
 <meta name="author" content="Osama Shahid" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
 <meta property="og:title" content="Data Engineer Prep: Interview Questions, SQL Practice, Tracks | Osama Shahid" />
-<meta property="og:description" content="Free data engineer prep: 259 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap." />
+<meta property="og:description" content="Free data engineer prep: 264 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap." />
 <meta property="og:url" content="https://osamazaidi.com/prep/" />
 <meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Data Engineer Prep: Interview Questions, SQL Practice, Tracks | Osama Shahid" />
-<meta name="twitter:description" content="Free data engineer prep: 259 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap." />
+<meta name="twitter:description" content="Free data engineer prep: 264 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap." />
 <meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -37,7 +37,7 @@
   {
    "@type": "CollectionPage",
    "name": "Data engineer prep hub",
-   "description": "Free data engineer prep: 259 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap.",
+   "description": "Free data engineer prep: 264 interview questions, 68 runnable SQL problems, tracks for Python, PySpark, Databricks, AWS and Azure, plus a 90-day roadmap.",
    "url": "https://osamazaidi.com/prep/",
    "author": {
     "@type": "Person",
@@ -181,10 +181,10 @@
 <p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/prep/">Prep</a></p>
 <p class="kicker">Prep</p>
 <h1>Data engineer prep: questions, practice and a roadmap</h1>
-<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 01 Jan 2027 · new material daily</p>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 02 Jan 2027 · new material daily</p>
 <article class="article">
 <p class="lede">Everything I wish existed when I was preparing: the most-asked interview questions with honest answers, SQL problems you can run in the browser, and learn paths that go beginner → advanced without filler. Built from production work on Spark, Databricks and AWS — and expanded every day.</p>
-<div class="prep-hero-stats"><span class="stat-chip"><strong>259</strong> interview questions</span><span class="stat-chip"><strong>259</strong> fully answered</span><span class="stat-chip"><strong>68</strong> runnable SQL problems</span><span class="stat-chip"><strong>6</strong> tracks + roadmap</span><span class="stat-chip">free · no signup</span></div>
+<div class="prep-hero-stats"><span class="stat-chip"><strong>264</strong> interview questions</span><span class="stat-chip"><strong>264</strong> fully answered</span><span class="stat-chip"><strong>68</strong> runnable SQL problems</span><span class="stat-chip"><strong>6</strong> tracks + roadmap</span><span class="stat-chip">free · no signup</span></div>
 <section class="easy-poll" id="easy-poll" aria-label="Interview timing">
 <p class="poll-q">Interview kab hai?</p>
 <div class="poll-btns"><button type="button" data-v="week" aria-pressed="false">This week</button><button type="button" data-v="month" aria-pressed="false">This month</button><button type="button" data-v="learning" aria-pressed="false">Just learning</button></div>
@@ -193,13 +193,13 @@
 <p class="easy-streak" id="easy-streak" role="status"></p>
 <section class="daily-card" id="daily-question" aria-label="Question of the day">
 <p class="d-label">Question of the day</p>
-<p class="d-q">What is a watermark in stream processing and what trade-off does it set?</p>
-<p class="d-meta">pipelines · Streaming · advanced</p>
-<details><summary>Show answer</summary><p class="d-answer">A watermark is a declaration of how late events may arrive before a streaming window is treated as complete. If a job aggregates clicks per minute with a five-minute watermark, it waits until event time passes the window end plus five minutes before emitting the final result, accepting events that arrive up to five minutes late. Events later than that are dropped or sent to a side output. The trade-off is completeness against latency and state: a longer watermark catches more late data — useful when mobile apps buffer events offline — but delays results and forces the engine to keep window state in memory longer. A short watermark gives fresher dashboards but undercounts. Choose based on observed lateness in your data: measure how late events actually arrive, then set the watermark to cover most of them without waiting forever.</p></details>
-<p class="d-meta d-source" style="margin-top:14px">New question every day (IST) · <a href="/prep/interview-questions/">browse all 259</a></p>
+<p class="d-q">How do RBAC and ACLs work together in ADLS Gen2?</p>
+<p class="d-meta">azure · ADLS Gen2 and security interview questions · intermediate</p>
+<details><summary>Show answer</summary><p class="d-answer">Azure checks role assignments first. If a role already allows the action, access is granted and ACLs are not checked. If not, Azure evaluates the ACLs on the folder and file. So you cannot use an ACL to take away access that a role has given. Use RBAC for a whole account or container, and ACLs for specific folders. Assign both to groups rather than to individual people.</p></details>
+<p class="d-meta d-source" style="margin-top:14px">New question every day (IST) · <a href="/prep/interview-questions/">browse all 264</a></p>
 </section>
 <p class="section-label">Tracks</p>
-<div class="track-grid"><a class="track-card" href="/prep/sql/"><p class="t-kicker">Start here · Runnable</p><h3>SQL practice environment</h3><p>68 coding questions with editor, Run and Submit/Check — joins, window functions, dedup, gaps and islands. Progress saved in your browser.</p><p class="t-meta">68 questions · easy → hard</p></a><a class="track-card" href="/prep/interview-questions/"><p class="t-kicker">Interview bank</p><h3>Interview questions</h3><p>259 most-asked questions across SQL, Python, PySpark, Databricks, AWS, modelling and pipeline design. 259 fully answered, expanding daily.</p><p class="t-meta">259 questions · filterable</p></a><a class="track-card" href="/prep/python/"><p class="t-kicker">Track</p><h3>Python for data engineers</h3><p>Generators, large files, APIs, idempotent ingestion, pandas vs Spark — the Python interviews actually test.</p><p class="t-meta">39 questions · learn path</p></a><a class="track-card" href="/prep/pyspark/"><p class="t-kicker">Track</p><h3>PySpark &amp; Spark performance</h3><p>Shuffles, joins, skew, AQE and Spark UI debugging — scenario prep, not syntax.</p><p class="t-meta">36 questions · learn path</p></a><a class="track-card" href="/prep/databricks/"><p class="t-kicker">Track</p><h3>Databricks &amp; Delta Lake</h3><p>Delta log, medallion, Unity Catalog, Auto Loader, MERGE, liquid clustering, cost.</p><p class="t-meta">36 questions · learn path</p></a><a class="track-card" href="/prep/aws/"><p class="t-kicker">Track</p><h3>AWS data engineering</h3><p>S3, Glue, Athena, Redshift, DMS CDC, streaming and cost judgement.</p><p class="t-meta">32 questions · learn path</p></a><a class="track-card" href="/prep/azure/"><p class="t-kicker">Track</p><h3>Azure data engineering</h3><p>ADF, Synapse, ADLS Gen2, Event Hubs, Databricks on Azure, Purview and security.</p><p class="t-meta">36 questions · learn path</p></a><a class="track-card" href="/prep/roadmap/"><p class="t-kicker">Beginners</p><h3>90-day roadmap</h3><p>Week-by-week from zero to interview-ready: SQL → Python → modelling → Spark → cloud → projects → mock prep.</p><p class="t-meta">12 weeks · projects included</p></a><a class="track-card" href="/prep/companies/"><p class="t-kicker">Real questions · reported by candidates</p><h3>Accenture, TCS, Amazon + 85 more</h3><p>1154 real questions reported by candidates, with source links.</p><p class="t-meta">88 companies</p></a>
+<div class="track-grid"><a class="track-card" href="/prep/sql/"><p class="t-kicker">Start here · Runnable</p><h3>SQL practice environment</h3><p>68 coding questions with editor, Run and Submit/Check — joins, window functions, dedup, gaps and islands. Progress saved in your browser.</p><p class="t-meta">68 questions · easy → hard</p></a><a class="track-card" href="/prep/interview-questions/"><p class="t-kicker">Interview bank</p><h3>Interview questions</h3><p>264 most-asked questions across SQL, Python, PySpark, Databricks, AWS, modelling and pipeline design. 264 fully answered, expanding daily.</p><p class="t-meta">264 questions · filterable</p></a><a class="track-card" href="/prep/python/"><p class="t-kicker">Track</p><h3>Python for data engineers</h3><p>Generators, large files, APIs, idempotent ingestion, pandas vs Spark — the Python interviews actually test.</p><p class="t-meta">39 questions · learn path</p></a><a class="track-card" href="/prep/pyspark/"><p class="t-kicker">Track</p><h3>PySpark &amp; Spark performance</h3><p>Shuffles, joins, skew, AQE and Spark UI debugging — scenario prep, not syntax.</p><p class="t-meta">36 questions · learn path</p></a><a class="track-card" href="/prep/databricks/"><p class="t-kicker">Track</p><h3>Databricks &amp; Delta Lake</h3><p>Delta log, medallion, Unity Catalog, Auto Loader, MERGE, liquid clustering, cost.</p><p class="t-meta">36 questions · learn path</p></a><a class="track-card" href="/prep/aws/"><p class="t-kicker">Track</p><h3>AWS data engineering</h3><p>S3, Glue, Athena, Redshift, DMS CDC, streaming and cost judgement.</p><p class="t-meta">32 questions · learn path</p></a><a class="track-card" href="/prep/azure/"><p class="t-kicker">Track</p><h3>Azure data engineering</h3><p>ADF, Synapse, ADLS Gen2, Event Hubs, Databricks on Azure, Purview and security.</p><p class="t-meta">36 questions · learn path</p></a><a class="track-card" href="/prep/roadmap/"><p class="t-kicker">Beginners</p><h3>90-day roadmap</h3><p>Week-by-week from zero to interview-ready: SQL → Python → modelling → Spark → cloud → projects → mock prep.</p><p class="t-meta">12 weeks · projects included</p></a><a class="track-card" href="/prep/companies/"><p class="t-kicker">Real questions · reported by candidates</p><h3>Accenture, TCS, Amazon + 85 more</h3><p>1154 real questions reported by candidates, with source links.</p><p class="t-meta">88 companies</p></a>
 <a class="track-card" href="/prep/scenarios/"><p class="t-kicker">Scenarios</p><h3>Scenario-based questions</h3><p>Pipeline failures, skew, schema drift — with answer frameworks. 335 reported, rest practice.</p><p class="t-meta">350 scenarios</p></a>
 <a class="track-card" href="/prep/python/#practice"><p class="t-kicker">Runnable</p><h3>Python practice environment</h3><p>27 coding problems, Python runs in your browser with tests.</p><p class="t-meta">27 problems · easy → hard</p></a>
 <a class="track-card" href="/prep/cheatsheets/"><p class="t-kicker">Revision</p><h3>Cheatsheets</h3><p>Printable one-pagers: SQL, Python, PySpark, Databricks, AWS.</p><p class="t-meta">5 sheets</p></a>

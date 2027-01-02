@@ -1,7 +1,7 @@
 {
  "meta": {
-  "total": 259,
-  "answered": 259,
+  "total": 264,
+  "answered": 264,
   "updated": "2026-12-31"
  },
  "questions": [
@@ -2852,6 +2852,61 @@
    "question": "How do you make an API pull safe to rerun after it fails halfway?",
    "hint": "Timeouts, status checks, pagination state, and an idempotent write keyed by a stable id.",
    "answer": "Set a timeout on every request, check the status code before parsing the body, and retry only transient failures with backoff. For rerun safety, write with an idempotent key \u2014 upsert by the source record id, or replace a whole dated partition \u2014 so reprocessing pages already loaded changes nothing. Record which page or cursor you reached only if the destination cannot dedupe. The interview trap is retrying a non-idempotent POST or append load, which turns one failure into duplicated data.",
+   "status": "answered"
+  },
+  {
+   "id": "pipelines-025",
+   "track": "pipelines",
+   "topic": "Kafka consumer lag",
+   "difficulty": "medium",
+   "type": "scenario",
+   "question": "Consumer lag on a Kafka topic spikes from near zero to two million records in an hour with no deploy. What do you check first?",
+   "hint": "Split lag by partition; the shape localises the cause.",
+   "answer": "First split lag by partition and compare arrival rate with processing rate. One or two partitions holding the lag points to a hot key or a stuck consumer; all partitions of one consumer lagging points to a sick instance; even lag with low CPU means consumers are waiting on a slow sink, per-record commits or rebalances; even lag with saturated CPU means you need more parallelism, which requires more partitions before more consumers. Also check whether input rate changed, and how long until the oldest unprocessed record falls out of retention.",
+   "status": "answered"
+  },
+  {
+   "id": "pipelines-026",
+   "track": "pipelines",
+   "topic": "Kafka rebalancing",
+   "difficulty": "medium",
+   "type": "scenario",
+   "question": "A Kafka consumer group rebalances every few minutes and processes almost nothing. What is the classic cause and fix?",
+   "hint": "Think about time between poll() calls versus max.poll.interval.ms.",
+   "answer": "The classic cause is a batch taking longer than max.poll.interval.ms (five minutes by default) between poll() calls: the group treats the consumer as failed, reassigns its partitions, and when it returns it rejoins and triggers another rebalance, so one slow batch sustains a loop. Fixes: lower max.poll.records so batches are smaller, move slow work off the poll thread while committing offsets honestly, raise the poll interval only for legitimately long batches, and reduce churn with cooperative sticky assignment or static group membership. Also check session timeout, heartbeats, deploy churn and long GC pauses.",
+   "status": "answered"
+  },
+  {
+   "id": "pipelines-027",
+   "track": "pipelines",
+   "topic": "Kafka duplicates",
+   "difficulty": "medium",
+   "type": "scenario",
+   "question": "After a consumer restart, some Kafka records are processed twice. Why, and how do you make the sink safe?",
+   "hint": "At-least-once delivery plus an idempotent sink.",
+   "answer": "Duplicates are normal under at-least-once delivery: if a consumer writes to the database and crashes before committing the offset, the record is read again; rebalances and producer retries do the same. Make the sink idempotent with a stable event id and a unique constraint, upserts keyed by business id, or storing the processed offset in the same database transaction as the write. The idempotent producer prevents broker-side retry duplicates, and Kafka transactions cover Kafka-to-Kafka exactly-once, but external side effects still need their own idempotency key.",
+   "status": "answered"
+  },
+  {
+   "id": "pipelines-028",
+   "track": "pipelines",
+   "topic": "Kafka hot partition",
+   "difficulty": "medium",
+   "type": "scenario",
+   "question": "One Kafka partition receives most of the traffic and its consumer never catches up. What went wrong and what are the fixes?",
+   "hint": "Partition key cardinality decides placement; one partition, one consumer.",
+   "answer": "The partition key is low-cardinality or skewed, so one key dominates one partition, and a partition is read by only one consumer in a group at a time, making it a single-threaded bottleneck. Diagnose with per-partition incoming bytes and lag. Fix by keying on a higher-cardinality id if ordering only needs to hold per entity, or salting the key to spread load while accepting weaker ordering. Adding partitions helps future records only; it does not move existing data or retroactively rebalance old records.",
+   "status": "answered"
+  },
+  {
+   "id": "pipelines-029",
+   "track": "pipelines",
+   "topic": "Kafka poison record and data loss",
+   "difficulty": "hard",
+   "type": "scenario",
+   "question": "One bad Kafka message crashes the consumer in a restart loop, and separately events can be lost silently. How do you handle both?",
+   "hint": "Dead-letter topic for poison; walk producer, consumer and group settings for loss.",
+   "answer": "For a poison record use bounded retries, then route it to a dead-letter topic preserving original topic, partition, offset and error, commit past it and alert; decide in advance between skip-and-alert and halt-the-pipeline. Silent loss paths: weak producer acks or a leader dying before replication, committing offsets before processing finishes, a new consumer group with auto.offset.reset=latest skipping existing data, and retention expiring during a long outage. Counter each with stronger acks and minimum in-sync replicas, commit-after-write, deliberate offset reset, and retention headroom monitoring.",
    "status": "answered"
   }
  ]

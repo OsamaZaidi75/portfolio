@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Analytics: GTM GTM-K42S3K3X loads via /js/analytics.js (GA4 G-NEBFHDNSVX inside GTM). Do NOT add a direct gtag.js snippet: pageviews would double. -->
+<title>Kafka Scenario Interview Questions: Consumer Lag, Rebalances, Duplicates | Osama Shahid</title>
+<meta name="description" content="Kafka scenario based interview questions worked end to end: consumer lag maths, rebalance storms, duplicates, hot partitions and poison records, with the first check for each." />
+<link rel="canonical" href="https://osamazaidi.com/blog/kafka-scenario-interview-questions-consumer-lag/" />
+<meta name="author" content="Osama Shahid" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Osama Shahid — AI Data Engineer" />
+<meta property="og:title" content="Kafka Scenario Interview Questions: Consumer Lag, Rebalances, Duplicates | Osama Shahid" />
+<meta property="og:description" content="Kafka scenario based interview questions worked end to end: consumer lag maths, rebalance storms, duplicates, hot partitions and poison records, with the first check for each." />
+<meta property="og:url" content="https://osamazaidi.com/blog/kafka-scenario-interview-questions-consumer-lag/" />
+<meta property="og:image" content="https://prep-api.osamazaidi.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Kafka Scenario Interview Questions: Consumer Lag, Rebalances, Duplicates | Osama Shahid" />
+<meta name="twitter:description" content="Kafka scenario based interview questions worked end to end: consumer lag maths, rebalance storms, duplicates, hot partitions and poison records, with the first check for each." />
+<meta name="twitter:image" content="https://prep-api.osamazaidi.com/og.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#06060c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/article.css" />
+<link rel="stylesheet" href="/css/nav.css" />
+<link rel="stylesheet" href="/css/prep.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Kafka scenario interview questions: consumer lag, rebalances, duplicates and lost events",
+   "description": "Kafka scenario based interview questions worked end to end: consumer lag maths, rebalance storms, duplicates, hot partitions and poison records, with the first check for each.",
+   "url": "https://osamazaidi.com/blog/kafka-scenario-interview-questions-consumer-lag/",
+   "datePublished": "2027-01-02",
+   "dateModified": "2027-01-02",
+   "author": {
+    "@type": "Person",
+    "name": "Osama Shahid",
+    "alternateName": "Osama Zaidi",
+    "url": "https://osamazaidi.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://osamazaidi.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://osamazaidi.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Kafka scenario interview questions",
+     "item": "https://osamazaidi.com/blog/kafka-scenario-interview-questions-consumer-lag/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is consumer lag in Kafka, in simple words?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Consumer lag is how far your consumer group is behind the newest records in a topic, measured per partition as the log-end offset minus the committed offset. Turn it into time by comparing arrival rate with processing rate, and check the age of the oldest unprocessed record against retention."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does adding more Kafka consumers sometimes not help?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Because partitions cap parallelism in a consumer group: one partition is read by one consumer at a time, so extra consumers beyond the partition count sit idle. If lag comes from a slow sink, a hot key or rebalances, more consumers do not fix the cause either."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What causes a Kafka rebalance storm?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The classic cause is processing taking longer than max.poll.interval.ms between poll() calls, so the group removes the consumer, reassigns its partitions, and its return triggers another rebalance. Smaller batches via max.poll.records, honest offset commits and less membership churn break the loop."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you prevent duplicate processing in Kafka?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Assume at-least-once delivery and make the sink idempotent: stable event ids with a unique constraint, upserts by business key, or storing the offset in the same database transaction as the write. External side effects such as payments need their own idempotency key."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">OS<span>.</span></a>
+    <div class="nav-links">
+      <span class="nav-sub">
+        <a href="/prep/">Practice</a><button class="nav-sub-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Practice submenu">▾</button>
+        <span class="nav-submenu" role="menu">
+          <a role="menuitem" href="/prep/sql/">SQL</a>
+          <a role="menuitem" href="/prep/python/">Python</a>
+          <a role="menuitem" href="/prep/pyspark-practice/">PySpark</a>
+          <a role="menuitem" href="/prep/debug/">Broken pipelines</a>
+          <a role="menuitem" href="/prep/spark-ui-challenges/">Spark UI</a>
+          <a role="menuitem" href="/prep/interview-questions/">Theory questions</a>
+          <a role="menuitem" href="/prep/scenarios/">Scenarios</a>
+          <a role="menuitem" href="/prep/daily-plan/">Daily plan</a>
+          <a role="menuitem" class="nav-sub-all" href="/prep/">All prep</a>
+        </span>
+      </span>
+      <a href="/prep/companies/" title="Real interview questions reported by candidates, company by company">Company questions</a>
+      <a href="/prep/tools/">Tools</a>
+      <a href="/prep/mentorship/">Mentorship</a>
+      <a href="/blog/">Writing</a>
+      <a href="/about/">About</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+<p class="crumbs"><a href="/">Home</a> <span class="sep">/</span> <a href="/blog/">Writing</a> <span class="sep">/</span> <a href="/blog/kafka-scenario-interview-questions-consumer-lag/">Kafka scenario interview questions</a></p>
+<p class="kicker">Kafka · Scenario questions</p>
+<h1>Kafka scenario interview questions: consumer lag, rebalances, duplicates and lost events</h1>
+<p class="byline"><a href="/">Osama Shahid (Osama Zaidi)</a> · AI Data Engineer · AWS Certified Data Engineer – Associate · Updated 02 Jan 2027</p>
+<article class="article">
+<p><strong>Kafka scenario interview questions test whether you can debug a live stream in the right order: measure the shape of the problem first, then fix the cause, not the symptom.</strong> Consumer lag, rebalances, duplicates and hot partitions all look similar from a dashboard — “the pipeline is behind” — but each has a different first check, and naming that check is what separates a strong answer from “add more consumers”.</p>
+<p>This page works through the five scenarios interviewers return to, in the order you would meet them on call. Start with the concept refresher on the <a href="/prep/kafka/">Kafka interview questions page</a> if partitions, offsets and consumer groups are still fuzzy, then use the scenarios below to practise saying your reasoning out loud. The wider set of <a href="/prep/scenarios/">scenario questions</a> covers the same habit for batch pipelines.</p>
+
+<h2>First, the maths most candidates skip: how bad is the lag?</h2>
+<p>Consumer lag for one partition is simple: the log-end offset (the next record the broker will write) minus your group's committed offset (the next record you will read). The interview-worthy part is turning that number into time. Suppose a topic receives 2,000 records a second, your group processes 1,600 a second, and total lag is 720,000 records. You are not “a bit behind”: you fall behind by 400 records every second, so lag grows by about 1.44 million records an hour until something changes. If you fix the bottleneck and processing rises to 2,400 a second, you gain 400 a second on the backlog, so clearing 720,000 records takes 1,800 seconds — thirty minutes. Say those two numbers in an interview and you sound like someone who has watched a lag graph at 3am.</p>
+<p>Then check retention headroom. If the topic keeps data for 24 hours and your oldest unprocessed record is already 20 hours old, you have roughly four hours before unread records are deleted and the gap becomes permanent data loss. That deadline changes your priorities: extending retention, if you are allowed, buys time before you touch consumer code. Lag in records can mislead when record sizes vary, so strong answers mention both record lag and the age of the oldest unprocessed record.</p>
+
+<h2>Scenario 1: consumer lag suddenly spikes</h2>
+<p><strong>The question:</strong> “Lag on our orders topic jumped from near zero to two million records in an hour. Nothing was deployed. What do you check?”</p>
+<p><strong>The strong sequence:</strong> split lag by partition before anything else, using the consumer-group describe output or your monitoring. The shape tells you where to look:</p>
+<ul>
+<li><strong>One or two partitions hold almost all the lag:</strong> a hot key sending most records to one partition, or one stuck consumer. Check incoming bytes per partition and whether that partition's committed offset is moving at all.</li>
+<li><strong>All partitions owned by one consumer lag together:</strong> that instance is sick — long garbage-collection pauses, a bad node, a slow disk — while its peers are fine.</li>
+<li><strong>Lag is even and CPU is low:</strong> consumers are waiting, not working. The usual suspects are a slow downstream sink (check the p99 write latency, not the average), a synchronous call per record, committing offsets after every record, or repeated rebalances pausing consumption.</li>
+<li><strong>Lag is even and CPU is saturated:</strong> you genuinely need more parallelism, which in a classic consumer group means more partitions first — a thirteenth consumer on a twelve-partition topic gets no partitions and does nothing.</li>
+</ul>
+<p>Also ask whether the arrival rate changed. A marketing campaign or an upstream retry storm can double input while your consumers are perfectly healthy; lag is arrival rate minus service rate, and either side can move. The trap answer is “scale up the consumers” with no diagnosis: it fails when partitions are the ceiling, when the sink is the bottleneck, and when one hot key is the real cause.</p>
+
+<h2>Scenario 2: the consumer group keeps rebalancing</h2>
+<p><strong>The question:</strong> “Our consumer group rebalances every few minutes and processes almost nothing. Why?”</p>
+<p>A rebalance reassigns partitions between group members, and during it the affected partitions are not being consumed. Occasional rebalances on deploy are normal; a storm means members keep leaving and rejoining. The classic cause is processing taking longer than <code>max.poll.interval.ms</code> — five minutes by default — between <code>poll()</code> calls. The consumer is still alive and heartbeating, but because it has not polled in time, the group treats it as failed, takes its partitions away, and when it finally returns it rejoins and triggers another rebalance. One slow batch can therefore cause a self-sustaining loop.</p>
+<p>Fixes follow the cause: reduce <code>max.poll.records</code> (default 500) so each batch is smaller, move slow work off the poll thread carefully while keeping offset commits honest, or raise the poll interval only when batches legitimately take that long. Also check session timeout and heartbeat settings, frequent deploys or autoscaling churn, and long stop-the-world pauses. Cooperative sticky assignment and static group membership reduce the disruption when members restart, because partitions move less and a briefly restarting member can reclaim its assignment. Naming the poll-interval mechanism — not “network issues” — is the answer interviewers are listening for. The official defaults are documented in the <a href="https://kafka.apache.org/0110/generated/consumer_config.html">Apache Kafka consumer configuration reference</a>.</p>
+
+<h2>Scenario 3: duplicate records after a retry</h2>
+<p><strong>The question:</strong> “Customers were charged twice after a consumer restart. How do duplicates happen, and how do you prevent them?”</p>
+<p>Duplicates are the normal price of at-least-once delivery. If a consumer processes a record, writes to the database, and crashes before committing the offset, the next consumer reads the same record again. The same happens when a rebalance moves a partition mid-batch, or a producer retries a send that actually succeeded. You cannot wish this away with a config flag; you design the sink to be idempotent.</p>
+<p>Practical defences, in order of strength: give every event a stable unique id and enforce a unique constraint in the database so the second insert is rejected or merged; use upserts keyed by the business id instead of blind inserts; store the processed offset in the same database transaction as the data write, so both succeed or neither does; and for producers, enable the idempotent producer so broker-side retries do not create duplicates in the log. Kafka transactions with <code>read_committed</code> consumers give exactly-once semantics inside Kafka-to-Kafka processing, but the moment you write to an external system or charge a card, that external side effect still needs its own idempotency key. Saying “exactly-once” without that boundary is the trap.</p>
+
+<h2>Scenario 4: one hot partition</h2>
+<p><strong>The question:</strong> “One partition receives 80% of the traffic and its consumer can never catch up. What went wrong?”</p>
+<p>Kafka orders records within a partition, and the partition key decides placement. If you key by a low-cardinality field — country, status, a single large customer — one key can dominate and its partition becomes a single-threaded bottleneck no consumer count can fix, because one partition is read by one consumer in a group at a time. The diagnosis is per-partition incoming bytes and lag concentrated on one partition while others sit idle.</p>
+<p>The fix depends on what ordering you actually need. If you only need ordering per order or per user, key by that higher-cardinality id. If one entity genuinely produces most events, salting the key (appending a bucket number) spreads load but breaks strict per-entity ordering, so downstream must resequence or tolerate it. Increasing partition count helps future records but does not move existing data, and changing the key changes placement for new records only — both are worth stating, because interviewers probe whether you know a partition-count increase is not a retroactive rebalance of old records.</p>
+
+<h2>Scenario 5: a poison record or silently lost events</h2>
+<p><strong>The question:</strong> “One bad message crashes the consumer; it restarts, reads the same message, and dies again. And separately — how could events be lost without any error?”</p>
+<p>For the poison record: bounded retries, then route the record to a dead-letter topic with its original topic, partition, offset and error preserved, commit past it, and alert. Manually seeking past the offset in production as the primary answer loses the evidence and the data. Decide in advance whether your contract is skip-and-alert or halt-the-pipeline; financial ledgers may halt, clickstream usually skips.</p>
+<p>For silent loss, walk the path. Producer side: weak acknowledgement settings or a leader dying before replication can lose acknowledged-looking writes; stronger <code>acks</code> with a sensible minimum in-sync replica count trades latency for durability. Consumer side: committing offsets before processing finishes (including careless auto-commit) means a crash skips records permanently; commit after the write succeeds. Group side: a brand-new group with <code>auto.offset.reset=latest</code> — the default — starts at the end and silently skips everything already in the topic, which surprises teams replaying history. Retention expiry during a long outage is the fourth path, which is why the headroom maths at the top matters.</p>
+
+<h2>How to structure any Kafka scenario answer</h2>
+<ol>
+<li><strong>Quantify:</strong> lag per partition, arrival versus processing rate, oldest unprocessed record, retention headroom.</li>
+<li><strong>Localise:</strong> one partition, one consumer, the whole group, the sink, or the producer — the shape decides.</li>
+<li><strong>Stabilise:</strong> protect data first (retention, dead-letter route, pause a harmful producer) before optimising.</li>
+<li><strong>Fix the cause:</strong> batching, sink concurrency, key design, poll settings, idempotent writes.</li>
+<li><strong>Prevent:</strong> alert on lag age and rebalance rate, not just lag count; load-test the sink; rehearse replay with a fresh consumer group.</li>
+</ol>
+<p>That order — measure, localise, stabilise, fix, prevent — works for every scenario above, and it is exactly what the <a href="/prep/interview-questions/">theory questions</a> and <a href="/prep/companies/">real questions reported by candidates</a> on this site reward. If you want a mock round built around your target companies, the <a href="/prep/mentorship/">mentorship page</a> explains how that works.</p>
+
+<p class="section-label">FAQ</p><div class="faq"><h3>What is consumer lag in Kafka, in simple words?</h3><p>Consumer lag is how far your consumer group is behind the newest records in a topic, measured per partition as the log-end offset minus the committed offset. Turn it into time by comparing arrival rate with processing rate, and check the age of the oldest unprocessed record against retention.</p><h3>Why does adding more Kafka consumers sometimes not help?</h3><p>Because partitions cap parallelism in a consumer group: one partition is read by one consumer at a time, so extra consumers beyond the partition count sit idle. If lag comes from a slow sink, a hot key or rebalances, more consumers do not fix the cause either.</p><h3>What causes a Kafka rebalance storm?</h3><p>The classic cause is processing taking longer than max.poll.interval.ms between poll() calls, so the group removes the consumer, reassigns its partitions, and its return triggers another rebalance. Smaller batches via max.poll.records, honest offset commits and less membership churn break the loop.</p><h3>How do you prevent duplicate processing in Kafka?</h3><p>Assume at-least-once delivery and make the sink idempotent: stable event ids with a unique constraint, upserts by business key, or storing the offset in the same database transaction as the write. External side effects such as payments need their own idempotency key.</p></div>
+<div class="related"><p class="section-label">Keep prepping</p><ul>
+<li><a href="/prep/kafka/">Kafka interview questions — concepts with simple answers</a></li>
+<li><a href="/prep/scenarios/">Scenario-based interview questions</a></li>
+<li><a href="/prep/companies/">Real questions reported by candidates, company by company</a></li>
+<li><a href="/prep/interview-questions/">All data engineer interview questions</a></li>
+<li><a href="/blog/aws-dms-cdc/">AWS DMS CDC explained</a></li>
+<li><a href="/prep/mentorship/">Mentorship — mock interviews and prep plan</a></li></ul></div>
+<section class="mentor-card" aria-label="Mentorship">
+<p class="m-label">Mentorship · Mock interviews</p>
+<h3>Want help cracking your data engineer interview?</h3>
+<p>I mentor data engineers preparing for interviews — mock rounds (SQL, PySpark, Databricks, AWS), scenario practice, resume and project-story review, and a personal prep plan built around your target companies. Email me and we'll figure out what fits. No guarantees, just honest, production-level prep.</p>
+<p><a class="btn btn-primary" href="mailto:osamazaidi75@gmail.com?subject=Mentorship%20%E2%80%94%20Data%20Engineer%20Interview%20Prep&body=Hi%20Osama%2C%0A%0AName%3A%0AExperience%20%28years%20/%20current%20role%29%3A%0ATarget%20companies%20/%20role%3A%0AInterview%20date%20%28if%20any%29%3A%0AWeak%20topics%3A%0AWhat%20help%20I%20want%20%28mock%20interview%20/%20resume%20%2B%20project%20review%20/%20prep%20plan%29%3A%0A%0AThanks%21">Email me for mentorship</a>
+<a class="btn btn-ghost" href="/prep/mentorship/">How it works</a>
+<a class="btn btn-ghost" href="https://wa.me/918126688826" rel="noopener">WhatsApp</a></p>
+</section></article>
+</main>
+<footer class="footer">
+  <p>© 2027 Osama Shahid</p>
+  <p>Built by <a href="/">Osama Shahid (Osama Zaidi)</a> · <a href="/prep/">Data engineer prep</a> · <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
+</footer>
+<script src="/js/prep.js" defer></script>
+<script src="/js/search.js" defer></script>
+<script src="/js/nav.js"></script>
+<script src="/js/analytics.js" defer></script>
+</body>
+</html>
